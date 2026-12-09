@@ -1,104 +1,180 @@
-# NetQuest
+<div align="center">
 
-[![BSD4 License](https://img.shields.io/badge/License-BSD4-blue.svg)](https://spdx.org/licenses/BSD-4-Clause)
-[![React](https://img.shields.io/badge/React-19.2.8-blue.svg)](https://react.dev/)
+# Net Study (NetQuest)
 
-NetQuest is an interactive networking education web app with eight practice games, structured learning paths, XP progression, and an optional Express and MongoDB backend for persistent accounts and leaderboards.
+**Full-stack interactive computer networking platform with 8 games, Markdown learning modules, XP progression, achievements, and leaderboards.**
 
-## Features
+![React 19](https://img.shields.io/badge/React-19.2-149ECA?style=flat-square&logo=react&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite-8.1-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Express 4](https://img.shields.io/badge/Express-4.22-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![License](https://img.shields.io/badge/License-BSD--4--Clause-blue?style=flat-square)
 
-- Eight interactive networking games covering services, protocols, addressing, terminology, operations, architecture, and security
-- Structured learning paths with markdown lessons
-- Guest mode with local progress storage in the browser
-- Optional backend API for user accounts, synced stats, achievements, and leaderboards
-- Light, dark, and system theme modes
+[Games and lessons](#games-and-lessons) · [Architecture](#architecture) · [Local setup](#local-setup) · [API endpoints](#api-endpoints)
 
-## Games
+</div>
 
-1. **Port Number Game**: Match common networking ports with their services.
-2. **Protocol Matcher**: Connect networking protocols with their core functions.
-3. **Subnetting Challenge**: Calculate network ranges, subnet masks, and broadcast addresses.
-4. **Tech Acronym Quiz**: Practice common IT and networking acronyms.
-5. **Command Line Challenge**: Practice essential networking commands across systems and devices.
-6. **Network Topology**: Build and analyze common network arrangements.
-7. **Firewall Rules**: Configure access control rules for traffic scenarios.
-8. **Encryption Challenge**: Identify and work with common cryptographic methods.
+---
 
-## Getting started
+<div align="center">
+  <img src="docs/redesign/phase-0/reference-screenshots/dark/1280/dashboard.png" alt="Net Study dashboard in dark theme" width="760" />
+</div>
+
+Net Study (branded in the interface as NetQuest) teaches networking concepts through 8 interactive browser games and structured Markdown lessons. Players can practice offline as guests or sign in to sync XP, streaks, achievements, daily challenges, and leaderboard rankings to MongoDB.
+
+## Games and lessons
+
+### Interactive games (`/dashboard/<game>`)
+
+| Game | Route | Focus |
+| --- | --- | --- |
+| Protocol Game | `/dashboard/protocol` | Matches common network protocols to their roles and OSI layers. |
+| Port Game | `/dashboard/port` | Drills TCP and UDP port numbers for standard services. |
+| Subnetting Challenge | `/dashboard/subnet` | Practices CIDR notation, subnet masks, and host ranges. |
+| Tech Acronym Quiz | `/dashboard/acronym` | Tests IT and networking abbreviations. |
+| Command Line Challenge | `/dashboard/command` | Practices networking CLI diagnostics and syntax. |
+| Network Topology Game | `/dashboard/network-topology` | Identifies and builds network topologies. |
+| Firewall Rules Game | `/dashboard/firewall-rules` | Evaluates packet filtering and firewall rule order. |
+| Encryption Challenge | `/dashboard/encryption-challenge` | Covers symmetric, asymmetric, and hashing concepts. |
+
+### Learning paths and progression
+
+- **Markdown lessons.** Seven lesson files under `public/modules/` render with `react-markdown`, `remark-gfm`, and syntax highlighting at `/dashboard/learning/module/:moduleId/lesson/:lessonId`.
+- **Guest and account modes.** `GuestUser.js` supports local play without registration. JWT authentication syncs progress to MongoDB.
+- **Audio and themes.** Howler plays sound effects from `public/sounds/`, and `useTheme.js` switches between light and dark themes.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Client["React 19 + Vite 8 Frontend (:5173)"]
+    Pages["Landing, Dashboard, 8 Games, Learning Paths, Stats"]
+    State["UserContext + GuestUser fallback"]
+    Axios["src/services/api.js"]
+  end
+
+  subgraph Backend["Express 4 API (:5000)"]
+    Auth["JWT Auth + Helmet + Rate Limit"]
+    Routes["/api/auth, /api/users, /api/games, /api/leaderboards"]
+    Models["Mongoose Models (User, UserStats, Game, GameContent, Achievement)"]
+  end
+
+  DB["MongoDB"]
+
+  Pages --> State
+  State --> Axios
+  Axios --> Auth
+  Auth --> Routes
+  Routes --> Models
+  Models --> DB
+```
+
+## Local setup
 
 ### Prerequisites
 
-- Node.js 20.19.0 or higher (Node 22 recommended)
-- npm 10.0.0 or higher
-- MongoDB (required only for full-stack mode with persistent accounts)
+- Node.js `>=20.19.0` for the frontend (`>=18.0.0` for the backend)
+- MongoDB running locally or accessible via connection URI
 
-### Guest-only frontend startup
-
-Run the frontend locally in guest mode without starting the backend or MongoDB:
+### 1. Start the backend
 
 ```bash
-npm install && npm start
-```
-
-Vite starts the dev server on `http://localhost:5173`. Set `VITE_HOST=0.0.0.0` if you want to expose the dev server on your local network.
-
-### Full-stack setup
-
-To enable user registration, login, and server-side leaderboards, run both the backend and frontend.
-
-1. Configure and start the backend from `backend/`:
-
-```bash
-cd backend
+git clone https://github.com/QuinOG/net-study.git
+cd net-study/backend
 npm install
 cp .env.example .env
+npm run dev
 ```
 
-Update `backend/.env` with your `MONGODB_URI`, `JWT_SECRET`, and `ALLOWED_ORIGINS` (for example `http://localhost:5173`), then start the API server:
+The backend runs on `http://localhost:5000` by default.
+
+### 2. Start the frontend
+
+In a second terminal from the repository root:
 
 ```bash
+npm install
+cp .env.example .env
 npm start
 ```
 
-Use `npm run dev` inside `backend/` to run the API with `nodemon` during development. By default the backend listens on `http://localhost:5000`.
+Open `http://localhost:5173`. For testing across devices on a local network, run `npm run network-setup` and see [NETWORK_SETUP.md](NETWORK_SETUP.md).
 
-2. Configure and start the frontend from the repository root:
+## Environment variables
 
-```bash
-cp .env.example .env
-npm install && npm start
-```
+### Frontend (`.env`)
 
-`VITE_API_URL` in `.env` defaults to `http://localhost:5000/api`.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `VITE_API_URL` | `http://localhost:5000/api` | Base URL for backend API requests. |
+| `VITE_ENABLE_ANALYTICS` | `false` | Toggles optional analytics hooks. |
+| `VITE_DEBUG_MODE` | `false` | Enables client-side debug logging. |
+
+### Backend (`backend/.env`)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `5000` | Express server port. |
+| `HOST` | `0.0.0.0` | Network interface to bind. |
+| `MONGODB_URI` | `mongodb://localhost:27017/net-study` | MongoDB connection string. |
+| `JWT_SECRET` | None | Secret used to sign JWT tokens. |
+| `JWT_EXPIRES_IN` | `30d` | Token expiration window. |
+| `ALLOWED_ORIGINS` | Local dev origin | Comma-separated CORS allowed origins. |
+| `NODE_ENV` | `development` | Runtime environment. |
+| `LOG_LEVEL` | `dev` | Morgan request logging format. |
 
 ## Scripts
 
-Run from the repository root:
+| Location | Command | Action |
+| --- | --- | --- |
+| Root | `npm start` | Starts Vite dev server on port `5173` (`0.0.0.0`). |
+| Root | `npm run build` | Builds the production frontend bundle. |
+| Root | `npm test` | Runs Vitest tests (`vitest run --passWithNoTests`). |
+| Root | `npm run network-setup` | Configures LAN environment values via `setup-env.js`. |
+| `backend/` | `npm run dev` | Starts Express with `nodemon`. |
+| `backend/` | `npm start` | Starts Express with `node src/server.js`. |
+| `backend/` | `npm test` | Runs Node test runner suites (`node --test`). |
 
-- `npm start`: Start the Vite development server.
-- `npm test`: Run the frontend test suite with Vitest.
-- `npm run build`: Build the production bundle into `dist/`.
-- `npm run network-setup`: Configure `.env` for local network access.
+<details>
+<summary>API endpoints</summary>
 
-Run from `backend/`:
+| Group | Endpoints |
+| --- | --- |
+| Health | `GET /` |
+| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
+| Users | `GET /api/users/:id`, `PATCH /api/users/:id`, `GET /api/users/:id/stats`, `PATCH /api/users/:id/stats`, `GET /api/users/:id/achievements`, `POST /api/users/xp` |
+| Games | `GET /api/games`, `GET /api/games/:id`, `GET /api/games/:id/content`, `POST /api/games/:id/results` (plus admin `POST` and `PATCH` routes) |
+| Leaderboards | `GET /api/leaderboards/global`, `GET /api/leaderboards/games/:id` |
 
-- `npm start`: Start the Express server.
-- `npm run dev`: Start the Express server with `nodemon`.
-- `npm test`: Run backend tests with `node --test`.
+</details>
 
-## Built with
+<details>
+<summary>Project structure</summary>
 
-- React 19 and Vite
-- Express and Mongoose (optional backend)
-- Vitest and Testing Library
+```text
+net-study/
+├── backend/src/
+│   ├── config/db.js          MongoDB connection setup
+│   ├── controllers/          Route handlers
+│   ├── middleware/           Auth and validation middleware
+│   ├── models/               User, UserStats, Game, GameContent, Achievement
+│   ├── routes/               auth, users, games, leaderboards
+│   └── server.js             Express entrypoint
+├── public/
+│   ├── avatars/              6 user avatar images
+│   ├── modules/              7 Markdown lesson files
+│   └── sounds/               5 audio effect files
+├── src/
+│   ├── components/           dashboard, foundations, games, layout, ui
+│   ├── context/              UserContext.jsx
+│   ├── routes/               AppRoutes.jsx
+│   ├── services/             api.js
+│   └── utils/                GuestUser, SoundManager, gamification, progression
+└── docs/redesign/            Wireframes, design tokens, and reference screenshots
+```
 
-## Contributing
-
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/your-feature`).
-3. Commit your changes and push the branch.
-4. Open a pull request against `main`.
+</details>
 
 ## License
 
-This project is licensed under the BSD 4-Clause License. See [LICENSE](LICENSE) for details.
+Licensed under the [BSD-4-Clause License](LICENSE).
