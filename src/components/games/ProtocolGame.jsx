@@ -54,8 +54,9 @@ const MemoizedGameStatsRow = React.memo(GameStatsRow);
 
 function ProtocolGame() {
   const navigate = useNavigate();
-  const { userStats, addXP, updateStats, user } = useContext(UserContext);
+  const { userStats, addXP, recordGameResult, updateStats, user } = useContext(UserContext);
   const timerIdRef = useRef(null); // Add ref for timer ID
+  const hasEndedRef = useRef(false);
   
   // Get current user ID for localStorage key
   const getUserKey = () => {
@@ -174,8 +175,9 @@ function ProtocolGame() {
       try {
         // Get the protocol game from the database
         const response = await getAllGames({ type: 'protocols' });
-        if (response.data.data.games.length > 0) {
-          setGameId(response.data.data.games[0]._id);
+        const games = response?.data?.data?.games || response?.data?.data || [];
+        if (Array.isArray(games) && games.length > 0) {
+          setGameId(games[0]._id || games[0].id);
         }
       } catch (error) {
         console.error("Error fetching game data:", error);
@@ -212,6 +214,7 @@ function ProtocolGame() {
 
   // Initialize game with selected mode and difficulty
   const initializeGame = (mode, diff) => {
+    hasEndedRef.current = false;
     scrollToTop();
     setGameMode(mode);
     setDifficulty(diff);
@@ -246,60 +249,53 @@ function ProtocolGame() {
 
   // End the game and update stats
   const endGame = async () => {
-    console.log("Game ending! Processing final stats...");
-    
+    if (hasEndedRef.current) return;
+    hasEndedRef.current = true;
+
     // Clear any existing timer if in time attack mode
     if (gameMode === GAME_MODES.TIME_ATTACK && timerIdRef.current) {
       clearInterval(timerIdRef.current);
     }
-    
-    // Update game stats 
-    const bestScoreUpdated = score > gameStats.bestScore;
-    const bestStreakUpdated = currentStreak > gameStats.bestStreak;
-    
+
+    const totalAttempts = correctAnswers + incorrectAnswers;
     const updatedStats = {
       ...gameStats,
       bestScore: Math.max(gameStats.bestScore, score),
       bestStreak: Math.max(gameStats.bestStreak, currentStreak),
       gamesPlayed: gameStats.gamesPlayed + 1,
-      totalAttempts: gameStats.totalAttempts + correctAnswers + incorrectAnswers,
+      totalAttempts: gameStats.totalAttempts + totalAttempts,
       correctAnswers: gameStats.correctAnswers + correctAnswers
     };
-    
+
     // Store updated game stats
     setGameStats(updatedStats);
     localStorage.setItem(`protocolGameStats_${getUserKey()}`, JSON.stringify(updatedStats));
-    console.log("Game stats updated:", updatedStats);
-    
-    // Award XP (minimum 10 XP if score > 0, otherwise score-based)
-    if (score > 0) {
-      try {
-        const xpEarned = Math.max(10, Math.floor(score / 10));
-        console.log(`Awarding ${xpEarned} XP for score of ${score}`);
-        const result = await addXP(xpEarned);
-        
-        if (result.error) {
-          console.error("Error awarding XP:", result.error);
-        } else {
-          console.log("XP award successful:", result);
-          
-          if (result.oldXP !== undefined && result.newXP !== undefined) {
-            console.log(`XP updated: ${result.oldXP} → ${result.newXP} (+${result.xpEarned})`);
-          }
-          
-          if (result.levelUp) {
-            console.log("User leveled up!");
-            // Celebrate level up with sound
-            SoundManager.play('levelUp');
-          }
-        }
-      } catch (error) {
-        console.error("Exception when awarding XP:", error);
+
+    const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+    const durationMs = startTime ? Date.now() - startTime : 0;
+    try {
+      let result;
+      if (recordGameResult) {
+        result = await recordGameResult({
+          gameId,
+          gameSlug: 'protocol',
+          score,
+          correct: correctAnswers,
+          total: totalAttempts,
+          durationMs,
+          difficulty: (difficulty || 'easy').toLowerCase(),
+          xpEarned,
+        });
+      } else if (score > 0 && addXP) {
+        result = await addXP(xpEarned);
       }
-    } else {
-      console.log("No XP awarded - score was 0");
+      if (result?.levelUp) {
+        SoundManager.play('levelUp');
+      }
+    } catch (error) {
+      console.error("Exception when awarding XP:", error);
     }
-    
+
     // Set game over state and play game over sound
     setShowGameOver(true);
     SoundManager.play('gameOver');
@@ -507,6 +503,25 @@ function ProtocolGame() {
     setUserAnswer('');
     setCurrentQuestion(generateQuestion());
   };
+
+  useEffect(() => {
+    if (!gameStarted || showGameOver) return undefined;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const idx = Number(e.key) - 1;
+        const optionButtons = document.querySelectorAll('.protocol-game .answer-option');
+        const targetBtn = optionButtons[idx];
+        if (targetBtn && !targetBtn.disabled) {
+          e.preventDefault();
+          targetBtn.click();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameStarted, showGameOver]);
 
   // Memoize game stats row props to prevent unnecessary re-renders
   const gameStatsProps = useMemo(() => ({

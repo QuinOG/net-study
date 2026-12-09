@@ -169,7 +169,7 @@ net-study/
 │   ├── context/              UserContext.jsx
 │   ├── routes/               AppRoutes.jsx
 │   ├── services/             api.js
-│   └── utils/                GuestUser, LearningProgressTracker, SoundManager
+│   └── utils/                GuestUser, SoundManager, gamification, progression
 └── docs/redesign/            Wireframes, design tokens, and reference screenshots
 ```
 

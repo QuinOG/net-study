@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
 import { FiLock, FiUnlock, FiKey, FiCheck, FiX, FiArrowRight, FiClock, FiTarget, FiZap, FiShield, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
 import '../../styles/games/EncryptionChallengeGame.css';
 import '../../styles/games/SharedGameTemplate.css';
@@ -10,7 +10,11 @@ import SoundManager from '../../utils/SoundManager';
 import { useNavigate } from '../../router';
 
 function EncryptionChallengeGame() {
-  const { addXP } = useContext(UserContext);
+  const { addXP, recordGameResult } = useContext(UserContext);
+  const hasRecordedResultRef = useRef(false);
+  const [startTime, setStartTime] = useState(null);
+  const [lastEarnedXP, setLastEarnedXP] = useState(0);
+  const [hintText, setHintText] = useState('');
   const navigate = useNavigate();
   const [gameState, setGameState] = useState('setup'); // 'setup', 'playing', 'results'
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
@@ -101,6 +105,10 @@ function EncryptionChallengeGame() {
     setChallenges(generatedChallenges);
     
     // Start the game
+    hasRecordedResultRef.current = false;
+    setLastEarnedXP(0);
+    setHintText('');
+    setStartTime(Date.now());
     setGameState('playing');
     setChallengeIndex(0);
     setCurrentChallenge(generatedChallenges[0]);
@@ -157,7 +165,8 @@ function EncryptionChallengeGame() {
       return true; // Hard includes all
     });
     
-    const count = difficulties.find(d => d.id === difficulty).challenges;
+    const diffConfig = difficulties.find(d => d.id === difficulty);
+    const count = diffConfig?.challenges ?? diffConfig?.scenarios ?? 3;
     let result = [];
     
     // Create enough challenges to match the count
@@ -169,58 +178,78 @@ function EncryptionChallengeGame() {
     return result.slice(0, count).sort(() => Math.random() - 0.5);
   };
 
+  const finishGame = useCallback((finalScore) => {
+    if (hasRecordedResultRef.current) return;
+    hasRecordedResultRef.current = true;
+    setGameState('results');
+    setTimerActive(false);
+
+    const difficultyMultiplier =
+      selectedDifficulty === 'easy' ? 10 :
+      selectedDifficulty === 'medium' ? 20 : 30;
+    const earnedXP = finalScore * difficultyMultiplier;
+    setLastEarnedXP(earnedXP);
+    const durationMs = startTime ? Date.now() - startTime : 0;
+
+    if (recordGameResult) {
+      recordGameResult({
+        gameSlug: 'encryption-challenge',
+        score: finalScore,
+        correct: finalScore,
+        total: challenges.length,
+        durationMs,
+        difficulty: (selectedDifficulty || 'easy').toLowerCase(),
+        xpEarned: earnedXP,
+      });
+    } else if (earnedXP > 0 && addXP) {
+      addXP(earnedXP);
+    }
+  }, [selectedDifficulty, startTime, challenges.length, recordGameResult, addXP]);
+
   // Handle answer submission
   const handleSubmit = () => {
     SoundManager.play('click');
-    
-    const isCorrect = userAnswer.toLowerCase().trim() === 
-      (selectedMode === 'decrypt' 
-        ? currentChallenge.originalText.toLowerCase().trim() 
+
+    const isCorrect = userAnswer.toLowerCase().trim() ===
+      (selectedMode === 'decrypt'
+        ? currentChallenge.originalText.toLowerCase().trim()
         : currentChallenge.algorithm.toLowerCase().trim());
-    
+    const nextScore = isCorrect ? score + 1 : score;
+
     // Add to results
     setResults(prev => [...prev, {
       challenge: currentChallenge,
       userAnswer,
-      correctAnswer: selectedMode === 'decrypt' 
-        ? currentChallenge.originalText 
+      correctAnswer: selectedMode === 'decrypt'
+        ? currentChallenge.originalText
         : currentChallenge.algorithm,
       isCorrect
     }]);
-    
+
     // Update score
     if (isCorrect) {
-      setScore(prev => prev + 1);
+      setScore(nextScore);
     }
-    
+
     // Move to next challenge or show results
     if (challengeIndex < challenges.length - 1) {
       setChallengeIndex(prev => prev + 1);
       setCurrentChallenge(challenges[challengeIndex + 1]);
       setUserAnswer('');
+      setHintText('');
     } else {
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on score and difficulty
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const earnedXP = score * difficultyMultiplier;
-      
-      // Award XP
-      addXP(earnedXP);
+      finishGame(nextScore);
     }
   };
 
-  // Get hint (costs time)
+  // Get hint (costs time without revealing exact key/answer)
   const getHint = () => {
     SoundManager.play('click');
-    // Reduce time as a penalty for getting a hint
     setTimeLeft(prev => Math.max(0, prev - 15));
-    // Show hint (in a real app, this might update UI state to display the hint)
-    alert(`Hint: ${currentChallenge.hint}\nKey: ${currentChallenge.key}`);
+    const extraClue = selectedMode === 'decrypt'
+      ? ` The decrypted text is ${currentChallenge.originalText.length} characters long.`
+      : ' Pay attention to letter frequency and repeating patterns.';
+    setHintText(`${currentChallenge.hint}${extraClue}`);
   };
 
   // Timer effect
@@ -231,23 +260,11 @@ function EncryptionChallengeGame() {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (timerActive && timeLeft === 0) {
-      // Time's up - move to results
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on current score
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const earnedXP = score * difficultyMultiplier;
-      
-      // Award XP
-      addXP(earnedXP);
+      finishGame(score);
     }
-    
+
     return () => clearTimeout(timer);
-  }, [timerActive, timeLeft, addXP, score, selectedDifficulty]);
+  }, [timerActive, timeLeft, score, finishGame]);
 
   // Reset game
   const resetGame = () => {
@@ -266,7 +283,7 @@ function EncryptionChallengeGame() {
   };
 
   return (
-    <div className={`encryption-challenge-game nq-game nq-game--encryption ${gameStarted ? 'nq-game--active' : ''}`}>
+    <div className={`encryption-challenge-game nq-game nq-game--encryption ${gameState === 'playing' ? 'nq-game--active' : ''}`}>
       <h2 className="game-title">Encryption Challenge</h2>
       <p className="game-description">
         Test your knowledge of encryption algorithms and cryptographic concepts!
@@ -326,6 +343,11 @@ function EncryptionChallengeGame() {
               </>
             )}
             
+            {hintText && (
+              <div className="hint-banner" role="status" aria-live="polite" style={{ margin: '0.75rem 0', padding: '0.75rem 1rem', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', border: '1px solid rgba(59, 130, 246, 0.35)' }}>
+                <strong>Hint (-15s):</strong> {hintText}
+              </div>
+            )}
             <div className="answer-input">
               <input 
                 type="text" 
@@ -363,7 +385,7 @@ function EncryptionChallengeGame() {
           gameTitle="Encryption Challenge"
           score={score}
           bestScore={challenges.length} // Using challenge length as the best score for now
-          xpEarned={Math.round(score * 2)} // Adjust XP based on game difficulty
+          xpEarned={lastEarnedXP}
           correctAnswers={score}
           totalAttempts={challenges.length}
           bestStreak={1} // This game doesn't track streaks, set to 1

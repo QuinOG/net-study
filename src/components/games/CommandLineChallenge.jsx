@@ -290,8 +290,10 @@ const DIFFICULTY_LEVELS = {
 
 function CommandLineChallenge() {
   const navigate = useNavigate();
-  const { addXP } = useContext(UserContext);
+  const { addXP, recordGameResult } = useContext(UserContext);
   const timerRef = useRef(null);
+  const hasEndedRef = useRef(false);
+  const [statusError, setStatusError] = useState('');
   
   // Game state
   const [gameStarted, setGameStarted] = useState(false);
@@ -611,6 +613,8 @@ function CommandLineChallenge() {
   // Initialize game
   const initializeGame = (mode, diff) => {
     try {
+      hasEndedRef.current = false;
+      setStatusError('');
       // Reset game state
       setScore(0);
       setCorrectAnswers(0);
@@ -694,7 +698,7 @@ function CommandLineChallenge() {
           SoundManager.play('gameStart');
         } catch (innerError) {
           console.error("Error generating initial question:", innerError);
-          alert("Error starting the game. Please try again.");
+          setStatusError("Error starting the game. Please try again.");
         }
       }, 0);
       
@@ -702,24 +706,21 @@ function CommandLineChallenge() {
     } catch (error) {
       console.error("Error starting game:", error);
       // If there's an error, don't start the game
-      alert("There was an error starting the game. Please try again.");
+      setStatusError("There was an error starting the game. Please try again.");
     }
   };
 
   // End the game and update stats
   const endGame = async () => {
-    console.log("Game ending! Processing final stats...");
-    
+    if (hasEndedRef.current) return;
+    hasEndedRef.current = true;
+
     // Clear interval
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    
-    // Update game stats
-    const bestScoreUpdated = score > gameStats.bestScore;
-    const bestStreakUpdated = currentStreak > gameStats.bestStreak;
-    
+
     const updatedStats = {
       ...gameStats,
       bestScore: Math.max(gameStats.bestScore, score),
@@ -728,44 +729,33 @@ function CommandLineChallenge() {
       totalAttempts: gameStats.totalAttempts + totalAttempts,
       correctAnswers: gameStats.correctAnswers + correctAnswers
     };
-    
+
     setGameStats(updatedStats);
-    
-    // Save stats to localStorage
     localStorage.setItem('commandLineStats', JSON.stringify(updatedStats));
-    console.log("Game stats updated:", updatedStats);
-    
-    // Award XP based on score
-    if (score > 0) {
-      try {
-        const xpEarned = Math.max(10, Math.floor(score / 10));
-        console.log(`Awarding ${xpEarned} XP for score of ${score}`);
-        const result = await addXP(xpEarned);
-        
-        if (result.error) {
-          console.error("Error awarding XP:", result.error);
-        } else {
-          console.log("XP award successful:", result);
-          
-          if (result.oldXP !== undefined && result.newXP !== undefined) {
-            console.log(`XP updated: ${result.oldXP} → ${result.newXP} (+${result.xpEarned})`);
-          }
-          
-          if (result.levelUp) {
-            console.log("User leveled up!");
-            // TODO: Add level up celebration
-          }
-        }
-      } catch (error) {
-        console.error("Exception when awarding XP:", error);
+
+    const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+    const durationMs = startTime ? Date.now() - startTime : 0;
+    try {
+      if (recordGameResult) {
+        await recordGameResult({
+          gameSlug: 'command',
+          score,
+          correct: correctAnswers,
+          total: totalAttempts,
+          durationMs,
+          difficulty: (difficulty || 'easy').toLowerCase(),
+          xpEarned,
+        });
+      } else if (score > 0 && addXP) {
+        await addXP(xpEarned);
       }
-    } else {
-      console.log("No XP awarded - score was 0");
+    } catch (error) {
+      console.error("Exception when awarding XP:", error);
     }
-    
+
     // Set game over state
     setShowGameOver(true);
-    
+
     // Play game over sound
     SoundManager.play('gameOver');
   };
@@ -810,6 +800,11 @@ function CommandLineChallenge() {
           Test your knowledge of command line commands and their functions!
         </p>
         
+        {statusError && (
+          <div className="feedback-message incorrect" role="alert">
+            {statusError}
+          </div>
+        )}
         <GameModeSelectScreen 
           gameStats={gameStats}
           onTimeAttackSelect={() => handleModeSelect(GAME_MODES.TIME_ATTACK)}
@@ -825,6 +820,11 @@ function CommandLineChallenge() {
       <div className="command-line-game nq-game nq-game--command">
         <h2 className="game-title">Command Line Challenge</h2>
         
+        {statusError && (
+          <div className="feedback-message incorrect" role="alert">
+            {statusError}
+          </div>
+        )}
         <DifficultySelectScreen
           difficultyLevels={DIFFICULTY_LEVELS}
           onSelectDifficulty={handleDifficultySelect}

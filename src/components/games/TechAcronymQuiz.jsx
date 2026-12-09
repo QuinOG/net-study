@@ -138,8 +138,10 @@ const ACRONYM_DATA = {
 
 function TechAcronymQuiz() {
   const navigate = useNavigate();
-  const { userStats, addXP, updateStats, user } = useContext(UserContext);
+  const { userStats, addXP, recordGameResult, updateStats, user } = useContext(UserContext);
   const timerRef = useRef(null);
+  const hasEndedRef = useRef(false);
+  const [confirmingQuit, setConfirmingQuit] = useState(false);
   
   // Get current user ID for localStorage key
   const getUserKey = () => {
@@ -239,12 +241,13 @@ function TechAcronymQuiz() {
         
         // Get game ID from API if needed for future features
         const gamesResponse = await getAllGames();
-        const techAcronymGame = gamesResponse.data.data.find(game => 
-          game.slug === 'tech-acronym-quiz'
-        );
-        
+        const gamesList = gamesResponse?.data?.data?.games || gamesResponse?.data?.data || [];
+        const techAcronymGame = Array.isArray(gamesList)
+          ? gamesList.find(game => game.slug === 'tech-acronym-quiz' || game.slug === 'acronym')
+          : null;
+
         if (techAcronymGame) {
-          setGameId(techAcronymGame.id);
+          setGameId(techAcronymGame.id || techAcronymGame._id);
         }
         
         setLoading(false);
@@ -323,6 +326,8 @@ function TechAcronymQuiz() {
   
   // Initialize the game
   const initializeGame = (mode, diff, cat = null) => {
+    hasEndedRef.current = false;
+    setConfirmingQuit(false);
     setGameMode(mode);
     setDifficulty(diff);
     setSelectedCategory(cat);
@@ -413,69 +418,56 @@ function TechAcronymQuiz() {
 
   // End the game and update stats
   const endGame = async () => {
-    console.log("Game ending! Processing final stats...");
-    
+    if (hasEndedRef.current) return;
+    hasEndedRef.current = true;
+
     // Clear any existing timer using the correct reference
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    
-    // Update game stats
-    const bestScoreUpdated = score > gameStats.bestScore;
-    const bestStreakUpdated = currentStreak > gameStats.bestStreak;
-    
+
+    const totalAttempts = correctAnswers + incorrectAnswers;
     const updatedStats = {
       ...gameStats,
       gamesPlayed: gameStats.gamesPlayed + 1,
-      totalAttempts: gameStats.totalAttempts + correctAnswers + incorrectAnswers,
+      totalAttempts: gameStats.totalAttempts + totalAttempts,
       correctAnswers: gameStats.correctAnswers + correctAnswers,
       bestScore: Math.max(gameStats.bestScore, score),
       bestStreak: Math.max(gameStats.bestStreak, currentStreak)
     };
-    
+
     // Store updated game stats with user-specific key
     setGameStats(updatedStats);
     const userKey = getUserKey();
     localStorage.setItem(`acronymQuizStats_${userKey}`, JSON.stringify(updatedStats));
-    console.log(`Game stats updated for user ${userKey}:`, updatedStats);
-    
-    // Calculate XP earned
+
     const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
-    
-    // Award XP (minimum 10 XP if score > 0, otherwise score-based)
-    if (score > 0) {
-      try {
-        console.log(`Awarding ${xpEarned} XP for score of ${score}`);
-        const result = await addXP(xpEarned);
-        
-        if (result.error) {
-          console.error("Error awarding XP:", result.error);
-        } else {
-          console.log("XP award successful:", result);
-          
-          if (result.oldXP !== undefined && result.newXP !== undefined) {
-            console.log(`XP updated: ${result.oldXP} → ${result.newXP} (+${result.xpEarned})`);
-          }
-          
-          if (result.levelUp) {
-            console.log("Level Up!", result.newLevel);
-            // Maybe add a level up celebration in the future
-          }
-        }
-      } catch (error) {
-        console.error("Error in XP award process:", error);
+    const durationMs = startTime ? Date.now() - startTime : 0;
+    try {
+      if (recordGameResult) {
+        await recordGameResult({
+          gameId,
+          gameSlug: 'acronym',
+          score,
+          correct: correctAnswers,
+          total: totalAttempts,
+          durationMs,
+          difficulty: (difficulty || 'easy').toLowerCase(),
+          xpEarned,
+        });
+      } else if (score > 0 && addXP) {
+        await addXP(xpEarned);
       }
-    } else {
-      console.log("No XP awarded - score is 0");
+    } catch (error) {
+      console.error("Error in XP award process:", error);
     }
-    
+
     // Set game over
     setShowGameOver(true);
-    
+
     // Play game over sound
     SoundManager.play('gameOver');
-    console.log("Game over process complete");
   };
 
   // Handle time out
@@ -643,6 +635,7 @@ function TechAcronymQuiz() {
   
   // Reset game and go back to menu
   const goBackToMenu = () => {
+    setConfirmingQuit(false);
     setGameStarted(false);
     setShowModeSelect(true);
     setShowGameOver(false);
@@ -783,8 +776,8 @@ function TechAcronymQuiz() {
           <h2>Tech Acronym Quiz</h2>
           <DifficultySelectScreen 
             difficultyLevels={DIFFICULTY_LEVELS}
-            onSelectDifficulty={(difficulty) => {
-              initializeGame(GAME_MODES.TIME_ATTACK, difficulty);
+            onSelectDifficulty={(selectedDiff) => {
+              initializeGame(gameMode || GAME_MODES.TIME_ATTACK, selectedDiff, selectedCategory);
               scrollToTop();
             }}
             onBackClick={() => {
@@ -881,24 +874,43 @@ function TechAcronymQuiz() {
         )}
         
         {gameStarted && !showGameOver && (
-        <button 
-          className="back-btn"
-          onClick={() => {
-              if (window.confirm('Are you sure you want to quit? Your progress will be lost.')) {
-                goBackToMenu();
-            }
-          }}
-        >
-          Back to Menu
-        </button>
+          confirmingQuit ? (
+            <div className="quit-confirm-banner" role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <span>Are you sure you want to quit? Your progress will be lost.</span>
+              <button
+                type="button"
+                className="back-btn"
+                onClick={() => {
+                  setConfirmingQuit(false);
+                  goBackToMenu();
+                }}
+              >
+                Confirm Quit
+              </button>
+              <button
+                type="button"
+                className="restart-btn"
+                onClick={() => setConfirmingQuit(false)}
+              >
+                Keep Playing
+              </button>
+            </div>
+          ) : (
+            <button 
+              className="back-btn"
+              onClick={() => setConfirmingQuit(true)}
+            >
+              Back to Menu
+            </button>
+          )
         )}
       </div>
       
       {/* Only show the back to dashboard button if not in game mode selection */}
       {(!showModeSelect || gameStarted || showGameOver) && (
         <div className="back-to-dashboard">
-          <button onClick={() => navigate('/dashboard/game-center')}>
-            Return to Game Center
+          <button onClick={() => navigate('/dashboard')}>
+            Return to Dashboard
           </button>
         </div>
       )}

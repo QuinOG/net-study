@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
 import { FiShield, FiCheck, FiX, FiArrowRight, FiClock, FiTarget, FiZap, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
 import '../../styles/games/FirewallRulesGame.css';
 import '../../styles/games/SharedGameTemplate.css';
@@ -10,7 +10,10 @@ import SoundManager from '../../utils/SoundManager';
 import { useNavigate } from '../../router';
 
 function FirewallRulesGame() {
-  const { addXP } = useContext(UserContext);
+  const { addXP, recordGameResult } = useContext(UserContext);
+  const hasRecordedResultRef = useRef(false);
+  const [startTime, setStartTime] = useState(null);
+  const [lastEarnedXP, setLastEarnedXP] = useState(0);
   const navigate = useNavigate();
   const [gameState, setGameState] = useState('setup'); // 'setup', 'playing', 'results'
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
@@ -101,6 +104,9 @@ function FirewallRulesGame() {
     setScenarios(generatedScenarios);
     
     // Start the game
+    hasRecordedResultRef.current = false;
+    setLastEarnedXP(0);
+    setStartTime(Date.now());
     setGameState('playing');
     setScenarioIndex(0);
     setScore(0);
@@ -146,45 +152,63 @@ function FirewallRulesGame() {
     setUserRules(prev => prev.filter((_, i) => i !== index));
   };
 
+  const finishGame = useCallback((finalScore, finalResults) => {
+    if (hasRecordedResultRef.current) return;
+    hasRecordedResultRef.current = true;
+    setGameState('results');
+    setTimerActive(false);
+
+    const difficultyMultiplier =
+      selectedDifficulty === 'easy' ? 10 :
+      selectedDifficulty === 'medium' ? 20 : 30;
+    const scenarioCount = scenarios.length || 1;
+    const averageScore = finalScore / scenarioCount;
+    const earnedXP = Math.round((averageScore * difficultyMultiplier) / 10);
+    setLastEarnedXP(earnedXP);
+    const durationMs = startTime ? Date.now() - startTime : 0;
+    const completedPerfect = finalResults.filter(r => r.scenarioScore >= 100).length;
+
+    if (recordGameResult) {
+      recordGameResult({
+        gameSlug: 'firewall-rules',
+        score: Math.round(averageScore),
+        correct: completedPerfect,
+        total: scenarios.length,
+        durationMs,
+        difficulty: (selectedDifficulty || 'medium').toLowerCase(),
+        xpEarned: earnedXP,
+      });
+    } else if (earnedXP > 0 && addXP) {
+      addXP(earnedXP);
+    }
+  }, [selectedDifficulty, scenarios.length, startTime, recordGameResult, addXP]);
+
   // Submit solutions
   const handleSubmit = () => {
     SoundManager.play('click');
-    
+
     // Evaluate solution (simplified scoring for demo)
     // In a real app, this would do a more sophisticated comparison
     const correctRuleCount = Math.min(userRules.length, currentScenario.expectedRules.length);
     const scenarioScore = Math.round((correctRuleCount / currentScenario.expectedRules.length) * 100);
-    
-    // Add to results
-    setResults(prev => [...prev, {
+    const nextScore = score + scenarioScore;
+    const nextResults = [...results, {
       scenarioTitle: currentScenario.title,
       scenarioScore,
       userRules,
       expectedRules: currentScenario.expectedRules
-    }]);
-    
-    // Update total score
-    setScore(prev => prev + scenarioScore);
-    
+    }];
+
+    setResults(nextResults);
+    setScore(nextScore);
+
     // Move to next scenario or show results
     if (scenarioIndex < scenarios.length - 1) {
       setScenarioIndex(prev => prev + 1);
       setCurrentScenario(scenarios[scenarioIndex + 1]);
       setUserRules([]);
     } else {
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on average score and difficulty
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const averageScore = score / scenarios.length;
-      const earnedXP = Math.round(averageScore * difficultyMultiplier / 10);
-      
-      // Award XP
-      addXP(earnedXP);
+      finishGame(nextScore, nextResults);
     }
   };
 
@@ -196,25 +220,12 @@ function FirewallRulesGame() {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (timerActive && timeLeft === 0) {
-      // Time's up - move to results
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on current score
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const averageScore = (results.reduce((acc, result) => acc + result.scenarioScore, 0) + 0) / 
-        (results.length + 1);
-      const earnedXP = Math.round(averageScore * difficultyMultiplier / 10);
-      
-      // Award XP
-      addXP(earnedXP);
+      const totalFromResults = results.reduce((acc, result) => acc + result.scenarioScore, 0);
+      finishGame(totalFromResults, results);
     }
-    
+
     return () => clearTimeout(timer);
-  }, [timerActive, timeLeft, addXP, results, selectedDifficulty]);
+  }, [timerActive, timeLeft, results, finishGame]);
 
   // Reset game
   const resetGame = () => {
@@ -233,7 +244,7 @@ function FirewallRulesGame() {
   };
 
   return (
-    <div className={`firewall-rules-game nq-game nq-game--firewall ${gameStarted ? 'nq-game--active' : ''}`}>
+    <div className={`firewall-rules-game nq-game nq-game--firewall ${gameState === 'playing' ? 'nq-game--active' : ''}`}>
       <h2 className="game-title">Firewall Rules Challenge</h2>
       <p className="game-description">
         Test your knowledge of firewall rules and network security concepts!
@@ -393,7 +404,7 @@ function FirewallRulesGame() {
           gameTitle="Firewall Rules Game"
           score={Math.round(score / scenarios.length)}
           bestScore={100} // Using 100 as best score (perfect percentage)
-          xpEarned={Math.round((score / scenarios.length) * 2)} // Adjust XP based on game difficulty
+          xpEarned={lastEarnedXP}
           correctAnswers={Math.round(score / scenarios.length)}
           totalAttempts={100} // Using 100 as total attempts (percentage)
           bestStreak={1} // This game doesn't track streaks, set to 1

@@ -6,7 +6,7 @@ const cx = (...parts) => parts.filter(Boolean).join(' ');
 export const Button = forwardRef(function Button({ variant = 'primary', size = 'md', loading = false, className, children, disabled, ...props }, ref) {
   return <button ref={ref} type="button" className={cx('nq-button', `nq-button--${variant}`, `nq-button--${size}`, className)} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
     {loading && <span className="nq-button__spinner" aria-hidden="true" />}
-    <span>{loading ? 'Working…' : children}</span>
+    <span className="nq-button__label">{loading ? 'Working…' : children}</span>
   </button>;
 });
 
