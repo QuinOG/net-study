@@ -5,17 +5,26 @@ import AppRoutes from './routes/AppRoutes';
 import Sidebar from './components/layout/Sidebar';
 import AppHeader from './components/layout/AppHeader';
 import Dashboard from './components/dashboard/Dashboard';
-import Settings from './components/ui/Settings';
 import LandingPage from './components/ui/LandingPage';
-import LearningPaths from './components/ui/LearningPaths';
 import { UserProvider, UserContext } from './context/UserContext';
-import AchievementSystem from './components/ui/AchievementSystem';
 import RewardAnimation from './components/ui/RewardAnimation';
-import Leaderboard from './components/ui/Leaderboard';
 import { defaultUserStats } from './utils/GuestUser';
 import MilestoneCelebration from './components/ui/MilestoneCelebration';
 import { LoadingState } from './components/foundations/Primitives';
 import { ThemeProvider, useTheme } from './hooks/useTheme';
+
+const Settings = React.lazy(() => import('./components/ui/Settings'));
+const LearningPaths = React.lazy(() => import('./components/ui/LearningPaths'));
+const AchievementSystem = React.lazy(() => import('./components/ui/AchievementSystem'));
+const Leaderboard = React.lazy(() => import('./components/ui/Leaderboard'));
+
+function LazyPage({ children }) {
+  return (
+    <React.Suspense fallback={<div className="loading-container"><LoadingState label="Loading page" /></div>}>
+      {children}
+    </React.Suspense>
+  );
+}
 
 function AppContent() {
   const context = useContext(UserContext);
@@ -49,10 +58,32 @@ function AppContent() {
 
   const pages = {
     landing: <LandingPage />,
-    settings: <div className="nq-shell-page"><Settings /></div>,
-    learningPaths: <div className="nq-shell-page"><LearningPaths /></div>,
-    achievements: <div className="nq-shell-page content progression-page"><header className="progression-page__header"><span className="nq-eyebrow">Personal progress</span><h1>Your Achievements</h1><p>Track milestones you have earned and see what to work toward next.</p></header><AchievementSystem userStats={userStats || defaultUserStats} /></div>,
-    stats: <div className="nq-shell-page content progression-page"><header className="progression-page__header"><span className="nq-eyebrow">Social ranking</span><h1>Leaderboard</h1><p>Compare recent performance while keeping your own learning goals in focus.</p></header><Leaderboard minimized={false} /></div>,
+    settings: <LazyPage><div className="nq-shell-page"><Settings /></div></LazyPage>,
+    learningPaths: <LazyPage><div className="nq-shell-page"><LearningPaths /></div></LazyPage>,
+    achievements: (
+      <LazyPage>
+        <div className="nq-shell-page content progression-page">
+          <header className="progression-page__header">
+            <span className="nq-eyebrow">Personal progress</span>
+            <h1>Your Achievements</h1>
+            <p>Track milestones you have earned and see what to work toward next.</p>
+          </header>
+          <AchievementSystem userStats={userStats || defaultUserStats} />
+        </div>
+      </LazyPage>
+    ),
+    stats: (
+      <LazyPage>
+        <div className="nq-shell-page content progression-page">
+          <header className="progression-page__header">
+            <span className="nq-eyebrow">Social ranking</span>
+            <h1>Leaderboard</h1>
+            <p>Compare recent performance while keeping your own learning goals in focus.</p>
+          </header>
+          <Leaderboard minimized={false} />
+        </div>
+      </LazyPage>
+    ),
   };
   const overlays = <>
     {showReward && <RewardAnimation xpGained={rewardXP} show onComplete={handleRewardComplete} />}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
 import { FiShare2, FiSmile, FiFrown, FiArrowRight, FiClock, FiTarget, FiZap, FiShield, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
 import '../../styles/games/NetworkTopologyGame.css';
 import '../../styles/games/SharedGameTemplate.css';
@@ -10,7 +10,10 @@ import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 
 function NetworkTopologyGame() {
-  const { addXP } = useContext(UserContext);
+  const { addXP, recordGameResult } = useContext(UserContext);
+  const hasRecordedResultRef = useRef(false);
+  const [startTime, setStartTime] = useState(null);
+  const [lastEarnedXP, setLastEarnedXP] = useState(0);
   const navigate = useNavigate();
   const [gameState, setGameState] = useState('setup'); // 'setup', 'playing', 'results'
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
@@ -101,13 +104,17 @@ function NetworkTopologyGame() {
     setQuestions(generatedQuestions);
     
     // Start the game
+    hasRecordedResultRef.current = false;
+    setLastEarnedXP(0);
+    setStartTime(Date.now());
     setGameState('playing');
     setQuestionIndex(0);
     setScore(0);
     setResults([]);
     
     // Set timer based on difficulty
-    const difficultySettings = difficulties.find(d => d.id === difficulty);
+    const normalizedDiff = difficulty.toLowerCase();
+    const difficultySettings = difficulties.find(d => d.id === normalizedDiff) || difficulties[0];
     setTimeLeft(difficultySettings.timeLimit);
     setTimerActive(true);
   };
@@ -125,13 +132,42 @@ function NetworkTopologyGame() {
     }));
   };
 
+  const finishGame = useCallback((finalScore) => {
+    if (hasRecordedResultRef.current) return;
+    hasRecordedResultRef.current = true;
+    setGameState('results');
+    setTimerActive(false);
+
+    const difficultyMultiplier =
+      selectedDifficulty === 'easy' ? 10 :
+      selectedDifficulty === 'medium' ? 20 : 30;
+    const earnedXP = finalScore * difficultyMultiplier;
+    setLastEarnedXP(earnedXP);
+    const durationMs = startTime ? Date.now() - startTime : 0;
+
+    if (recordGameResult) {
+      recordGameResult({
+        gameSlug: 'network-topology',
+        score: finalScore,
+        correct: finalScore,
+        total: questions.length,
+        durationMs,
+        difficulty: (selectedDifficulty || 'medium').toLowerCase(),
+        xpEarned: earnedXP,
+      });
+    } else if (earnedXP > 0 && addXP) {
+      addXP(earnedXP);
+    }
+  }, [selectedDifficulty, startTime, questions.length, recordGameResult, addXP]);
+
   // Handle answer submission
   const handleSubmit = () => {
     SoundManager.play('click');
-    
+
     // Check if answer is correct
     const isCorrect = userAnswer === questions[questionIndex].correctAnswer;
-    
+    const nextScore = isCorrect ? score + 1 : score;
+
     // Add to results
     setResults(prev => [...prev, {
       question: questions[questionIndex].question,
@@ -139,29 +175,18 @@ function NetworkTopologyGame() {
       correctAnswer: questions[questionIndex].correctAnswer,
       isCorrect
     }]);
-    
+
     // Update score
     if (isCorrect) {
-      setScore(prev => prev + 1);
+      setScore(nextScore);
     }
-    
+
     // Move to next question or show results
     if (questionIndex < questions.length - 1) {
       setQuestionIndex(prev => prev + 1);
       setUserAnswer('');
     } else {
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on score and difficulty
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const earnedXP = score * difficultyMultiplier;
-      
-      // Award XP
-      addXP(earnedXP);
+      finishGame(nextScore);
     }
   };
 
@@ -173,23 +198,11 @@ function NetworkTopologyGame() {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (timerActive && timeLeft === 0) {
-      // Time's up - move to results
-      setGameState('results');
-      setTimerActive(false);
-      
-      // Calculate XP based on current score
-      const difficultyMultiplier = 
-        selectedDifficulty === 'easy' ? 10 : 
-        selectedDifficulty === 'medium' ? 20 : 30;
-      
-      const earnedXP = score * difficultyMultiplier;
-      
-      // Award XP
-      addXP(earnedXP);
+      finishGame(score);
     }
-    
+
     return () => clearTimeout(timer);
-  }, [timerActive, timeLeft, addXP, score, selectedDifficulty]);
+  }, [timerActive, timeLeft, score, finishGame]);
 
   // Reset game
   const resetGame = () => {
@@ -209,7 +222,7 @@ function NetworkTopologyGame() {
 
   // Render the game
   return (
-    <div className={`network-topology-game nq-game nq-game--topology ${gameStarted ? 'nq-game--active' : ''}`}>
+    <div className={`network-topology-game nq-game nq-game--topology ${gameState === 'playing' ? 'nq-game--active' : ''}`}>
       <h2 className="game-title">Network Topology Challenge</h2>
       <p className="game-description">
         Test your knowledge of network topologies and their characteristics!
@@ -227,7 +240,7 @@ function NetworkTopologyGame() {
         <div className="game-setup">
           <DifficultySelectScreen
             difficultyLevels={difficultyLevels}
-            onSelectDifficulty={handleDifficultySelect}
+            onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
             onBackClick={() => setSelectedMode(null)}
           />
         </div>
@@ -280,7 +293,7 @@ function NetworkTopologyGame() {
           gameTitle="Network Topology Game"
           score={score}
           bestScore={questions.length} // Using total questions as best score for now
-          xpEarned={Math.round(score * 2)} // Adjust XP based on game difficulty
+          xpEarned={lastEarnedXP}
           correctAnswers={score}
           totalAttempts={questions.length}
           bestStreak={1} // This game doesn't track streaks, set to 1

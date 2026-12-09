@@ -9,13 +9,13 @@ exports.getAllGames = catchAsync(async (req, res, next) => {
   const query = {};
   
   // Filter by type if provided
-  if (req.query.type) {
-    query.type = req.query.type;
+  if (typeof req.query.type === 'string' && req.query.type.trim()) {
+    query.type = req.query.type.trim();
   }
   
   // Filter by difficulty if provided
-  if (req.query.difficulty) {
-    query.difficulty = req.query.difficulty;
+  if (typeof req.query.difficulty === 'string' && req.query.difficulty.trim()) {
+    query.difficulty = req.query.difficulty.trim();
   }
   
   // Filter by active status
@@ -67,13 +67,13 @@ exports.getGameContent = catchAsync(async (req, res, next) => {
   const query = { gameId };
   
   // Filter by content type if provided
-  if (req.query.contentType) {
-    query.contentType = req.query.contentType;
+  if (typeof req.query.contentType === 'string' && req.query.contentType.trim()) {
+    query.contentType = req.query.contentType.trim();
   }
   
   // Filter by difficulty if provided
-  if (req.query.difficulty) {
-    query.difficulty = req.query.difficulty;
+  if (typeof req.query.difficulty === 'string' && req.query.difficulty.trim()) {
+    query.difficulty = req.query.difficulty.trim();
   }
   
   // Filter by active status
@@ -108,6 +108,8 @@ exports.getGameContent = catchAsync(async (req, res, next) => {
 });
 
 // Submit game results
+const MAX_GAME_XP = 500;
+
 exports.submitGameResults = catchAsync(async (req, res, next) => {
   const gameId = req.params.id;
   const userId = req.user.id;
@@ -124,39 +126,73 @@ exports.submitGameResults = catchAsync(async (req, res, next) => {
     return next(new AppError('User stats not found', 404));
   }
   
-  // Extract game result data from request
-  const { score, timeSpent, xpEarned = game.xpReward } = req.body;
+  // Extract and validate game result data from request
+  const { score, timeSpent, xpEarned, accuracy, questionsAnswered } = req.body || {};
+
+  const parsedScore = score === undefined || score === null ? 0 : Number(score);
+  if (!Number.isFinite(parsedScore) || parsedScore < 0) {
+    return next(new AppError('Invalid score value', 400));
+  }
+
+  let parsedTimeSpent;
+  if (timeSpent !== undefined && timeSpent !== null) {
+    parsedTimeSpent = Number(timeSpent);
+    if (!Number.isFinite(parsedTimeSpent) || parsedTimeSpent < 0) {
+      return next(new AppError('Invalid timeSpent value', 400));
+    }
+  }
+
+  let parsedAccuracy;
+  if (accuracy !== undefined && accuracy !== null) {
+    parsedAccuracy = Number(accuracy);
+    if (!Number.isFinite(parsedAccuracy) || parsedAccuracy < 0 || parsedAccuracy > 100) {
+      return next(new AppError('Invalid accuracy value', 400));
+    }
+  }
+
+  const parsedQuestionsAnswered = questionsAnswered === undefined || questionsAnswered === null
+    ? 0
+    : Number(questionsAnswered);
+  if (!Number.isFinite(parsedQuestionsAnswered) || parsedQuestionsAnswered < 0) {
+    return next(new AppError('Invalid questionsAnswered value', 400));
+  }
+
+  const rawXP = xpEarned === undefined || xpEarned === null ? (game.xpReward || 0) : Number(xpEarned);
+  if (!Number.isFinite(rawXP) || rawXP < 0) {
+    return next(new AppError('Invalid xpEarned value', 400));
+  }
+  const safeXP = Math.min(Math.floor(rawXP), MAX_GAME_XP);
   
   // Create game history entry
   const gameResult = {
     gameType: game.type,
-    score,
-    timeSpent,
+    score: parsedScore,
+    timeSpent: parsedTimeSpent,
     completedAt: new Date()
   };
   
   // Update user stats based on game type
   switch (game.type) {
     case 'ports':
-      userStats.portsMatchedCorrectly += score;
+      userStats.portsMatchedCorrectly += parsedScore;
       break;
     case 'protocols':
       userStats.protocolChallengesCompleted += 1;
       // Update accuracy if provided
-      if (req.body.accuracy) {
+      if (parsedAccuracy !== undefined) {
         userStats.protocolAccuracy = 
-          (userStats.protocolAccuracy * (userStats.protocolChallengesCompleted - 1) + req.body.accuracy) / 
+          (userStats.protocolAccuracy * (userStats.protocolChallengesCompleted - 1) + parsedAccuracy) / 
           userStats.protocolChallengesCompleted;
       }
       break;
-    case 'subnetting':
+    case 'subnetting': {
       userStats.subnettingChallengesCompleted += 1;
       
       // Check if this is the first challenge completed today
       const today = new Date().toDateString();
-      const lastCompletionDate = userStats.gameHistory
+      const lastCompletionDate = (userStats.gameHistory || [])
         .filter(history => history.gameType === 'subnetting')
-        .sort((a, b) => b.completedAt - a.completedAt)[0]?.completedAt;
+        .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt))[0]?.completedAt;
       
       if (!lastCompletionDate || new Date(lastCompletionDate).toDateString() !== today) {
         userStats.subnettingChallengesCompletedToday = 1;
@@ -164,16 +200,19 @@ exports.submitGameResults = catchAsync(async (req, res, next) => {
         userStats.subnettingChallengesCompletedToday += 1;
       }
       break;
+    }
     // Add other game types as needed
   }
   
   // Update fastest completion time if applicable
-  if (timeSpent && timeSpent < userStats.fastestGameCompletion) {
-    userStats.fastestGameCompletion = timeSpent;
+  if (parsedTimeSpent && parsedTimeSpent < userStats.fastestGameCompletion) {
+    userStats.fastestGameCompletion = parsedTimeSpent;
   }
   
-  // Add XP
-  userStats.totalXP += xpEarned;
+  // Update aggregate counters and XP
+  userStats.gamesPlayed = (userStats.gamesPlayed || 0) + 1;
+  userStats.questionsAnswered = (userStats.questionsAnswered || 0) + Math.floor(parsedQuestionsAnswered);
+  userStats.totalXP += safeXP;
   
   // Add game result to history
   userStats.gameHistory.push(gameResult);
@@ -184,9 +223,11 @@ exports.submitGameResults = catchAsync(async (req, res, next) => {
   res.status(200).json({
     status: 'success',
     data: {
-      xpEarned,
+      xpEarned: safeXP,
       newTotalXP: userStats.totalXP,
-      level: userStats.level
+      level: userStats.level,
+      gamesPlayed: userStats.gamesPlayed,
+      questionsAnswered: userStats.questionsAnswered
     }
   });
 });

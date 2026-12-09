@@ -1,111 +1,104 @@
-# 🎮 Net Study - Interactive Network Learning Platform
-
-<div align="center">
+# NetQuest
 
 [![BSD4 License](https://img.shields.io/badge/License-BSD4-blue.svg)](https://spdx.org/licenses/BSD-4-Clause)
 [![React](https://img.shields.io/badge/React-19.2.8-blue.svg)](https://react.dev/)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-blue.svg?style=flat)](https://github.com/quinog/net-study/issues)
 
-A modern, interactive platform for learning network protocols, IT acronyms, and essential networking concepts through engaging games and challenges.
+NetQuest is an interactive networking education web app with eight practice games, structured learning paths, XP progression, and an optional Express and MongoDB backend for persistent accounts and leaderboards.
 
-</div>
+## Features
 
----
+- Eight interactive networking games covering services, protocols, addressing, terminology, operations, architecture, and security
+- Structured learning paths with markdown lessons
+- Guest mode with local progress storage in the browser
+- Optional backend API for user accounts, synced stats, achievements, and leaderboards
+- Light, dark, and system theme modes
 
-## ✨ Features
+## Games
 
-🎯 **Multiple Learning Games**
-- Protocol Master - Test your knowledge of network protocols and port numbers
-- IT Acronym Challenge - Master common IT industry acronyms
-- More games coming soon!
+1. **Port Number Game**: Match common networking ports with their services.
+2. **Protocol Matcher**: Connect networking protocols with their core functions.
+3. **Subnetting Challenge**: Calculate network ranges, subnet masks, and broadcast addresses.
+4. **Tech Acronym Quiz**: Practice common IT and networking acronyms.
+5. **Command Line Challenge**: Practice essential networking commands across systems and devices.
+6. **Network Topology**: Build and analyze common network arrangements.
+7. **Firewall Rules**: Configure access control rules for traffic scenarios.
+8. **Encryption Challenge**: Identify and work with common cryptographic methods.
 
-🏆 **Competitive Elements**
-- Real-time leaderboards
-- Achievement system
-- Personal statistics tracking
-- Streak multipliers and combos
-
-🎨 **Modern UI/UX**
-- Clean, intuitive interface
-- Responsive design for all devices
-- Smooth animations and transitions
-- Sound effects and visual feedback
-
-## 🚀 Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v20.19.0 or higher)
-- npm (v10.0.0 or higher)
+- Node.js 20.19.0 or higher (Node 22 recommended)
+- npm 10.0.0 or higher
+- MongoDB (required only for full-stack mode with persistent accounts)
 
-### Installation
+### Guest-only frontend startup
 
-1. Clone the repository
+Run the frontend locally in guest mode without starting the backend or MongoDB:
+
 ```bash
-git clone https://github.com/yourusername/net-study.git
+npm install && npm start
 ```
 
-2. Install dependencies
+Vite starts the dev server on `http://localhost:5173`. Set `VITE_HOST=0.0.0.0` if you want to expose the dev server on your local network.
+
+### Full-stack setup
+
+To enable user registration, login, and server-side leaderboards, run both the backend and frontend.
+
+1. Configure and start the backend from `backend/`:
+
 ```bash
-cd net-study
+cd backend
 npm install
+cp .env.example .env
 ```
 
-3. Start the development server
+Update `backend/.env` with your `MONGODB_URI`, `JWT_SECRET`, and `ALLOWED_ORIGINS` (for example `http://localhost:5173`), then start the API server:
+
 ```bash
 npm start
 ```
 
-4. Open [http://localhost:5173](http://localhost:5173) to view it in your browser
+Use `npm run dev` inside `backend/` to run the API with `nodemon` during development. By default the backend listens on `http://localhost:5000`.
 
-## 🎯 Games Overview
+2. Configure and start the frontend from the repository root:
 
-### Protocol Master
-- Test your knowledge of network protocols and their port numbers
-- Multiple difficulty levels with varying time limits
-- Power-ups and hints available
-- Score multipliers for consecutive correct answers
+```bash
+cp .env.example .env
+npm install && npm start
+```
 
-### IT Acronym Challenge
-- Learn and master common IT industry acronyms
-- Practice mode for learning
-- Timed challenges for testing knowledge
-- Category-based learning paths
+`VITE_API_URL` in `.env` defaults to `http://localhost:5000/api`.
 
-## 🏆 Leaderboard System
+## Scripts
 
-- Global rankings
-- Weekly and monthly competitions
-- Personal best tracking
-- Achievement badges
+Run from the repository root:
 
-## 🛠️ Built With
+- `npm start`: Start the Vite development server.
+- `npm test`: Run the frontend test suite with Vitest.
+- `npm run build`: Build the production bundle into `dist/`.
+- `npm run network-setup`: Configure `.env` for local network access.
 
-- [React](https://reactjs.org/) - Frontend framework
-- Browser History API - Client-side navigation
-- [Context API](https://reactjs.org/docs/context.html) - State management
+Run from `backend/`:
 
-## 🤝 Contributing
+- `npm start`: Start the Express server.
+- `npm run dev`: Start the Express server with `nodemon`.
+- `npm test`: Run backend tests with `node --test`.
 
-Contributions are always welcome! Here's how you can help:
+## Built with
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+- React 19 and Vite
+- Express and Mongoose (optional backend)
+- Vitest and Testing Library
 
-## 📝 License
+## Contributing
 
-This project is licensed under the BSD 4 Clause - see the [LICENSE](LICENSE) file for details.
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Commit your changes and push the branch.
+4. Open a pull request against `main`.
 
-## 🙏 Acknowledgments
+## License
 
-- Icons provided by [FontAwesome](https://fontawesome.com/)
-- Sound effects from [OpenGameArt](https://opengameart.org/)
-
----
-
-<div align="center">
-Made with ❤️ for the networking community
-</div>
+This project is licensed under the BSD 4-Clause License. See [LICENSE](LICENSE) for details.

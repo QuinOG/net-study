@@ -22,10 +22,12 @@ import {
 
 function PortGame() {
   const navigate = useNavigate();
-  const { userStats, addXP, user } = useContext(UserContext);
+  const { userStats, addXP, recordGameResult, user } = useContext(UserContext);
   const timerIdRef = useRef(null);
   const questionRef = useRef(null);
   const answerTimeoutRef = useRef(null);
+  const handleAnswerClickRef = useRef(null);
+  const hasEndedRef = useRef(false);
 
   // --- State Setup ---
   const getUserKey = () => user?.id || user?.guestId || 'guest';
@@ -84,8 +86,9 @@ function PortGame() {
         const savedStats = localStorage.getItem(`portGameStats_${userKey}`);
         setGameStats(savedStats ? JSON.parse(savedStats) : DEFAULT_STATS);
         const gamesResponse = await getAllGames();
-        const portGame = gamesResponse.data.data.find(game => game.slug === 'port-master');
-        if (portGame) setGameId(portGame.id);
+        const gamesList = gamesResponse?.data?.data?.games || gamesResponse?.data?.data || [];
+        const portGame = Array.isArray(gamesList) ? gamesList.find(game => game.slug === 'port-master' || game.slug === 'port') : null;
+        if (portGame) setGameId(portGame.id || portGame._id);
         setLoading(false);
       } catch (error) {
         console.error('Error loading game data:', error);
@@ -115,6 +118,7 @@ function PortGame() {
 
   // --- Game Mode Selection Logic ---
   const initializeGame = (mode, diff) => {
+    hasEndedRef.current = false;
     scrollToTop();
     setGameMode(mode);
     setDifficulty(diff);
@@ -241,6 +245,24 @@ function PortGame() {
     setAnswerCooldown(true);
     currentQuestion.correctAnswer === selectedAnswer ? handleCorrectAnswer() : handleIncorrectAnswer();
   };
+  handleAnswerClickRef.current = handleAnswerClick;
+
+  useEffect(() => {
+    if (!gameStarted || showGameOver) return undefined;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const idx = Number(e.key) - 1;
+        if (idx < options.length && !answerCooldown) {
+          e.preventDefault();
+          handleAnswerClickRef.current?.(options[idx]);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameStarted, showGameOver, options, answerCooldown]);
 
   const handleCorrectAnswer = () => {
     SoundManager.play('correct');
@@ -426,20 +448,37 @@ function PortGame() {
 
   // --- Game Over Logic ---
   const endGame = async () => {
+    if (hasEndedRef.current) return;
+    hasEndedRef.current = true;
+    const totalAttempts = correctAnswers + incorrectAnswers;
     const updatedStats = {
       ...gameStats,
       gamesPlayed: gameStats.gamesPlayed + 1,
-      totalAttempts: gameStats.totalAttempts + correctAnswers + incorrectAnswers,
+      totalAttempts: gameStats.totalAttempts + totalAttempts,
       correctAnswers: gameStats.correctAnswers + correctAnswers,
       bestScore: Math.max(gameStats.bestScore, score),
       bestStreak: Math.max(gameStats.bestStreak, currentStreak)
     };
     setGameStats(updatedStats);
     localStorage.setItem(`portGameStats_${getUserKey()}`, JSON.stringify(updatedStats));
-    
+
     const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
-    if (score > 0) await addXP(xpEarned);
-    
+    const durationMs = startTime ? Date.now() - startTime : 0;
+    if (recordGameResult) {
+      await recordGameResult({
+        gameId,
+        gameSlug: 'port',
+        score,
+        correct: correctAnswers,
+        total: totalAttempts,
+        durationMs,
+        difficulty: (difficulty || 'easy').toLowerCase(),
+        xpEarned,
+      });
+    } else if (score > 0 && addXP) {
+      await addXP(xpEarned);
+    }
+
     setShowGameOver(true);
     SoundManager.play('gameOver');
   };

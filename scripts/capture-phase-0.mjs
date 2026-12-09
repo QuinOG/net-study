@@ -98,7 +98,51 @@ async function waitForFile(pathname) {
   throw new Error(`Screenshot was not created: ${pathname}`);
 }
 
-async function capture(browser, { slug, pathname, theme, width, height }) {
+async function verifyPageRender(browser, { slug, pathname, theme, width, height }, profile) {
+  const url = captureUrl(pathname);
+  const args = [
+    '--headless=new',
+    '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    `--window-size=${width},${height}`,
+    '--virtual-time-budget=2500',
+    `--user-data-dir=${profile}`,
+    '--dump-dom',
+  ];
+  if (theme === 'dark') args.push('--force-dark-mode');
+  args.push(url);
+
+  const dom = await new Promise((resolveRun, rejectRun) => {
+    const child = spawn(browser, args, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
+    let stdout = '';
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => { stdout += chunk; });
+    child.once('error', rejectRun);
+    child.once('close', (code) => (
+      code === 0
+        ? resolveRun(stdout)
+        : rejectRun(new Error(`Browser DOM check exited ${code}: ${slug} ${theme} ${width}`))
+    ));
+  });
+
+  const bodyMatch = dom.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const bodyHtml = bodyMatch ? bodyMatch[1] : dom;
+  const visibleHtml = bodyHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const innerText = visibleHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+  if (innerText.includes('ERR_CONNECTION_REFUSED')) {
+    throw new Error(`Page failed to load (${slug} ${theme} ${width} at ${url}): ERR_CONNECTION_REFUSED`);
+  }
+  if (!/<h1[\s>]/i.test(visibleHtml)) {
+    throw new Error(`Page rendered without an <h1> heading (${slug} ${theme} ${width} at ${url})`);
+  }
+}
+
+async function capture(browser, job) {
+  const { slug, pathname, theme, width, height } = job;
   const directory = join(outputRoot, theme, String(width));
   const output = join(directory, `${slug}.png`);
   if (process.env.NETQUEST_CAPTURE_SKIP_EXISTING === '1' && existsSync(output)) {
@@ -107,29 +151,33 @@ async function capture(browser, { slug, pathname, theme, width, height }) {
   }
   const profile = await mkdtemp(join(tmpdir(), 'netquest-phase-0-'));
   await mkdir(directory, { recursive: true });
-  const args = [
-    '--headless=new',
-    '--disable-gpu',
-    '--hide-scrollbars',
-    '--force-device-scale-factor=1',
-    '--no-first-run',
-    '--no-default-browser-check',
-    `--window-size=${width},${height}`,
-    '--virtual-time-budget=2500',
-    `--user-data-dir=${profile}`,
-    `--screenshot=${output}`,
-  ];
-  if (theme === 'dark') args.push('--force-dark-mode');
-  args.push(captureUrl(pathname));
+  try {
+    await verifyPageRender(browser, job, profile);
+    const args = [
+      '--headless=new',
+      '--disable-gpu',
+      '--hide-scrollbars',
+      '--force-device-scale-factor=1',
+      '--no-first-run',
+      '--no-default-browser-check',
+      `--window-size=${width},${height}`,
+      '--virtual-time-budget=2500',
+      `--user-data-dir=${profile}`,
+      `--screenshot=${output}`,
+    ];
+    if (theme === 'dark') args.push('--force-dark-mode');
+    args.push(captureUrl(pathname));
 
-  await new Promise((resolveRun, rejectRun) => {
-    const child = spawn(browser, args, { cwd: root, stdio: 'ignore', windowsHide: true });
-    child.once('error', rejectRun);
-    child.once('close', (code) => code === 0 ? resolveRun() : rejectRun(new Error(`Browser exited ${code}: ${slug} ${theme} ${width}`)));
-  });
-  await waitForFile(output);
-  await rm(profile, { recursive: true, force: true });
-  process.stdout.write(`captured ${theme}/${width}/${slug}.png\n`);
+    await new Promise((resolveRun, rejectRun) => {
+      const child = spawn(browser, args, { cwd: root, stdio: 'ignore', windowsHide: true });
+      child.once('error', rejectRun);
+      child.once('close', (code) => code === 0 ? resolveRun() : rejectRun(new Error(`Browser exited ${code}: ${slug} ${theme} ${width}`)));
+    });
+    await waitForFile(output);
+    process.stdout.write(`captured ${theme}/${width}/${slug}.png\n`);
+  } finally {
+    await rm(profile, { recursive: true, force: true });
+  }
 }
 
 async function main() {

@@ -22,7 +22,7 @@ exports.register = catchAsync(async (req, res, next) => {
   });
 
   // Create user stats
-  await UserStats.create({
+  const userStats = await UserStats.create({
     userId: user._id,
     lastLoginDate: new Date()
   });
@@ -37,7 +37,8 @@ exports.register = catchAsync(async (req, res, next) => {
     status: 'success',
     token,
     data: {
-      user
+      user,
+      stats: userStats
     }
   });
 });
@@ -99,7 +100,8 @@ exports.login = catchAsync(async (req, res, next) => {
     status: 'success',
     token,
     data: {
-      user
+      user,
+      stats: userStats
     }
   });
 });

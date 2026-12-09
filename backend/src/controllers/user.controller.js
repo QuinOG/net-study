@@ -5,10 +5,26 @@ const UserStats = require('../models/UserStats');
 // Get user profile
 exports.getUserProfile = catchAsync(async (req, res, next) => {
   const userId = req.params.id;
+  const isOwnerOrAdmin = userId === req.user.id || req.user.role === 'admin';
 
   const user = await User.findById(userId);
   if (!user) {
     return next(new AppError('User not found', 404));
+  }
+
+  if (!isOwnerOrAdmin) {
+    return res.status(200).json({
+      status: 'success',
+      data: {
+        user: {
+          _id: user._id,
+          username: user.username,
+          displayName: user.displayName,
+          avatar: user.avatar,
+          createdAt: user.createdAt
+        }
+      }
+    });
   }
 
   const userStats = await UserStats.findOne({ userId: user._id });
@@ -73,9 +89,19 @@ exports.getUserStats = catchAsync(async (req, res, next) => {
 });
 
 // Update user statistics (used after completing games)
+const SAFE_USER_STAT_FIELDS = ['completedLessons'];
+const BLOCKED_STAT_FIELDS = new Set([
+  '_id',
+  'userId',
+  'totalXP',
+  'level',
+  'currentStreak',
+  'completedAchievements'
+]);
+
 exports.updateUserStats = catchAsync(async (req, res, next) => {
   const userId = req.params.id;
-  
+
   // Check if user is updating their own stats or is an admin
   if (userId !== req.user.id && req.user.role !== 'admin') {
     return next(new AppError('You can only update your own stats', 403));
@@ -86,31 +112,24 @@ exports.updateUserStats = catchAsync(async (req, res, next) => {
     return next(new AppError('User stats not found', 404));
   }
 
-  // Update stats based on request body
-  // This allows for flexible updates to different game stats
-  const updates = req.body;
-  
-  // Prevent overwriting of certain fields
-  delete updates.userId;
-  delete updates._id;
-  
-  // If XP is being added, add it to the total
-  if (updates.xpEarned) {
-    updates.totalXP = userStats.totalXP + updates.xpEarned;
-    delete updates.xpEarned;
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const allowedKeys = req.user.role === 'admin'
+    ? Object.keys(body).filter((key) => !BLOCKED_STAT_FIELDS.has(key))
+    : SAFE_USER_STAT_FIELDS.filter((key) => Object.prototype.hasOwnProperty.call(body, key));
+
+  for (const key of allowedKeys) {
+    if (key === 'completedLessons') {
+      if (!Array.isArray(body.completedLessons) || body.completedLessons.some((item) => typeof item !== 'string')) {
+        return next(new AppError('completedLessons must be an array of strings', 400));
+      }
+      userStats.completedLessons = Array.from(
+        new Set(body.completedLessons.map((item) => item.trim()).filter(Boolean))
+      );
+    } else {
+      userStats[key] = body[key];
+    }
   }
-  
-  // If a game result is being added, push it to the history
-  if (updates.gameResult) {
-    userStats.gameHistory.push(updates.gameResult);
-    delete updates.gameResult;
-  }
-  
-  // Apply all other updates
-  Object.keys(updates).forEach(key => {
-    userStats[key] = updates[key];
-  });
-  
+
   await userStats.save();
 
   res.status(200).json({
@@ -124,6 +143,10 @@ exports.updateUserStats = catchAsync(async (req, res, next) => {
 // Get user achievements
 exports.getUserAchievements = catchAsync(async (req, res, next) => {
   const userId = req.params.id;
+
+  if (userId !== req.user.id && req.user.role !== 'admin') {
+    return next(new AppError('You can only view your own achievements', 403));
+  }
 
   const userStats = await UserStats.findOne({ userId });
   if (!userStats) {

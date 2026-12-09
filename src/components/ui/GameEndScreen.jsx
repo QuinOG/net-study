@@ -5,7 +5,6 @@ import {
   FaTwitter, 
   FaWhatsapp,
   FaShare,
-  FaCamera,
   FaTrophy,
   FaMedal,
   FaDownload,
@@ -63,11 +62,25 @@ const GameEndScreen = ({
   const [tiltPosition, setTiltPosition] = useState({ x: 0, y: 0 });
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isAnimating, setIsAnimating] = useState(true);
+  const [shareStatus, setShareStatus] = useState('');
   
   const shareCardRef = useRef(null);
   const shareButtonRef = useRef(null);
   const gameEndScreenRef = useRef(null);
+  const shareStatusTimerRef = useRef(null);
   const accuracy = totalAttempts > 0 ? Math.round((correctAnswers / totalAttempts) * 100) : 0;
+
+  const showShareFeedback = (message) => {
+    setShareStatus(message);
+    if (shareStatusTimerRef.current) clearTimeout(shareStatusTimerRef.current);
+    shareStatusTimerRef.current = setTimeout(() => setShareStatus(''), 3000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (shareStatusTimerRef.current) clearTimeout(shareStatusTimerRef.current);
+    };
+  }, []);
   
   // Check dark mode
   useEffect(() => {
@@ -132,15 +145,15 @@ const GameEndScreen = ({
             title: '⚡ NetQuest Challenge',
             text: challengeText,
           })
-          .catch(error => console.log('Error sharing:', error));
+          .catch(() => {});
           return;
         } else {
           navigator.clipboard.writeText(challengeText)
           .then(() => {
-            alert('Challenge copied to clipboard! Share it with your friends and see if they can beat your score!');
+            showShareFeedback('Challenge copied to clipboard. Share it with your friends!');
           })
-          .catch(err => {
-            console.error('Failed to copy:', err);
+          .catch(() => {
+            showShareFeedback('Unable to copy challenge to clipboard.');
           });
           return;
         }
@@ -152,15 +165,15 @@ const GameEndScreen = ({
             text: shareText,
             url: shareUrl,
           })
-          .catch(error => console.log('Error sharing:', error));
+          .catch(() => {});
           return;
         } else {
           navigator.clipboard.writeText(shareText + ' ' + shareUrl)
           .then(() => {
-            alert('Share info copied to clipboard!');
+            showShareFeedback('Share info copied to clipboard.');
           })
-          .catch(err => {
-            console.error('Failed to copy: ', err);
+          .catch(() => {
+            showShareFeedback('Unable to copy share info to clipboard.');
           });
           return;
         }
@@ -206,10 +219,10 @@ const GameEndScreen = ({
     
     navigator.clipboard.writeText(cardContent)
       .then(() => {
-        alert('Card content copied to clipboard!');
+        showShareFeedback('Card content copied to clipboard.');
       })
-      .catch(err => {
-        console.error('Failed to copy: ', err);
+      .catch(() => {
+        showShareFeedback('Unable to copy card content to clipboard.');
       });
   };
 
@@ -301,11 +314,6 @@ const GameEndScreen = ({
     if (gameName.includes('topology')) return <FiTarget />;
     
     return <FiTarget />;
-  };
-  
-  // Take a screenshot of the card (simplified version)
-  const takeScreenshot = () => {
-    alert('Screenshot functionality - in a real implementation, this would take a screenshot of the card');
   };
   
   // Handle card mouse movements for sparkle effect
@@ -610,12 +618,14 @@ const GameEndScreen = ({
             </div>
             
             <div className="card-share-options">
+              {shareStatus && (
+                <div className="share-status-banner" role="status" aria-live="polite" style={{ marginBottom: '0.75rem', padding: '0.5rem 0.75rem', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', fontWeight: 500, textAlign: 'center' }}>
+                  {shareStatus}
+                </div>
+              )}
               <div className="share-primary-buttons">
                 <button onClick={copyCardContent} className="copy-card-button">
                   <FaShare /> Copy to Clipboard
-                </button>
-                <button onClick={takeScreenshot} className="screenshot-button">
-                  <FaCamera /> Take Screenshot
                 </button>
               </div>
               

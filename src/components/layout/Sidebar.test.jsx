@@ -12,7 +12,7 @@ function DrawerHarness() {
 
 test('announces the active route', () => {
   render(<MemoryRouter initialEntries={['/dashboard/stats']}><UserContext.Provider value={{ userStats: {} }}><Sidebar /></UserContext.Provider></MemoryRouter>);
-  expect(screen.getByRole('link', { name: 'Statistics' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Leaderboard' })).toHaveAttribute('aria-current', 'page');
   expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current');
 });
 
