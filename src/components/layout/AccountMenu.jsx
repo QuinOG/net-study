@@ -103,7 +103,7 @@ export default function AccountMenu({
           </div>
           {isGuest && (
             <p className="nq-account__guest">
-              Guest mode. <Link to="/" onClick={close}>Sign in to save progress</Link>
+              Guest mode. {import.meta.env.VITE_GUEST_DEMO === 'true' ? 'Progress stays in this browser.' : <Link to="/" onClick={close}>Sign in to save progress</Link>}
             </p>
           )}
           <div className="nq-account__group" role="group" aria-label="Theme">

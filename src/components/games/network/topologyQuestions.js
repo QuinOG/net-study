@@ -723,7 +723,7 @@ function makeMeshLinkCountQuestion(rng) {
   const needed = total - existing;
 
   const wrongCounts = shuffle(
-    [total, needed - 1, needed + n, n * (n - 1)].filter((v) => v > 0 && v !== needed),
+    [total, needed - 1, needed + 1, n * (n - 1)].filter((v) => v > 0 && v !== needed),
     rng,
   ).slice(0, 3);
 

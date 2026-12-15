@@ -205,6 +205,31 @@ export default function LandingPage() {
     go('/');
   };
 
+  if (import.meta.env.VITE_GUEST_DEMO === 'true') {
+    const practiceSubnet = () => {
+      if (!user) startGuestSession();
+      go('/dashboard/subnet');
+    };
+    return (
+      <main ref={root} data-route-focus tabIndex="-1">
+        <DeviceDefs />
+        <div className="shell">
+          <header><div className="brand"><Logo />NetQuest</div></header>
+          <div className="hero">
+            <Rings />
+            <div className="copy">
+              <h1>Practice<br /><span>subnetting<Underline /></span></h1>
+              <p>Work out network ranges and check each answer. Try all eight games as a guest. Progress stays in this browser.</p>
+              <div className="row"><Cta onClick={practiceSubnet}>Start subnetting</Cta></div>
+              <div className="row"><button type="button" className="join" onClick={actions.dashboard}>Browse all games</button></div>
+            </div>
+            <PipArt says="Ready to practice?" />
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   let body;
   if (view === 'login' || view === 'signup')
     body = <AccountView key={view} mode={view} completed={completed} onBackToResults={backToResults} />;

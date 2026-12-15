@@ -2,6 +2,8 @@
 
 # Net Study (NetQuest)
 
+[Practice as a guest](https://netquest-quinog.vercel.app/) ? No account required. Progress stays in this browser.
+
 [Certification roadmap and Supabase migration plan](docs/certification-sdlc.md)
 
 **Full-stack interactive computer networking platform with 8 games, certification courses, XP progression, achievements, and leaderboards.**
@@ -181,3 +183,8 @@ net-study/
 ## License
 
 Licensed under the [BSD-4-Clause License](LICENSE).
+
+
+### Guest demo build
+
+Run `npx vite build --mode guest` with `VITE_GUEST_DEMO=true` in `.env.guest.local`. Deploy the contents of `dist` with the client route rewrites from `vercel.json`. The guest landing page offers a direct start for subnetting and a link to the full dashboard. The default build retains account access for installations with a backend.
