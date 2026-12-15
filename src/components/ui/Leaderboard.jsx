@@ -1,162 +1,118 @@
-import React, { useContext, useEffect, useMemo, useState } from 'react';
-import { UserContext } from '../../context/UserContext';
-import { getGlobalLeaderboard } from '../../services/api';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FiInfo } from 'react-icons/fi';
 import { formatNumber, getLevelProgress, getRankTitle } from '../../utils/progression';
-import { Badge, EmptyState, LoadingState, StatTile, Surface, Tabs } from '../foundations/Primitives';
+import { LoadingState, Tabs } from '../foundations/Primitives';
+import RankList from './leaderboard/RankList';
+import { LEADERBOARD_METRICS, useGlobalLeaderboard } from './leaderboard/useGlobalLeaderboard';
 import '../../styles/ui/Leaderboard.css';
 
-const TAB_ITEMS = [
-  { id: 'xp', label: 'XP' },
-  { id: 'streak', label: 'Streak' },
-  { id: 'level', label: 'Level' },
-];
+/** Curved running lanes behind the scoreboard. Decorative. */
+function TrackLanes() {
+  return (
+    <svg className="nq-board__lanes" viewBox="0 0 640 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor">
+        {[0, 1, 2, 3, 4, 5].map(lane => {
+          const r = 70 + lane * 22;
+          return <path key={lane} d={`M0 ${110 - r}H440A${r} ${r} 0 0 1 440 ${110 + r}H0`} strokeWidth="1.5" opacity={0.5 - lane * 0.05} />;
+        })}
+        <path d="M300 0V220" strokeWidth="3" strokeDasharray="6 6" opacity=".35" />
+      </g>
+    </svg>
+  );
+}
 
 export default function Leaderboard({ minimized = false }) {
-  const { user, userStats, loading } = useContext(UserContext);
-  const [entries, setEntries] = useState([]);
   const [activeTab, setActiveTab] = useState('xp');
-  const [fetching, setFetching] = useState(false);
-  const [apiUnavailable, setApiUnavailable] = useState(false);
+  const { user, userStats, isGuest, apiUnavailable, loading, rows, userRank, live } = useGlobalLeaderboard({
+    fetchLimit: minimized ? 5 : 25,
+    showLimit: minimized ? 3 : 25,
+    metric: activeTab,
+  });
 
-  const isGuest = !user || Boolean(user.isGuest);
-  const currentUserId = user?.id || user?._id;
+  if (loading) {
+    return <div className="nq-board"><LoadingState label="Loading leaderboard..." /></div>;
+  }
+
   const personalXP = Number(userStats?.totalXP) || 0;
   const levelProgress = getLevelProgress(personalXP);
   const personalStreak = Number(userStats?.currentStreak) || 0;
-
-  useEffect(() => {
-    if (loading || isGuest) {
-      setEntries([]);
-      setFetching(false);
-      setApiUnavailable(false);
-      return undefined;
-    }
-
-    let cancelled = false;
-    setFetching(true);
-    setApiUnavailable(false);
-
-    getGlobalLeaderboard({ limit: minimized ? 5 : 25 })
-      .then((res) => {
-        if (cancelled) return;
-        const list = res?.data?.data?.leaderboard || res?.data?.leaderboard || [];
-        const normalized = Array.isArray(list)
-          ? list.map((entry) => {
-              const xp = Number(entry.totalXP ?? entry.xp) || 0;
-              return {
-                id: String(entry.userId || entry._id || entry.username || Math.random()),
-                name: entry.displayName || entry.username || 'Operator',
-                xp,
-                streak: Number(entry.currentStreak ?? entry.streak) || 0,
-                level: Number(entry.level) || getLevelProgress(xp).level,
-                current: Boolean(currentUserId && String(entry.userId) === String(currentUserId)),
-              };
-            })
-          : [];
-        setEntries(normalized);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setEntries([]);
-        setApiUnavailable(true);
-      })
-      .finally(() => {
-        if (!cancelled) setFetching(false);
-      });
-
-    return () => { cancelled = true; };
-  }, [loading, isGuest, currentUserId, minimized]);
-
-  const { sortedRows, userRank } = useMemo(() => {
-    if (entries.length === 0) return { sortedRows: [], userRank: null };
-    const sorted = [...entries].sort((a, b) => (
-      activeTab === 'xp'
-        ? b.xp - a.xp
-        : activeTab === 'streak'
-          ? b.streak - a.streak || b.xp - a.xp
-          : b.level - a.level || b.xp - a.xp
-    ));
-    const rankIndex = sorted.findIndex((entry) => entry.current);
-    const limit = minimized ? 3 : 25;
-    return {
-      sortedRows: sorted.slice(0, limit),
-      userRank: rankIndex >= 0 ? rankIndex + 1 : null,
-    };
-  }, [entries, activeTab, minimized]);
-
-  if (loading || fetching) {
-    return (
-      <Surface padding="lg">
-        <LoadingState label="Loading leaderboard..." />
-      </Surface>
-    );
-  }
-
-  const hasLiveRankings = !isGuest && !apiUnavailable && sortedRows.length > 0;
+  const levelPercent = levelProgress.required > 0 ? Math.min(100, Math.round(levelProgress.current / levelProgress.required * 100)) : 0;
+  const ranked = Boolean(live && userRank);
+  const standing = ranked
+    ? 'Global rank'
+    : live ? 'Outside the displayed rankings' : apiUnavailable ? 'Backend offline' : 'No entries yet';
+  const playerName = isGuest ? 'Playing as guest' : user?.displayName || user?.username || 'Your progress';
   const statusReason = isGuest
-    ? 'You are currently using guest mode. Sign in and connect to the backend to appear on and view global rankings.'
+    ? 'Sign in to see the leaderboard and join the rankings.'
     : apiUnavailable
       ? 'Could not reach the backend leaderboard service. Global rankings populate when connected to the backend.'
       : 'No global rankings have been recorded yet. Complete missions while connected to the backend to populate the board.';
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--space-5)' }}>
-      <Surface padding="md" style={{ display: 'grid', gap: 'var(--space-4)' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)' }}>
-          <div>
-            <span className="nq-eyebrow">Your standing</span>
-            <h2 style={{ marginTop: 'var(--space-1)', fontSize: 'var(--font-size-lg)' }}>
-              {user?.displayName || user?.username || 'Personal summary'}
-            </h2>
+    <div className="nq-board">
+      <header className="nq-board__scoreboard">
+        <TrackLanes />
+        <div className="nq-page__in nq-board__score-in">
+          <div className="nq-board__id">
+            <h1 className="nq-board__title">Rankings</h1>
+            <p className="nq-board__player">{playerName}</p>
           </div>
-          {hasLiveRankings && userRank ? (
-            <Badge tone="info">Global rank #{userRank}</Badge>
-          ) : (
-            <Badge tone="neutral">{isGuest ? 'Guest session' : apiUnavailable ? 'Backend offline' : 'No entries yet'}</Badge>
+          {!isGuest && (
+            <p className={`nq-board__rank${ranked ? ' is-ranked' : ''}`}>
+              <span className="nq-board__rank-label">{standing}</span>
+              {ranked && <strong data-technical>#{userRank}</strong>}
+            </p>
           )}
-        </div>
-
-        <div className="nq-dashboard__stats">
-          <StatTile label="Total XP" value={formatNumber(personalXP)} detail={`${levelProgress.current} / ${levelProgress.required} to next level`} tone="xp" />
-          <StatTile label="Level" value={levelProgress.level} detail={getRankTitle(levelProgress.level)} />
-          <StatTile label="Day streak" value={`${personalStreak} day${personalStreak === 1 ? '' : 's'}`} detail={personalStreak ? 'Active learning streak' : 'Complete a mission today'} tone="streak" />
-        </div>
-      </Surface>
-
-      <Surface padding="md" style={{ display: 'grid', gap: 'var(--space-4)' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)' }}>
-          <div>
-            <span className="nq-eyebrow">Global standings</span>
-            <h2 style={{ marginTop: 'var(--space-1)', fontSize: 'var(--font-size-lg)' }}>Rankings</h2>
-          </div>
-          {hasLiveRankings && (
-            <Tabs label="Sort leaderboard by" items={TAB_ITEMS} activeId={activeTab} onChange={setActiveTab} />
-          )}
-        </div>
-
-        {hasLiveRankings ? (
-          <div className="leaderboard-table" role="region" aria-label="Global leaderboard rankings">
-            <div className="leaderboard-row header">
-              <div className="rank-cell">Rank</div>
-              <div className="name-cell">Operator</div>
-              <div className="score-cell">{activeTab === 'xp' ? 'XP' : activeTab === 'streak' ? 'Streak' : 'Level'}</div>
+          <dl className="nq-board__cells">
+            <div className="nq-board__cell">
+              <dt>Total XP</dt>
+              <dd data-technical>{formatNumber(personalXP)}</dd>
+              <dd className="nq-board__cell-note">
+                <span className="nq-page__meter nq-page__meter--gold" aria-hidden="true"><span style={{ width: `${levelPercent}%` }} /></span>
+                {levelProgress.current} / {levelProgress.required} to next level
+              </dd>
             </div>
-            {sortedRows.map((entry, index) => (
-              <div key={entry.id} className={`leaderboard-row ${entry.current ? 'current-user' : ''}`}>
-                <div className="rank-cell" data-technical>#{index + 1}</div>
-                <div className="name-cell">{entry.current ? `${entry.name} (You)` : entry.name}</div>
-                <div className="score-cell" data-technical>
-                  {activeTab === 'xp' ? formatNumber(entry.xp) : activeTab === 'streak' ? `${entry.streak}d` : `L${entry.level}`}
-                </div>
+            <div className="nq-board__cell">
+              <dt>Level</dt>
+              <dd data-technical>{levelProgress.level}</dd>
+              <dd className="nq-board__cell-note">{getRankTitle(levelProgress.level)}</dd>
+            </div>
+            <div className="nq-board__cell">
+              <dt>Day streak</dt>
+              <dd data-technical>{personalStreak}</dd>
+              <dd className="nq-board__cell-note">{personalStreak ? `${personalStreak === 1 ? 'day' : 'days'} in a row` : 'Complete a mission today'}</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div className="nq-page__in nq-page__body">
+        <section className="nq-page__section" aria-labelledby="board-rankings-title">
+          <div className="nq-page__head">
+            <h2 id="board-rankings-title">Top players</h2>
+            {live && (
+              <div className="nq-page__head-end">
+                <Tabs label="Sort leaderboard by" items={LEADERBOARD_METRICS} activeId={activeTab} onChange={setActiveTab} />
               </div>
-            ))}
+            )}
           </div>
-        ) : (
-          <EmptyState title="Global rankings are not available">
-            {statusReason}
-          </EmptyState>
-        )}
-      </Surface>
+
+          {live ? (
+            <div role="region" aria-label="Global leaderboard rankings">
+              <RankList rows={rows} metric={activeTab} size="full" />
+            </div>
+          ) : (
+            <div className="nq-page__note" role="status">
+              <FiInfo aria-hidden="true" />
+              <span>
+                <strong>Global rankings are not available.</strong> {statusReason}
+                <Link className="nq-board__progress-link" to="/dashboard/achievements">View your achievements</Link>
+              </span>
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

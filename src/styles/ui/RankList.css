@@ -1,0 +1,42 @@
+/* Shared ranking rows for the dashboard board and the full leaderboard page.
+   Colors come from the page scope (.nq-dash or .nq-page), which both define --nqd-* tokens. */
+
+.nq-ranks { list-style: none; margin: 0; padding: 0; }
+.nq-ranks__row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--nqd-line);
+  color: var(--nqd-ink);
+}
+.nq-ranks__row.is-current { padding-left: 10px; box-shadow: inset 3px 0 var(--nqd-green); background: color-mix(in srgb, var(--nqd-mint-row) 70%, transparent); }
+.nq-ranks__rank {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--nqd-surface-2);
+  color: var(--nqd-ink);
+  font: 700 13px/1 var(--nqd-mono);
+}
+.nq-ranks__rank[data-rank="1"] { background: color-mix(in srgb, var(--nqd-gold) 26%, var(--nqd-surface)); color: var(--nqd-gold-ink); }
+.nq-ranks__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nq-ranks__name { min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; }
+.nq-ranks__name strong { font-weight: 650; color: var(--nqd-ink); }
+.nq-ranks__you { color: var(--nqd-green); font-weight: 700; }
+.nq-ranks__name small { display: block; font-size: 12.5px; color: var(--nqd-soft); }
+.nq-ranks__score { font: 700 14px/1.2 var(--nqd-mono); color: var(--nqd-ink); white-space: nowrap; text-align: right; }
+.nq-ranks__score small { font: 500 12px var(--nqd-text); color: var(--nqd-soft); }
+
+/* Full page rows get more room */
+.nq-ranks--full .nq-ranks__row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; padding-block: 14px; }
+.nq-ranks--full .nq-ranks__row.is-current { padding-left: 14px; }
+.nq-ranks--full .nq-ranks__rank { width: 34px; height: 34px; font-size: 14px; }
+.nq-ranks--full .nq-ranks__name { font-size: 16px; }
+.nq-ranks--full .nq-ranks__score { font-size: 15.5px; }
+
+@media (max-width: 420px) {
+  .nq-ranks--full .nq-ranks__row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; }
+  .nq-ranks--full .nq-ranks__rank { width: 28px; height: 28px; font-size: 13px; }
+  .nq-ranks--full .nq-ranks__name { font-size: 15px; }
+}

@@ -1,17 +1,21 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { useNavigate } from '../../router';
+import { Link } from 'react-router-dom';
 import { UserContext } from '../../context/UserContext';
 import SoundManager from '../../utils/SoundManager';
 import scrollToTop from '../../utils/ScrollHelper';
-import { getAllGames, submitGameResults } from '../../services/api';
+import { getAllGames } from '../../services/api';
 import GameEndScreen from '../ui/GameEndScreen';
-import { FiClock, FiTarget, FiZap, FiShield, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
+import { FiCheck, FiClock, FiLogOut, FiSkipForward, FiTarget, FiX } from 'react-icons/fi';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
+import PracticeSetupFrame, { BackIcon } from '../ui/PracticeSetupFrame';
+import '../../styles/ui/DifficultySelectScreen.css';
 import GameHUD from '../ui/GameHUD';
-import GameStatsRow from '../ui/GameStatsRow';
+import {
+  PracticePlay, PracticeStatus, PracticeChip, PracticeTools,
+  PracticeQuestion, PracticeChoices, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
 import '../../styles/games/TechAcronymQuiz.css';
-import '../../styles/games/SharedGameTemplate.css';
 
 // Organize acronyms by category
 const ACRONYM_CATEGORIES = {
@@ -39,14 +43,14 @@ const DIFFICULTY_LEVELS = {
   MEDIUM: {
     name: 'Medium',
     timeLimit: 15,
-    timePenalty: 5,
+    timePenalty: 3,
     multiplier: 1.5,
     showHints: false
   },
   HARD: {
     name: 'Hard',
     timeLimit: 10,
-    timePenalty: 7,
+    timePenalty: 3,
     multiplier: 2,
     showHints: false
   }
@@ -137,9 +141,11 @@ const ACRONYM_DATA = {
 };
 
 function TechAcronymQuiz() {
-  const navigate = useNavigate();
-  const { userStats, addXP, recordGameResult, updateStats, user } = useContext(UserContext);
+  const { addXP, recordGameResult, user } = useContext(UserContext);
   const timerRef = useRef(null);
+  const advanceTimeoutRef = useRef(null);
+  const advanceRef = useRef(null);
+  const handleAnswerClickRef = useRef(null);
   const hasEndedRef = useRef(false);
   const [confirmingQuit, setConfirmingQuit] = useState(false);
   
@@ -166,7 +172,9 @@ function TechAcronymQuiz() {
   const [currentStreak, setCurrentStreak] = useState(0);
   const [combo, setCombo] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  // Toast for power-ups. Answer feedback lives in `result` and the footer.
   const [feedback, setFeedback] = useState({ show: false, isCorrect: false, message: '' });
+  const [result, setResult] = useState(null);
   const [powerUps, setPowerUps] = useState({
     timeFreeze: 2,
     categoryReveal: 2,
@@ -336,6 +344,10 @@ function TechAcronymQuiz() {
     setShowCategorySelect(false);
     setShowDifficultySelect(false);
     setShowGameOver(false);
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    setResult(null);
+    setAnswerCooldown(false);
     
     // Reset game state
     setCurrentAcronym(generateQuestion());
@@ -403,23 +415,12 @@ function TechAcronymQuiz() {
     }
   };
   
-  // Handle answer feedback
-  const showAnswerFeedback = (isCorrect, message) => {
-    setFeedback({
-      show: true,
-      isCorrect,
-      message: message || (isCorrect ? "Correct!" : "Incorrect!")
-    });
-    
-      setTimeout(() => {
-        setFeedback({ show: false, isCorrect: false, message: '' });
-      }, 1500);
-  };
-
   // End the game and update stats
   const endGame = async () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
 
     // Clear any existing timer using the correct reference
     if (timerRef.current) {
@@ -475,20 +476,18 @@ function TechAcronymQuiz() {
     // Increment questions answered counter
     setQuestionsAnswered(prev => prev + 1);
     
-    // Check if currentAcronym is valid before accessing properties
-    if (currentAcronym && ACRONYM_DATA[currentAcronym]) {
-      setFeedback({
-        show: true,
-        isCorrect: false,
-        message: `Time's up! The correct answer is: ${ACRONYM_DATA[currentAcronym].correct}`
-      });
-    } else {
-      setFeedback({
-        show: true,
-        isCorrect: false,
-        message: `Time's up!`
-      });
-    }
+    // Reveal the answer in the footer while the round ends
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    setAnswerCooldown(true);
+    setResult({
+      acronym: currentAcronym,
+      selected: null,
+      correct: currentAcronym && ACRONYM_DATA[currentAcronym] ? ACRONYM_DATA[currentAcronym].correct : null,
+      isCorrect: false,
+      timedOut: true,
+      points: 0,
+    });
     
     // Increment incorrect answers
     setIncorrectAnswers(prev => prev + 1);
@@ -501,7 +500,7 @@ function TechAcronymQuiz() {
 
   // Handle answer selection with enhanced feedback
   const handleAnswerClick = (selectedAnswer) => {
-    if (answerCooldown) return;
+    if (answerCooldown || !currentAcronym) return;
     
     // Set cooldown to prevent double-clicking
     setAnswerCooldown(true);
@@ -601,7 +600,14 @@ function TechAcronymQuiz() {
       }
       
       // Show feedback
-      showAnswerFeedback(true, `Correct! +${earnedPoints} points`);
+      setResult({
+        acronym: currentAcronym,
+        selected: selectedAnswer,
+        correct: ACRONYM_DATA[currentAcronym].correct,
+        isCorrect: true,
+        points: earnedPoints,
+        timeDelta: gameMode === GAME_MODES.TIME_ATTACK ? 2 : 0,
+      });
       
       // Play sound
       SoundManager.play('correct');
@@ -612,29 +618,77 @@ function TechAcronymQuiz() {
       setIncorrectAnswers(prev => prev + 1);
       
       // Subtract time for incorrect answer in time attack mode
-      if (gameMode === GAME_MODES.TIME_ATTACK) {
-        setTimeRemaining(prev => Math.max(prev - 3, 0));
+      const timePenalty = gameMode === GAME_MODES.TIME_ATTACK ? DIFFICULTY_LEVELS[difficulty].timePenalty : 0;
+      if (timePenalty > 0) {
+        setTimeRemaining(prev => Math.max(prev - timePenalty, 0));
       }
       
       // Show feedback
-      showAnswerFeedback(false, `Incorrect! The correct answer is: ${ACRONYM_DATA[currentAcronym].correct}`);
+      setResult({
+        acronym: currentAcronym,
+        selected: selectedAnswer,
+        correct: ACRONYM_DATA[currentAcronym].correct,
+        isCorrect: false,
+        points: 0,
+        timeDelta: -timePenalty,
+      });
       
       // Play sound
       SoundManager.play('incorrect');
     }
     
-    // Set new answer start time for the next question
-    setAnswerStartTime(Date.now() + 1500); // Account for the delay
-    
-    // Generate new question after delay
-    setTimeout(() => {
-      setCurrentAcronym(generateQuestion());
-      setAnswerCooldown(false);
-    }, 1500);
+    // Generate new question after delay. Next skips the wait.
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1500);
   };
+  handleAnswerClickRef.current = handleAnswerClick;
+
+  // Moves to the next question. Runs from the auto-advance timer, the Next button or Enter.
+  const advance = () => {
+    if (hasEndedRef.current) return;
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    setResult(null);
+    // Speed bonus timing starts when the next question appears.
+    setAnswerStartTime(Date.now());
+    setCurrentAcronym(generateQuestion());
+    setAnswerCooldown(false);
+  };
+  advanceRef.current = advance;
+
+  useEffect(() => () => clearTimeout(advanceTimeoutRef.current), []);
+
+  useEffect(() => {
+    if (!gameStarted || showGameOver) return undefined;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const idx = Number(e.key) - 1;
+        if (idx < options.length && !answerCooldown) {
+          e.preventDefault();
+          handleAnswerClickRef.current?.(options[idx]);
+        }
+      } else if (e.key === 'Enter' && answerCooldown && advanceTimeoutRef.current && tag !== 'button' && tag !== 'a') {
+        // A focused button already handles Enter itself.
+        e.preventDefault();
+        advanceRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameStarted, showGameOver, options, answerCooldown]);
   
   // Reset game and go back to menu
   const goBackToMenu = () => {
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    setResult(null);
+    setAnswerCooldown(false);
     setConfirmingQuit(false);
     setGameStarted(false);
     setShowModeSelect(true);
@@ -652,279 +706,158 @@ function TechAcronymQuiz() {
   const [loading, setLoading] = useState(true);
   const [showStats, setShowStats] = useState(false);
   const [topicsProgress, setTopicsProgress] = useState([]);
-  
-  return (
-    <div className={`acronym-game nq-game nq-game--acronym ${gameStarted && !showGameOver ? 'nq-game--active' : ''}`}>
-      <h2 className="game-title">Tech Acronym Quiz</h2>
-      <p className="game-description">
-        Test your knowledge of common technology acronyms and what they stand for!
-      </p>
-      
-      {/* Game Over Screen */}
-      {showGameOver && (
-        <GameEndScreen
-          gameTitle="Tech Acronym Quiz"
-          score={score}
-          bestScore={gameStats.bestScore}
-          xpEarned={score > 0 ? Math.max(10, Math.floor(score / 10)) : 0}
-          correctAnswers={correctAnswers}
-          totalAttempts={correctAnswers + incorrectAnswers}
-          bestStreak={Math.max(currentStreak, gameStats.bestStreak)}
-          isNewHighScore={score > gameStats.bestScore}
-          topicsProgress={topicsProgress}
-          onPlayAgain={() => {
-            setShowGameOver(false);
-            initializeGame(gameMode, difficulty, selectedCategory);
-          }}
-          onBackToMenu={goBackToMenu}
-        />
-      )}
-      
-      {/* Mode Selection */}
-      {showModeSelect && !gameStarted && (
-        <GameModeSelectScreen 
-          gameStats={gameStats}
-          onTimeAttackSelect={() => {
-            setGameMode(GAME_MODES.TIME_ATTACK);
-            setShowModeSelect(false);
-            setShowCategorySelect(true);
-            scrollToTop();
-          }}
-          onPracticeModeSelect={() => {
-            setGameMode(GAME_MODES.PRACTICE);
-            setShowModeSelect(false);
-            setShowCategorySelect(true);
-            scrollToTop();
-          }}
-        />
-      )}
-      
-      {/* Category Selection */}
-      {showCategorySelect && !gameStarted && (
-        <div className="category-selection">
-          <h2>Select Category</h2>
-          <div className="categories">
-            <div 
-              className="category-card"
-              onClick={() => {
-                setSelectedCategory(null);
-                setShowCategorySelect(false);
-                setShowDifficultySelect(true);
-                scrollToTop();
-              }}
-            >
-              <h3>All Categories</h3>
-              <p>Mix of networking, hardware, and security acronyms.</p>
-            </div>
-            
-            <div 
-              className="category-card"
-              onClick={() => {
-                setSelectedCategory(ACRONYM_CATEGORIES.NETWORKING);
-                setShowCategorySelect(false);
-                setShowDifficultySelect(true);
-                scrollToTop();
-              }}
-            >
-              <h3>Networking</h3>
-              <p>Focus on protocols, services, and networking terminology.</p>
-            </div>
-            
-            <div 
-              className="category-card"
-              onClick={() => {
-                setSelectedCategory(ACRONYM_CATEGORIES.HARDWARE);
-                setShowCategorySelect(false);
-                setShowDifficultySelect(true);
-                scrollToTop();
-              }}
-            >
-              <h3>Hardware</h3>
-              <p>Computer components and hardware-related terminology.</p>
-            </div>
-            
-            <div 
-              className="category-card"
-              onClick={() => {
-                setSelectedCategory(ACRONYM_CATEGORIES.SECURITY);
-                setShowCategorySelect(false);
-                setShowDifficultySelect(true);
-                scrollToTop();
-              }}
-            >
-              <h3>Security</h3>
-              <p>Cybersecurity terms and technologies.</p>
-            </div>
-          </div>
-          
-            <button 
-            className="back-button"
-              onClick={() => {
+
+  const setupTopic = 'Tech acronyms';
+
+  if (!gameStarted && !showGameOver && showModeSelect) {
+    return (
+      <GameModeSelectScreen
+        topic={setupTopic}
+        gameStats={gameStats}
+        onTimeAttackSelect={() => {
+          setGameMode(GAME_MODES.TIME_ATTACK);
+          setShowModeSelect(false);
+          setShowCategorySelect(true);
+          scrollToTop();
+        }}
+        onPracticeModeSelect={() => {
+          setGameMode(GAME_MODES.PRACTICE);
+          setShowModeSelect(false);
+          setShowCategorySelect(true);
+          scrollToTop();
+        }}
+      />
+    );
+  }
+
+  if (!gameStarted && !showGameOver && showCategorySelect) {
+    const categories = [
+      [null, 'All categories', 'Mix of networking, hardware, and security acronyms.'],
+      [ACRONYM_CATEGORIES.NETWORKING, 'Networking', 'Focus on protocols, services, and networking terminology.'],
+      [ACRONYM_CATEGORIES.HARDWARE, 'Hardware', 'Computer components and hardware-related terminology.'],
+      [ACRONYM_CATEGORIES.SECURITY, 'Security', 'Cybersecurity terms and technologies.'],
+    ];
+    return (
+      <PracticeSetupFrame topic={setupTopic} gameStats={gameStats} screen="category" labelledBy="acronym-category-title">
+        <div className="nq-diff__head">
+          <button
+            type="button"
+            className="nq-setup__back nq-diff__back"
+            onClick={() => {
               setShowCategorySelect(false);
               setShowModeSelect(true);
-                scrollToTop();
-              }}
-            >
-            Back to Mode Selection
-            </button>
-          </div>
-      )}
-      
-      {/* Difficulty Selection */}
-      {showDifficultySelect && !gameStarted && (
-        <div className="difficulty-selection">
-          <h2>Tech Acronym Quiz</h2>
-          <DifficultySelectScreen 
-            difficultyLevels={DIFFICULTY_LEVELS}
-            onSelectDifficulty={(selectedDiff) => {
-              initializeGame(gameMode || GAME_MODES.TIME_ATTACK, selectedDiff, selectedCategory);
               scrollToTop();
             }}
-            onBackClick={() => {
-              setShowDifficultySelect(false);
-              scrollToTop();
-            }}
-          />
-        </div>
-      )}
-      
-      {/* Game Interface */}
-      {gameStarted && !showGameOver && currentAcronym && (
-        <div className="game-interface">
-          <div className="game-header">
-            <div className="score">Score: {score}</div>
-            <div className="time">Time: {timeRemaining}s</div>
-        </div>
-        
-        <div className="power-ups">
-          <button 
-              className={`power-up ${powerUps.timeFreeze <= 0 ? 'disabled' : ''}`}
-            onClick={() => handlePowerUp('timeFreeze')}
-              disabled={powerUps.timeFreeze <= 0}
           >
-              +5s ({powerUps.timeFreeze})
+            <BackIcon />
+            Back to modes
           </button>
-          <button 
-              className={`power-up ${powerUps.categoryReveal <= 0 ? 'disabled' : ''}`}
-              onClick={() => handlePowerUp('categoryReveal')}
-              disabled={powerUps.categoryReveal <= 0}
-            >
-              Hint ({powerUps.categoryReveal})
-          </button>
-          <button 
-              className={`power-up ${powerUps.skipQuestion <= 0 ? 'disabled' : ''}`}
-            onClick={() => handlePowerUp('skipQuestion')}
-              disabled={powerUps.skipQuestion <= 0}
-          >
-              Skip ({powerUps.skipQuestion})
-          </button>
-      </div>
-      
-          <div className="question-container">
-            <h2 className="acronym">{currentAcronym}</h2>
-            {DIFFICULTY_LEVELS[difficulty].showHints && (
-              <p className="hint">{ACRONYM_DATA[currentAcronym].hint}</p>
-            )}
-            
-        {feedback.show && (
-              <div className={`feedback ${feedback.isCorrect ? 'correct' : 'incorrect'}`}>
-            {feedback.message}
-          </div>
-        )}
-          </div>
-          
-          <div className="timer-bar-container">
-            <div 
-              className={`timer-bar ${timeRemaining < 5 ? 'urgent' : ''}`} 
-              style={{width: `${(timeRemaining / DIFFICULTY_LEVELS[difficulty].timeLimit) * 100}%`}}
-            ></div>
-          </div>
-          
-          <div className="answer-options">
-            {options.map((option, index) => (
-              <button 
-                key={index} 
-                className={`answer-option ${answerCooldown ? 'disabled' : ''}`}
-                onClick={() => handleAnswerClick(option)}
-                disabled={answerCooldown}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-          
-          {currentStreak >= 3 && (
-            <div className="combo-display">
-              <span>Combo: <span className="combo-count">{currentStreak}</span></span>
-              <span>Multiplier: <span className="multiplier">x{combo.toFixed(1)}</span></span>
-            </div>
-          )}
+          <h1 id="acronym-category-title" className="nq-setup__title">Choose a category</h1>
         </div>
-      )}
-      
-      {/* Back to menu and End Game buttons */}
-      <div style={{ marginTop: '2rem', textAlign: 'center', display: 'flex', justifyContent: 'center', gap: '1rem' }}>
-        {gameMode === GAME_MODES.PRACTICE && gameStarted && !showGameOver && (
-          <button 
-            className="restart-btn"
-            onClick={async () => await endGame()}
-          >
-            End Game & Collect XP
-          </button>
-        )}
-        
-        {gameStarted && !showGameOver && (
-          confirmingQuit ? (
-            <div className="quit-confirm-banner" role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <span>Are you sure you want to quit? Your progress will be lost.</span>
+        <ul className="nq-setup__options">
+          {categories.map(([value, label, description]) => (
+            <li key={label}>
               <button
                 type="button"
-                className="back-btn"
+                className="nq-setup__option"
                 onClick={() => {
-                  setConfirmingQuit(false);
-                  goBackToMenu();
+                  setSelectedCategory(value);
+                  setShowCategorySelect(false);
+                  setShowDifficultySelect(true);
+                  scrollToTop();
                 }}
               >
-                Confirm Quit
+                <strong>{label}</strong>
+                <span>{description}</span>
               </button>
-              <button
-                type="button"
-                className="restart-btn"
-                onClick={() => setConfirmingQuit(false)}
-              >
-                Keep Playing
-              </button>
-            </div>
-          ) : (
-            <button 
-              className="back-btn"
-              onClick={() => setConfirmingQuit(true)}
-            >
-              Back to Menu
-            </button>
-          )
-        )}
-      </div>
-      
-      {/* Only show the back to dashboard button if not in game mode selection */}
-      {(!showModeSelect || gameStarted || showGameOver) && (
-        <div className="back-to-dashboard">
-          <button onClick={() => navigate('/dashboard')}>
-            Return to Dashboard
-          </button>
-        </div>
-      )}
-      
-      {/* Game HUD for notifications */}
-      {gameStarted && !showGameOver && (
-        <GameHUD 
-          // Feedback message props  
+            </li>
+          ))}
+        </ul>
+      </PracticeSetupFrame>
+    );
+  }
+
+  if (!gameStarted && !showGameOver && showDifficultySelect) {
+    return (
+      <DifficultySelectScreen
+        timed={gameMode === GAME_MODES.TIME_ATTACK}
+        topic={setupTopic}
+        gameStats={gameStats}
+        difficultyLevels={DIFFICULTY_LEVELS}
+        backLabel="Back to categories"
+        onSelectDifficulty={(selectedDiff) => {
+          initializeGame(gameMode || GAME_MODES.TIME_ATTACK, selectedDiff, selectedCategory);
+          scrollToTop();
+        }}
+        onBackClick={() => {
+          setShowDifficultySelect(false);
+          setShowCategorySelect(true);
+          scrollToTop();
+        }}
+      />
+    );
+  }
+
+  if (showGameOver) {
+    return (
+      <GameEndScreen
+        gameTitle="Tech Acronym Quiz"
+        score={score}
+        bestScore={gameStats.bestScore}
+        xpEarned={score > 0 ? Math.max(10, Math.floor(score / 10)) : 0}
+        correctAnswers={correctAnswers}
+        totalAttempts={correctAnswers + incorrectAnswers}
+        bestStreak={Math.max(currentStreak, gameStats.bestStreak)}
+        isNewHighScore={score > gameStats.bestScore}
+        topicsProgress={topicsProgress}
+        onPlayAgain={() => {
+          setShowGameOver(false);
+          initializeGame(gameMode, difficulty, selectedCategory);
+        }}
+        onBackToMenu={goBackToMenu}
+      />
+    );
+  }
+
+  const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
+  const level = DIFFICULTY_LEVELS[difficulty];
+  const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+  const entry = currentAcronym ? ACRONYM_DATA[currentAcronym] : null;
+  const shownResult = result && result.acronym === currentAcronym ? result : null;
+  const resultEntry = result ? ACRONYM_DATA[result.acronym] : null;
+
+  const resultMeta = (r) => {
+    if (r.timedOut) return 'Time is up. Ending the round.';
+    if (r.isCorrect) return `+${r.points} points${r.timeDelta > 0 ? ` · +${r.timeDelta}s` : ''}`;
+    return `Streak reset${r.timeDelta < 0 ? ` · ${-r.timeDelta}s time penalty` : ''}`;
+  };
+
+  const quitControls = confirmingQuit ? (
+    <>
+      <PracticeChip tone="warn" role="alert">Quit? Progress will be lost.</PracticeChip>
+      <PracticeChip as="button" className="acro-play__quit" onClick={() => { setConfirmingQuit(false); goBackToMenu(); }}>
+        Confirm quit
+      </PracticeChip>
+      <PracticeChip as="button" className="acro-play__quit" onClick={() => setConfirmingQuit(false)}>
+        Keep playing
+      </PracticeChip>
+    </>
+  ) : (
+    <PracticeChip as="button" className="acro-play__quit" onClick={() => setConfirmingQuit(true)}>
+      <FiLogOut aria-hidden="true" /> Back to menu
+    </PracticeChip>
+  );
+
+  return (
+    <PracticePlay
+      className="acro-play"
+      label="Tech Acronym Quiz"
+      overlay={(
+        <GameHUD
           feedbackShow={feedback.show}
           feedbackMessage={feedback.message}
           feedbackIsCorrect={feedback.isCorrect}
           onFeedbackHide={() => setFeedback({ show: false, isCorrect: false, message: '' })}
-          
-          // Combo/streak message props
           showCombo={showComboMessage}
           comboMessage={comboMessage}
           showBonus={showBonusMessage}
@@ -932,33 +865,99 @@ function TechAcronymQuiz() {
           showStreak={showStreakReward}
           streakReward={streakReward}
           currentStreak={currentStreak}
-          
-          // Speed bonus props
           showSpeedBonus={showSpeedBonus}
           speedBonus={speedBonus}
-          
-          // Context information for position-aware notifications
           score={score}
           combo={combo}
         />
       )}
-      
-      {/* Add GameStatsRow component */}
-      {gameStarted && !showGameOver && (
-        <GameStatsRow 
-          score={score}
-          streak={currentStreak}
-          combo={combo}
-          comboMultiplier={combo} // Same as combo for this game
+      status={(
+        <PracticeStatus
+          isTimeAttack={isTimeAttack}
+          levelName={level.name}
+          correct={correctAnswers}
           timeRemaining={timeRemaining}
-          isTimeAttack={gameMode === GAME_MODES.TIME_ATTACK}
-          scoreAnimation={scoreAnimation}
-          streakAnimation={streakAnimation}
-          speedBonus={speedBonus}
-          showSpeedBonus={showSpeedBonus}
+          timeLimit={level.timeLimit}
+          lowTimeAt={4}
+          score={score}
+          scoreBump={scoreAnimation}
+          streak={currentStreak}
+          multiplier={Number(combo.toFixed(1))}
+          streakBump={streakAnimation}
+          streakReset={Boolean(shownResult && !shownResult.isCorrect)}
+          onEnd={isTimeAttack ? undefined : endGame}
+          xp={potentialXp}
+        >
+          {quitControls}
+          {!confirmingQuit && (
+            <PracticeChip as={Link} to="/dashboard" className="acro-play__quit">
+              Return to dashboard
+            </PracticeChip>
+          )}
+        </PracticeStatus>
+      )}
+      tools={(
+        <PracticeTools
+          items={[
+            { id: 'timeFreeze', label: '+5s', icon: FiClock, count: powerUps.timeFreeze, title: 'Add 5 seconds', disabled: powerUps.timeFreeze <= 0 || answerCooldown, onClick: () => handlePowerUp('timeFreeze') },
+            { id: 'categoryReveal', label: 'Category', icon: FiTarget, count: powerUps.categoryReveal, title: 'Show the acronym category', disabled: powerUps.categoryReveal <= 0 || answerCooldown, onClick: () => handlePowerUp('categoryReveal') },
+            { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, count: powerUps.skipQuestion, title: 'Skip this acronym', disabled: powerUps.skipQuestion <= 0 || answerCooldown, onClick: () => handlePowerUp('skipQuestion') },
+          ]}
         />
       )}
-    </div>
+      footer={(
+        <PracticeFeedback
+          state={result ? (result.isCorrect ? 'correct' : 'incorrect') : 'idle'}
+          idleText={`Pick what ${currentAcronym || 'it'} stands for. Keys 1 to ${options.length || 4} work too.`}
+          announce={false}
+          icon={result && (
+            <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true">
+              {result.isCorrect ? <FiCheck /> : <FiX />}
+            </span>
+          )}
+          meta={result ? resultMeta(result) : null}
+          onNext={result && !result.timedOut ? () => advanceRef.current?.() : undefined}
+        >
+          {result && (
+            <p>
+              {result.isCorrect ? (
+                <b className="acro-play__verdict is-right">Correct.</b>
+              ) : (
+                <b className="acro-play__verdict is-wrong">{result.timedOut ? "Time's up." : 'Incorrect.'}</b>
+              )}{' '}
+              {!result.isCorrect && result.selected && <><em>{result.selected}</em> is not it. </>}
+              {result.correct && <>{result.acronym} stands for <strong>{result.correct}</strong>. </>}
+              {resultEntry?.hint && <span className="acro-play__why">{resultEntry.hint}.</span>}
+            </p>
+          )}
+        </PracticeFeedback>
+      )}
+    >
+      {entry ? (
+        <PracticeQuestion
+          label="What does it stand for?"
+          prompt={currentAcronym}
+          shake={Boolean(shownResult && !shownResult.isCorrect)}
+          hint={level.showHints ? entry.hint : null}
+        >
+          <PracticeChoices
+            options={options}
+            onSelect={handleAnswerClick}
+            disabled={answerCooldown}
+            selected={shownResult?.selected ?? null}
+            correct={shownResult ? shownResult.correct : null}
+            renderStatus={(option, state) => {
+              if (state === 'right') return option === shownResult.selected ? 'Correct · Your answer' : 'Correct answer';
+              if (state === 'wrong') return 'Wrong · Your answer';
+              return null;
+            }}
+            compact
+          />
+        </PracticeQuestion>
+      ) : (
+        <p className="pp-label">Loading question...</p>
+      )}
+    </PracticePlay>
   );
 }
 

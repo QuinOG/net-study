@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48d0c6"/><stop offset=".7" stop-color="#2bb3b3"/><stop offset="1" stop-color="#1e9aa3"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-width="1" opacity=".12"/></pattern>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eafff6" stop-opacity=".55"/><stop offset="1" stop-color="#eafff6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe0d4"/><stop offset="1" stop-color="#3cc0b8"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd09a"/><stop offset="1" stop-color="#0f9c72"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6ae8bb"/><stop offset="1" stop-color="#9af3d1"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a7a5a"/><stop offset="1" stop-color="#085c45"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaea"/><stop offset="1" stop-color="#f3e6c4"/></linearGradient>
+    <linearGradient id="cable" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#e9a419"/></linearGradient>
+    <linearGradient id="boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc83a"/><stop offset="1" stop-color="#d48e10"/></linearGradient>
+    <linearGradient id="clear" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4fdff" stop-opacity=".95"/><stop offset=".5" stop-color="#d6f3fb" stop-opacity=".78"/><stop offset="1" stop-color="#a9dcea" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#d99a1c"/></linearGradient>
+    <radialGradient id="ledG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eaffd0"/><stop offset=".45" stop-color="#7dff9e"/><stop offset="1" stop-color="#7dff9e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ledA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient>
+    <g id="port">
+      <path d="M0 0H34V20H25V26H9V20H0Z" fill="#0b3a33"/>
+      <path d="M2 2H32V6H2Z" fill="#062a24"/>
+      <g stroke="#e6b13a" stroke-width="1.6"><path d="M7 3v5M11 3v5M15 3v5M19 3v5M23 3v5M27 3v5"/></g>
+      <path d="M0 0H34" stroke="#c9b98e" stroke-width="2"/>
+    </g>
+    <g id="pkt">
+      <path d="M0-12 14-5 0 2-14-5Z" fill="#fffaea"/>
+      <path d="M-14-5 0 2V16L-14 9Z" fill="#f3d995"/>
+      <path d="M14-5 0 2V16L14 9Z" fill="#d8b665"/>
+    </g>
+    <path id="spark" d="M0-9 2.4-2.4 9 0 2.4 2.4 0 9-2.4 2.4-9 0-2.4-2.4Z"/>
+  </defs>
+
+  <rect width="560" height="360" fill="url(#bg)"/>
+  <rect y="64" width="560" height="200" fill="url(#grid)"/>
+  <rect x="135" width="425" height="64" fill="url(#grid)"/>
+
+  <!-- circuit traces -->
+  <g fill="none" stroke="#c9fbf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".38">
+    <path d="M560 58H486L466 78H404"/><path d="M560 90H516L500 106H452"/><path d="M0 122H44L64 142H128"/><path d="M0 172H30L48 190H96"/><path d="M226 40V22H300"/>
+  </g>
+  <g fill="#c9fbf3" opacity=".5"><circle cx="404" cy="78" r="4.5"/><circle cx="452" cy="106" r="4.5"/><circle cx="128" cy="142" r="4.5"/><circle cx="96" cy="190" r="4.5"/><circle cx="300" cy="22" r="4.5"/></g>
+  <!-- faint rack behind -->
+  <g opacity=".16" fill="#063f40">
+    <rect x="40" y="196" width="120" height="14" rx="3"/><rect x="40" y="214" width="120" height="14" rx="3"/>
+    <rect x="450" y="150" width="96" height="14" rx="3"/><rect x="450" y="168" width="96" height="14" rx="3"/>
+  </g>
+
+  <!-- bench -->
+  <path d="M0 250H560V330H0Z" fill="url(#bench)"/>
+  <path d="M0 250H560" stroke="#a6f2e7" stroke-width="3"/>
+  <path d="M0 330H560V360H0Z" fill="#157c84"/>
+  <path d="M0 330H560" stroke="#7be0d6" stroke-width="2"/>
+  <g stroke="#fff" stroke-width="1.5" opacity=".22"><path d="M40 266H170M360 300H520M220 318H300"/></g>
+
+  <!-- glow + shadow -->
+  <circle cx="370" cy="168" r="150" fill="url(#glow)"/>
+  <path d="M206 236H520L546 228 560 258 230 268Z" fill="#0b5e60" opacity=".3"/>
+
+  <!-- switch -->
+  <g>
+    <path d="M226 148 250 116H530L506 148Z" fill="url(#top)"/>
+    <g stroke="#3fbf8f" stroke-width="3" stroke-linecap="round"><path d="M300 126H462M292 136H452"/></g>
+    <g stroke="#c6fbe6" stroke-width="1.4" stroke-linecap="round" opacity=".9"><path d="M300 124H462M292 134H452"/></g>
+    <path d="M506 148 530 116V210L506 244Z" fill="url(#side)"/>
+    <rect x="210" y="146" width="298" height="98" rx="12" fill="url(#front)"/>
+    <path d="M222 147H496" stroke="#c9fbe6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="224" y="160" width="270" height="70" rx="9" fill="#0a7a5a"/>
+    <rect x="224" y="158" width="270" height="70" rx="9" fill="url(#panel)"/>
+    <!-- leds -->
+    <g>
+      <circle cx="247" cy="172" r="7" fill="url(#ledG)"/><circle cx="247" cy="172" r="2.8" fill="#eaffd0"/>
+      <circle cx="291" cy="172" r="7" fill="url(#ledG)"/><circle cx="291" cy="172" r="2.8" fill="#eaffd0"/>
+      <circle cx="335" cy="172" r="7" fill="url(#ledA)"/><circle cx="335" cy="172" r="2.8" fill="#fff6d0"/>
+      <circle cx="379" cy="172" r="7" fill="url(#ledG)"/><circle cx="379" cy="172" r="2.8" fill="#eaffd0"/>
+      <circle cx="423" cy="172" r="3" fill="#c9b98e"/>
+      <circle cx="467" cy="172" r="7" fill="url(#ledG)"/><circle cx="467" cy="172" r="2.8" fill="#eaffd0"/>
+    </g>
+    <use href="#port" x="230" y="186"/>
+    <use href="#port" x="274" y="186"/>
+    <use href="#port" x="318" y="186"/>
+    <use href="#port" x="362" y="186"/>
+    <use href="#port" x="406" y="186"/>
+    <use href="#port" x="450" y="186"/>
+    <!-- feet -->
+    <rect x="226" y="242" width="26" height="8" rx="3" fill="#0b4b40"/><rect x="466" y="242" width="26" height="8" rx="3" fill="#0b4b40"/>
+    <!-- plugged-in boots -->
+    <path d="M276 206H306L302 226H280Z" fill="url(#boot)"/>
+    <path d="M276 206H306" stroke="#fff1b0" stroke-width="2"/>
+    <path d="M408 206H438L434 224H412Z" fill="#7fd9ff"/>
+    <path d="M412 224C412 238 404 246 390 250" stroke="#4fb8e6" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- golden cable -->
+  <path d="M291 226C292 280 326 330 268 340 228 346 214 334 190 312" fill="none" stroke="#a96f0c" stroke-width="16" stroke-linecap="round" transform="translate(2 3)" opacity=".35"/>
+  <path d="M291 226C292 280 326 330 268 340 228 346 214 334 190 312" fill="none" stroke="url(#cable)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M289 238C290 280 316 322 270 332" fill="none" stroke="#fff2b0" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+
+  <!-- big RJ45 plug -->
+  <g transform="translate(138 252) rotate(-45)">
+    <!-- boot -->
+    <path d="M-22 40H22L16 84H-16Z" fill="url(#boot)"/>
+    <g stroke="#c98a10" stroke-width="2" opacity=".55"><path d="M-20 52H20M-19 62H19M-18 72H18"/></g>
+    <path d="M-14 44-11 80" stroke="#fff6c8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <!-- body depth -->
+    <rect x="-30" y="-52" width="68" height="96" rx="7" fill="#8fcadb" opacity=".9"/>
+    <!-- clear body -->
+    <rect x="-36" y="-56" width="70" height="98" rx="7" fill="url(#clear)" stroke="#8ccfe0" stroke-width="2"/>
+    <!-- wires through plastic -->
+    <g stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9">
+      <path d="M-8 40-25-26" stroke="#ff9a4a"/>
+      <path d="M-6 40-18-26" stroke="#ffd7b0"/>
+      <path d="M-4 40-11-26" stroke="#3dbf6e"/>
+      <path d="M-2 40-4-26" stroke="#4b8be0"/>
+      <path d="M0 40 3-26" stroke="#c9dcff"/>
+      <path d="M2 40 10-26" stroke="#a6e8bf"/>
+      <path d="M4 40 17-26" stroke="#8a5a2b"/>
+      <path d="M6 40 24-26" stroke="#e0c3a0"/>
+    </g>
+    <path d="M-30 30H28" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+    <!-- gold contacts -->
+    <g fill="url(#gold)">
+      <rect x="-27" y="-52" width="4" height="22" rx="1"/><rect x="-20" y="-52" width="4" height="22" rx="1"/><rect x="-13" y="-52" width="4" height="22" rx="1"/><rect x="-6" y="-52" width="4" height="22" rx="1"/>
+      <rect x="1" y="-52" width="4" height="22" rx="1"/><rect x="8" y="-52" width="4" height="22" rx="1"/><rect x="15" y="-52" width="4" height="22" rx="1"/><rect x="22" y="-52" width="4" height="22" rx="1"/>
+    </g>
+    <!-- latch -->
+    <path d="M-12-14H10V30H-12Z" fill="#ffffff" opacity=".42"/>
+    <path d="M-12-14H10" stroke="#ffffff" stroke-width="2.5" opacity=".8"/>
+    <!-- highlights -->
+    <path d="M-30-46V34" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M-24-56H24" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+  </g>
+
+  <!-- floating packets -->
+  <g fill="none" stroke="#e8fffb" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 9" opacity=".8">
+    <path d="M370 108C380 80 410 66 440 64"/><path d="M462 112C484 96 500 84 520 82"/>
+  </g>
+  <use href="#pkt" transform="translate(454 62) scale(1.5)"/>
+  <use href="#pkt" transform="translate(530 84) scale(1.1)"/>
+  <use href="#pkt" transform="translate(356 76) scale(.95)"/>
+  <circle cx="454" cy="59" r="3.5" fill="#ff7a64"/>
+  <circle cx="530" cy="82" r="2.6" fill="#2dce96"/>
+
+  <!-- glints -->
+  <g fill="#fff">
+    <use href="#spark" transform="translate(250 104) scale(1.1)"/>
+    <use href="#spark" transform="translate(84 296) scale(.9)"/>
+    <use href="#spark" transform="translate(540 236) scale(.7)"/>
+  </g>
+  <g fill="#ffe08a"><use href="#spark" transform="translate(196 214) scale(.8)"/><use href="#spark" transform="translate(410 96) scale(.6)"/></g>
+</svg>

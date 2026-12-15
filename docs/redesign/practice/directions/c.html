@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Practice direction C</title>
+<style>
+@font-face{font-family:"Jakarta";src:url("../../../../public/pip/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:block}
+@font-face{font-family:"DM";src:url("../../../../public/pip/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:block}
+:root{
+  --bg:#062e2c;--bg-deep:#041f1e;--panel:#0a3936;--line:rgba(127,245,200,.14);
+  --mint:#7ff5c8;--mint-deep:#3fd6a2;--cream:#f4ecd8;--cream-dim:rgba(244,236,216,.68);
+  --amber:#ffb547;--coral:#ff7a6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden;background:var(--bg)}
+body{font-family:"DM",system-ui,sans-serif;color:var(--cream);position:relative;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* canvas */
+.grid{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(127,245,200,.06) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(127,245,200,.06) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 72% at 62% 52%,#000 30%,transparent 92%);
+          mask-image:radial-gradient(ellipse 70% 72% at 62% 52%,#000 30%,transparent 92%)}
+.halo{position:absolute;pointer-events:none;border-radius:50%;filter:blur(40px)}
+.halo.a{width:760px;height:560px;right:-60px;top:200px;background:radial-gradient(closest-side,rgba(63,214,162,.16),transparent)}
+.halo.b{width:520px;height:420px;left:-160px;top:-120px;background:radial-gradient(closest-side,rgba(127,245,200,.06),transparent)}
+
+/* brand bar */
+.bar{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;z-index:5;border-bottom:1px solid rgba(127,245,200,.08)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Jakarta";font-weight:800;font-size:21px;letter-spacing:-.01em}
+.brand svg{display:block}
+.stats{display:flex;gap:12px}
+.stat{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(127,245,200,.06);border:1px solid rgba(127,245,200,.14);font-weight:600;font-size:16px}
+.stat b{font-family:"Jakarta";font-weight:800;font-size:17px}
+.stat span{color:var(--cream-dim);font-weight:500}
+
+/* screens */
+.screen{position:absolute;inset:72px 0 0 0;display:grid;grid-template-columns:600px 1fr;z-index:2}
+.copy{padding:96px 0 0 96px;display:flex;flex-direction:column}
+.scene{position:relative}
+.scene svg{position:absolute;left:-20px;top:-6px;width:820px;height:820px;overflow:visible}
+#feedback{display:none}
+body:has(#feedback:target) #mode{display:none}
+body:has(#feedback:target) #feedback{display:grid}
+
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--mint);letter-spacing:.02em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1{font-family:"Jakarta";font-weight:800;font-size:80px;line-height:.98;letter-spacing:-.035em;margin-top:22px}
+.lede{font-size:21px;line-height:1.5;color:var(--cream-dim);margin-top:24px;max-width:440px}
+
+.actions{margin-top:48px;display:flex;flex-direction:column;gap:16px;width:470px}
+.act{display:flex;align-items:center;gap:20px;padding:20px 24px 20px 20px;border-radius:20px;transition:transform .15s}
+.act:hover{transform:translateX(4px)}
+.act .ic{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;flex:none}
+.act .t{flex:1}
+.act h3{font-family:"Jakarta";font-weight:800;font-size:23px;letter-spacing:-.01em}
+.act p{font-size:16px;margin-top:3px}
+.act .arr{flex:none}
+.act.primary{background:var(--mint);color:#04302a;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 40px -14px rgba(127,245,200,.55),0 4px 0 #2fb88a}
+.act.primary .ic{background:#04302a;color:var(--mint)}
+.act.primary p{color:rgba(4,48,42,.75)}
+.act.ghost{border:1.5px solid rgba(127,245,200,.55);background:rgba(6,46,44,.6);color:var(--cream)}
+.act.ghost .ic{background:rgba(127,245,200,.1);color:var(--mint);border:1px solid rgba(127,245,200,.3)}
+.act.ghost p{color:var(--cream-dim)}
+.meta{margin-top:28px;font-size:15px;color:rgba(244,236,216,.5);display:flex;gap:20px}
+.meta b{color:var(--cream-dim);font-weight:600}
+
+/* feedback */
+.fb .copy{padding-top:56px}
+.progress{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--cream-dim);font-weight:600}
+.progress .track{width:220px;height:8px;border-radius:9px;background:rgba(127,245,200,.12);overflow:hidden}
+.progress .track i{display:block;height:100%;width:40%;background:var(--mint);border-radius:9px;box-shadow:0 0 12px var(--mint)}
+.fb h1{font-size:58px;margin-top:26px;line-height:1.04}
+.choices{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:480px}
+.ch{position:relative;height:96px;border-radius:18px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;
+  background:#0b403c;border:1.5px solid rgba(127,245,200,.16);box-shadow:0 5px 0 #042523}
+.ch .n{font-family:"Jakarta";font-weight:800;font-size:40px;letter-spacing:-.02em}
+.ch .l{font-size:14px;color:var(--cream-dim);font-weight:600;text-align:right;line-height:1.3}
+.ch.dim{opacity:.5}
+.ch.wrong{background:rgba(255,122,107,.12);border-color:var(--coral);box-shadow:0 5px 0 rgba(255,122,107,.35)}
+.ch.wrong .n{color:var(--coral)}
+.ch.right{background:var(--mint);border-color:var(--mint);color:#04302a;box-shadow:0 5px 0 #2fb88a,0 18px 40px -12px rgba(127,245,200,.6)}
+.ch.right .l{color:rgba(4,48,42,.75)}
+.ch .badge{position:absolute;top:-11px;right:-11px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.ch.wrong .badge{background:var(--coral);color:#3a0d08}
+.ch.right .badge{background:#04302a;color:var(--mint);border:2px solid var(--mint)}
+.teach{margin-top:28px;width:480px;display:flex;gap:16px;align-items:center}
+.teach img{width:56px;height:56px;border-radius:50%;flex:none;background:#c9f5e1;border:2px solid rgba(127,245,200,.5);object-fit:cover}
+.teach p{font-size:19px;line-height:1.45;color:var(--cream)}
+.teach p em{font-style:normal;color:var(--coral);font-weight:600}
+.teach p strong{color:var(--mint)}
+.next{margin-top:26px;width:480px;height:68px;border-radius:18px;background:var(--mint);color:#04302a;display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:"Jakarta";font-weight:800;font-size:22px;box-shadow:0 5px 0 #2fb88a,0 20px 44px -12px rgba(127,245,200,.65)}
+.legend{position:absolute;left:470px;bottom:56px;display:flex;gap:10px;z-index:3}
+.legend span{padding:8px 14px;border-radius:999px;background:rgba(4,31,30,.85);border:1px solid rgba(127,245,200,.2);font-size:14px;font-weight:600;color:var(--cream-dim);display:flex;gap:8px;align-items:center}
+.legend span i{width:18px;height:3px;border-radius:2px;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.legend span i.dim{background:rgba(127,245,200,.3);box-shadow:none}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="halo a"></div><div class="halo b"></div>
+
+<header class="bar">
+  <a class="brand" href="#">
+    <svg width="40" height="34"  viewBox="0 0 50 42" fill="none">
+      <path d="M12 17 7 5m31 12 5-12" stroke="#008661" stroke-width="5" stroke-linecap="round" />
+      <rect x="1" y="11" width="48" height="30" rx="13" fill="#04785c" />
+      <rect x="2" y="9" width="46" height="29" rx="12" fill="#2dce96" />
+      <rect x="6" y="13" width="38" height="21" rx="9" fill="#083d36" />
+      <g  stroke="#fffbe3" stroke-width="3.3" stroke-linecap="round">
+        <path d="M15 20v4m20-4v4" />
+        <path d="M22 25q3 4 6 0" stroke-width="2.3" />
+      </g>
+      <circle cx="25" cy="36" r="1.2" fill="#ffda48" />
+    </svg>
+    NetQuest
+  </a>
+  <div class="stats">
+    <div class="stat"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-7 1-9.5Z" fill="#ffb547"/></svg><b>12</b><span>day streak</span></div>
+    <div class="stat"><svg width="20" height="20" viewBox="0 0 24 24"><path d="m12 2 2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 16.6 6.1 20l1.4-6.6-5-4.5 6.6-.7Z" fill="#7ff5c8"/></svg><b>2,480</b><span>XP</span></div>
+  </div>
+</header>
+
+<!-- MODE SELECTION -->
+<main class="screen" id="mode">
+  <section class="copy">
+    <div class="eyebrow"><i></i>Network lab · Topic 04</div>
+    <h1>Ports and<br>protocols</h1>
+    <p class="lede">Match services like SSH and DNS to their default port numbers.</p>
+    <div class="actions">
+      <a class="act primary" href="#feedback">
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></span>
+        <span class="t"><h3>Practice</h3><p>No clock. Pip explains every answer.</p></span>
+        <svg class="arr" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="act ghost" href="#feedback">
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span>
+        <span class="t"><h3>Time attack</h3><p>Choose a difficulty and race the clock.</p></span>
+        <svg class="arr" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7ff5c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="meta"><span><b>24</b> cards</span><span><b>68%</b> mastered</span><span>Best run <b>17</b></span></div>
+  </section>
+  <section class="scene"><svg id="sceneMode" viewBox="0 0 820 820" aria-label="Isometric network: server rack, router and laptop on floating platforms"></svg></section>
+</main>
+
+<!-- FEEDBACK -->
+<main class="screen fb" id="feedback">
+  <section class="copy">
+    <div class="progress"><span>Question 4 of 10</span><span class="track"><i></i></span></div>
+    <h1>Which port does<br>HTTPS use?</h1>
+    <div class="choices">
+      <div class="ch dim"><span class="n">22</span><span class="l">SSH</span></div>
+      <div class="ch wrong"><span class="n">80</span><span class="l">HTTP<br>Your pick</span>
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+      <div class="ch right"><span class="n">443</span><span class="l">HTTPS<br>Correct</span>
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="ch dim"><span class="n">53</span><span class="l">DNS</span></div>
+    </div>
+    <div class="teach">
+      <img src="../../../../public/pip/pip.webp" alt="Pip">
+      <p><em>80 is plain HTTP.</em> HTTPS encrypts traffic with TLS and uses port <strong>443</strong> by default.</p>
+    </div>
+    <a class="next" href="#mode">Next question
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+  <section class="scene"><svg id="sceneFb" viewBox="0 0 820 820" aria-label="Lit cable from laptop to server port 443 with HTTPS lock"></svg></section>
+</main>
+
+<script>
+(function(){
+const S=27, OX=420, OY=350, C=0.866;
+const P=(x,y,z)=>[OX+(x-y)*C*S, OY+(x+y)*0.5*S - z*S];
+const f=n=>n.toFixed(1);
+const pts=a=>a.map(p=>P(...p).map(f).join(',')).join(' ');
+const poly=(a,fill,ex='')=>`<polygon points="${pts(a)}" fill="${fill}" ${ex}/>`;
+function box(x,y,z,w,d,h,c,ex=''){
+  const L=[[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]];
+  const R=[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]];
+  const T=[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+  return poly(L,c.l,ex)+poly(R,c.r,ex)+poly(T,c.t,c.ts?`stroke="${c.ts}" stroke-width="1.2"`:ex);
+}
+// affine matrix for a face at fixed x (u runs toward -y, v runs down)
+const mX=(x,y,z)=>{const o=P(x,y,z);return `matrix(${f(C*S)},${f(-0.5*S)},0,${S},${f(o[0])},${f(o[1])})`};
+// face at fixed y (u runs toward +x, v runs down)
+const mY=(x,y,z)=>{const o=P(x,y,z);return `matrix(${f(C*S)},${f(0.5*S)},0,${S},${f(o[0])},${f(o[1])})`};
+// top face (u toward +x, v toward +y)
+const mT=(x,y,z)=>{const o=P(x,y,z);return `matrix(${f(C*S)},${f(0.5*S)},${f(-C*S)},${f(0.5*S)},${f(o[0])},${f(o[1])})`};
+
+function platform(x,y,z,w,d,id){
+  const c=P(x+w/2,y+d/2,z-3.2);
+  let s=`<ellipse cx="${f(c[0])}" cy="${f(c[1]+30)}" rx="${f(w*S*0.8)}" ry="${f(d*S*0.3)}" fill="#000" opacity=".35" filter="url(#${id}-soft)"/>`;
+  s+=box(x,y,z-0.8,w,d,0.8,{t:'#0d4f49',l:'#083c39',r:'#0a4541'});
+  // mint lip on front edges
+  s+=`<polyline points="${pts([[x,y+d,z],[x+w,y+d,z],[x+w,y,z]])}" fill="none" stroke="#7ff5c8" stroke-width="2" stroke-linejoin="round" opacity=".9" filter="url(#${id}-glow)"/>`;
+  s+=`<polyline points="${pts([[x,y+d,z-0.8],[x+w,y+d,z-0.8],[x+w,y,z-0.8]])}" fill="none" stroke="#7ff5c8" stroke-width="1" opacity=".25"/>`;
+  // drafting grid on top
+  let g='';for(let i=1;i<w;i++)g+=`<line x1="${i}" y1="0" x2="${i}" y2="${d}"/>`;for(let j=1;j<d;j++)g+=`<line x1="0" y1="${j}" x2="${w}" y2="${j}"/>`;
+  s+=`<g transform="${mT(x,y,z)}" stroke="#7ff5c8" stroke-opacity=".12" stroke-width=".04">${g}</g>`;
+  return s;
+}
+function label(x,y,z,text,tone,id){
+  const p=P(x,y,z);const w=text.length*8.6+26;
+  const col=tone==='hot'?'#7ff5c8':'rgba(127,245,200,.55)';
+  const fg=tone==='hot'?'#04302a':'#f4ecd8';
+  const bg=tone==='hot'?'#7ff5c8':'rgba(4,31,30,.9)';
+  return `<g transform="translate(${f(p[0])},${f(p[1])})"><line x1="0" y1="0" x2="0" y2="-26" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><circle r="3.5" fill="${col}"/>
+  <rect x="${-w/2}" y="-56" width="${w}" height="30" rx="15" fill="${bg}" stroke="${col}" stroke-width="1.2"/>
+  <text x="0" y="-36" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="14" fill="${fg}">${text}</text></g>`;
+}
+function cable(a,b,sag,state,id){
+  const p=P(...a),q=P(...b);
+  const d=`M${f(p[0])},${f(p[1])} C${f(p[0])},${f(p[1]+sag)} ${f(q[0])},${f(q[1]+sag)} ${f(q[0])},${f(q[1])}`;
+  if(state==='hot') return `<path d="${d}" fill="none" stroke="#7ff5c8" stroke-width="14" opacity=".35" filter="url(#${id}-glow)"/>
+    <path d="${d}" fill="none" stroke="#043b35" stroke-width="7" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#bfffe6" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 22" opacity=".9"/>`;
+  if(state==='dim') return `<path d="${d}" fill="none" stroke="#043b35" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#7ff5c8" stroke-width="2" stroke-linecap="round" opacity=".28"/>`;
+  return `<path d="${d}" fill="none" stroke="#7ff5c8" stroke-width="9" opacity=".25" filter="url(#${id}-glow)"/>
+    <path d="${d}" fill="none" stroke="#043b35" stroke-width="6" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#7ff5c8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 34" opacity=".8"/>`;
+}
+
+function rack(id,hotPort){
+  // rack body x -1.5..1.7, y 6.4..9.6, z 0..9.2
+  const x=-1.5,y=6.4,w=3.2,d=3.2,h=9.2;
+  let s=box(x,y,0,w,d,h,{t:'#2b6b63',l:'#0f3634',r:'#16433f',ts:'rgba(127,245,200,.5)'});
+  // side rails on left face
+  s+=`<g transform="${mY(x,y+d,h)}" stroke="#7ff5c8" stroke-opacity=".12" stroke-width=".05">`;
+  for(let i=1;i<9;i++)s+=`<line x1="0.25" y1="${i}" x2="${w-0.25}" y2="${i}"/>`;
+  s+=`</g>`;
+  // top vents
+  s+=`<g transform="${mT(x,y,h)}" stroke="#04302a" stroke-width=".09" stroke-linecap="round">`;
+  for(let i=0;i<6;i++)s+=`<line x1="${0.6+i*0.38}" y1="0.7" x2="${0.6+i*0.38}" y2="2.5"/>`;
+  s+=`</g>`;
+  // front face units
+  const fx=x+w;let g=`<g transform="${mX(fx,y+d,h)}">`;
+  g+=`<rect x=".18" y=".25" width="${d-0.36}" height="${h-0.5}" fill="#0a2423" rx=".06"/>`;
+  for(let i=0;i<6;i++){
+    const v=0.45+i*1.42;
+    g+=`<rect x=".32" y="${v}" width="${d-0.64}" height="1.16" rx=".08" fill="#123a37" stroke="#7ff5c8" stroke-opacity=".22" stroke-width=".03"/>`;
+    if(i===3){ // port panel
+      const ports=[{u:.62,n:'22'},{u:1.22,n:'80'},{u:1.82,n:'443'}];
+      ports.forEach(p=>{const hot=hotPort&&p.n==='443';
+        g+=`<rect x="${p.u}" y="${v+0.32}" width=".42" height=".46" rx=".05" fill="${hot?'#7ff5c8':'#04201f'}" stroke="#7ff5c8" stroke-opacity="${hot?1:.5}" stroke-width=".04"/>`;
+        g+=`<rect x="${p.u+0.1}" y="${v+0.42}" width=".22" height=".14" fill="${hot?'#04302a':'#0f3a36'}"/>`;});
+      g+=`<circle cx="2.62" cy="${v+0.58}" r=".09" fill="#ffb547"/><circle cx="2.62" cy="${v+0.58}" r=".2" fill="#ffb547" opacity=".25"/>`;
+    }else{
+      for(let k=0;k<4;k++)g+=`<rect x="${0.5+k*0.42}" y="${v+0.22}" width=".32" height=".72" rx=".04" fill="#0b2a28" stroke="#7ff5c8" stroke-opacity=".12" stroke-width=".02"/>`;
+      g+=`<line x1="${0.58}" y1="${v+0.58}" x2="${0.72}" y2="${v+0.58}" stroke="#7ff5c8" stroke-opacity=".3" stroke-width=".04"/>`;
+      const amber=i%2===0;
+      g+=`<circle cx="2.38" cy="${v+0.4}" r=".085" fill="${amber?'#ffb547':'#7ff5c8'}"/><circle cx="2.38" cy="${v+0.4}" r=".2" fill="${amber?'#ffb547':'#7ff5c8'}" opacity=".25"/>`;
+      g+=`<circle cx="2.62" cy="${v+0.4}" r=".085" fill="#ffb547"/><circle cx="2.62" cy="${v+0.4}" r=".2" fill="#ffb547" opacity=".22"/>`;
+      g+=`<rect x="2.28" y="${v+0.68}" width=".44" height=".08" rx=".04" fill="#7ff5c8" opacity=".35"/>`;
+    }
+  }
+  g+=`</g>`;
+  s+=g;
+  // front face edge highlight
+  s+=`<line x1="${f(P(fx,y+d,0)[0])}" y1="${f(P(fx,y+d,0)[1])}" x2="${f(P(fx,y+d,h)[0])}" y2="${f(P(fx,y+d,h)[1])}" stroke="#7ff5c8" stroke-opacity=".45" stroke-width="1.2"/>`;
+  return s;
+}
+// world position of a rack port (u along face from y+d toward y, v down from top)
+const rackPort=u=>[1.7, 9.6-(u+0.21), 9.2-(0.45+3*1.42+0.55)];
+
+function router(id){
+  const x=6.4,y=-1.3,w=3.4,d=2.6,z=2.4,h=0.95;
+  let s='';
+  // antennas behind
+  [[6.8,-0.9],[6.8,1.0]].forEach(([ax,ay])=>{const a=P(ax,ay,z+h),b=P(ax,ay,z+h+2.6);
+    s+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#1d5550" stroke-width="9" stroke-linecap="round"/>
+    <line x1="${f(a[0]-2)}" y1="${f(a[1])}" x2="${f(b[0]-2)}" y2="${f(b[1])}" stroke="#2f7a72" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${f(b[0])}" cy="${f(b[1])}" r="9" fill="#ffb547" opacity=".22"/><circle cx="${f(b[0])}" cy="${f(b[1])}" r="4.5" fill="#ffb547"/>`;});
+  s+=box(x,y,z,w,d,h,{t:'#2b6b63',l:'#0f3634',r:'#18504a',ts:'rgba(127,245,200,.5)'});
+  let g=`<g transform="${mX(x+w,y+d,z+h)}">`;
+  g+=`<rect x=".2" y=".18" width="${d-0.4}" height=".6" rx=".08" fill="#0a2423"/>`;
+  for(let k=0;k<5;k++){const col=k<3?'#7ff5c8':'#ffb547';g+=`<circle cx="${0.45+k*0.34}" cy=".48" r=".075" fill="${col}"/><circle cx="${0.45+k*0.34}" cy=".48" r=".17" fill="${col}" opacity=".25"/>`;}
+  g+=`</g>`;
+  s+=g;
+  // top fins
+  s+=`<g transform="${mT(x,y,z+h)}" stroke="#0f3634" stroke-width=".1" stroke-linecap="round">`;
+  for(let i=0;i<7;i++)s+=`<line x1="${0.7+i*0.32}" y1=".5" x2="${0.7+i*0.32}" y2="2.1"/>`;
+  s+=`</g>`;
+  return s;
+}
+
+function laptop(id,lock){
+  const x=6.9,y=6.9,w=3.4,d=4.6,z=-1.4;
+  let s='';
+  // screen (behind base, plane at x)
+  const sx=x, sz0=z+0.25, sh=3.1;
+  s+=box(sx-0.22,y,sz0,0.22,d,sh,{t:'#2b6b63',l:'#0f3634',r:'#1b4f4a'});
+  let g=`<g transform="${mX(sx,y+d,sz0+sh)}">`;
+  g+=`<rect x=".18" y=".18" width="${d-0.36}" height="${sh-0.36}" rx=".12" fill="#05201f"/>`;
+  g+=`<rect x=".18" y=".18" width="${d-0.36}" height="${sh-0.36}" rx=".12" fill="url(#${id}-screen)"/>`;
+  // Pip face
+  g+=`<ellipse cx="1.65" cy="1.32" rx=".23" ry=".36" fill="#fdf3d2"/><ellipse cx="2.95" cy="1.32" rx=".23" ry=".36" fill="#fdf3d2"/>`;
+  g+=`<path d="M1.98 1.82 Q2.3 2.32 2.62 1.82 Z" fill="#fdf3d2"/>`;
+  g+=`<g stroke="#ff8f7a" stroke-width=".07" stroke-linecap="round"><line x1="1.18" y1="1.98" x2="1.28" y2="1.86"/><line x1="1.34" y1="1.98" x2="1.44" y2="1.86"/><line x1="3.16" y1="1.98" x2="3.26" y2="1.86"/><line x1="3.32" y1="1.98" x2="3.42" y2="1.86"/></g>`;
+  g+=`<circle cx="2.3" cy="2.72" r=".05" fill="#7ff5c8" opacity=".6"/>`;
+  g+=`</g>`;
+  s+=g;
+  // base
+  s+=box(x,y,z,w,d,0.25,{t:'#3a8077',l:'#0f3634',r:'#16433f',ts:'rgba(127,245,200,.55)'});
+  let k=`<g transform="${mT(x,y,z+0.25)}">`;
+  k+=`<rect x=".25" y=".35" width="1.7" height="${d-0.7}" rx=".1" fill="#1f5a53"/>`;
+  for(let r=0;r<4;r++)for(let c=0;c<9;c++)k+=`<rect x="${0.36+r*0.4}" y="${0.48+c*0.42}" width=".3" height=".32" rx=".05" fill="#0f3a36"/>`;
+  k+=`<rect x="2.25" y="${d/2-0.65}" width=".85" height="1.3" rx=".1" fill="#1f5a53"/>`;
+  k+=`</g>`;
+  s+=k;
+  // status LED on base front
+  const led=P(x+w,y+d-0.4,z+0.12);
+  s+=`<circle cx="${f(led[0])}" cy="${f(led[1])}" r="6" fill="#7ff5c8" opacity=".25"/><circle cx="${f(led[0])}" cy="${f(led[1])}" r="2.6" fill="#7ff5c8"/>`;
+  return s;
+}
+const laptopPort=[6.7,9.2,-1.0];
+
+function lockBadge(x,y,z){
+  const p=P(x,y,z);
+  return `<g transform="translate(${f(p[0])},${f(p[1])})">
+    <line x1="0" y1="0" x2="0" y2="-40" stroke="#7ff5c8" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <circle r="4" fill="#7ff5c8"/>
+    <g transform="translate(0,-92)">
+      <rect x="-108" y="-34" width="216" height="68" rx="20" fill="#7ff5c8"/>
+      <rect x="-108" y="-34" width="216" height="68" rx="20" fill="none" stroke="#fff" stroke-opacity=".4"/>
+      <g transform="translate(-74,0)">
+        <circle r="24" fill="#04302a"/>
+        <path d="M-6.5 -3v-5a6.5 6.5 0 0 1 13 0v5" fill="none" stroke="#7ff5c8" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-10" y="-3" width="20" height="15" rx="3.5" fill="#7ff5c8"/>
+        <circle cy="3.5" r="2.4" fill="#04302a"/>
+      </g>
+      <text x="-38" y="-4" font-family="Jakarta" font-weight="800" font-size="26" fill="#04302a" letter-spacing="-.5">443</text>
+      <text x="-38" y="18" font-family="DM" font-weight="600" font-size="14" fill="#04302a" opacity=".75">HTTPS · TLS</text>
+    </g>
+  </g>`;
+}
+
+function scene(el,mode){
+  const id=el.id;
+  const fb=mode==='fb';
+  let s=`<defs>
+    <filter id="${id}-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="${id}-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <radialGradient id="${id}-screen" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#7ff5c8" stop-opacity=".28"/><stop offset="1" stop-color="#7ff5c8" stop-opacity="0"/></radialGradient>
+  </defs>`;
+  // faint connection lines across the canvas
+  s+=`<g stroke="#7ff5c8" stroke-opacity=".08" stroke-width="1" fill="none">
+    <polyline points="${pts([[-8,8,0],[-14,8,0]])}"/><polyline points="${pts([[8,-6,2.4],[8,-14,2.4]])}"/><polyline points="${pts([[14,9,-1.4],[20,9,-1.4]])}"/></g>`;
+  // platforms (back to front)
+  s+=platform(-3,5,0,6.4,6.4,id);
+  s+=platform(5,-3,2.4,6.4,5.6,id);
+  s+=rack(id,fb);
+  s+=router(id);
+  // cables
+  const p22=rackPort(0.62),p80=rackPort(1.22),p443=rackPort(1.82);
+  const rp=[9.8,0.6,2.85];
+  s+=platform(6,6,-1.4,6.4,6.6,id);
+  if(!fb){
+    s+=cable(p22,rp,90,'on',id);
+    s+=cable(p443,laptopPort,140,'on',id);
+  }else{
+    s+=cable(p22,rp,90,'dim',id);
+    s+=cable(p443,laptopPort,140,'hot',id);
+  }
+  // plugs at rack ports
+  [fb?null:p22,p22,p443].filter(Boolean).forEach(pt=>{const q=P(...pt);s+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4" fill="#bfffe6"/>`});
+  s+=laptop(id,fb);
+  // labels
+  if(!fb){
+    s+=label(-1.5,6.4,9.2,'Web server','soft',id);
+    s+=label(8.1,0,4.6,'Router','soft',id);
+    
+    s+=portTag(p22,'22','left');
+    s+=portTag(p443,'443','right');
+  }else{
+    s+=lockBadge(...p443);
+    
+    s+=portTag(p22,'22','left',true);
+    s+=portTag(p80,'80','down',true,'#ff7a6b');
+    // packet travelling with lock
+    const mid=[ (p443[0]+laptopPort[0])/2, (p443[1]+laptopPort[1])/2, (p443[2]+laptopPort[2])/2 ];
+    const m=P(...mid);
+    s+=`<g transform="translate(${f(m[0]+6)},${f(m[1]+64)})"><circle r="20" fill="#7ff5c8" opacity=".25" filter="url(#${id}-glow)"/><circle r="15" fill="#04302a" stroke="#7ff5c8" stroke-width="2"/>
+      <path d="M-4 -2v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#7ff5c8" stroke-width="2" stroke-linecap="round"/><rect x="-6" y="-2" width="12" height="9" rx="2" fill="#7ff5c8"/></g>`;
+  }
+  el.innerHTML=s;
+}
+function portTag(pt,n,dir,dim,color){
+  const p=P(...pt);const col=color||'#7ff5c8';
+  const dx=dir==='down'?-30:dir==='right'?85:-85, dy=dir==='down'?62:-20;
+  return `<g opacity="${dim?.85:1}"><line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(p[0]+dx)}" y2="${f(p[1]+dy)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <rect x="${f(p[0]+dx-24)}" y="${f(p[1]+dy-14)}" width="48" height="28" rx="14" fill="rgba(4,31,30,.92)" stroke="${col}" stroke-width="1.2"/>
+    <text x="${f(p[0]+dx)}" y="${f(p[1]+dy+5)}" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="14" fill="${color?col:'#f4ecd8'}">${n}</text></g>`;
+}
+scene(document.getElementById('sceneMode'),'mode');
+scene(document.getElementById('sceneFb'),'fb');
+})();
+</script>
+</body>
+</html>

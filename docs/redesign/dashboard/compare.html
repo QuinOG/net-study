@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetQuest dashboard studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,inherit);font:14px/1.45 var(--font-sans,system-ui)}
+input{position:absolute;opacity:0;width:1px;height:1px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+label{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:600;border-radius:9px;touch-action:manipulation}
+nav label{border:1px solid var(--border,#9996);padding:4px;text-align:center}
+#a:checked~nav [for=a],#b:checked~nav [for=b],#c:checked~nav [for=c]{color:var(--primary-foreground,white);background:var(--primary,#006c54);border-color:transparent}
+#a:focus-visible~nav [for=a],#b:focus-visible~nav [for=b],#c:focus-visible~nav [for=c],#zoom:focus-visible~header label{outline:2px solid var(--ring,#099);outline-offset:1px}
+article{display:none}
+#a:checked~.a,#b:checked~.b,#c:checked~.c{display:block}
+header{display:flex;align-items:center;justify-content:space-between}
+header label{color:var(--primary,inherit);padding:0 4px}header label:before{content:'Enlarge desktop'}#zoom:checked~header label:before{content:'Fit desktop'}
+figure{margin:0;overflow:auto;border-radius:8px;outline:1px solid var(--border,#9995);max-height:600px}
+img{display:block;width:100%;height:auto}
+#zoom:checked~article figure img{width:1100px;max-width:none}
+p{margin:16px 0 9px;font-weight:600}
+.phone{max-width:390px;margin:0 auto;border-radius:8px;outline:1px solid var(--border,#9995)}
+@media(max-width:460px){nav label{font-size:12px;flex-direction:column;gap:0}header{font-size:13px}}
+</style>
+<input id="a" type="radio" name="direction" checked><input id="b" type="radio" name="direction"><input id="c" type="radio" name="direction">
+<nav aria-label="Dashboard design"><label for="a"><b>A</b> Open page</label><label for="b"><b>B</b> Learning path</label><label for="c"><b>C</b> Study desk</label></nav>
+<input type="checkbox" id="zoom" aria-label="Enlarge desktop"><header><b>Desktop</b><label for="zoom"></label></header>
+<article class="a"><figure tabindex="0"><img src="directions/a-desktop.png" alt="Open page desktop"></figure><p>Phone</p><img class="phone" src="directions/a-phone.png" alt="Open page phone"></article>
+<article class="b"><figure tabindex="0"><img src="directions/b-desktop.png" alt="Learning path desktop"></figure><p>Phone</p><img class="phone" src="directions/b-phone.png" alt="Learning path phone"></article>
+<article class="c"><figure tabindex="0"><img src="directions/c-desktop.png" alt="Study desk desktop"></figure><p>Phone</p><img class="phone" src="directions/c-phone.png" alt="Study desk phone"></article>
+</html>

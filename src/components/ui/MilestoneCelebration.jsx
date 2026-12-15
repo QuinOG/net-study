@@ -1,100 +1,107 @@
-import React, { useState, useEffect } from 'react';
-import { FaTrophy, FaAward } from 'react-icons/fa';
-import { Button } from '../foundations/Primitives';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { FaAward } from 'react-icons/fa';
+import { TrophyIcon } from './RewardIcons';
+import '../../styles/ui/AstraRewards.css';
 import '../../styles/ui/MilestoneCelebration.css';
 
 /**
- * Component to display celebration animations for user milestones
- * @param {Object} props Component props
+ * Milestone celebration as a native modal dialog (top layer, no portal needed).
+ * Focus moves to Continue on open and returns to the previous element on close.
+ * Auto-closes after 4 seconds, as before.
  * @param {boolean} props.show Whether to show the celebration
- * @param {string} props.type Type of milestone ('level-up', 'mastery', 'certification')
- * @param {Object} props.data Data related to the milestone (level, skill, etc.)
- * @param {Function} props.onComplete Callback when animation completes
+ * @param {string} props.type 'level-up' or any other milestone type
+ * @param {Object} props.data { level, rewards }
+ * @param {Function} props.onComplete Called once when the celebration closes
  */
+const AUTO_CLOSE_MS = 4000;
+
 const MilestoneCelebration = ({ show, type = 'level-up', data = {}, onComplete }) => {
-  const [animationStage, setAnimationStage] = useState(0);
   const [visible, setVisible] = useState(false);
-  
-  // Reset and start animation when shown
+  const dialogRef = useRef(null);
+  const continueRef = useRef(null);
+  const returnFocusRef = useRef(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+  const titleId = useId();
+  const messageId = useId();
+
+  const close = useCallback(() => {
+    setVisible(false);
+    onCompleteRef.current?.();
+  }, []);
+
   useEffect(() => {
-    if (show) {
-      setVisible(true);
-      setAnimationStage(0);
-      
-      // Advance through animation stages
-      const stageTimers = [
-        setTimeout(() => setAnimationStage(1), 500),  // Start animation
-        setTimeout(() => setAnimationStage(2), 2000), // Show details
-        setTimeout(() => setAnimationStage(3), 3500), // Prepare to close
-        setTimeout(() => {
-          setVisible(false);
-          if (onComplete) onComplete();
-        }, 4000) // Complete animation
-      ];
-      
-      return () => stageTimers.forEach(timer => clearTimeout(timer));
+    if (!show) return undefined;
+    returnFocusRef.current = document.activeElement;
+    setVisible(true);
+    const timer = window.setTimeout(close, AUTO_CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [show, close]);
+
+  useEffect(() => {
+    if (show) return;
+    setVisible(false);
+  }, [show]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !visible) return undefined;
+    if (!dialog.open) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
     }
-  }, [show, onComplete]);
-  
-  // Don't render if not visible
+    continueRef.current?.focus();
+    return () => {
+      if (dialog.open) {
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      }
+      const target = returnFocusRef.current;
+      returnFocusRef.current = null;
+      if (target && typeof target.focus === 'function' && target.isConnected) target.focus();
+    };
+  }, [visible]);
+
   if (!visible) return null;
-  
-  // Render different milestone types
-  const renderMilestone = () => {
-    switch (type) {
-      case 'level-up':
-        return (
-          <div className={`milestone-content level-up stage-${animationStage}`}>
-            <div className="milestone-icon-container">
-              <FaTrophy className="milestone-icon" />
-              <div className="milestone-rays"></div>
-            </div>
-            <h2 className="milestone-title">Level Up!</h2>
-            <div className="milestone-details">
-              {data.level && (
-                <div className="level-badge">
-                  Level {data.level}
-                </div>
-              )}
-              <p className="milestone-message">
-                Congratulations! You've reached a new level in your networking journey.
-              </p>
-              {data.rewards && (
-                <div className="milestone-rewards">
-                  <h3>Rewards Unlocked</h3>
-                  <ul>
-                    {data.rewards.map((reward, index) => (
-                      <li key={index}>{reward}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-        );
-      
-      // Add more milestone types later
-      default:
-        return (
-          <div className={`milestone-content default stage-${animationStage}`}>
-            <div className="milestone-icon-container">
-              <FaAward className="milestone-icon" />
-            </div>
-            <h2 className="milestone-title">Achievement Unlocked!</h2>
-          </div>
-        );
-    }
-  };
-  
-  const close = () => { setVisible(false); if (onComplete) onComplete(); };
+
+  const isLevelUp = type === 'level-up';
+  const title = isLevelUp ? 'Level up' : 'Achievement unlocked';
+
   return (
-    <div className={`milestone-celebration-overlay ${visible ? 'visible' : ''}`} role="dialog" aria-modal="true" aria-label="Milestone celebration">
-      <div className="milestone-celebration-container">
-        {renderMilestone()}
-        <Button className="milestone-continue" onClick={close}>Continue</Button>
+    <dialog
+      ref={dialogRef}
+      className="nq-milestone"
+      aria-labelledby={titleId}
+      aria-describedby={isLevelUp ? messageId : undefined}
+      onCancel={(event) => { event.preventDefault(); close(); }}
+    >
+      <div className={`nq-milestone__panel nq-milestone--${isLevelUp ? 'level-up' : 'default'}`}>
+        <div className="nq-milestone__badge" aria-hidden="true">
+          {isLevelUp ? <TrophyIcon className="nq-milestone__trophy" /> : <FaAward className="nq-milestone__award" />}
+        </div>
+        <h2 id={titleId} className="nq-milestone__title">{title}</h2>
+        {isLevelUp && (
+          <>
+            {data.level && <p className="nq-milestone__level">Level {data.level}</p>}
+            <p id={messageId} className="nq-milestone__message">
+              You reached a new level in your networking journey.
+            </p>
+            {data.rewards?.length > 0 && (
+              <div className="nq-milestone__rewards">
+                <h3>Rewards unlocked</h3>
+                <ul>
+                  {data.rewards.map((reward, index) => <li key={index}>{reward}</li>)}
+                </ul>
+              </div>
+            )}
+          </>
+        )}
+        <button ref={continueRef} type="button" className="nq-milestone__continue" onClick={close}>
+          Continue
+        </button>
       </div>
-    </div>
+    </dialog>
   );
 };
 
-export default MilestoneCelebration; 
+export default MilestoneCelebration;

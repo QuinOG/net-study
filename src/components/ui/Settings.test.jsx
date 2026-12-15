@@ -45,3 +45,40 @@ test('saves theme-only preference with resolved dark compatibility value', async
   expect(payload.preferences.theme).toBe('system');
   expect(payload.preferences.darkMode).toBe(true);
 });
+
+test('groups controls under labeled sections with accessible toggles', () => {
+  renderSettings();
+  expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+  expect(screen.queryByText(/account & preferences/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Default difficulty' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Avatar' })).toBeInTheDocument();
+  const sound = screen.getByRole('button', { name: 'Sound effects Disabled' });
+  expect(sound).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(sound);
+  expect(screen.getByRole('button', { name: 'Sound effects Enabled' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByRole('button', { name: 'Use avatar 3' }));
+  expect(screen.getByRole('button', { name: 'Use avatar 3' })).toHaveAttribute('aria-pressed', 'true');
+  expect(localStorage.getItem('net-study-settings-avatar')).toBe('avatar3.png');
+});
+
+test('signed-in email is read-only with a hint, and guests see the local-only note', () => {
+  const { unmount } = renderSettings();
+  expect(screen.getByLabelText('Email (account reference)')).toBeDisabled();
+  expect(screen.getByLabelText('Email (account reference)')).toHaveAccessibleDescription('Your account manages this address.');
+  expect(screen.queryByText(/guest mode\./i)).not.toBeInTheDocument();
+  unmount();
+  render(<ThemeProvider><UserContext.Provider value={{ user: { isGuest: true }, loading: false }}><Settings /></UserContext.Provider></ThemeProvider>);
+  expect(screen.getByLabelText('Email (account reference)')).toBeEnabled();
+  expect(screen.getByText(/your settings stay on this device/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+  expect(updateUserProfile).not.toHaveBeenCalled();
+});
+
+test('a failed save shows an alert', async () => {
+  updateUserProfile.mockRejectedValueOnce(new Error('nope'));
+  renderSettings();
+  fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Failed to save settings. Please try again.');
+  expect(screen.getByRole('button', { name: /save changes/i })).toBeEnabled();
+});

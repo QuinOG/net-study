@@ -1,91 +1,25 @@
-import React, { useContext, useEffect, useMemo, useState } from 'react';
-import { FiArrowRight } from 'react-icons/fi';
-import { UserContext } from '../../context/UserContext';
-import { getGlobalLeaderboard } from '../../services/api';
+import React, { useState } from 'react';
 import { formatNumber, getLevelProgress } from '../../utils/progression';
-import { Badge, ButtonLink, EmptyState, LoadingState, StatTile, Surface, Tabs } from '../foundations/Primitives';
-
-const tabItems = [{ id: 'xp', label: 'XP' }, { id: 'streak', label: 'Streak' }, { id: 'level', label: 'Level' }];
+import { Link } from '../../router';
+import { LoadingState, Tabs } from '../foundations/Primitives';
+import RankList from '../ui/leaderboard/RankList';
+import { LEADERBOARD_METRICS, useGlobalLeaderboard } from '../ui/leaderboard/useGlobalLeaderboard';
 
 export default function CompactLeaderboard() {
-  const { user, userStats, loading } = useContext(UserContext);
   const [activeTab, setActiveTab] = useState('xp');
-  const [entries, setEntries] = useState([]);
-  const [fetching, setFetching] = useState(false);
-  const [apiUnavailable, setApiUnavailable] = useState(false);
+  const { userStats, isGuest, apiUnavailable, loading, rows, userRank, live } = useGlobalLeaderboard({ fetchLimit: 10, showLimit: 3, metric: activeTab });
 
-  const isGuest = !user || Boolean(user.isGuest);
-  const currentUserId = user?.id || user?._id;
-  const personalXP = Number(userStats?.totalXP) || 0;
-  const personalLevel = getLevelProgress(personalXP).level;
-  const personalStreak = Number(userStats?.currentStreak) || 0;
-
-  useEffect(() => {
-    if (loading || isGuest) {
-      setEntries([]);
-      setFetching(false);
-      setApiUnavailable(false);
-      return undefined;
-    }
-
-    let cancelled = false;
-    setFetching(true);
-    setApiUnavailable(false);
-
-    getGlobalLeaderboard({ limit: 10 })
-      .then((res) => {
-        if (cancelled) return;
-        const list = res?.data?.data?.leaderboard || res?.data?.leaderboard || [];
-        const normalized = Array.isArray(list)
-          ? list.map((entry) => {
-              const xp = Number(entry.totalXP ?? entry.xp) || 0;
-              return {
-                id: String(entry.userId || entry._id || entry.username || Math.random()),
-                name: entry.displayName || entry.username || 'Operator',
-                xp,
-                streak: Number(entry.currentStreak ?? entry.streak) || 0,
-                level: Number(entry.level) || getLevelProgress(xp).level,
-                current: Boolean(currentUserId && String(entry.userId) === String(currentUserId)),
-              };
-            })
-          : [];
-        setEntries(normalized);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setEntries([]);
-        setApiUnavailable(true);
-      })
-      .finally(() => {
-        if (!cancelled) setFetching(false);
-      });
-
-    return () => { cancelled = true; };
-  }, [loading, isGuest, currentUserId]);
-
-  const { rows, userRank } = useMemo(() => {
-    if (entries.length === 0) return { rows: [], userRank: null };
-    const sorted = [...entries].sort((a, b) => (
-      activeTab === 'xp'
-        ? b.xp - a.xp
-        : activeTab === 'streak'
-          ? b.streak - a.streak || b.xp - a.xp
-          : b.level - a.level || b.xp - a.xp
-    ));
-    const idx = sorted.findIndex((player) => player.current);
-    return { rows: sorted.slice(0, 3), userRank: idx >= 0 ? idx + 1 : null };
-  }, [activeTab, entries]);
-
-  if (loading || fetching) {
+  if (loading) {
     return (
-      <Surface className="nq-compact-board" padding="sm">
+      <section className="nq-compact-board" aria-label="Leaderboard">
         <LoadingState label="Loading leaderboard…" />
-      </Surface>
+      </section>
     );
   }
 
-  const valueLabel = activeTab === 'xp' ? 'XP' : activeTab === 'streak' ? 'days' : 'level';
-  const showLiveRankings = !isGuest && !apiUnavailable && rows.length > 0;
+  const personalXP = Number(userStats?.totalXP) || 0;
+  const personalLevel = getLevelProgress(personalXP).level;
+  const personalStreak = Number(userStats?.currentStreak) || 0;
   const offlineMessage = isGuest
     ? 'You are in guest mode. Sign in and connect to the backend to view global rankings.'
     : apiUnavailable
@@ -93,50 +27,33 @@ export default function CompactLeaderboard() {
       : 'No ranked players yet. Global rankings populate once players complete missions while connected to the backend.';
 
   return (
-    <Surface className="nq-compact-board" padding="md">
+    <section className="nq-compact-board" aria-labelledby="nq-compact-board-title">
       <div className="nq-compact-board__header">
-        <div>
-          <span className="nq-eyebrow">Community signal</span>
-          <h2>Leaderboard</h2>
-        </div>
-        {showLiveRankings && userRank ? (
-          <Badge tone="info">Your rank: #{userRank}</Badge>
-        ) : (
-          <Badge tone="neutral">{isGuest ? 'Guest session' : apiUnavailable ? 'Offline' : 'Awaiting rankings'}</Badge>
-        )}
+        <h2 id="nq-compact-board-title">Leaderboard</h2>
+        <span className="nq-compact-board__status">
+          {live && userRank ? `Your rank: #${userRank}` : isGuest ? 'Guest session' : apiUnavailable ? 'Offline' : 'Awaiting rankings'}
+        </span>
       </div>
 
-      {showLiveRankings ? (
+      {live ? (
         <>
-          <Tabs label="Leaderboard metric" items={tabItems} activeId={activeTab} onChange={setActiveTab} />
-          <ol className="nq-compact-board__list" aria-label={`Top players by ${activeTab}`}>
-            {rows.map((player, index) => (
-              <li key={player.id} className={player.current ? 'nq-compact-board__current' : undefined}>
-                <span className="nq-compact-board__rank" data-rank={index + 1} data-technical>{index + 1}</span>
-                <strong>{player.current ? `${player.name} (You)` : player.name}</strong>
-                <span className="nq-compact-board__score" data-technical>
-                  {activeTab === 'xp' ? formatNumber(player.xp) : activeTab === 'streak' ? player.streak : player.level}{' '}
-                  <small>{valueLabel}</small>
-                </span>
-                <span className="nq-compact-board__change" data-technical>L{player.level}</span>
-              </li>
-            ))}
-          </ol>
+          <Tabs label="Leaderboard metric" items={LEADERBOARD_METRICS} activeId={activeTab} onChange={setActiveTab} />
+          <RankList rows={rows} metric={activeTab} size="compact" />
         </>
       ) : (
         <>
-          <div className="nq-dashboard__stats" aria-label="Your personal progress summary">
-            <StatTile label="Your XP" value={formatNumber(personalXP)} tone="xp" />
-            <StatTile label="Level" value={personalLevel} />
-            <StatTile label="Streak" value={personalStreak} detail={personalStreak === 1 ? 'day active' : 'days active'} tone="streak" />
-          </div>
-          <EmptyState title="Global rankings unavailable">{offlineMessage}</EmptyState>
+          <dl className="nq-compact-board__stats" aria-label="Your personal progress summary">
+            <div><dt>Your XP</dt><dd data-technical>{formatNumber(personalXP)}</dd></div>
+            <div><dt>Level</dt><dd data-technical>{personalLevel}</dd></div>
+            <div><dt>Day streak</dt><dd data-technical>{personalStreak}</dd></div>
+          </dl>
+          <p className="nq-compact-board__note"><strong>Global rankings unavailable.</strong> {offlineMessage}</p>
         </>
       )}
 
-      <ButtonLink to="/dashboard/stats" variant="quiet" size="sm">
-        View full leaderboard <FiArrowRight aria-hidden="true" />
-      </ButtonLink>
-    </Surface>
+      <Link to="/dashboard/stats" className="nq-compact-board__more">
+        View full leaderboard <span aria-hidden="true">→</span>
+      </Link>
+    </section>
   );
 }

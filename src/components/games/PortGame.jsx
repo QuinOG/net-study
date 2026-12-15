@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { useNavigate } from '../../router';
 import { UserContext } from '../../context/UserContext';
 import SoundManager from '../../utils/SoundManager';
 import scrollToTop from '../../utils/ScrollHelper';
@@ -7,26 +6,28 @@ import { getAllGames } from '../../services/api';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 import GameEndScreen from '../ui/GameEndScreen';
-import '../../styles/games/PortGame.css';
-import GameStatsRow from '../ui/GameStatsRow';
-import PowerUpBar from '../ui/PowerUpBar';
-import GameModeDisplay from '../ui/GameModeDisplay';
-import QuestionCard from '../ui/QuestionCard';
 import GameHUD from '../ui/GameHUD';
-import MultipleChoiceAnswerSection from '../ui/MultipleChoiceAnswerSection';
-import { FiHash, FiRadio } from 'react-icons/fi';
-import { 
-  PORT_DATA, QUESTION_TYPES, GAME_MODES, DEFAULT_STATS, 
+import {
+  PracticePlay, PracticeStatus, PracticeTools, PracticeQuestion, PracticeChoices, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
+import { FiClock, FiSkipForward, FiTarget } from 'react-icons/fi';
+import {
+  PORT_DATA, QUESTION_TYPES, GAME_MODES, DEFAULT_STATS,
   DIFFICULTY_LEVELS, BONUS_TYPES, PORT_GAME_SETTINGS
 } from '../../constants/gameConstants';
+import {
+  ServiceIcon, getOptionPair, getQuestionProtocol, getTeachingCopy,
+} from './port/portTeaching';
+
+const TOPIC = 'Ports and protocols';
 
 function PortGame() {
-  const navigate = useNavigate();
-  const { userStats, addXP, recordGameResult, user } = useContext(UserContext);
-  const timerIdRef = useRef(null);
+  const { addXP, recordGameResult, user } = useContext(UserContext);
   const questionRef = useRef(null);
   const answerTimeoutRef = useRef(null);
+  const toastTimeoutRef = useRef(null);
   const handleAnswerClickRef = useRef(null);
+  const advanceRef = useRef(null);
   const hasEndedRef = useRef(false);
 
   // --- State Setup ---
@@ -43,7 +44,6 @@ function PortGame() {
     return savedStats ? JSON.parse(savedStats) : DEFAULT_STATS;
   });
   const [gameId, setGameId] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   const [currentQuestion, setCurrentQuestion] = useState(null);
   const [userAnswer, setUserAnswer] = useState('');
@@ -55,20 +55,18 @@ function PortGame() {
   const [timeRemaining, setTimeRemaining] = useState(60);
   const [startTime, setStartTime] = useState(null);
   const [powerUps, setPowerUps] = useState(PORT_GAME_SETTINGS.INITIAL_POWER_UPS);
+  // Toast feedback (power-ups). Answer feedback lives in `result` and the teaching band.
   const [feedback, setFeedback] = useState({ show: false, message: '', isCorrect: false });
+  const [result, setResult] = useState(null);
   const [answerCooldown, setAnswerCooldown] = useState(false);
   const [options, setOptions] = useState([]);
 
   const [answerAnimation, setAnswerAnimation] = useState('');
   const [scoreAnimation, setScoreAnimation] = useState(false);
   const [streakAnimation, setStreakAnimation] = useState(false);
-  const [xpEarnedPreview, setXpEarnedPreview] = useState(0);
-  const [showXpPreview, setShowXpPreview] = useState(false);
   const [speedBonus, setSpeedBonus] = useState(0);
   const [showSpeedBonus, setShowSpeedBonus] = useState(false);
   const [answerStartTime, setAnswerStartTime] = useState(null);
-  const [showParticles, setShowParticles] = useState(false);
-  const [particlePosition, setParticlePosition] = useState({ x: 0, y: 0 });
   const streakMilestones = PORT_GAME_SETTINGS.STREAK_MILESTONES;
   const [achievedMilestones, setAchievedMilestones] = useState([]);
   const [showStreakReward, setShowStreakReward] = useState(false);
@@ -89,10 +87,8 @@ function PortGame() {
         const gamesList = gamesResponse?.data?.data?.games || gamesResponse?.data?.data || [];
         const portGame = Array.isArray(gamesList) ? gamesList.find(game => game.slug === 'port-master' || game.slug === 'port') : null;
         if (portGame) setGameId(portGame.id || portGame._id);
-        setLoading(false);
       } catch (error) {
         console.error('Error loading game data:', error);
-        setLoading(false);
       }
     };
     loadGameData();
@@ -102,13 +98,7 @@ function PortGame() {
     if (user) {
       const userKey = getUserKey();
       const savedStats = localStorage.getItem(`portGameStats_${userKey}`);
-      setGameStats(savedStats ? JSON.parse(savedStats) : {
-        bestScore: 0,
-        bestStreak: 0,
-        gamesPlayed: 0,
-        totalAttempts: 0,
-        correctAnswers: 0
-      });
+      setGameStats(savedStats ? JSON.parse(savedStats) : DEFAULT_STATS);
     }
   }, [user]);
 
@@ -116,15 +106,25 @@ function PortGame() {
     if (gameStats) localStorage.setItem(`portGameStats_${getUserKey()}`, JSON.stringify(gameStats));
   }, [gameStats]);
 
+  useEffect(() => () => {
+    clearTimeout(answerTimeoutRef.current);
+    clearTimeout(toastTimeoutRef.current);
+  }, []);
+
   // --- Game Mode Selection Logic ---
   const initializeGame = (mode, diff) => {
     hasEndedRef.current = false;
+    clearTimeout(answerTimeoutRef.current);
     scrollToTop();
     setGameMode(mode);
     setDifficulty(diff);
     setGameStarted(true);
     setCurrentQuestion(generateQuestion());
     setShowGameOver(false);
+    setResult(null);
+    setUserAnswer('');
+    setAnswerCooldown(false);
+    setAnswerAnimation('');
     setScore(0);
     setCorrectAnswers(0);
     setCumulativeIncorrectAnswers(0);
@@ -141,21 +141,15 @@ function PortGame() {
 
   // --- Gameplay Logic ---
   useEffect(() => {
-    let timerId;
-    if (gameStarted && gameMode === GAME_MODES.TIME_ATTACK && timeRemaining > 0) {
-      timerId = setInterval(() => {
-        setTimeRemaining(prev => {
-          if (prev <= 1) {
-            clearInterval(timerId);
-            endGame();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+    if (!gameStarted || showGameOver || gameMode !== GAME_MODES.TIME_ATTACK) return;
+    // A wrong-answer penalty can exhaust the clock between ticks.
+    if (timeRemaining <= 0) {
+      endGame();
+      return;
     }
-    return () => clearInterval(timerId);
-  }, [gameStarted, gameMode, timeRemaining]);
+    const timerId = setTimeout(() => setTimeRemaining(prev => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(timerId);
+  }, [gameStarted, showGameOver, gameMode, timeRemaining]);
 
   useEffect(() => {
     if (bonusTimeRemaining > 0 && gameStarted) {
@@ -163,7 +157,7 @@ function PortGame() {
       return () => clearTimeout(timer);
     } else if (bonusTimeRemaining === 0 && activeBonus) {
       setActiveBonus(null);
-      setShowBonusMessage(false); // Explicitly hide bonus message when timer ends
+      setShowBonusMessage(false);
       SoundManager.play('click');
     }
   }, [bonusTimeRemaining, gameStarted]);
@@ -179,28 +173,28 @@ function PortGame() {
   };
 
   const generatePortOptions = (correctPort) => {
-    const options = [correctPort];
+    const portOptions = [correctPort];
     const portList = Object.keys(PORT_DATA).filter(port => port !== correctPort).sort(() => 0.5 - Math.random());
-    options.push(...portList.slice(0, 1));
-    return options.sort(() => 0.5 - Math.random());
+    portOptions.push(...portList.slice(0, 3));
+    return portOptions.sort(() => 0.5 - Math.random());
   };
 
   const generateProtocolOptions = (correctProtocol) => {
     const uniqueProtocols = [...new Set(Object.values(PORT_DATA).map(data => data.protocol))]
       .filter(protocol => protocol !== correctProtocol)
       .sort(() => 0.5 - Math.random());
-    const options = [correctProtocol, ...uniqueProtocols.slice(0, 1)];
-    return options.sort(() => 0.5 - Math.random());
+    const protocolOptions = [correctProtocol, ...uniqueProtocols.slice(0, 3)];
+    return protocolOptions.sort(() => 0.5 - Math.random());
   };
 
   const generateQuestion = () => {
     setAnswerStartTime(Date.now());
     const questionType = Math.random() > 0.5 ? QUESTION_TYPES.PORT : QUESTION_TYPES.PROTOCOL;
-    
+
     if (questionType === QUESTION_TYPES.PORT) {
       const protocol = getRandomProtocol();
       const matchingPorts = Object.entries(PORT_DATA)
-        .filter(([_, data]) => data.protocol === protocol)
+        .filter(([, data]) => data.protocol === protocol)
         .map(([port]) => port);
       const correctPort = matchingPorts[Math.floor(Math.random() * matchingPorts.length)];
       setOptions(generatePortOptions(correctPort));
@@ -212,38 +206,50 @@ function PortGame() {
         hint: `${PORT_DATA[correctPort].category.toLowerCase()}`,
         showCategory: false
       };
-    } else {
-      const port = getRandomPort();
-      const protocol = PORT_DATA[port].protocol;
-      setOptions(generateProtocolOptions(protocol));
-      return {
-        type: QUESTION_TYPES.PROTOCOL,
-        port,
-        correctAnswer: protocol,
-        category: PORT_DATA[port].category,
-        hint: `${PORT_DATA[port].category.toLowerCase()}`,
-        showCategory: false
-      };
     }
+    const port = getRandomPort();
+    const protocol = PORT_DATA[port].protocol;
+    setOptions(generateProtocolOptions(protocol));
+    return {
+      type: QUESTION_TYPES.PROTOCOL,
+      port,
+      correctAnswer: protocol,
+      category: PORT_DATA[port].category,
+      hint: `${PORT_DATA[port].category.toLowerCase()}`,
+      showCategory: false
+    };
   };
 
   const resetPopups = () => {
     setShowSpeedBonus(false);
     setShowStreakReward(false);
     setShowBonusMessage(false);
-    setShowXpPreview(false);
-    setShowParticles(false);
     setScoreAnimation(false);
     setStreakAnimation(false);
   };
 
+  // Moves to the next question. Runs from the auto-advance timer or the Next button.
+  const advance = () => {
+    clearTimeout(answerTimeoutRef.current);
+    answerTimeoutRef.current = null;
+    setResult(null);
+    setUserAnswer('');
+    setAnswerCooldown(false);
+    setAnswerAnimation('');
+    resetPopups();
+    setCurrentQuestion(generateQuestion());
+  };
+  advanceRef.current = advance;
+
   const handleAnswerClick = (selectedAnswer) => {
-    if (answerCooldown) return;
+    if (answerCooldown || !currentQuestion) return;
     if (answerTimeoutRef.current) clearTimeout(answerTimeoutRef.current);
     resetPopups();
     setUserAnswer(selectedAnswer);
     setAnswerCooldown(true);
-    currentQuestion.correctAnswer === selectedAnswer ? handleCorrectAnswer() : handleIncorrectAnswer();
+    currentQuestion.correctAnswer === selectedAnswer
+      ? handleCorrectAnswer(selectedAnswer)
+      : handleIncorrectAnswer(selectedAnswer);
   };
   handleAnswerClickRef.current = handleAnswerClick;
 
@@ -258,165 +264,139 @@ function PortGame() {
           e.preventDefault();
           handleAnswerClickRef.current?.(options[idx]);
         }
+      } else if (e.key === 'Enter' && answerCooldown && tag !== 'button' && tag !== 'a') {
+        // A focused button already handles Enter itself.
+        e.preventDefault();
+        advanceRef.current?.();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [gameStarted, showGameOver, options, answerCooldown]);
 
-  const handleCorrectAnswer = () => {
+  const handleCorrectAnswer = (selectedAnswer) => {
     SoundManager.play('correct');
-    
+
     const endTime = Date.now();
     const timeTaken = endTime - (answerStartTime || endTime);
-    
+
     const calculatedSpeedBonus = timeTaken < 2000 ? Math.round((1000 - timeTaken) / 20) : 0;
     setSpeedBonus(calculatedSpeedBonus);
     if (calculatedSpeedBonus >= 20) {
       setShowSpeedBonus(true);
     }
-    
+
     const newStreak = currentStreak + 1;
     setCurrentStreak(newStreak);
     setStreakAnimation(true);
-    
+
     let newMultiplier = 1;
     if (newStreak >= 9) newMultiplier = 2.5;
     else if (newStreak >= 6) newMultiplier = 2;
     else if (newStreak >= 3) newMultiplier = 1.5;
     setMultiplier(newMultiplier);
-    
+
     if (streakMilestones.includes(newStreak) && !achievedMilestones.includes(newStreak)) {
       setAchievedMilestones(prev => [...prev, newStreak]);
       let reward = '';
       if (newStreak >= 15) {
         reward = 'Extra Time Freeze Power-up';
-        setPowerUps(prev => ({...prev, timeFreeze: prev.timeFreeze + 1}));
+        setPowerUps(prev => ({ ...prev, timeFreeze: prev.timeFreeze + 1 }));
       } else if (newStreak >= 10) {
         reward = 'Extra Skip Power-up';
-        setPowerUps(prev => ({...prev, skipQuestion: prev.skipQuestion + 1}));
+        setPowerUps(prev => ({ ...prev, skipQuestion: prev.skipQuestion + 1 }));
       } else {
         reward = 'Extra Category Power-up';
-        setPowerUps(prev => ({...prev, categoryReveal: prev.categoryReveal + 1}));
+        setPowerUps(prev => ({ ...prev, categoryReveal: prev.categoryReveal + 1 }));
       }
       setStreakReward(reward);
       setShowStreakReward(true);
       SoundManager.play('achievement');
-      const rect = questionRef.current?.getBoundingClientRect();
-      if (rect) {
-        setParticlePosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-        setShowParticles(true);
-      }
     }
-    
+
     if (Math.random() < 0.1) triggerRandomBonus();
-    
+
     const basePoints = PORT_GAME_SETTINGS.BASE_POINTS;
     const difficultyMultiplier = DIFFICULTY_LEVELS[difficulty].multiplier;
     let totalMultiplier = difficultyMultiplier * newMultiplier;
     if (activeBonus === BONUS_TYPES.DOUBLE_POINTS) totalMultiplier *= 2;
-    
+
     const scoreIncrease = Math.round(basePoints * totalMultiplier) + calculatedSpeedBonus;
-    const newScore = score + scoreIncrease;
-    setScore(newScore);
+    setScore(prev => prev + scoreIncrease);
     setScoreAnimation(true);
-    
-    const potentialXp = Math.max(10, Math.floor(newScore / 10));
-    setXpEarnedPreview(potentialXp);
-    setShowXpPreview(true);
-    
+
     const timePenalty = gameMode === GAME_MODES.TIME_ATTACK ? DIFFICULTY_LEVELS[difficulty].timePenalty : 0;
     if (timePenalty > 0) setTimeRemaining(prevTime => Math.max(0, prevTime + timePenalty));
 
-    const timePenaltyText = timePenalty > 0 ? ` +${timePenalty}s added` : '';
-    setFeedback({ show: true, isCorrect: true, message: `Correct! +${scoreIncrease} points! ${timePenaltyText}` });
-    
-    answerTimeoutRef.current = setTimeout(() => {
-      setFeedback({ show: false, isCorrect: true, message: '' });
-      setUserAnswer('');
-      setAnswerCooldown(false);
-      resetPopups();
-      setCurrentQuestion(generateQuestion());
-    }, 1000); // Increased to 1500ms for consistency
-    
+    setResult({ question: currentQuestion, selected: selectedAnswer, isCorrect: true, points: scoreIncrease, timeDelta: timePenalty });
+    answerTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1000);
+
     setCorrectAnswers(prev => prev + 1);
   };
 
-  const handleIncorrectAnswer = () => {
+  const handleIncorrectAnswer = (selectedAnswer) => {
     SoundManager.play('incorrect');
     setCurrentStreak(0);
     setMultiplier(1);
-    
     setAnswerAnimation('incorrect-animation');
 
     const timePenalty = gameMode === GAME_MODES.TIME_ATTACK ? DIFFICULTY_LEVELS[difficulty].timePenalty : 0;
     if (timePenalty > 0) setTimeRemaining(prevTime => Math.max(0, prevTime - timePenalty));
 
-    const feedbackMessage = currentQuestion.type === QUESTION_TYPES.PORT
-      ? `${currentQuestion.protocol} uses port ${currentQuestion.correctAnswer}`
-      : `Port ${currentQuestion.port} uses ${currentQuestion.correctAnswer}`;
-    const timePenaltyText = timePenalty > 0 ? ` -${timePenalty}s time penalty` : '';
-    setFeedback({ show: true, isCorrect: false, message: `Incorrect! ${feedbackMessage}${timePenaltyText}` });
-    
-    answerTimeoutRef.current = setTimeout(() => {
-      setFeedback({ show: false, isCorrect: false, message: '' });
-      setUserAnswer('');
-      setAnswerCooldown(false);
-      setAnswerAnimation('');
-      resetPopups();
-      setCurrentQuestion(generateQuestion());
-    }, 1500);
-    
+    setResult({ question: currentQuestion, selected: selectedAnswer, isCorrect: false, points: 0, timeDelta: -timePenalty });
+    answerTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1500);
+
     setCumulativeIncorrectAnswers(prev => prev + 1);
   };
 
+  const showToast = (message) => {
+    clearTimeout(toastTimeoutRef.current);
+    setFeedback({ show: true, message, isCorrect: true });
+    toastTimeoutRef.current = setTimeout(() => setFeedback({ show: false, message: '', isCorrect: false }), 1500);
+  };
+
   const handlePowerUp = (type) => {
-    if (gameMode === GAME_MODES.PRACTICE || powerUps[type] <= 0) return;
+    if (gameMode === GAME_MODES.PRACTICE || powerUps[type] <= 0 || answerCooldown) return;
     setPowerUps(prev => ({ ...prev, [type]: prev[type] - 1 }));
     SoundManager.play('powerup');
     const effect = PORT_GAME_SETTINGS.POWER_UP_EFFECTS[type];
-    
+
     switch (type) {
       case 'timeFreeze':
         setTimeRemaining(prev => prev + effect.duration);
-        setFeedback({ show: true, message: `Time Freeze: +${effect.duration} seconds`, isCorrect: true });
+        showToast(`Time Freeze: +${effect.duration} seconds`);
         break;
       case 'categoryReveal':
         setCurrentQuestion(prev => ({ ...prev, showCategory: true }));
-        setFeedback({ show: true, message: `Category: ${currentQuestion.category}`, isCorrect: true });
+        showToast(`Category: ${currentQuestion.category}`);
         break;
       case 'skipQuestion':
         setCurrentQuestion(generateQuestion());
-        setFeedback({ show: true, message: 'Question skipped!', isCorrect: true });
+        showToast('Question skipped!');
+        break;
+      default:
         break;
     }
-    answerTimeoutRef.current = setTimeout(() => setFeedback({ show: false, message: '', isCorrect: false }), 1500);
-  };
-
-  const generateParticles = () => {
-    return Array.from({ length: 20 }, (_, i) => (
-      <div key={i} className="particles" style={{ '--delay': `${i * 0.05}s` }}></div>
-    ));
   };
 
   const triggerRandomBonus = () => {
     const bonusTypes = Object.values(BONUS_TYPES);
     const randomBonus = bonusTypes[Math.floor(Math.random() * bonusTypes.length)];
     setActiveBonus(randomBonus);
-    
+
     switch (randomBonus) {
       case BONUS_TYPES.DOUBLE_POINTS:
-        setBonusMessage('🔥 DOUBLE POINTS! 🔥');
+        setBonusMessage('Double points');
         setBonusTimeRemaining(15);
         break;
       case BONUS_TYPES.EXTRA_TIME:
         if (gameMode === GAME_MODES.TIME_ATTACK) {
           const extraTime = 30;
           setTimeRemaining(prev => prev + extraTime);
-          setBonusMessage(`⏱️ +${extraTime} SECONDS! ⏱️`);
+          setBonusMessage(`+${extraTime} seconds`);
         } else {
-          setPowerUps(prev => ({...prev, skipQuestion: prev.skipQuestion + 1}));
-          setBonusMessage('🎁 FREE SKIP POWER-UP! 🎁');
+          setPowerUps(prev => ({ ...prev, skipQuestion: prev.skipQuestion + 1 }));
+          setBonusMessage('Free skip power-up');
         }
         setBonusTimeRemaining(3);
         break;
@@ -426,23 +406,21 @@ function PortGame() {
           categoryReveal: prev.categoryReveal + 1,
           skipQuestion: prev.skipQuestion + 1
         }));
-        setBonusMessage('🎁 ALL POWER-UPS +1! 🎁');
+        setBonusMessage('All power-ups +1');
         setBonusTimeRemaining(3);
         break;
-      case BONUS_TYPES.INSTANT_POINTS:
+      case BONUS_TYPES.INSTANT_POINTS: {
         const bonusPoints = 250;
         setScore(prev => prev + bonusPoints);
-        setBonusMessage(`💰 +${bonusPoints} BONUS POINTS! 💰`);
+        setBonusMessage(`+${bonusPoints} bonus points`);
         setBonusTimeRemaining(3);
         break;
+      }
+      default:
+        break;
     }
-    
+
     setShowBonusMessage(true);
-    const rect = questionRef.current?.getBoundingClientRect();
-    if (rect) {
-      setParticlePosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-      setShowParticles(true);
-    }
     SoundManager.play('achievement');
   };
 
@@ -450,6 +428,7 @@ function PortGame() {
   const endGame = async () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
+    clearTimeout(answerTimeoutRef.current);
     const totalAttempts = correctAnswers + incorrectAnswers;
     const updatedStats = {
       ...gameStats,
@@ -487,125 +466,152 @@ function PortGame() {
   if (!gameStarted) {
     if (showDifficultySelect) {
       return (
-        <div className="port-game">
-          <header className="port-game-identity">
-            <span className="port-game-kicker"><FiRadio aria-hidden="true" /> Port Number Game</span>
-            <h1 className="game-title">Choose your difficulty</h1>
-            <p className="game-description">Set the pace for a timed run through essential ports and protocols.</p>
-          </header>
-          <DifficultySelectScreen 
-            difficultyLevels={DIFFICULTY_LEVELS}
-            onSelectDifficulty={(difficulty) => initializeGame(GAME_MODES.TIME_ATTACK, difficulty)}
-            onBackClick={() => setShowDifficultySelect(false)}
-          />
-        </div>
+        <DifficultySelectScreen
+          topic={TOPIC}
+          gameStats={gameStats}
+          difficultyLevels={DIFFICULTY_LEVELS}
+          onSelectDifficulty={(level) => initializeGame(GAME_MODES.TIME_ATTACK, level)}
+          onBackClick={() => setShowDifficultySelect(false)}
+        />
       );
     }
     return (
-      <div className="port-game">
-        <header className="port-game-identity">
-          <span className="port-game-kicker"><FiRadio aria-hidden="true" /> Port Number Game</span>
-          <span className="port-game-mark" aria-hidden="true"><FiHash /></span>
-          <h1 className="game-title">Master the ports that power the network</h1>
-          <p className="game-description">Match common services, protocols, and port numbers in a focused practice session or against the clock.</p>
-        </header>
-        <GameModeSelectScreen 
-          gameStats={gameStats}
-          onTimeAttackSelect={() => setShowDifficultySelect(true)}
-          onPracticeModeSelect={() => initializeGame(GAME_MODES.PRACTICE, 'EASY')}
-        />
-      </div>
+      <GameModeSelectScreen
+        topic={TOPIC}
+        gameStats={gameStats}
+        onTimeAttackSelect={() => setShowDifficultySelect(true)}
+        onPracticeModeSelect={() => initializeGame(GAME_MODES.PRACTICE, 'EASY')}
+      />
     );
   }
 
   if (showGameOver) {
     return (
-      <div className="port-game">
-        <GameEndScreen
-          gameTitle="Network Protocol Master"
-          score={score}
-          bestScore={gameStats.bestScore}
-          xpEarned={score > 0 ? Math.max(10, Math.floor(score / 10)) : 0}
-          correctAnswers={correctAnswers}
-          totalAttempts={correctAnswers + incorrectAnswers}
-          bestStreak={Math.max(currentStreak, gameStats.bestStreak)}
-          isNewHighScore={score > gameStats.bestScore}
-          onPlayAgain={() => initializeGame(gameMode, difficulty)}
-          onBackToMenu={() => { setGameStarted(false); setGameMode(null); }}
-        />
-      </div>
+      <GameEndScreen
+        gameTitle={TOPIC}
+        score={score}
+        bestScore={gameStats.bestScore}
+        xpEarned={score > 0 ? Math.max(10, Math.floor(score / 10)) : 0}
+        correctAnswers={correctAnswers}
+        totalAttempts={correctAnswers + incorrectAnswers}
+        bestStreak={Math.max(currentStreak, gameStats.bestStreak)}
+        isNewHighScore={score > gameStats.bestScore}
+        onPlayAgain={() => initializeGame(gameMode, difficulty)}
+        onBackToMenu={() => { setGameStarted(false); setGameMode(null); setShowDifficultySelect(false); }}
+      />
     );
   }
 
+  const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
+  const level = DIFFICULTY_LEVELS[difficulty];
+  const isPortQuestion = currentQuestion?.type === QUESTION_TYPES.PORT;
+  const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+  const keyRange = options.length > 1 ? `1 to ${options.length}` : '1';
+
+  const renderTileStatus = (option, state) => {
+    const pair = getOptionPair(currentQuestion, option);
+    if (!pair) return null;
+    return (
+      <>
+        {isPortQuestion ? pair : `Port ${pair}`}
+        {state === 'right' && (option === result.selected ? ' · Your answer' : ' · Correct')}
+        {state === 'wrong' && ' · Your answer'}
+      </>
+    );
+  };
+
+  const powerUpItems = isTimeAttack ? [
+    { type: 'timeFreeze', label: 'Freeze', icon: FiClock, title: `Add ${PORT_GAME_SETTINGS.POWER_UP_EFFECTS.timeFreeze.duration} seconds` },
+    { type: 'categoryReveal', label: 'Category', icon: FiTarget, title: 'Reveal the service category', disabled: currentQuestion?.showCategory },
+    { type: 'skipQuestion', label: 'Skip', icon: FiSkipForward, title: 'Skip this question without penalty' },
+  ].map(({ type, disabled, ...item }) => ({
+    ...item,
+    id: type,
+    count: powerUps[type],
+    disabled: powerUps[type] <= 0 || disabled || answerCooldown,
+    onClick: () => handlePowerUp(type),
+  })) : [];
+
   return (
-    <div className={`port-game ${gameStarted ? 'game-active' : ''}`} aria-label="Port Number Game">
-      <GameHUD 
-        activeBonus={activeBonus}
-        bonusTimeRemaining={bonusTimeRemaining}
-        feedbackShow={feedback.show}
-        feedbackMessage={feedback.message}
-        feedbackIsCorrect={feedback.isCorrect}
-        onFeedbackHide={() => setFeedback({ show: false, isCorrect: false, message: '' })}
-        showBonus={showBonusMessage}
-        bonusMessage={bonusMessage}
-        showStreak={showStreakReward}
-        streakReward={streakReward}
-        currentStreak={currentStreak}
-        showSpeedBonus={showSpeedBonus}
-        speedBonus={speedBonus}
-        score={score}
-      />
-      <div className="port-game-session-bar">
-        <GameModeDisplay gameMode={gameMode} difficulty={difficulty} difficultyLevels={DIFFICULTY_LEVELS} />
-      </div>
-      <GameStatsRow
-        score={score}
-        streak={currentStreak}
-        multiplier={multiplier}
-        timeRemaining={timeRemaining}
-        showXpPreview={showXpPreview}
-        xpEarnedPreview={xpEarnedPreview}
-        showSpeedBonus={showSpeedBonus}
-        speedBonus={speedBonus}
-        isTimeAttack={gameMode === GAME_MODES.TIME_ATTACK}
-        scoreAnimation={scoreAnimation}
-        streakAnimation={streakAnimation}
-      />
-      <PowerUpBar 
-        powerUps={powerUps}
-        onPowerUpUse={handlePowerUp}
-        isTimeAttack={gameMode === GAME_MODES.TIME_ATTACK}
-        currentQuestion={currentQuestion}
-      />
-      <div className="game-content">
-        {currentQuestion ? (
-          <div className="game-layout">
-            <QuestionCard
-              ref={questionRef}
-              title={currentQuestion.type === QUESTION_TYPES.PORT ? "What is the port number for:" : "What protocol uses port:"}
-              subtitle={currentQuestion.type === QUESTION_TYPES.PORT ? currentQuestion.protocol : currentQuestion.port}
-              showHint={DIFFICULTY_LEVELS[difficulty].showHints}
-              hint={currentQuestion.hint}
-              animationClass={answerAnimation}
-            >
-              {currentQuestion.showCategory && (
-                <span className="protocol-category">({currentQuestion.category})</span>
-              )}
-            </QuestionCard>
-            <MultipleChoiceAnswerSection
-              options={options}
-              userAnswer={userAnswer}
-              correctAnswer={currentQuestion.correctAnswer}
-              onAnswerClick={handleAnswerClick}
-              answerCooldown={answerCooldown}
-              onCollectClick={endGame}
-            />
-          </div>
-        ) : (
-          <div className="loading-question"><p>Loading question...</p></div>
-        )}
-      </div>
-    </div>
+    <PracticePlay
+      className="port-game"
+      label="Port Number Game"
+      overlay={(
+        <GameHUD
+          activeBonus={activeBonus}
+          bonusTimeRemaining={bonusTimeRemaining}
+          feedbackShow={feedback.show}
+          feedbackMessage={feedback.message}
+          feedbackIsCorrect={feedback.isCorrect}
+          onFeedbackHide={() => setFeedback({ show: false, isCorrect: false, message: '' })}
+          showBonus={showBonusMessage}
+          bonusMessage={bonusMessage}
+          showStreak={showStreakReward}
+          streakReward={streakReward}
+          currentStreak={currentStreak}
+          showSpeedBonus={showSpeedBonus}
+          speedBonus={speedBonus}
+          score={score}
+        />
+      )}
+      status={(
+        <PracticeStatus
+          isTimeAttack={isTimeAttack}
+          levelName={level.name}
+          correct={correctAnswers}
+          timeRemaining={timeRemaining}
+          timeLimit={level.timeLimit}
+          score={score}
+          scoreBump={scoreAnimation}
+          streak={currentStreak}
+          multiplier={multiplier}
+          streakBump={streakAnimation}
+          streakReset={Boolean(result && !result.isCorrect)}
+          xp={potentialXp}
+          onEnd={endGame}
+        />
+      )}
+      tools={<PracticeTools items={powerUpItems} />}
+      footer={(
+        <PracticeFeedback
+          state={result ? (result.isCorrect ? 'correct' : 'incorrect') : 'idle'}
+          idleText={`Pick an answer. Keys ${keyRange} work too.`}
+          icon={result && <ServiceIcon protocol={getQuestionProtocol(result.question)} />}
+          meta={result && (result.isCorrect
+            ? `+${result.points} points${result.timeDelta > 0 ? ` · +${result.timeDelta}s` : ''}`
+            : `Streak reset${result.timeDelta < 0 ? ` · ${-result.timeDelta}s time penalty` : ''}`)}
+          onNext={() => advanceRef.current?.()}
+        >
+          {result && <p>{getTeachingCopy(result.question, result.selected, result.isCorrect)}</p>}
+        </PracticeFeedback>
+      )}
+    >
+      {currentQuestion ? (
+        <PracticeQuestion
+          label={isPortQuestion ? 'Pick the port number' : 'Pick the protocol'}
+          promptRef={questionRef}
+          shake={answerAnimation === 'incorrect-animation'}
+          prompt={isPortQuestion
+            ? <>Which port does {currentQuestion.protocol} use?</>
+            : <>Which protocol uses port {currentQuestion.port}?</>}
+          hint={(level.showHints || currentQuestion.showCategory) && (currentQuestion.showCategory
+            ? <>Category: <b>{currentQuestion.category}</b></>
+            : <>Hint: {currentQuestion.hint}</>)}
+        >
+          <PracticeChoices
+            options={options}
+            onSelect={handleAnswerClick}
+            disabled={answerCooldown}
+            selected={userAnswer}
+            correct={result ? currentQuestion.correctAnswer : null}
+            renderStatus={renderTileStatus}
+            compact={!isPortQuestion}
+          />
+        </PracticeQuestion>
+      ) : (
+        <p className="pp-label">Loading question...</p>
+      )}
+    </PracticePlay>
   );
 }
 

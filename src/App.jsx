@@ -1,5 +1,6 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import './styles/layout/AppShell.css';
+import './styles/layout/StudyNav.css';
 import { BrowserRouter as Router } from './router';
 import AppRoutes from './routes/AppRoutes';
 import Sidebar from './components/layout/Sidebar';
@@ -10,6 +11,7 @@ import { UserProvider, UserContext } from './context/UserContext';
 import RewardAnimation from './components/ui/RewardAnimation';
 import { defaultUserStats } from './utils/GuestUser';
 import MilestoneCelebration from './components/ui/MilestoneCelebration';
+import SupportingPage from './components/ui/SupportingPage';
 import { LoadingState } from './components/foundations/Primitives';
 import { ThemeProvider, useTheme } from './hooks/useTheme';
 
@@ -32,12 +34,8 @@ function AppContent() {
     user, userStats, loading, showReward, rewardXP, handleRewardComplete,
     startGuestSession, showMilestone, setShowMilestone, milestoneData,
   } = context;
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [initializingGuest, setInitializingGuest] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const menuButtonRef = useRef(null);
-  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
-  const toggleMobileNav = useCallback(() => setMobileNavOpen(open => !open), []);
 
   useEffect(() => {
     const mode = new URLSearchParams(window.location.search).get('mode');
@@ -58,30 +56,20 @@ function AppContent() {
 
   const pages = {
     landing: <LandingPage />,
-    settings: <LazyPage><div className="nq-shell-page"><Settings /></div></LazyPage>,
+    settings: <LazyPage><Settings /></LazyPage>,
     learningPaths: <LazyPage><div className="nq-shell-page"><LearningPaths /></div></LazyPage>,
     achievements: (
       <LazyPage>
-        <div className="nq-shell-page content progression-page">
-          <header className="progression-page__header">
-            <span className="nq-eyebrow">Personal progress</span>
-            <h1>Your Achievements</h1>
-            <p>Track milestones you have earned and see what to work toward next.</p>
-          </header>
+        <SupportingPage className="nq-page--awards">
           <AchievementSystem userStats={userStats || defaultUserStats} />
-        </div>
+        </SupportingPage>
       </LazyPage>
     ),
     stats: (
       <LazyPage>
-        <div className="nq-shell-page content progression-page">
-          <header className="progression-page__header">
-            <span className="nq-eyebrow">Social ranking</span>
-            <h1>Leaderboard</h1>
-            <p>Compare recent performance while keeping your own learning goals in focus.</p>
-          </header>
+        <SupportingPage className="nq-page--board">
           <Leaderboard minimized={false} />
-        </div>
+        </SupportingPage>
       </LazyPage>
     ),
   };
@@ -89,14 +77,8 @@ function AppContent() {
     {showReward && <RewardAnimation xpGained={rewardXP} show onComplete={handleRewardComplete} />}
     <MilestoneCelebration show={showMilestone} type={milestoneData.type} data={milestoneData.data} onComplete={() => setShowMilestone(false)} />
   </>;
-  const header = <Header
-    menuOpen={mobileNavOpen}
-    onToggleMenu={toggleMobileNav}
-    menuButtonRef={menuButtonRef}
-    resolvedTheme={resolvedTheme}
-    onToggleTheme={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-  />;
-  const sidebar = <Sidebar mobileOpen={mobileNavOpen} onClose={closeMobileNav} menuButtonRef={menuButtonRef} />;
+  const header = <Header theme={theme} onThemeChange={setTheme} />;
+  const sidebar = <Sidebar theme={theme} onThemeChange={setTheme} />;
 
   return <AppRoutes authenticated={!!user} shell={{ header, sidebar }} home={<Dashboard />} overlays={overlays} pages={pages} />;
 }
@@ -106,8 +88,8 @@ function App() {
 }
 
 export function Header(props) {
-  const { user, isGuest, logout } = useContext(UserContext);
-  return <AppHeader user={user} isGuest={isGuest ?? user?.isGuest} logout={logout} {...props} />;
+  const { user, isGuest, logout, userStats } = useContext(UserContext);
+  return <AppHeader user={user} isGuest={isGuest ?? user?.isGuest} logout={logout} userStats={userStats} {...props} />;
 }
 
 export default App;

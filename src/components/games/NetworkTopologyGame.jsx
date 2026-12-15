@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
-import { FiShare2, FiSmile, FiFrown, FiArrowRight, FiClock, FiTarget, FiZap, FiShield, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
+import { FiShare2, FiArrowRight, FiCheck, FiX } from 'react-icons/fi';
 import '../../styles/games/NetworkTopologyGame.css';
-import '../../styles/games/SharedGameTemplate.css';
 import { UserContext } from '../../context/UserContext';
 import GameEndScreen from '../ui/GameEndScreen';
 import SoundManager from '../../utils/SoundManager';
 import { useNavigate } from '../../router';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
+import {
+  PracticePlay, PracticeStatus, PracticeChip, PracticeQuestion, PracticeChoices, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
 
 function NetworkTopologyGame() {
   const { addXP, recordGameResult } = useContext(UserContext);
@@ -58,27 +60,9 @@ function NetworkTopologyGame() {
     { id: 'hard', label: 'Hard', timeLimit: 30, questions: 10 }
   ];
 
-  // Convert difficulties array to the format expected by DifficultySelectScreen
-  const difficultyLevels = {
-    EASY: {
-      timeLimit: 60,
-      timePenalty: 5,
-      multiplier: 1,
-      hints: true
-    },
-    MEDIUM: {
-      timeLimit: 45,
-      timePenalty: 10,
-      multiplier: 1.5,
-      hints: false
-    },
-    HARD: {
-      timeLimit: 30,
-      timePenalty: 15,
-      multiplier: 2,
-      hints: false
-    }
-  };
+  const difficultyLevels = Object.fromEntries(
+    difficulties.map(level => [level.id.toUpperCase(), level])
+  );
 
   // Select game mode
   const handleModeSelect = (modeId) => {
@@ -102,6 +86,7 @@ function NetworkTopologyGame() {
     // Generate questions based on mode and difficulty
     const generatedQuestions = generateQuestions(selectedMode, difficulty);
     setQuestions(generatedQuestions);
+    setUserAnswer('');
     
     // Start the game
     hasRecordedResultRef.current = false;
@@ -204,6 +189,30 @@ function NetworkTopologyGame() {
     return () => clearTimeout(timer);
   }, [timerActive, timeLeft, score, finishGame]);
 
+  // Keys 1-4 pick an answer and Enter submits, matching the other practice games.
+  const handleSubmitRef = useRef(null);
+  handleSubmitRef.current = handleSubmit;
+  useEffect(() => {
+    if (gameState !== 'playing') return undefined;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+      const options = questions[questionIndex]?.options || [];
+      if (e.key >= '1' && e.key <= '4') {
+        const option = options[Number(e.key) - 1];
+        if (option) {
+          e.preventDefault();
+          setUserAnswer(option);
+        }
+      } else if (e.key === 'Enter' && userAnswer && tag !== 'button' && tag !== 'a') {
+        e.preventDefault();
+        handleSubmitRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameState, questions, questionIndex, userAnswer]);
+
   // Reset game
   const resetGame = () => {
     SoundManager.play('click');
@@ -221,91 +230,104 @@ function NetworkTopologyGame() {
   };
 
   // Render the game
+  if (gameState === 'setup') {
+    return selectedMode ? (
+      <DifficultySelectScreen
+        topic="Network topologies"
+        gameStats={gameStats}
+        difficultyLevels={difficultyLevels}
+        onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
+        onBackClick={() => setSelectedMode(null)}
+      />
+    ) : (
+      <GameModeSelectScreen
+        practiceDescription="Practice network design in a timed round."
+        topic="Network topologies"
+        gameStats={gameStats}
+        onTimeAttackSelect={() => handleModeSelect('time-attack')}
+        onPracticeModeSelect={() => handleModeSelect('practice')}
+      />
+    );
+  }
+
+  if (gameState === 'results') {
+    return (
+      <GameEndScreen
+        gameTitle="Network Topology Game"
+        score={score}
+        bestScore={questions.length} // Using total questions as best score for now
+        xpEarned={lastEarnedXP}
+        correctAnswers={score}
+        totalAttempts={questions.length}
+        bestStreak={1} // This game doesn't track streaks, set to 1
+        isNewHighScore={score === questions.length} // Perfect score is new high score
+        onPlayAgain={() => handleDifficultySelect(selectedDifficulty)}
+        onBackToMenu={resetGame}
+      />
+    );
+  }
+
+  const level = difficulties.find(d => d.id === selectedDifficulty) || difficulties[0];
+  const question = questions[questionIndex];
+  const lastResult = results[results.length - 1];
+  const isLast = questionIndex >= questions.length - 1;
+
   return (
-    <div className={`network-topology-game nq-game nq-game--topology ${gameState === 'playing' ? 'nq-game--active' : ''}`}>
-      <h2 className="game-title">Network Topology Challenge</h2>
-      <p className="game-description">
-        Test your knowledge of network topologies and their characteristics!
-      </p>
-      
-      {gameState === 'setup' && !selectedMode && (
-        <GameModeSelectScreen 
-          gameStats={gameStats}
-          onTimeAttackSelect={() => handleModeSelect('time-attack')}
-          onPracticeModeSelect={() => handleModeSelect('practice')}
-        />
+    <PracticePlay
+      className="topo-play"
+      label="Network topology challenge"
+      status={(
+        <PracticeStatus
+          isTimeAttack
+          modeLabel={`${selectedMode === 'design' ? 'Practice' : 'Time attack'} · ${level.label}`}
+          timeRemaining={timeLeft}
+          timeLimit={level.timeLimit}
+          correct={score}
+        >
+          <PracticeChip tone="muted">Question {questionIndex + 1} of {questions.length}</PracticeChip>
+        </PracticeStatus>
       )}
-      
-      {gameState === 'setup' && selectedMode && (
-        <div className="game-setup">
-          <DifficultySelectScreen
-            difficultyLevels={difficultyLevels}
-            onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
-            onBackClick={() => setSelectedMode(null)}
+      footer={(
+        <PracticeFeedback
+          state={lastResult ? (lastResult.isCorrect ? 'correct' : 'incorrect') : 'idle'}
+          idleText="Pick an answer, then submit. Keys 1 to 4 and Enter work too."
+          icon={lastResult && (
+            <span className="pp-feedback__badge">{lastResult.isCorrect ? <FiCheck /> : <FiX />}</span>
+          )}
+          meta={lastResult && `Question ${results.length} · ${lastResult.isCorrect ? '+1 correct' : 'No point'}`}
+        >
+          {lastResult && (lastResult.isCorrect
+            ? <>Right. <strong>{lastResult.correctAnswer}</strong> was the answer.</>
+            : <>Not quite. You chose <em>{lastResult.userAnswer}</em>. The answer was <strong>{lastResult.correctAnswer}</strong>.</>)}
+        </PracticeFeedback>
+      )}
+    >
+      {question && (
+        <PracticeQuestion label="Pick the topology" prompt={question.question} size="md">
+          {question.image && (
+            <figure className="topo-play__diagram">
+              <img src={question.image} alt="Network diagram for this question" />
+            </figure>
+          )}
+          <PracticeChoices
+            options={question.options}
+            onSelect={setUserAnswer}
+            selected={userAnswer || null}
+            correct={null}
+            compact
           />
-        </div>
+          <button
+            type="button"
+            className="topo-play__submit"
+            onClick={handleSubmit}
+            disabled={!userAnswer}
+          >
+            {isLast ? 'Submit and finish' : 'Submit and next'}
+            <FiArrowRight aria-hidden="true" />
+          </button>
+        </PracticeQuestion>
       )}
-      
-      {gameState === 'playing' && (
-        <div className="game-play">
-          <div className="game-header">
-            <div className="progress">
-              Question {questionIndex + 1}/{questions.length}
-            </div>
-            <div className="timer">Time: {timeLeft}s</div>
-            <div className="score">Score: {score}</div>
-          </div>
-          
-          <div className="question-container">
-            <h3>{questions[questionIndex].question}</h3>
-            
-            {questions[questionIndex].image && (
-              <div className="question-image">
-                <img src={questions[questionIndex].image} alt="Network Diagram" />
-              </div>
-            )}
-            
-            <div className="answer-options">
-              {questions[questionIndex].options.map(option => (
-                <button 
-                  key={option}
-                  className={`answer-option ${userAnswer === option ? 'selected' : ''}`}
-                  onClick={() => setUserAnswer(option)}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-            
-            <button 
-              className="submit-btn"
-              onClick={handleSubmit}
-              disabled={!userAnswer}
-            >
-              {questionIndex < questions.length - 1 ? 'Submit & Next' : 'Submit & Finish'}
-            </button>
-          </div>
-        </div>
-      )}
-      
-      {gameState === 'results' && (
-        <GameEndScreen
-          gameTitle="Network Topology Game"
-          score={score}
-          bestScore={questions.length} // Using total questions as best score for now
-          xpEarned={lastEarnedXP}
-          correctAnswers={score}
-          totalAttempts={questions.length}
-          bestStreak={1} // This game doesn't track streaks, set to 1
-          isNewHighScore={score === questions.length} // Perfect score is new high score
-          onPlayAgain={() => resetGame()}
-          onBackToMenu={() => {
-            setGameState('setup');
-            setSelectedMode(null);
-          }}
-        />
-      )}
-    </div>
+    </PracticePlay>
   );
 }
 

@@ -1,80 +1,61 @@
-.reward-animation-container {
+/* XP toast. Fixed to the viewport, never blocks the page. */
+.nq-xp-toast {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: var(--z-toast, 1100);
+  max-width: min(22rem, calc(100vw - 2rem));
   pointer-events: none;
-  background-color: rgba(0, 0, 0, 0.5);
-  animation: fadeInOut 2.5s ease-in-out forwards;
+  animation: nq-xp-toast-in 220ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-.reward-center {
-  position: relative;
+.nq-xp-toast__body {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: .6rem;
+  padding: .5rem .5rem .5rem .75rem;
+  border: 1px solid var(--astra-gold-line);
+  border-radius: 18px;
+  background: var(--astra-card);
+  box-shadow: 0 4px 0 var(--astra-gold-line), 0 16px 30px -16px #143b3555;
+  color: var(--astra-ink);
 }
 
-.xp-text-large {
-  font-size: 3rem;
-  font-weight: bold;
-  color: white;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-  animation: popIn 0.5s ease-out, glow 1.5s infinite alternate;
-  z-index: 10;
+.nq-xp-toast__icon { flex: none; width: 1.5rem; height: 1.5rem; color: var(--astra-gold); }
+.nq-xp-toast__amount {
+  color: var(--astra-gold-text);
+  font-family: var(--font-family-heading, Jakarta, sans-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.nq-xp-toast__note { min-width: 0; color: var(--astra-ink-2); font-size: .875rem; }
+.nq-xp-toast__dismiss {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--astra-ink-2);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nq-xp-toast__dismiss:hover { background: var(--astra-paper-2); }
+.nq-xp-toast__dismiss:focus-visible { outline: 3px solid var(--astra-focus); outline-offset: 2px; }
+
+@keyframes nq-xp-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
-.particles-container {
-  position: absolute;
-  width: 200px;
-  height: 200px;
+@media (max-width: 480px) {
+  .nq-xp-toast { left: 1rem; right: 1rem; max-width: none; }
 }
 
-.particle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  animation: particleExplode 2s ease-out forwards;
-  opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .nq-xp-toast { animation: none; }
 }
-
-@keyframes fadeInOut {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes popIn {
-  0% { transform: scale(0.5); opacity: 0; }
-  70% { transform: scale(1.2); }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
-  to { text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(79, 209, 197, 0.8); }
-}
-
-@keyframes particleExplode {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-  }
-} 

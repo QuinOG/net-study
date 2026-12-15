@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetQuest dashboard, open page</title>
+<style>
+@font-face{font-family:Jakarta;src:url(../../../../public/pip/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:DM;src:url(../../../../public/pip/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+
+:root{
+  --canvas:#fbfaf6;--surface:#fff;--surface-2:#f6f8f4;--ink:#093d36;--muted:#4a6862;--soft:#55716b;
+  --green:#007757;--green-2:#078562;--green-deep:#004c39;--line:#e5ebe4;--line-2:#cfe6db;--mint:#ddfaec;--mint-2:#c6f8e4;--mint-row:#e3faef;
+  --gold:#f2b01e;--gold-2:#ffcf4a;--gold-bg:#fff4d6;--gold-ink:#7a5300;
+  --right:#dff9e8;--right-line:#60b995;--right-ink:#0b6040;--wrong:#ffede4;--wrong-line:#eab38e;--wrong-ink:#933d15;
+  --hero:radial-gradient(ellipse at 80% 55%,#d9fcf0 0 22%,transparent 58%),linear-gradient(119deg,#f6fff9 3%,#e6fff3 50%,#c9f8e5 100%);
+  --trace:#fff;--node-fill:#f8fffa;--node-line:#97e1c8;--dots:#148c6830;
+  --shadow:0 1px 0 #133d300a,0 12px 30px #28605011;--shadow-lg:0 1.3em 4em #05553614,0 .18em #133d300a;
+  --tint-mix:100%;--mono:ui-monospace,"Cascadia Code",SFMono-Regular,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#0b1513;--surface:#11201d;--surface-2:#152824;--ink:#e3f4ed;--muted:#a3bdb5;--soft:#86a39a;
+  --green:#3fd29e;--green-2:#0f8d68;--green-deep:#013d2e;--line:#1f3631;--line-2:#28463f;--mint:#123a31;--mint-2:#0f2f28;--mint-row:#163d33;
+  --gold:#f5bd3a;--gold-2:#ffd666;--gold-bg:#3a2e10;--gold-ink:#ffd978;
+  --right:#123d2c;--right-line:#3a9c76;--right-ink:#9ff0c9;--wrong:#3d2118;--wrong-line:#a3593a;--wrong-ink:#ffc2a6;
+  --hero:radial-gradient(ellipse at 80% 55%,#1b4a3e 0 22%,transparent 60%),linear-gradient(119deg,#10241f 3%,#123329 50%,#16483a 100%);
+  --trace:#2b5d50;--node-fill:#173a31;--node-line:#3e8f75;--dots:#5fe0b322;
+  --shadow:0 1px 0 #0003,0 12px 30px #0004;--shadow-lg:0 1.3em 4em #0006;--tint-mix:16%;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --canvas:#0b1513;--surface:#11201d;--surface-2:#152824;--ink:#e3f4ed;--muted:#a3bdb5;--soft:#86a39a;
+  --green:#3fd29e;--green-2:#0f8d68;--green-deep:#013d2e;--line:#1f3631;--line-2:#28463f;--mint:#123a31;--mint-2:#0f2f28;--mint-row:#163d33;
+  --gold:#f5bd3a;--gold-2:#ffd666;--gold-bg:#3a2e10;--gold-ink:#ffd978;
+  --right:#123d2c;--right-line:#3a9c76;--right-ink:#9ff0c9;--wrong:#3d2118;--wrong-line:#a3593a;--wrong-ink:#ffc2a6;
+  --hero:radial-gradient(ellipse at 80% 55%,#1b4a3e 0 22%,transparent 60%),linear-gradient(119deg,#10241f 3%,#123329 50%,#16483a 100%);
+  --trace:#2b5d50;--node-fill:#173a31;--node-line:#3e8f75;--dots:#5fe0b322;
+  --shadow:0 1px 0 #0003,0 12px 30px #0004;--shadow-lg:0 1.3em 4em #0006;--tint-mix:16%;color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.5 DM,Arial,sans-serif;letter-spacing:-.01em;min-width:320px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand,.cta{font-family:Jakarta,Arial,sans-serif;font-weight:800}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+p{color:var(--muted);text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #e8a518;outline-offset:3px;border-radius:10px}
+svg{display:block}
+.mono{font-family:var(--mono);letter-spacing:0;font-size:.86em}
+.icon{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Layout */
+.app{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px 16px;z-index:30}
+.brand{display:flex;align-items:center;gap:9px;font-size:22px;letter-spacing:-.057em;padding:4px 10px 26px;color:var(--ink)}
+.brand svg{width:34px;overflow:visible}
+.mark{transition:transform .24s}.brand:hover .mark{transform:rotate(-7deg)}
+.eyes{transform-origin:24px 24px}.brand:hover .eyes{animation:blink .55s}
+@keyframes blink{40%{transform:scaleY(.15)}}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button,.rail-foot button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;font-weight:600;color:var(--muted);transition:background-color .18s,color .18s}
+.nav .icon{color:var(--green)}
+.nav button:hover,.rail-foot .icon{color:var(--green)}
+.rail-foot button[aria-current="page"]{background:var(--mint-row);color:var(--ink);font-weight:750;box-shadow:inset 3px 0 0 var(--green)}
+.rail-foot button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button[aria-current="page"]{background:var(--mint-row);color:var(--ink);font-weight:750;box-shadow:inset 3px 0 0 var(--green)}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+.rail-foot .who{line-height:1.2}
+.rail-foot .who small{display:block;font-weight:500;color:var(--soft);font-size:12.5px;margin-top:2px}
+.avatar{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 14px Jakarta;color:#063b31;background:linear-gradient(140deg,#9bfacc,#2dce96);box-shadow:inset 0 -2px 0 #0b6f5030}
+.main{min-width:0;padding:26px 44px 64px}
+.wrap{max-width:1140px;margin:0 auto}
+.mobilebar,.backdrop{display:none}
+.shell-main{min-width:0}
+
+/* Top */
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.top h1{font-size:26px}
+.top p{font-size:14.5px;margin-top:3px}
+.top .end{margin-left:auto;display:flex;align-items:center;gap:12px}
+.streak{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:transform .18s}
+.streak:hover{transform:translateY(-1px)}
+.streak .icon{color:var(--gold);width:19px;height:19px}
+.streak.zero .icon{color:var(--soft)}
+.avatar-btn{border-radius:50%}
+.avatar-btn .avatar{width:40px;height:40px;transition:transform .18s}
+.avatar-btn:hover .avatar{transform:translateY(-1px)}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:var(--hero);border:1px solid var(--line-2);display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:8px;min-height:312px;padding:34px 0 34px 42px;box-shadow:var(--shadow)}
+.hero .mesh{position:absolute;inset:0;z-index:-2;background:radial-gradient(var(--dots) 1px,transparent 1.4px) 0 0/18px 18px;mask-image:radial-gradient(ellipse 45% 75% at 88% 50%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 45% 75% at 88% 50%,#000,transparent)}
+.hero .rings{position:absolute;z-index:-1;width:88%;right:-12%;top:-18%;opacity:.7;pointer-events:none}
+.hero .rings g:first-child{stroke:var(--trace)}
+.hero .rings circle{fill:var(--node-fill);stroke:var(--node-line)}
+.label{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800;font-size:12px}
+.label .icon{width:18px;height:18px}
+.hero h2{font-size:clamp(30px,3.4vw,44px);margin:14px 0 12px;letter-spacing:-.05em;color:var(--ink)}
+.hero .context{font-size:16.5px;max-width:34em;line-height:1.55}
+.hero .context b{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--line-2);color:var(--muted);font-size:13px;font-weight:600}
+.chip.xp{background:var(--gold-bg);border-color:transparent;color:var(--gold-ink)}
+.lesson-track{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--muted);font-weight:600}
+.lesson-track span{white-space:nowrap}.lesson-track i{width:30px;height:6px;border-radius:4px;background:color-mix(in srgb,var(--green) 16%,transparent)}
+.lesson-track i.done{background:var(--green)}
+.lesson-track i.now{background:linear-gradient(90deg,var(--green) 40%,color-mix(in srgb,var(--green) 16%,transparent) 40%)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:24px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;border-radius:16px;background:linear-gradient(#078562,#007555);color:#fff;box-shadow:inset 0 1px 0 #ffffff45,0 4px 0 #004c39,0 10px 17px #0076541d;padding:15px 24px;font-size:16px;letter-spacing:-.01em;transition:transform .18s,box-shadow .18s,background-color .18s;text-align:center}
+.cta:hover{background:#008462;transform:translateY(-2px);box-shadow:0 6px #004c39,0 12px 24px #00765427}
+.cta:active{transform:translateY(3px);box-shadow:0 1px #004c39}
+.cta .icon{transition:transform .18s}.cta:hover .icon{transform:translateX(4px)}
+.quiet{color:var(--green);font-weight:730;display:inline-flex;align-items:center;gap:6px}
+.quiet:hover{text-decoration:underline;text-underline-offset:4px}
+.hero .art{position:relative;align-self:end;margin:-30px 0 -34px}
+.hero .art:before{content:"";position:absolute;inset:8% 4% 4%;background:radial-gradient(ellipse closest-side,var(--mint-2) 40%,transparent 100%);z-index:-1}
+.study-pip{width:100%;display:block;mask-image:radial-gradient(ellipse 52% 52%,#000 87%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 52% 52%,#000 87%,transparent 100%)}
+.talk{position:absolute;top:13%;left:-6%;max-width:176px;padding:9px 14px;background:var(--surface);color:var(--ink);border-radius:18px 18px 4px 18px;box-shadow:0 8px 22px #0c6b5118,inset 0 -2px 0 #0b6f5010;transform:rotate(-4deg);font:800 14px/1.3 Jakarta;letter-spacing:-.02em;transition:transform .2s;animation:pop .45s .3s backwards}
+.talk:after{content:"";position:absolute;bottom:-9px;right:0;border-top:12px solid var(--surface);border-left:15px solid transparent}
+.talk:hover{transform:rotate(-1deg) translateY(-2px)}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.view{animation:rise .32s ease-out}
+
+/* Lower grid */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:28px;margin-top:30px;align-items:start}
+.section-head{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 20px;margin-bottom:16px}
+.section-head h2{font-size:22px}
+.section-head p{font-size:14.5px;margin-top:3px}
+.filters{margin-right:auto;display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:14px}
+.filters button{padding:7px 12px;border-radius:10px;font-size:14px;font-weight:650;color:var(--muted);transition:background-color .18s,color .18s}
+.filters button:hover{color:var(--ink);background:var(--surface-2)}
+.filters button[aria-pressed="true"]{background:var(--mint-row);color:var(--ink)}
+.filters .n{font-family:var(--mono);font-size:12px;color:var(--soft);margin-left:5px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:grid;grid-template-columns:68px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:14px 16px 14px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s;width:100%;animation:rise .3s ease-out backwards}
+.card:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 1px 0 #133d300a,0 16px 34px #2860501a}
+.card:hover .device{transform:translateY(-3px)}
+.card:hover .chev{transform:translateX(3px);color:var(--green)}
+.tile{width:68px;height:60px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tint,#e8f8f0) var(--tint-mix),var(--surface-2))}
+.device{width:54px;overflow:visible;filter:drop-shadow(0 3px 2px #0b634626);transition:transform .2s}
+.card .kicker{font-size:12px;font-weight:700;color:var(--soft);display:flex;gap:8px;align-items:center}
+.card h3{font-size:16.5px;letter-spacing:-.03em;margin:2px 0 5px;line-height:1.2}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
+.card .best{color:var(--ink);font-weight:600}
+.card .best.none{color:var(--soft);font-weight:500}
+.tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.02em}
+.tag.goal{background:var(--gold-bg);color:var(--gold-ink)}
+.tag.preview{background:var(--surface-2);color:var(--soft);border:1px solid var(--line)}
+.chev{color:var(--soft);transition:transform .2s,color .2s}
+.empty{padding:26px;border:1px dashed var(--line-2);border-radius:18px;text-align:center;color:var(--muted)}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.panel h2{font-size:17px;letter-spacing:-.03em}
+.panel-head p{font-size:13.5px;margin-top:2px}
+.xp-pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--gold-bg);color:var(--gold-ink);white-space:nowrap}
+.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.quest-top{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+.quest-top .xp{margin-left:auto;color:var(--soft);font-family:var(--mono);font-size:12px}
+.tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;flex:none;transition:background-color .3s,border-color .3s}
+.tick .icon{width:12px;height:12px;color:#fff;stroke-width:3.2;opacity:0}
+.done .tick{background:var(--green-2);border-color:var(--green-2)}.done .tick .icon{opacity:1}
+.done .quest-top span:nth-child(2){color:var(--muted)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0 0 30px}
+.bar{flex:1;height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-row .mono{color:var(--soft);font-size:12px;min-width:28px;text-align:right}
+.level-row{display:flex;align-items:center;gap:14px}
+.badge-lv{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,#ffe48a,#f2b01e);color:#5a3d00;font:800 21px Jakarta;box-shadow:inset 0 -3px 0 #c98a0a55,0 6px 14px #f2b01e33;flex:none}
+.level-row h2{font-size:17px}
+.level-row p{font-size:13.5px}
+.bar.lg{height:12px;margin-top:16px}
+.level-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--muted)}
+.level-foot .mono{color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--soft)}
+.day i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line)}
+.day.on i{background:var(--mint-row);border-color:var(--line-2);color:var(--green)}
+.day i .icon{width:14px;height:14px;stroke-width:3}
+.day.today i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--gold)}
+.day.today{color:var(--ink)}
+.side .link{margin-top:14px;font-size:14px}
+
+/* Generic preview pages */
+.page-head{margin-bottom:20px}
+.page-head h1{font-size:30px}
+.page-head p{margin-top:6px;max-width:40em}
+.crumb{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:12px}
+.crumb button{color:var(--green);font-weight:700}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);width:100%}
+button.row{transition:transform .2s,border-color .2s}button.row:hover{transform:translateY(-1px);border-color:var(--line-2)}
+.row .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);font-weight:800;font-family:var(--mono);font-size:13px;flex:none}
+.row.done .num{background:var(--mint-row);color:var(--green)}
+.row.next{border-color:var(--right-line);box-shadow:var(--shadow)}
+.row.next .num{background:var(--green-2);color:#fff}
+.row .grow{flex:1;min-width:0}
+.row .grow b{display:block;font-family:Jakarta;letter-spacing:-.03em}
+.row .grow small{color:var(--muted);font-size:13.5px}
+.row .state{font-size:13px;font-weight:700;color:var(--soft)}
+.row.next .state{color:var(--green)}
+.row.me{background:var(--mint-row);border-color:var(--line-2)}
+.module{margin-top:24px}.module h2{font-size:19px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ach{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ach .medal{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);color:var(--soft);margin-bottom:12px}
+.ach.earned .medal{background:linear-gradient(150deg,#ffe48a,#f2b01e);color:#5a3d00}
+.ach h3{font-size:16px}.ach p{font-size:13.5px;margin:4px 0 12px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:10px;font-weight:650;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0b3d3018}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line)}
+.setting:first-child{border-top:0;padding-top:0}
+.setting b{font-family:Jakarta;letter-spacing:-.02em}
+.setting p{font-size:14px}
+.lesson-preview{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center;padding:30px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lesson-preview ol{margin:16px 0 0;padding-left:20px;color:var(--muted);line-height:1.9}
+.lesson-preview li.cur{color:var(--ink);font-weight:700}
+.note{margin-top:18px;font-size:13.5px;color:var(--soft)}
+
+/* Menu */
+.menu{position:fixed;z-index:60;width:280px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);animation:rise .2s ease-out}
+.menu h3{font-size:15px}.menu small{color:var(--soft)}
+.menu .grp{margin-top:14px}
+.menu .grp>span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--soft);margin-bottom:6px}
+.menu .seg{display:flex}.menu .seg button{flex:1;padding:7px 8px;text-align:center}
+.menu .quiet{margin-top:14px}
+
+/* Dialog */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(540px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:#062a2366;backdrop-filter:blur(2px)}
+.sheet{background:var(--surface);border-radius:24px;padding:26px;box-shadow:var(--shadow-lg);border:1px solid var(--line);animation:rise .28s ease-out}
+.sheet-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.sheet-head h2{font-size:20px}
+.sheet-head .x{margin-left:auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.sheet-head .x:hover{background:var(--surface-2)}
+.sheet h3{font-size:19px;margin:12px 0 4px}
+.answer{display:flex;align-items:center;width:100%;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;gap:12px;margin-top:10px;padding:11px 14px;text-align:left;font-weight:600;transition:border-color .18s,background-color .18s,transform .18s}
+.answer:hover:not(:disabled){border-color:var(--green);transform:translateY(-1px)}
+.answer:disabled{cursor:default}
+.answer .k{background:var(--surface-2);padding:2px 9px;border-radius:8px;font-family:var(--mono);font-size:13px}
+.answer.right{background:var(--right);border-color:var(--right-line);color:var(--right-ink)}
+.answer.wrong{background:var(--wrong);border-color:var(--wrong-line);color:var(--wrong-ink)}
+.answer.dim{opacity:.6}
+.answer .icon{margin-left:auto}
+.answer.right .icon{animation:pop .3s}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--surface-2);font-size:15px;animation:rise .25s ease-out}
+.feedback b{color:var(--ink)}
+.earned{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:var(--gold-ink);background:var(--gold-bg);padding:4px 10px;border-radius:8px}
+.sheet .actions{margin-top:20px;gap:18px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--canvas);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);animation:rise .25s ease-out}
+.toast[hidden]{display:none}
+
+/* Responsive */
+@media (max-width:1180px){
+  .lower{grid-template-columns:minmax(0,1fr)}
+  .side{order:-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (max-width:1020px){.hero{grid-template-columns:minmax(0,1fr) 250px}.main{padding:24px 28px 56px}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:min(280px,86vw);transform:translateX(-102%);transition:transform .25s ease;box-shadow:var(--shadow-lg)}
+  .rail:not(.open){visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  .rail.open{transform:none}
+  .backdrop{display:block;position:fixed;inset:0;background:#062a2355;z-index:25;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .mobilebar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(8px);padding:10px 16px;border-bottom:1px solid var(--line)}
+  .mobilebar .brand{padding:0;font-size:19px}.mobilebar .brand svg{width:30px}
+  .mobilebar .end{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink)}
+  .iconbtn:hover{background:var(--surface-2)}
+  .main{padding:18px 16px 48px}
+  .top .end{display:none}
+  .top h1{font-size:22px}
+  .hero{grid-template-columns:1fr;padding:0 20px 24px;gap:0}
+  .hero .art{order:-1;width:min(250px,72%);margin:4px auto -6px;align-self:center}
+  .hero .talk{left:auto;right:-17%;top:4%;font-size:12px;max-width:125px;text-align:center;padding:7px 9px}
+  .hero .rings{width:180%;right:-40%;top:-10%}
+  .hero .mesh{mask-image:radial-gradient(ellipse 80% 30% at 50% 15%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 80% 30% at 50% 15%,#000,transparent)}
+  .hero h2{font-size:clamp(26px,7.4vw,34px);margin-top:10px}
+  .hero .context{font-size:15.5px}
+  .actions{gap:14px 20px}
+  .hero .cta{flex:1 1 100%}
+  .hero .quiet{margin:0 auto;min-height:44px}
+  .side{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .lesson-preview{grid-template-columns:1fr;padding:22px}
+  .lesson-preview img{order:-1;width:180px;margin:auto}
+}
+@media (max-width:640px){
+  .cards{grid-template-columns:1fr}
+  .filters{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .filters button{min-height:44px;padding:6px 2px;font-size:13px;text-align:center}
+}
+@media (max-width:420px){
+  .grid3{grid-template-columns:1fr}
+  .card{grid-template-columns:56px minmax(0,1fr) 18px;gap:12px;padding:12px}
+  .tile{width:56px;height:52px}.device{width:46px}
+  .hero{padding:0 16px 20px}.lesson-track{gap:6px}.chips{gap:5px}.chips .chip{font-size:11px;padding:5px 6px}
+  .label{font-size:11px;letter-spacing:.1em}
+  .panel{padding:16px}
+  .sheet{padding:20px}
+  .mobilebar .streak span{display:none}
+  .mobilebar .streak{padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Direction A ===== */
+.dir .talk{font-size:13.5px}
+@media (max-width:860px){.dir .talk{display:none}}
+
+/* A · Open page */
+:root{--a-top:#ecfcf4;--a-mid:#dbf9ed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--a-top:#0f2620;--a-mid:#133429}}
+:root[data-theme="dark"]{--a-top:#0f2620;--a-mid:#133429}
+
+.dir-a .a-in{max-width:1240px;margin:0 auto;padding:0 48px}
+
+/* Header */
+@media (min-width:861px){
+  .dir-a .app{display:block}
+  .dir-a .rail{position:relative;height:auto;flex-direction:row;align-items:center;gap:36px;padding:18px max(48px,calc((100% - 1144px)/2));background:var(--a-top);border:0;z-index:30}
+  .dir-a .brand{padding:0}
+  .dir-a .nav{flex-direction:row;gap:2px}
+  .dir-a .nav button{width:auto;padding:9px 14px;border-radius:10px;font-size:15px}
+  .dir-a .nav .icon{display:none}
+  .dir-a .nav button[aria-current="page"]{box-shadow:none;background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--ink)}
+  .dir-a .nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 55%,transparent)}
+  .dir-a .rail-foot{margin-left:auto;flex-direction:row;align-items:center;gap:6px;border:0;padding:0}
+  .dir-a .rail-foot button{width:auto}
+  .dir-a .a-set{padding:10px!important}.dir-a .a-set span{display:none}
+  .dir-a .streak{background:none;border:0;box-shadow:none}
+  .dir-a .main{padding:36px 48px 72px}
+  .dir-a .top .end{display:none}
+}
+.dir-a .a-today{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
+.dir-a .a-today b{color:var(--ink)}
+.dir-a .a-today:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.dir-a .a-ring{width:22px;height:22px}
+.dir-a[data-view="dashboard"] .main{padding:0 0 88px;overflow-x:clip}
+.dir-a[data-view="dashboard"] .wrap{max-width:none}
+
+/* Masthead */
+.dir-a .a-mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--a-top) 0%,var(--a-mid) 58%,var(--canvas) 100%);padding:20px 0 72px}
+.dir-a .a-traces{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(#000 25%,transparent 90%);mask-image:linear-gradient(#000 25%,transparent 90%)}
+.dir-a .a-mast-in{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:32px;align-items:center}
+.dir-a .a-hello{font-weight:600;color:var(--muted);font-size:15.5px}
+.dir-a .a-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:26px;color:var(--green);font-weight:700;font-size:14.5px}
+.dir-a .a-segs{display:flex;gap:4px}
+.dir-a .a-segs i{width:22px;height:4px;border-radius:3px;background:color-mix(in srgb,var(--green) 18%,transparent)}
+.dir-a .a-segs i.done{background:var(--green)}
+.dir-a .a-segs i.now{background:var(--gold)}
+.dir-a .a-mast h1{font-size:clamp(44px,4.2vw,62px);letter-spacing:-.058em;line-height:1;margin:14px 0 20px;max-width:11em}
+.dir-a .a-mast h1:focus{outline:0}
+.dir-a .a-context{font-size:18.5px;line-height:1.55;max-width:31em}
+.dir-a .a-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;margin-top:32px}
+.dir-a .a-actions .cta{padding:17px 28px;font-size:17px}
+.dir-a .a-meta{font-size:14.5px;color:var(--muted)}
+.dir-a .a-xp{color:var(--gold-ink);font-weight:700}
+.dir-a .a-art{position:relative;margin:-24px 0 -56px}
+.dir-a .a-art:before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#d6fbee 60%,transparent);z-index:-1}
+.dir-a .a-art img{display:block;width:100%;-webkit-mask-image:radial-gradient(ellipse 51% 51%,#000 88%,transparent 100%);mask-image:radial-gradient(ellipse 51% 51%,#000 88%,transparent 100%)}
+.dir-a .a-art .talk{position:absolute;top:15%;left:-2%}
+
+/* Library */
+.dir-a .a-body{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:72px;align-items:start}
+.dir-a .a-lib-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.dir-a .a-lib-head h2,.dir-a .a-goals h2{font-size:26px;letter-spacing:-.045em;padding-bottom:14px}
+.dir-a .a-tabs{display:flex;gap:26px}
+.dir-a .a-tabs button{padding:14px 0 12px;margin-bottom:-1px;font-weight:650;font-size:14.5px;color:var(--muted);border-bottom:2px solid transparent;border-radius:0;white-space:nowrap;transition:color .18s,border-color .18s}
+.dir-a .a-tabs button:hover{color:var(--ink)}
+.dir-a .a-tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--green)}
+.dir-a .a-tabs .mono{color:var(--soft);font-size:12px}
+.dir-a .a-rows{list-style:none;margin:0;padding:0}
+.dir-a .a-rows li{border-bottom:1px solid var(--line)}
+.dir-a .a-rows .empty{border:0;padding:32px 0;text-align:left}
+.dir-a .a-row{display:grid;grid-template-columns:92px minmax(0,1fr) 72px 64px;align-items:center;gap:24px;width:100%;padding:20px 4px;border-radius:4px;animation:rise .3s ease-out backwards}
+.dir-a .a-dev .device{width:84px;filter:drop-shadow(0 7px 6px #0b634624);transition:transform .22s}
+.dir-a .a-row:hover .device{transform:translateY(-3px) rotate(-2deg)}
+.dir-a .a-row:hover .a-title{color:var(--green)}
+.dir-a .a-cat{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--soft)}
+.dir-a .a-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.dir-a .a-title{display:block;margin:3px 0 4px;font:800 20px/1.2 Jakarta,Arial,sans-serif;letter-spacing:-.035em;color:var(--ink);transition:color .18s}
+.dir-a .a-desc{display:block;font-size:14.5px;color:var(--muted)}
+.dir-a .a-score{text-align:right;line-height:1.15}
+.dir-a .a-score b{display:block;font-size:18px;color:var(--ink)}
+.dir-a .a-score small{font-size:12.5px;color:var(--soft)}
+.dir-a .a-score.none small{color:var(--green);font-weight:700;font-size:13px}
+.dir-a .a-dur{text-align:right;color:var(--soft);font-size:12.5px}
+
+/* Goals margin */
+.dir-a .a-goals{position:sticky;top:24px;padding-left:36px;border-left:1px solid var(--line)}
+.dir-a .a-goals h2:focus{outline:0}
+.dir-a .a-sum{display:flex;gap:5px;align-items:baseline;font-size:15px;color:var(--muted);padding-top:2px}
+.dir-a .a-sum b{color:var(--ink);font-family:Jakarta;font-size:17px;letter-spacing:-.02em}
+.dir-a .a-sum .mono{margin-left:auto;color:var(--gold-ink);font-weight:700;font-size:12.5px}
+.dir-a .a-quests{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.dir-a .a-quests li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:start;font-size:14.5px;font-weight:600}
+.dir-a .a-quests li.done .a-q>span{color:var(--muted)}
+.dir-a .a-qn{font-size:12px;color:var(--soft);padding-top:2px}
+.dir-a .a-bar{height:5px;margin-top:9px;border:0;background:color-mix(in srgb,var(--gold) 20%,var(--line))}
+.dir-a .a-level{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.dir-a .a-level p{font-size:14.5px}
+.dir-a .a-level p b{font-family:Jakarta;font-size:17px;letter-spacing:-.03em;color:var(--ink);margin-right:6px}
+.dir-a .a-lfoot{display:flex;justify-content:space-between;font-size:13px!important;margin-top:8px}
+.dir-a .a-lfoot .mono{color:var(--ink)}
+.dir-a .a-week{display:flex;justify-content:space-between;margin-top:24px}
+.dir-a .a-week>span{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:var(--soft)}
+.dir-a .a-week i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.dir-a .a-week .on i{background:var(--green)}
+.dir-a .a-week .today i{box-shadow:0 0 0 3px var(--canvas),0 0 0 5px var(--gold)}
+.dir-a .a-week .today b{color:var(--ink)}
+.dir-a .a-goals .quiet{margin-top:24px;font-size:14.5px}
+.dir-a .a-goals .quiet .icon{width:16px;height:16px}
+
+@media (max-width:1180px){.dir-a .a-body{grid-template-columns:minmax(0,1fr) 260px;gap:44px}.dir-a .a-goals{padding-left:28px}.dir-a .a-row{grid-template-columns:76px minmax(0,1fr) 64px;gap:18px}.dir-a .a-dur{display:none}.dir-a .a-dev .device{width:72px}}
+@media (max-width:1020px){.dir-a .a-mast-in{grid-template-columns:minmax(0,1fr) 320px}}
+
+/* Phone composition: mint masthead with Pip beside the intro, goals before the library */
+@media (max-width:860px){
+  .dir-a .mobilebar{background:var(--a-top);border-bottom:0}
+  .dir-a .rail .a-today,.dir-a .rail .streak,.dir-a .rail .a-prof{display:none}
+  .dir-a .a-in{padding:0 20px}
+  .dir-a .a-mast{padding:6px 0 40px}
+  .dir-a .a-mast-in{grid-template-columns:minmax(0,1fr) 150px;gap:0 4px;align-items:end}
+  .dir-a .a-copy{display:contents}
+  .dir-a .a-hello{grid-column:1;grid-row:1;align-self:end;font-size:15px}
+  .dir-a .a-eyebrow{grid-column:1;grid-row:2;align-self:start;margin-top:8px;font-size:13.5px;gap:8px}
+  .dir-a .a-art{grid-column:2;grid-row:1/3;margin:0 -14px 0 0;width:164px}
+  .dir-a .a-mast h1,.dir-a .a-context,.dir-a .a-actions{grid-column:1/-1}
+  .dir-a .a-mast h1{font-size:clamp(36px,10.4vw,46px);margin:18px 0 12px}
+  .dir-a .a-context{font-size:16px}
+  .dir-a .a-actions{margin-top:22px;gap:12px}
+  .dir-a .a-actions .cta{flex:1 1 100%}
+  .dir-a .a-meta{width:100%;text-align:center}
+  .dir-a .a-body{grid-template-columns:1fr;gap:40px}
+  .dir-a .a-goals{order:-1;position:static;border:0;padding:0}
+  .dir-a .a-goals h2{font-size:22px;padding-bottom:4px}
+  .dir-a .a-goals .a-week,.dir-a .a-goals .quiet{display:none}
+  .dir-a .a-level{margin-top:22px;padding-top:18px}
+  .dir-a .a-lib-head{flex-direction:column;align-items:stretch}
+  .dir-a .a-lib-head h2{font-size:22px;padding-bottom:0}
+  .dir-a .a-tabs{overflow-x:auto;gap:22px;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .dir-a .a-tabs button{min-height:44px}
+  .dir-a .a-row{grid-template-columns:62px minmax(0,1fr) auto;gap:14px;padding:16px 0}
+  .dir-a .a-dev .device{width:60px}
+  .dir-a .a-desc,.dir-a .a-dur{display:none}
+  .dir-a .a-title{font-size:17px;margin:1px 0 0}
+}
+@media (max-width:420px){.dir-a .a-in{padding:0 16px}.dir-a .a-tabs{margin:0 -16px;padding:0 16px}}
+
+</style>
+</head>
+<body class="dir dir-a">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#effff7"/><stop offset="1" stop-color="#82c7b7"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#b6f7ea"/><stop offset="1" stop-color="#ecfffd"/></linearGradient>
+    <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#9bfacc"/><stop offset="1" stop-color="#22b682"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe48a"/><stop offset="1" stop-color="#f2b01e"/></linearGradient>
+    <linearGradient id="coral" x2="0" y2="1"><stop stop-color="#ffc2a8"/><stop offset="1" stop-color="#f27a52"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4e4ff"/><stop offset="1" stop-color="#5a9ef0"/></linearGradient>
+    <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#e2d6ff"/><stop offset="1" stop-color="#9179e8"/></linearGradient>
+  </defs>
+</svg>
+<div class="app" id="app">
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+  <div class="shell-main">
+    <header class="mobilebar" id="mobilebar"></header>
+    <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+  </div>
+</div>
+<dialog id="activity" aria-labelledby="act-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="menu-host"></div>
+
+<script>
+/* ---------- Icons ---------- */
+const ICON={
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  back:'<path d="M20 12H4m7 7-7-7 7-7"/>',
+  book:'<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',
+  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+  map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14m6-12v14"/>',
+  chart:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  flame:'<path d="M12 3c.5 3.5 5 5.5 5 10.5A5 5 0 0 1 7 13.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3.5-.5-6 1-9Z"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>'
+};
+const icon=(n,c='icon')=>`<svg aria-hidden="true" class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const LOGO='<svg class="mark" viewBox="0 0 50 42" fill="none" aria-hidden="true"><path d="M12 17 7 5m31 12 5-12" stroke="#008661" stroke-width="5" stroke-linecap="round"/><rect x="1" y="11" width="48" height="30" rx="13" fill="#04785c"/><rect x="2" y="9" width="46" height="29" rx="12" fill="#2dce96"/><rect x="6" y="13" width="38" height="21" rx="9" fill="#083d36"/><g class="eyes" stroke="#fffbe3" stroke-width="3.3" stroke-linecap="round"><path d="M15 20v4m20-4v4"/><path d="M22 25q3 4 6 0" stroke-width="2.3"/></g><circle cx="25" cy="36" r="1.2" fill="#ffda48"/></svg>';
+const RINGS='<div class="mesh"></div><svg class="rings" viewBox="0 0 1000 690" fill="none" aria-hidden="true"><g stroke-width="2.4"><path d="M30 375h90q30 0 30-30V204q0-30 30-30h121M960 144H785q-26 0-26 26v110q0 24-24 24H570M685 525h105q28 0 28-28v-29q0-28 28-28h151"/><path opacity=".6" d="M120 596h115q30 0 30-30V449q0-24 24-24h118M870 90h-58q-26 0-26 26v102q0 24 24 24h198"/></g><g stroke-width="2"><circle cx="150" cy="275" r="6"/><circle cx="818" cy="481" r="6"/><circle cx="785" cy="144" r="6"/><circle cx="265" cy="508" r="6"/></g></svg>';
+
+/* ---------- Device artwork (laptop, router, server copied from the approved landing) ---------- */
+const LAPTOP='<rect x="12" y="8" width="56" height="42" rx="7" fill="#194e4a"/><rect x="13" y="7" width="54" height="41" rx="6" fill="url(#edge)"/><rect x="16" y="10" width="48" height="34" rx="4" fill="#164943"/><rect x="19" y="13" width="42" height="28" rx="2.5" fill="url(#glass)"/><path d="M19 15q0-2 2-2h38q2 0 2 2v4H19" fill="#fff"/><g stroke="#3fa88b" stroke-width="2" stroke-linecap="round"><path d="M22 16h.2m3 0h.2m3 0h.2"/></g><path d="M23 36l9-9 6 5 7-8 12 12" fill="#44ae91"/><circle cx="29" cy="24" r="2.6" fill="#ffc532"/><path d="M5 53h70v1q0 5-6 5H11q-6 0-6-5Z" fill="#44837a"/><path d="M13 47h54l8 6q1 2-3 2H8q-4 0-3-2Z" fill="url(#edge)"/><path d="M32 54h16" stroke="#64ad9a" stroke-width="2"/>';
+const ROUTER='<g stroke="#13735a" stroke-linecap="round" stroke-width="6"><path d="M19 38 13 14m48 24 6-24"/></g><g stroke="#4bd59c" stroke-width="5" stroke-linecap="round"><path d="m19 37-4-16m46 16 4-16"/></g><rect x="9" y="31" width="62" height="27" rx="10" fill="#06674f"/><rect x="9" y="27" width="62" height="28" rx="10" fill="url(#mint)"/><rect x="14" y="33" width="52" height="17" rx="7" fill="#0c4d42"/><g stroke="#fffad9" stroke-width="3" stroke-linecap="round" fill="none"><path d="M29 39v4m22-4v4m-14 0q3 4 6 0"/></g><path d="M29 11q11-10 22 0M34 17q6-6 12 0m-6 5h.2" fill="none" stroke="#059873" stroke-width="3.7" stroke-linecap="round"/>';
+const SERVER=[4,22,40].map(y=>`<g transform="translate(13 ${y})"><rect y="2" width="54" height="18" rx="5" fill="#356a63"/><rect width="54" height="17" rx="5" fill="url(#edge)"/><rect x="4" y="3" width="46" height="11" rx="3" fill="#184f48"/><circle cx="11" cy="8.5" r="2.4" fill="#74ffc7"/><circle cx="18" cy="8.5" r="1.8" fill="#ffdb57"/><path d="M33 8.5h11" stroke="#7fb2a4" stroke-width="2" stroke-linecap="round"/></g>`).join('');
+const DEVICE={
+  port:SERVER,
+  protocol:ROUTER,
+  subnet:'<rect x="8" y="14" width="64" height="46" rx="9" fill="#2e5f8f"/><rect x="8" y="10" width="64" height="46" rx="9" fill="url(#sky)"/><rect x="13" y="15" width="54" height="36" rx="6" fill="#163e66"/><rect x="17" y="19" width="22" height="13" rx="3" fill="#74ffc7"/><rect x="41" y="19" width="22" height="13" rx="3" fill="#ffdb57"/><rect x="17" y="34" width="22" height="13" rx="3" fill="#ff9b7a"/><rect x="41" y="34" width="22" height="13" rx="3" fill="#b9a6ff"/><path d="M40 4v8" stroke="#2e5f8f" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="4" r="3" fill="#ffc532"/>',
+  acronym:'<rect x="22" y="6" width="44" height="34" rx="6" fill="#a24b2d" transform="rotate(10 44 23)"/><rect x="22" y="4" width="44" height="33" rx="6" fill="url(#coral)" transform="rotate(10 44 21)"/><rect x="10" y="20" width="50" height="38" rx="7" fill="#356a63"/><rect x="10" y="17" width="50" height="38" rx="7" fill="url(#edge)"/><rect x="15" y="22" width="40" height="28" rx="4" fill="#fff"/><g stroke-linecap="round"><path d="M20 31h22" stroke="#0c4d42" stroke-width="4"/><path d="M20 39h30M20 45h18" stroke="#9cc9bb" stroke-width="2.5"/></g><circle cx="49" cy="31" r="3" fill="#ffc532"/>',
+  command:'<rect x="8" y="10" width="64" height="48" rx="8" fill="#1e3c39"/><rect x="8" y="7" width="64" height="48" rx="8" fill="url(#edge)"/><rect x="12" y="15" width="56" height="36" rx="5" fill="#0c2f2a"/><path d="M12 15q0-4 4-4h48q4 0 4 4" fill="#d7f3e9"/><g fill="#f27a52"><circle cx="17" cy="11" r="1.6"/></g><circle cx="22" cy="11" r="1.6" fill="#ffc532"/><circle cx="27" cy="11" r="1.6" fill="#44ae91"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m19 25 6 5-6 5" stroke="#74ffc7" stroke-width="3"/><path d="M30 36h12" stroke="#ffdb57" stroke-width="3"/><path d="M19 44h26" stroke="#3f7d70" stroke-width="2.5"/></g>',
+  'network-topology':'<g stroke="#2c7a68" stroke-width="3.5" stroke-linecap="round"><path d="M40 22 17 46M40 22l23 24M17 46h46"/></g><g><ellipse cx="40" cy="25" rx="13" ry="5" fill="#06674f"/><rect x="27" y="11" width="26" height="14" rx="3" fill="url(#mint)"/><ellipse cx="40" cy="11" rx="13" ry="5" fill="#c9ffe6"/></g><g><ellipse cx="17" cy="50" rx="11" ry="4.5" fill="#2e5f8f"/><rect x="6" y="38" width="22" height="12" rx="3" fill="url(#sky)"/><ellipse cx="17" cy="38" rx="11" ry="4.5" fill="#e4f3ff"/></g><g><ellipse cx="63" cy="50" rx="11" ry="4.5" fill="#6b54c4"/><rect x="52" y="38" width="22" height="12" rx="3" fill="url(#violet)"/><ellipse cx="63" cy="38" rx="11" ry="4.5" fill="#f2edff"/></g><rect x="36" y="43" width="8" height="6" rx="2" transform="rotate(45 40 46)" fill="#ffd455" stroke="#eab031"/>',
+  'firewall-rules':'<g transform="translate(6 14)"><rect y="4" width="62" height="42" rx="6" fill="#8f3c22"/><rect width="62" height="42" rx="6" fill="url(#coral)"/><g stroke="#b9512f" stroke-width="2.2"><path d="M0 14h62M0 28h62M20 0v14M42 0v14M10 14v14M31 14v14M52 14v14M20 28v14M42 28v14"/></g></g><path d="M58 22q8 3 14 3v12q0 11-14 17-14-6-14-17V25q6 0 14-3Z" fill="#06674f"/><path d="M58 20q8 3 14 3v12q0 11-14 17-14-6-14-17V23q6 0 14-3Z" fill="url(#mint)"/><path d="m52 35 5 5 8-9" stroke="#0c4d42" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  'encryption-challenge':'<path d="M27 30V22a13 13 0 0 1 26 0v8" fill="none" stroke="#7d8f8a" stroke-width="7" stroke-linecap="round"/><path d="M27 30V22a13 13 0 0 1 26 0v8" fill="none" stroke="#d5e3df" stroke-width="4" stroke-linecap="round"/><rect x="16" y="31" width="48" height="31" rx="8" fill="#a46b05"/><rect x="16" y="28" width="48" height="31" rx="8" fill="url(#gold)"/><circle cx="40" cy="41" r="4.5" fill="#5a3d00"/><path d="M40 43v8" stroke="#5a3d00" stroke-width="4" stroke-linecap="round"/><g fill="#fff8" ><rect x="21" y="32" width="10" height="3" rx="1.5"/></g>'
+};
+const device=k=>`<svg aria-hidden="true" class="device" viewBox="0 0 80 68">${DEVICE[k]}</svg>`;
+
+/* ---------- Real app data (Dashboard.jsx, gamification.js, lessonCatalog.js) ---------- */
+const MISSIONS=[
+  {slug:'port',title:'Port Number Game',description:'Match common networking ports with their services.',category:'Network services',group:'core',difficulty:'Beginner',duration:'3-5 min',tint:'#e3f5ef'},
+  {slug:'protocol',title:'Protocol Matcher',description:'Connect networking protocols with their core functions.',category:'Protocols',group:'core',difficulty:'Beginner',duration:'4-6 min',tint:'#e1f8ec'},
+  {slug:'subnet',title:'Subnetting Challenge',description:'Calculate network ranges and broadcast addresses.',category:'Addressing',group:'core',difficulty:'Intermediate',duration:'5-8 min',tint:'#e6f1fd'},
+  {slug:'acronym',title:'Tech Acronym Quiz',description:'Decode the terminology used across networking and IT.',category:'Terminology',group:'core',difficulty:'Beginner',duration:'3-5 min',tint:'#fdeee7'},
+  {slug:'command',title:'Command Line Challenge',description:'Practice essential commands across systems and devices.',category:'Operations',group:'core',difficulty:'Intermediate',duration:'5-8 min',tint:'#e8f0ee'},
+  {slug:'network-topology',title:'Network Topology',description:'Build and analyze common network arrangements.',category:'Architecture',group:'preview',difficulty:'Intermediate',duration:'5-8 min',preview:true,tint:'#efebfd'},
+  {slug:'firewall-rules',title:'Firewall Rules',description:'Configure access controls for realistic traffic scenarios.',category:'Security',group:'preview',difficulty:'Advanced',duration:'6-10 min',preview:true,tint:'#fdeee7'},
+  {slug:'encryption-challenge',title:'Encryption Challenge',description:'Identify and work with common cryptographic methods.',category:'Security',group:'preview',difficulty:'Advanced',duration:'5-8 min',preview:true,tint:'#fdf5df'}
+];
+const CAREER_GOALS=[
+  {id:'network-plus',label:'CompTIA Network+',shortLabel:'Network+ Prep',why:'Build exam-ready recall across ports, protocols, subnetting, and switching.',focusSlugs:['port','protocol','subnet','acronym']},
+  {id:'cloud-devops',label:'Cloud & DevOps',shortLabel:'Cloud / DevOps',why:'Master CIDR planning, DNS/TLS troubleshooting, and CLI diagnostics for production.',focusSlugs:['subnet','command','port','network-topology']},
+  {id:'soc-security',label:'Security & SOC',shortLabel:'Security / SOC',why:'Spot exposed services, firewall misconfigurations, and cryptographic weaknesses fast.',focusSlugs:['port','firewall-rules','encryption-challenge','protocol']},
+  {id:'cs-fundamentals',label:'CS Fundamentals',shortLabel:'CS Foundations',why:'Connect theory to live packet flow, routing behavior, and network terminology.',focusSlugs:['protocol','acronym','subnet','network-topology']}
+];
+const MODULES=[
+  {id:'1',title:'Introduction to Networking Concepts',lessons:[
+    {key:'module1_lesson1',title:'Foundation of Computer Networks',description:'Understand what computer networks are and why they are essential in modern computing.',duration:'20-25 min',difficulty:'Beginner',xpReward:100,sections:['What a network is','Nodes and links','LAN, WAN and the internet','Why networks matter']},
+    {key:'module1_lesson2',title:'Brief History of Computer Networks',description:'Trace how computer networks evolved from early research links to the modern internet.',duration:'25-30 min',difficulty:'Beginner',xpReward:100,sections:['ARPANET','Packet switching','TCP/IP','The web']}]},
+  {id:'2',title:'Routing and Switching Essentials',lessons:[
+    {key:'module2_lesson1',title:'VLANs Fundamentals',description:'Understand the purpose, implementation, and benefits of Virtual Local Area Networks in switched networks.',duration:'30-35 min',difficulty:'Intermediate',xpReward:150,sections:['Broadcast domains','Access and trunk ports','802.1Q tags','Native VLAN']},
+    {key:'module2_lesson2',title:'Inter-VLAN Routing',description:'Compare methods and best practices for enabling communication between different VLANs.',duration:'30-35 min',difficulty:'Intermediate',xpReward:150,sections:['Why VLANs need a router','Legacy routing','Router-on-a-stick','Layer 3 switch SVIs','Check: choose a design']},
+    {key:'module2_lesson3',title:'Spanning Tree Protocol',description:'Prevent Layer 2 loops while preserving redundant switched paths using STP.',duration:'35-40 min',difficulty:'Intermediate',xpReward:150},
+    {key:'module2_lesson4',title:'Routing Protocols Introduction',description:'Explore how routers learn routes and choose optimal paths across network segments.',duration:'35-40 min',difficulty:'Intermediate',xpReward:150},
+    {key:'module2_lesson5',title:'RIP and OSPF Basics',description:'Compare distance-vector and link-state routing with hands-on RIP and OSPF concepts.',duration:'40-45 min',difficulty:'Intermediate',xpReward:150}]}
+];
+const ALL_LESSONS=MODULES.flatMap(m=>m.lessons.map((l,i)=>({...l,moduleId:m.id,moduleTitle:m.title,index:i+1,count:m.lessons.length})));
+
+/* progression.js */
+function getLevelProgress(totalXP=0){let remaining=Math.max(0,Number(totalXP)||0),level=1,required=50;while(remaining>=required){remaining-=required;level+=1;required=Math.floor(required*1.25)}return{level,current:remaining,required,percent:required?Math.round(remaining/required*100):0}}
+function getRankTitle(n=1){if(n>=20)return'Principal Architect';if(n>=15)return'Network Architect';if(n>=10)return'Systems Engineer';if(n>=6)return'Packet Analyst';if(n>=3)return'Network Operator';return'Network Novice'}
+const fmt=v=>new Intl.NumberFormat('en-US').format(Number(v)||0);
+
+/* gamification.js computeDailyQuests */
+function computeDailyQuests(s){const m=s.missionsToday,q=s.questionsToday,sn=s.subnetsToday;return[
+  {id:'show-up',title:'Run a session today',current:Math.min(1,m),target:1,xp:25,done:m>=1},
+  {id:'questions',title:'Answer 5 practice prompts',current:Math.min(5,q),target:5,xp:35,done:q>=5},
+  {id:'subnet-drill',title:'Complete a Subnetting drill',current:Math.min(1,sn),target:1,xp:40,done:sn>=1}]}
+const DAY_LETTERS=['S','M','T','W','T','F','S'];
+function getWeeklyActivityStrip(s){const days=[],today=new Date();for(let o=6;o>=0;o--){const d=new Date(today.getTime()-o*864e5);days.push({label:DAY_LETTERS[d.getDay()],name:d.toLocaleDateString('en-US',{weekday:'long'}),active:o<s.streak,isToday:o===0})}return days}
+
+/* One quick check per activity */
+const CHECKS={
+  port:['Which port does HTTPS use by default?',['TCP 80','TCP 443','TCP 22'],1,'HTTPS is HTTP over TLS on TCP 443. Port 80 is plain HTTP, and 22 is SSH.'],
+  protocol:['Which protocol turns a hostname into an IP address?',['DHCP','DNS','ARP'],1,'DNS resolves names to addresses. DHCP leases addresses to hosts, and ARP maps an IP address to a MAC address on the local link.'],
+  subnet:['How many usable hosts fit in a /26 network?',['62','64','30'],0,'A /26 leaves 6 host bits, so 2⁶ = 64 addresses. Subtract the network and broadcast addresses to get 62 usable hosts.'],
+  acronym:['What does VLAN stand for?',['Virtual Local Area Network','Variable Link Access Node','Verified LAN'],0,'A VLAN splits one physical switch into separate broadcast domains, as if each were its own LAN.'],
+  command:['Which command lists each hop on the way to a host?',['ping','traceroute','nslookup'],1,'traceroute reports every router along the path. ping only tests reachability, and nslookup queries DNS.'],
+  'network-topology':['In a star topology, one PC’s cable fails. What happens?',['The whole network stops','Only that PC loses its link','Traffic reroutes through neighbors'],1,'Each device has its own link to the central switch, so one failed cable affects only that device.'],
+  'firewall-rules':['A rule list starts with “deny any any”. What gets through?',['Nothing','Only inbound traffic','Everything, the rule is skipped'],0,'Firewalls stop at the first matching rule. A deny-all at the top matches every packet, so the allow rules below never run.'],
+  'encryption-challenge':['Which one uses a single shared key to encrypt and decrypt?',['RSA','AES','SHA-256'],1,'AES is symmetric. RSA uses a public and private key pair, and SHA-256 is a hash, not encryption.']
+};
+
+/* ---------- Illustrative learner state ---------- */
+const PROFILES={
+  returning:{name:'Maya',totalXP:1180,streak:6,completed:['module1_lesson1','module1_lesson2','module2_lesson1'],best:{port:860,protocol:720,acronym:540,command:310},missionsToday:1,questionsToday:3,subnetsToday:0,lastLesson:'yesterday'},
+  first:{name:'Maya',totalXP:0,streak:0,completed:[],best:{},missionsToday:0,questionsToday:0,subnetsToday:0}
+};
+const params=new URLSearchParams(location.search);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const S={
+  profile:params.get('first')==='1'?'first':'returning',
+  theme:store.get('nq-proto-theme')||'light',
+  goal:'network-plus',
+  view:'dashboard',filter:'all',lessonKey:null,
+  data:null,menuOpen:false,drawer:false,act:null,answer:-1
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+S.data=clone(PROFILES[S.profile]);
+function applyTheme(){if(S.theme==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=S.theme}
+applyTheme();
+
+/* ---------- Derived ---------- */
+const goal=()=>CAREER_GOALS.find(g=>g.id===S.goal);
+const best=slug=>S.data.best[slug]||0;
+function nextLesson(){const done=new Set(S.data.completed);return ALL_LESSONS.find(l=>!done.has(l.key))}
+function prevLesson(){const d=S.data.completed;return ALL_LESSONS.find(l=>l.key===d[d.length-1])}
+function visibleMissions(){const g=goal();if(S.filter==='goal')return MISSIONS.filter(m=>g.focusSlugs.includes(m.slug));if(S.filter==='core')return MISSIONS.filter(m=>m.group==='core');if(S.filter==='preview')return MISSIONS.filter(m=>m.group==='preview');return MISSIONS}
+const first=()=>S.data.completed.length===0;
+
+/* ---------- Rendering ---------- */
+const NAV=[['dashboard','Dashboard','home'],['paths','Learning paths','map'],['leaderboard','Leaderboard','chart'],['achievements','Achievements','award']];
+const navActive=k=>k===S.view||(k==='paths'&&S.view==='lesson');
+function renderRail(){
+  const p=getLevelProgress(S.data.totalXP);
+  document.getElementById('rail').innerHTML=`
+    <button class="brand" data-a="nav" data-v="dashboard" data-key="brand" aria-label="NetQuest dashboard">${LOGO}NetQuest</button>
+    <nav class="nav" aria-label="Main">${NAV.map(([k,l,i])=>`<button data-a="nav" data-v="${k}" data-key="nav-${k}" ${navActive(k)?'aria-current="page"':''}>${icon(i)}${l}</button>`).join('')}</nav>
+    <div class="rail-foot">
+      <button data-a="nav" data-v="settings" data-key="foot-settings" ${S.view==='settings'?'aria-current="page"':''}>${icon('gear')}Settings</button>
+      <button data-a="menu" data-key="foot-profile" aria-haspopup="true" aria-expanded="${S.menuOpen==='rail'}"><span class="avatar" aria-hidden="true">M</span><span class="who"><b>${S.data.name}</b><small>Level ${p.level} · ${getRankTitle(p.level)}</small></span></button>
+    </div>`;
+  document.getElementById('rail').classList.toggle('open',S.drawer);
+  document.getElementById('backdrop').classList.toggle('open',S.drawer);
+}
+function streakPill(key){const s=S.data.streak;return`<button class="streak${s?'':' zero'}" data-a="nav" data-v="achievements" data-key="${key}" aria-label="${s} day streak. View achievements">${icon('flame')}<span><span class="mono" style="font-size:14px">${s}</span> day streak</span></button>`}
+function renderMobilebar(){
+  document.getElementById('mobilebar').innerHTML=`
+    <button class="iconbtn" data-a="drawer" data-key="m-menu" aria-label="Open navigation" aria-expanded="${S.drawer}" aria-controls="rail">${icon('menu')}</button>
+    <button class="brand" data-a="nav" data-v="dashboard" data-key="m-brand" aria-label="NetQuest dashboard">${LOGO}NetQuest</button>
+    <div class="end">${streakPill('m-streak')}<button class="avatar-btn" data-a="menu" data-key="m-avatar" aria-haspopup="true" aria-label="Profile and preview options" aria-expanded="${S.menuOpen==='top'}"><span class="avatar" style="width:36px;height:36px">M</span></button></div>`;
+}
+function pageTop(title,sub){
+  return `<div class="top"><div><h1 tabindex="-1" id="page-title">${title}</h1><p>${sub}</p></div><div class="end">${streakPill('t-streak')}<button class="avatar-btn" data-a="menu" data-key="t-avatar" aria-haspopup="true" aria-label="Profile and preview options" aria-expanded="${S.menuOpen==='top'}"><span class="avatar">M</span></button></div></div>`;
+}
+function hero(){
+  const n=nextLesson(),pv=prevLesson(),f=first();
+  if(!n)return'';
+  const track=Array.from({length:n.count},(_,i)=>`<i class="${i<n.index-1?'done':i===n.index-1&&!f?'now':''}"></i>`).join('');
+  const context=f
+    ?`Find out what makes a network and how two devices share data.`
+    :`You finished <b>${pv.title}</b> ${S.data.lastLesson||'today'}. Pick up where you left off and connect VLAN 10 to VLAN 20.`;
+  const talk=f?'Hi, I’m Pip! Start here.':'Try router-on-a-stick!';
+  return `<section class="hero" aria-labelledby="hero-title">${RINGS}
+    <div class="copy">
+      <div class="label">${icon('book')}${n.moduleTitle} · Lesson ${n.index} of ${n.count}</div>
+      <h2 id="hero-title">${n.title}</h2>
+      <p class="context">${context}</p>
+      <div class="chips"><span class="chip mono">${n.duration}</span><span class="chip">${n.difficulty}</span><span class="chip xp mono">+${n.xpReward} XP</span></div>
+      <div class="lesson-track" aria-label="Module progress: ${n.index-1} of ${n.count} lessons complete">${track}<span>${n.index-1} of ${n.count} done</span></div>
+      <div class="actions">
+        <button class="cta" data-a="lesson" data-l="${n.key}" data-key="hero-cta">${f?'Start first lesson':'Continue lesson'}${icon('arrow')}</button>
+        <button class="quiet" data-a="nav" data-v="paths" data-key="hero-path">View path</button>
+      </div>
+    </div>
+    <div class="art"><img class="study-pip" src="../../../../public/pip/pip-reading.webp" alt="Pip, a smiling router, reading a networking textbook"><button class="talk" data-a="pip" data-key="pip">${talk}</button></div>
+  </section>`;
+}
+function card(m,i){
+  const g=goal().focusSlugs.includes(m.slug),b=best(m.slug);
+  return `<button class="card" data-a="activity" data-m="${m.slug}" data-key="card-${m.slug}" style="animation-delay:${i*35}ms" aria-label="${m.title}. ${m.category}. ${b?'Best score '+fmt(b):'Not played yet'}. ${m.duration}. Open quick check">
+    <span class="tile" style="--tint:${m.tint}">${device(m.slug)}</span>
+    <span><span class="kicker">${m.category}${g?'<span class="tag goal">Goal</span>':''}${m.preview?'<span class="tag preview">Preview</span>':''}</span>
+      <h3>${m.title}</h3>
+      <span class="meta"><span class="best mono ${b?'':'none'}">${b?'Best '+fmt(b):'Not played'}</span><span>${m.duration}</span><span>${m.difficulty}</span></span></span>
+    ${icon('chev','icon chev')}</button>`;
+}
+function library(){
+  const g=goal(),list=visibleMissions();
+  const tabs=[['all','All',MISSIONS.length],['goal','Goal match',g.focusSlugs.length],['core','Core drills',MISSIONS.filter(m=>m.group==='core').length],['preview','Preview labs',MISSIONS.filter(m=>m.preview).length]];
+  return `<section aria-labelledby="lib-title">
+    <div class="section-head"><div><h2 id="lib-title">Study library</h2><p>${first()?'Try any drill for a one-question warm-up.':'Short drills for '+g.shortLabel+'. Open one for a quick check.'}</p></div>
+      <div class="filters" role="group" aria-label="Filter activities">${tabs.map(([k,l,c])=>`<button data-a="filter" data-f="${k}" data-key="filter-${k}" aria-pressed="${S.filter===k}">${l}<span class="n">${c}</span></button>`).join('')}</div></div>
+    <div class="cards" aria-live="polite">${list.length?list.map(card).join(''):'<p class="empty">No activities match.</p>'}</div>
+  </section>`;
+}
+function side(){
+  const q=computeDailyQuests(S.data),done=q.filter(x=>x.done).length,p=getLevelProgress(S.data.totalXP),week=getWeeklyActivityStrip(S.data);
+  return `<aside class="side" aria-label="Today’s goals and progress">
+    <section class="panel" aria-labelledby="goals-title">
+      <div class="panel-head"><div><h2 id="goals-title">Today’s goals</h2><p>${done} of ${q.length} complete</p></div><span class="xp-pill">+100 XP</span></div>
+      <ul class="quests">${q.map(x=>`<li class="${x.done?'done':''}"><div class="quest-top"><span class="tick">${icon('check')}</span><span>${x.title}</span><span class="xp">+${x.xp}</span></div>
+        <div class="bar-row"><div class="bar" role="progressbar" aria-label="${x.title}" aria-valuemin="0" aria-valuemax="${x.target}" aria-valuenow="${x.current}"><span data-w="${Math.round(x.current/x.target*100)}" data-bar="q-${x.id}"></span></div><span class="mono">${x.current}/${x.target}</span></div></li>`).join('')}</ul>
+    </section>
+    <section class="panel" aria-labelledby="level-title">
+      <div class="level-row"><span class="badge-lv mono" aria-hidden="true">${p.level}</span><div><h2 id="level-title">Level ${p.level}</h2><p>${getRankTitle(p.level)}</p></div></div>
+      <div class="bar lg" role="progressbar" aria-label="XP toward level ${p.level+1}" aria-valuemin="0" aria-valuemax="${p.required}" aria-valuenow="${p.current}"><span data-w="${p.percent}" data-bar="level"></span></div>
+      <div class="level-foot"><span class="mono">${p.current} / ${p.required} XP</span><span>${p.required-p.current} XP to level ${p.level+1}</span></div>
+      <div class="week" aria-label="Last 7 days">${week.map(d=>`<div class="day ${d.active?'on':''} ${d.isToday?'today':''}" title="${d.name}${d.active?', active':''}"><i>${d.active?icon('check'):''}</i><span aria-hidden="true">${d.label}</span><span class="sr">${d.name}${d.isToday?' (today)':''}: ${d.active?'active':'no activity'}</span></div>`).join('')}</div>
+    </section>
+  </aside>`;
+}
+function dashboard(){
+  const f=first();
+  return pageTop(f?`Welcome to NetQuest, ${S.data.name}`:`Welcome back, ${S.data.name}`,f?'Your first lesson takes about 20 minutes.':goal().label+' goal · '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))
+    +hero()+`<div class="lower">${library()}${side()}</div>`;
+}
+function paths(){
+  const done=new Set(S.data.completed),n=nextLesson();
+  return pageTop('Learning paths','Two modules. Lessons unlock in order.')+MODULES.map(m=>`<section class="module"><h2>Module ${m.id}: ${m.title}</h2><div class="list">${m.lessons.map((l,i)=>{const st=done.has(l.key)?'done':n&&n.key===l.key?'next':'locked';return`<button class="row ${st}" data-a="${st==='locked'?'locked':'lesson'}" data-l="${l.key}" data-key="path-${l.key}"><span class="num">${st==='done'?icon('check'):i+1}</span><span class="grow"><b>${l.title}</b><small>${l.duration} · ${l.difficulty} · <span class="mono">+${l.xpReward} XP</span></small></span><span class="state">${st==='done'?'Review':st==='next'?(first()?'Start':'Continue'):icon('lock')}</span></button>`}).join('')}</div></section>`).join('');
+}
+function leaderboard(){
+  const me=S.data.totalXP;
+  const rows=[['Jordan',2140],['Priya',1765],['Sam',1420],[S.data.name+' (you)',me],['Alex',980],['Rin',640]].sort((a,b)=>b[1]-a[1]);
+  return pageTop('Leaderboard','Total XP this season. Names are illustrative.')+`<div class="list">${rows.map((r,i)=>`<div class="row ${r[0].includes('(you)')?'me':''}"><span class="num">${i+1}</span><span class="grow"><b>${r[0]}</b><small>Level ${getLevelProgress(r[1]).level} · ${getRankTitle(getLevelProgress(r[1]).level)}</small></span><span class="mono">${fmt(r[1])} XP</span></div>`).join('')}</div>`;
+}
+function achievements(){
+  const d=S.data,a=[
+    ['First lesson','Complete any lesson.',Math.min(1,d.completed.length),1],
+    ['On a roll','Keep a 7-day streak.',Math.min(7,d.streak),7],
+    ['Port expert','Score 800 in Port Number Game.',Math.min(800,best('port')),800],
+    ['Module 1 complete','Finish both introduction lessons.',d.completed.filter(k=>k.startsWith('module1')).length,2],
+    ['Subnet starter','Complete a Subnetting drill.',best('subnet')?1:0,1],
+    ['Level 10','Reach Systems Engineer.',getLevelProgress(d.totalXP).level,10]];
+  return pageTop('Achievements','Gold marks rewards you have earned.')+`<div class="grid3">${a.map(([t,p,c,m])=>{const e=c>=m;return`<div class="ach ${e?'earned':''}"><span class="medal">${icon(e?'star':'award')}</span><h3>${t}</h3><p>${p}</p><div class="bar" role="progressbar" aria-label="${t}" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${c}"><span style="width:${Math.round(c/m*100)}%"></span></div><p class="mono" style="margin:8px 0 0;font-size:12px">${e?'Earned':fmt(c)+' / '+fmt(m)}</p></div>`}).join('')}</div>`;
+}
+const seg=(name,opts,cur,key)=>`<div class="seg" role="group" aria-label="${name}">${opts.map(([v,l])=>`<button data-a="${key}" data-v="${v}" data-key="${key}-${v}-${name}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+function settings(){
+  return pageTop('Settings','Preview controls for this prototype live here and in the profile menu.')+`<div class="panel">
+    <div class="setting"><div><b>Theme</b><p>Follow the system or pick one.</p></div>${seg('Theme',[['light','Light'],['dark','Dark'],['system','System']],S.theme,'theme')}</div>
+    <div class="setting"><div><b>Learner state</b><p>Switch between a returning learner and a first visit. Same as <span class="mono">?first=1</span>.</p></div>${seg('Learner state',[['returning','Returning'],['first','First visit']],S.profile,'profile')}</div>
+    <div class="setting"><div><b>Training goal</b><p>${goal().why}</p></div>${seg('Training goal',CAREER_GOALS.map(g=>[g.id,g.shortLabel]),S.goal,'goal')}</div>
+  </div>`;
+}
+function lesson(){
+  const l=ALL_LESSONS.find(x=>x.key===S.lessonKey),done=S.data.completed.includes(l.key),f=first();
+  const secs=l.sections||['Overview','Core ideas','Examples','Check'],cur=done?-1:(l.key==='module2_lesson2'?2:0);
+  return `<div class="crumb"><button data-a="nav" data-v="dashboard" data-key="crumb-dash">Dashboard</button><span aria-hidden="true">/</span><button data-a="nav" data-v="paths" data-key="crumb-paths">Module ${l.moduleId}</button><span aria-hidden="true">/</span><span>Lesson ${l.index}</span></div>
+  <div class="lesson-preview"><div>
+    <div class="label">${icon('book')}${l.moduleTitle}</div>
+    <h1 tabindex="-1" id="page-title" style="font-size:30px;margin:10px 0 8px">${l.title}</h1>
+    <p>${l.description}</p>
+    <ol>${secs.map((s,i)=>`<li class="${i===cur?'cur':''}">${s}${i===cur?(f||i===0?' · start here':' · resume here'):''}</li>`).join('')}</ol>
+    <div class="actions"><button class="cta" data-a="toast" data-t="In the app this opens ${l.title} in the focused lesson layout." data-key="lesson-go">${done?'Review lesson':cur>0?'Resume at '+secs[cur]:'Begin lesson'}${icon('arrow')}</button><button class="quiet" data-a="nav" data-v="dashboard" data-key="lesson-back">${icon('back')}Back to dashboard</button></div>
+    <p class="note">Navigation preview. The real lesson opens at <span class="mono">/dashboard/learning/module/${l.moduleId}/lesson/${l.index}</span>.</p>
+  </div><img class="study-pip" src="../../../../public/pip/pip-reading.webp" alt=""></div>`;
+}
+const VIEWS={dashboard,paths,leaderboard,achievements,settings,lesson};
+
+/* Animate bars from their previous width */
+const lastW={};
+function animateBars(){
+  document.querySelectorAll('[data-bar]').forEach(el=>{
+    const k=el.dataset.bar,to=el.dataset.w+'%';
+    el.style.width=(lastW[k]??el.dataset.w)+'%';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=to}));
+    lastW[k]=el.dataset.w;
+  });
+}
+function render({focusTitle=false,animate=false}={}){
+  const key=document.activeElement?.dataset?.key;
+  renderRail();renderMobilebar();
+  const v=document.getElementById('view');
+  v.innerHTML=VIEWS[S.view]();
+  if(animate){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
+  animateBars();
+  if(focusTitle)document.getElementById('page-title')?.focus({preventScroll:true});
+  else if(key){document.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true})}
+}
+
+/* ---------- Menu ---------- */
+function openMenu(anchor,where){
+  S.menuOpen=where;
+  const host=document.getElementById('menu-host');
+  const draw=()=>{host.innerHTML=`<div class="menu" id="menu" role="dialog" aria-label="Profile and preview options">
+    <h3>${S.data.name}</h3><small>Prototype controls</small>
+    <div class="grp"><span>Learner state</span>${seg('Learner state',[['returning','Returning'],['first','First visit']],S.profile,'profile')}</div>
+    <div class="grp"><span>Theme</span>${seg('Theme',[['light','Light'],['dark','Dark'],['system','System']],S.theme,'theme')}</div>
+    <button class="quiet" data-a="nav" data-v="settings" data-key="menu-settings">${icon('gear')}All settings</button></div>`;
+    const m=host.firstChild,r=anchor.getBoundingClientRect(),w=280;
+    let left=where==='rail'?r.left:r.right-w;left=Math.max(12,Math.min(left,innerWidth-w-12));
+    m.style.left=left+'px';
+    if(where==='rail'){m.style.bottom=(innerHeight-r.top+8)+'px'}else{m.style.top=(r.bottom+8)+'px'}
+  };
+  draw();S.redrawMenu=draw;S.menuAnchor=anchor;
+  anchor.setAttribute('aria-expanded','true');
+  host.querySelector('button')?.focus();
+}
+function closeMenu(returnFocus=true){
+  if(!S.menuOpen)return;
+  const k=S.menuAnchor?.dataset.key;S.menuOpen=false;document.getElementById('menu-host').innerHTML='';
+  document.querySelectorAll('[aria-haspopup]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(returnFocus&&k)document.querySelector(`[data-key="${k}"]`)?.focus();
+}
+
+/* ---------- Drawer ---------- */
+function setDrawer(open){
+  S.drawer=open;renderRail();renderMobilebar();
+  if(open)document.querySelector('#rail button')?.focus();else document.querySelector('[data-key="m-menu"]')?.focus();
+}
+
+/* ---------- Activity dialog ---------- */
+const dlg=document.getElementById('activity');
+function drawActivity(){
+  const m=MISSIONS.find(x=>x.slug===S.act),[q,opts,right,why]=CHECKS[m.slug],a=S.answer,hit=a===right;
+  dlg.innerHTML=`<div class="sheet">
+    <div class="sheet-head"><span class="tile" style="--tint:${m.tint}">${device(m.slug)}</span><div><div class="label">${icon('star')}Quick check · ${m.category}</div><h2 id="act-title">${m.title}</h2></div><button class="x" data-a="close" aria-label="Close">${icon('x')}</button></div>
+    <h3>${q}</h3>
+    <div role="group" aria-label="Answers">${opts.map((o,i)=>`<button class="answer ${a<0?'':i===right?'right':i===a?'wrong':'dim'}" data-a="answer" data-i="${i}" ${a<0?'':'disabled'}><span class="k">${'ABC'[i]}</span>${o}${a>=0&&i===right?icon('check'):''}</button>`).join('')}</div>
+    ${a<0?'':`<div class="feedback" role="status"><b>${hit?'Correct. ':'Not quite. The answer is '+opts[right]+'. '}</b>${why}${hit?`<div><span class="earned">${icon('bolt')}+10 XP · 1 practice prompt</span></div>`:`<div><span class="earned" style="background:var(--surface);color:var(--muted)">Counts as 1 practice prompt</span></div>`}</div>`}
+    <div class="actions">${a<0?`<span style="color:var(--soft);font-size:14px">${m.duration} for the full mission · ${best(m.slug)?'best <span class="mono">'+fmt(best(m.slug))+'</span>':'not played yet'}</span>`:`<button class="cta" data-a="full" data-key="full">Open full mission${icon('arrow')}</button><button class="quiet" data-a="close">Back to dashboard</button>`}</div>
+  </div>`;
+}
+function openActivity(slug){S.act=slug;S.answer=-1;drawActivity();dlg.showModal();dlg.querySelector('.answer')?.focus()}
+function answer(i){
+  if(S.answer>=0)return;
+  S.answer=i;const right=CHECKS[S.act][2];
+  S.data.questionsToday+=1;S.data.missionsToday=Math.max(1,S.data.missionsToday);
+  if(i===right)S.data.totalXP+=10;
+  if(S.data.streak===0){S.data.streak=1}
+  drawActivity();dlg.querySelector('.cta')?.focus();
+}
+dlg.addEventListener('close',()=>{const k='card-'+S.act;render({animate:false});document.querySelector(`[data-key="${k}"]`)?.focus({preventScroll:true})});
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg){dlg.close();return}
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  if(b.dataset.a==='close')dlg.close();
+  else if(b.dataset.a==='answer')answer(+b.dataset.i);
+  else if(b.dataset.a==='full'){const m=MISSIONS.find(x=>x.slug===S.act);dlg.close();toast(`In the app this opens ${m.title} at /dashboard/${m.slug}.`)}
+});
+
+/* ---------- Toast ---------- */
+let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3600)}
+
+/* ---------- Events ---------- */
+function go(view,extra={}){Object.assign(S,extra,{view});closeMenu(false);if(S.drawer){S.drawer=false}render({focusTitle:true,animate:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function setProfile(p){S.profile=p;S.data=clone(PROFILES[p]);if(S.view==='lesson')S.view='dashboard';const u=new URL(location);p==='first'?u.searchParams.set('first','1'):u.searchParams.delete('first');try{history.replaceState(null,'',u)}catch{};Object.keys(lastW).forEach(k=>delete lastW[k]);render();S.redrawMenu&&S.menuOpen&&S.redrawMenu();toast(p==='first'?'Showing a first visit.':'Showing a returning learner.')}
+document.addEventListener('click',e=>{
+  if(e.target.closest('dialog'))return;
+  const b=e.target.closest('button[data-a]');
+  if(S.menuOpen&&!e.target.closest('#menu')&&!(b&&b.dataset.a==='menu')){closeMenu(false)}
+  if(e.target.id==='backdrop'){setDrawer(false);return}
+  if(!b)return;
+  const a=b.dataset.a;
+  if(a==='nav')go(b.dataset.v);
+  else if(a==='lesson')go('lesson',{lessonKey:b.dataset.l});
+  else if(a==='locked')toast('Finish the earlier lessons in this module to unlock this one.');
+  else if(a==='filter'){S.filter=b.dataset.f;render()}
+  else if(a==='activity')openActivity(b.dataset.m);
+  else if(a==='drawer')setDrawer(!S.drawer);
+  else if(a==='menu'){if(S.menuOpen){closeMenu()}else openMenu(b,b.dataset.key==='foot-profile'?'rail':'top')}
+  else if(a==='theme'){S.theme=b.dataset.v;store.set('nq-proto-theme',S.theme);applyTheme();const k=b.dataset.key;render();S.menuOpen&&S.redrawMenu();document.querySelector(`[data-key="${k}"]`)?.focus()}
+  else if(a==='profile'){const k=b.dataset.key;setProfile(b.dataset.v);document.querySelector(`[data-key="${k}"]`)?.focus()}
+  else if(a==='goal'){S.goal=b.dataset.v;render();toast('Goal set to '+goal().label+'. Goal match filter updated.')}
+  else if(a==='pip'){toast(first()?'Pip suggests the first lesson: Foundation of Computer Networks.':'Resume at Router-on-a-stick to connect the two VLANs.')}
+  else if(a==='toast')toast(b.dataset.t);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(S.menuOpen){closeMenu();return}
+  if(S.drawer)setDrawer(false);
+});
+/* Keep focus inside the open drawer */
+document.getElementById('rail').addEventListener('keydown',e=>{
+  if(!S.drawer||e.key!=='Tab')return;
+  const f=[...document.querySelectorAll('#rail button')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+matchMedia('(max-width:860px)').addEventListener('change',e=>{if(!e.matches&&S.drawer){S.drawer=false;renderRail()}});
+addEventListener('resize',()=>{if(S.menuOpen)closeMenu(false)});
+
+/* ===== Direction A ===== */
+/* Shared helpers for the three directions. Original data and behavior stay intact. */
+const PIP='../../../../public/pip/';
+const baseRender=render;
+render=function(o){document.body.dataset.view=S.view;baseRender(o)};
+const today=()=>{const q=computeDailyQuests(S.data);return{q,done:q.filter(x=>x.done).length,total:q.length,xp:q.reduce((t,x)=>t+x.xp,0)}};
+const hello=()=>first()?`Welcome to NetQuest, ${S.data.name}`:`Welcome back, ${S.data.name}`;
+const heroContext=()=>first()?'Find out what makes a network and how two devices share data.':`You finished ${prevLesson().title} ${S.data.lastLesson||'today'}. Next, connect VLAN 10 to VLAN 20.`;
+const pipLine=()=>first()?'Hi, I’m Pip! Start here.':'Try router-on-a-stick!';
+const ctaLabel=()=>first()?'Start first lesson':'Continue lesson';
+const filterTabs=()=>{const g=goal();return[['all','All',MISSIONS.length],['goal','Goal match',g.focusSlugs.length],['core','Core drills',MISSIONS.filter(m=>m.group==='core').length],['preview','Preview labs',MISSIONS.filter(m=>m.preview).length]]};
+const tabsHTML=cls=>`<div class="${cls}" role="group" aria-label="Filter activities">${filterTabs().map(([k,l,c])=>`<button data-a="filter" data-f="${k}" data-key="filter-${k}" aria-pressed="${S.filter===k}">${l} <span class="mono">${c}</span></button>`).join('')}</div>`;
+const scoreLabel=m=>{const b=best(m.slug);return b?`Best score ${fmt(b)}`:'Not played yet'};
+const activityLabel=m=>`${m.title}. ${m.category}${m.preview?', preview lab':''}${goal().focusSlugs.includes(m.slug)?', matches your goal':''}. ${scoreLabel(m)}. ${m.duration}. Open quick check`;
+const questBar=(x,cls='')=>`<div class="bar ${cls}" role="progressbar" aria-label="${x.title}" aria-valuemin="0" aria-valuemax="${x.target}" aria-valuenow="${x.current}"><span data-w="${Math.round(x.current/x.target*100)}" data-bar="q-${x.id}"></span></div>`;
+const levelBar=(p,cls='')=>`<div class="bar ${cls}" role="progressbar" aria-label="XP toward level ${p.level+1}" aria-valuemin="0" aria-valuemax="${p.required}" aria-valuenow="${p.current}"><span data-w="${p.percent}" data-bar="level"></span></div>`;
+const weekHTML=cls=>`<div class="${cls}" aria-label="Last 7 days">${getWeeklyActivityStrip(S.data).map(d=>`<span class="${d.active?'on':''} ${d.isToday?'today':''}" title="${d.name}${d.active?', active':''}"><i aria-hidden="true"></i><b aria-hidden="true">${d.label}</b><span class="sr">${d.name}${d.isToday?' (today)':''}: ${d.active?'active':'no activity'}</span></span>`).join('')}</div>`;
+/* Five consecutive lessons around the next one, across modules */
+function routeWindow(){const n=nextLesson(),i=ALL_LESSONS.findIndex(l=>l.key===n.key),s=Math.max(0,Math.min(i-1,ALL_LESSONS.length-5));return ALL_LESSONS.slice(s,s+5)}
+const LESSON_ART={module1_lesson1:'laptop',module1_lesson2:'acronym',module2_lesson1:'subnet',module2_lesson2:'protocol',module2_lesson3:'network-topology',module2_lesson4:'command',module2_lesson5:'port'};
+const art=(k,cls='device')=>`<svg aria-hidden="true" class="${cls}" viewBox="0 0 80 68">${k==='laptop'?LAPTOP:DEVICE[k]}</svg>`;
+/* Lesson title with its last word wrapped, for accent treatments */
+function keyedTitle(t,mark){const i=t.lastIndexOf(' ');return i<0?mark(t):t.slice(0,i+1)+mark(t.slice(i+1))}
+
+/* A · Open page: horizontal header, edge-to-edge mint masthead, editorial library, marginal goals */
+renderRail=function(){
+  const t=today();
+  const rail=document.getElementById('rail');
+  rail.innerHTML=`
+    <button class="brand" data-a="nav" data-v="dashboard" data-key="brand" aria-label="NetQuest dashboard">${LOGO}NetQuest</button>
+    <nav class="nav" aria-label="Main">${NAV.map(([k,l,i])=>`<button data-a="nav" data-v="${k}" data-key="nav-${k}" ${navActive(k)?'aria-current="page"':''}>${icon(i)}${l}</button>`).join('')}</nav>
+    <div class="rail-foot">
+      <a class="a-today" href="#goals-title" aria-label="${t.done} of ${t.total} goals done today. Jump to today's goals">${ring(t.done,t.total)}<span><b class="mono">${t.done}/${t.total}</b> today</span></a>
+      ${streakPill('r-streak')}
+      <button data-a="nav" data-v="settings" data-key="foot-settings" class="a-set" aria-label="Settings" ${S.view==='settings'?'aria-current="page"':''}>${icon('gear')}<span>Settings</span></button>
+      <button class="avatar-btn a-prof" data-a="menu" data-key="t-avatar" aria-haspopup="true" aria-label="Profile and preview options" aria-expanded="${S.menuOpen==='top'}"><span class="avatar">M</span></button>
+    </div>`;
+  rail.classList.toggle('open',S.drawer);
+  document.getElementById('backdrop').classList.toggle('open',S.drawer);
+};
+function ring(d,t){const c=2*Math.PI*9,f=d/t*c;return`<svg class="a-ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line-2)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${f} ${c}" transform="rotate(-90 12 12)"/></svg>`}
+const A_TRACES=`<svg class="a-traces" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true"><g stroke="var(--trace)" stroke-width="2.2"><path d="M0 132h214q24 0 24 24v86q0 24 24 24h96"/><path d="M0 352h92q22 0 22-22v-40"/><path d="M1440 96h-170q-24 0-24 24v138q0 24-24 24h-64"/><path d="M1440 404h-92q-24 0-24-24v-58q0-24-24-24h-44"/><path d="M1180 0v40q0 24-24 24h-70"/></g><g fill="var(--node-fill)" stroke="var(--node-line)" stroke-width="2"><circle cx="358" cy="266" r="5.5"/><circle cx="114" cy="290" r="5.5"/><circle cx="1158" cy="282" r="5.5"/><circle cx="1256" cy="298" r="5.5"/><circle cx="1086" cy="64" r="5.5"/></g></svg>`;
+function aMast(){
+  const n=nextLesson(),f=first();
+  const segs=Array.from({length:n.count},(_,i)=>`<i class="${i<n.index-1?'done':i===n.index-1?'now':''}"></i>`).join('');
+  return `<section class="a-mast" aria-labelledby="page-title">${A_TRACES}
+    <div class="a-in a-mast-in">
+      <div class="a-copy">
+        <p class="a-hello">${hello()}</p>
+        <p class="a-eyebrow"><span>Module ${n.moduleId} · Lesson ${n.index} of ${n.count}</span><span class="a-segs" role="img" aria-label="${n.index-1} of ${n.count} lessons done in this module">${segs}</span></p>
+        <h1 id="page-title" tabindex="-1">${n.title}</h1>
+        <p class="a-context">${heroContext()}</p>
+        <div class="a-actions"><button class="cta" data-a="lesson" data-l="${n.key}" data-key="hero-cta">${ctaLabel()}${icon('arrow')}</button>
+          <p class="a-meta"><span class="mono">${n.duration}</span> · <span class="mono a-xp">+${n.xpReward} XP</span></p></div>
+      </div>
+      <div class="a-art"><img src="${PIP}pip-reading.webp" alt="Pip, a smiling router, reading a networking textbook"><button class="talk" data-a="pip" data-key="pip">${pipLine()}</button></div>
+    </div>
+  </section>`;
+}
+function aRow(m,i){
+  const b=best(m.slug),g=goal().focusSlugs.includes(m.slug);
+  return `<li><button class="a-row" data-a="activity" data-m="${m.slug}" data-key="card-${m.slug}" style="animation-delay:${i*30}ms" aria-label="${activityLabel(m)}">
+    <span class="a-dev">${device(m.slug)}</span>
+    <span class="a-txt"><span class="a-cat">${g?'<i class="a-dot" aria-hidden="true"></i>':''}${m.category}${m.preview?' · Preview':''}</span><span class="a-title">${m.title}</span><span class="a-desc">${m.description}</span></span>
+    <span class="a-score ${b?'':'none'}">${b?`<b class="mono">${fmt(b)}</b><small>best</small>`:'<small>New</small>'}</span>
+    <span class="a-dur mono">${m.duration}</span>
+  </button></li>`;
+}
+function aGoals(){
+  const t=today(),p=getLevelProgress(S.data.totalXP);
+  return `<aside class="a-goals" aria-labelledby="goals-title">
+    <h2 id="goals-title" tabindex="-1">Today</h2>
+    <p class="a-sum"><b>${t.done} of ${t.total}</b> goals done<span class="mono">+${t.xp} XP</span></p>
+    <ol class="a-quests">${t.q.map(x=>`<li class="${x.done?'done':''}"><span class="tick">${icon('check')}</span><span class="a-q"><span>${x.title}</span>${questBar(x,'a-bar')}</span><span class="mono a-qn">${x.current}/${x.target}</span></li>`).join('')}</ol>
+    <div class="a-level"><p><b>Level ${p.level}</b> ${getRankTitle(p.level)}</p>${levelBar(p,'a-bar')}<p class="a-lfoot"><span class="mono">${p.current} / ${p.required} XP</span><span>${p.required-p.current} to level ${p.level+1}</span></p></div>
+    ${weekHTML('a-week')}
+    <button class="quiet" data-a="nav" data-v="achievements" data-key="a-ach">View achievements${icon('arrow')}</button>
+  </aside>`;
+}
+VIEWS.dashboard=function(){
+  const list=visibleMissions();
+  return aMast()+`<div class="a-in a-body">
+    <section class="a-lib" aria-labelledby="lib-title">
+      <div class="a-lib-head"><h2 id="lib-title">Study library</h2>${tabsHTML('a-tabs')}</div>
+      <ul class="a-rows" aria-live="polite">${list.length?list.map(aRow).join(''):'<li class="empty">No activities match.</li>'}</ul>
+    </section>${aGoals()}</div>`;
+};
+
+render();
+</script>
+</body>
+</html>

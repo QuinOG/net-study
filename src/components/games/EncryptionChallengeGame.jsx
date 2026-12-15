@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
-import { FiLock, FiUnlock, FiKey, FiCheck, FiX, FiArrowRight, FiClock, FiTarget, FiZap, FiShield, FiRefreshCw, FiSkipForward, FiAward, FiStar } from 'react-icons/fi';
+import { FiLock, FiUnlock, FiKey, FiCheck, FiX, FiArrowRight } from 'react-icons/fi';
 import '../../styles/games/EncryptionChallengeGame.css';
-import '../../styles/games/SharedGameTemplate.css';
 import { UserContext } from '../../context/UserContext';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 import GameEndScreen from '../ui/GameEndScreen';
 import SoundManager from '../../utils/SoundManager';
+import {
+  PracticePlay, PracticeStatus, PracticeChip, PracticeQuestion, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
 import { useNavigate } from '../../router';
 
 function EncryptionChallengeGame() {
@@ -59,27 +61,9 @@ function EncryptionChallengeGame() {
     { id: 'hard', label: 'Hard', timeLimit: 300, scenarios: 5 }
   ];
 
-  // Convert difficulties array to the format expected by DifficultySelectScreen
-  const difficultyLevels = {
-    EASY: {
-      timeLimit: difficulties[0].timeLimit,
-      timePenalty: 10,
-      multiplier: 1,
-      hints: true
-    },
-    MEDIUM: {
-      timeLimit: difficulties[1].timeLimit,
-      timePenalty: 15,
-      multiplier: 1.5,
-      hints: false
-    },
-    HARD: {
-      timeLimit: difficulties[2].timeLimit,
-      timePenalty: 20,
-      multiplier: 2,
-      hints: false
-    }
-  };
+  const difficultyLevels = Object.fromEntries(
+    difficulties.map(level => [level.id.toUpperCase(), level])
+  );
 
   // Select game mode
   const handleModeSelect = (modeId) => {
@@ -282,122 +266,139 @@ function EncryptionChallengeGame() {
     setTimerActive(false);
   };
 
+  if (gameState === 'setup') {
+    return selectedMode ? (
+      <DifficultySelectScreen
+        topic="Encryption"
+        gameStats={gameStats}
+        difficultyLevels={difficultyLevels}
+        onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
+        onBackClick={() => setSelectedMode(null)}
+      />
+    ) : (
+      <GameModeSelectScreen
+        practiceDescription="Identify encryption methods against the clock."
+        topic="Encryption"
+        gameStats={gameStats}
+        onTimeAttackSelect={() => handleModeSelect('time-attack')}
+        onPracticeModeSelect={() => handleModeSelect('practice')}
+      />
+    );
+  }
+
+  if (gameState === 'results') {
+    return (
+      <GameEndScreen
+        gameTitle="Encryption Challenge"
+        score={score}
+        bestScore={challenges.length} // Using challenge length as the best score for now
+        xpEarned={lastEarnedXP}
+        correctAnswers={score}
+        totalAttempts={challenges.length}
+        bestStreak={1} // This game doesn't track streaks, set to 1
+        isNewHighScore={score === challenges.length} // Perfect score is new high score
+        onPlayAgain={() => handleDifficultySelect(selectedDifficulty)}
+        onBackToMenu={resetGame}
+      />
+    );
+  }
+
+  const level = difficulties.find(d => d.id === selectedDifficulty) || difficulties[0];
+  const isDecrypt = selectedMode === 'decrypt';
+  const lastResult = results[results.length - 1];
+  const isLast = challengeIndex >= challenges.length - 1;
+  const inputId = 'encryption-answer';
+
   return (
-    <div className={`encryption-challenge-game nq-game nq-game--encryption ${gameState === 'playing' ? 'nq-game--active' : ''}`}>
-      <h2 className="game-title">Encryption Challenge</h2>
-      <p className="game-description">
-        Test your knowledge of encryption algorithms and cryptographic concepts!
-      </p>
-      
-      {gameState === 'setup' && !selectedMode && (
-        <GameModeSelectScreen 
-          gameStats={gameStats}
-          onTimeAttackSelect={() => handleModeSelect('time-attack')}
-          onPracticeModeSelect={() => handleModeSelect('practice')}
-        />
+    <PracticePlay
+      className="crypt-play"
+      label="Encryption challenge"
+      status={(
+        <PracticeStatus
+          isTimeAttack
+          modeLabel={`${isDecrypt ? 'Time attack' : 'Practice'} · ${level.label}`}
+          timeRemaining={timeLeft}
+          timeLimit={level.timeLimit}
+          correct={score}
+        >
+          <PracticeChip tone="muted">Challenge {challengeIndex + 1} of {challenges.length}</PracticeChip>
+        </PracticeStatus>
       )}
-      
-      {gameState === 'setup' && selectedMode && (
-        <div className="game-setup">
-          <DifficultySelectScreen
-            difficultyLevels={difficultyLevels}
-            onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
-            onBackClick={() => setSelectedMode(null)}
-          />
-        </div>
+      footer={(
+        <PracticeFeedback
+          state={lastResult ? (lastResult.isCorrect ? 'correct' : 'incorrect') : 'idle'}
+          idleText={isDecrypt ? 'Type the decrypted message, then press Enter.' : 'Type the algorithm name, then press Enter.'}
+          icon={lastResult && (
+            <span className="pp-feedback__badge">{lastResult.isCorrect ? <FiCheck /> : <FiX />}</span>
+          )}
+          meta={lastResult && `Challenge ${results.length} · ${lastResult.challenge.algorithm}`}
+        >
+          {lastResult && (lastResult.isCorrect
+            ? <>Right. The answer was <strong>{lastResult.correctAnswer}</strong></>
+            : <>Not quite. You wrote <em>{lastResult.userAnswer}</em>. The answer was <strong>{lastResult.correctAnswer}</strong></>)}
+        </PracticeFeedback>
       )}
-      
-      {gameState === 'playing' && currentChallenge && (
-        <div className="game-play">
-          <div className="game-header">
-            <div className="progress">
-              Challenge {challengeIndex + 1}/{challenges.length}
-            </div>
-            <div className="timer">
-              Time: {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
-            </div>
-            <div className="score">Score: {score}</div>
-          </div>
-          
-          <div className="challenge-container">
-            {selectedMode === 'decrypt' && (
-              <>
-                <h3>Decrypt the following message:</h3>
-                <div className="encrypted-text">
-                  {currentChallenge.encryptedText}
-                </div>
-              </>
-            )}
-            
-            {selectedMode === 'identify' && (
-              <>
-                <h3>Identify the encryption algorithm:</h3>
-                <div className="algorithm-example">
-                  <div>
-                    <strong>Original:</strong> This is a test message.
-                  </div>
-                  <div>
-                    <strong>Encrypted:</strong> {currentChallenge.encryptedText}
-                  </div>
-                </div>
-              </>
-            )}
-            
-            {hintText && (
-              <div className="hint-banner" role="status" aria-live="polite" style={{ margin: '0.75rem 0', padding: '0.75rem 1rem', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', border: '1px solid rgba(59, 130, 246, 0.35)' }}>
-                <strong>Hint (-15s):</strong> {hintText}
+    >
+      {currentChallenge && (
+        <PracticeQuestion
+          label={isDecrypt ? 'Decrypt the message' : 'Name the algorithm'}
+          prompt={isDecrypt ? 'What does this message say?' : 'Which cipher made this text?'}
+          size="lg"
+          hint={hintText ? <span role="status"><b>Hint, minus 15 seconds:</b> {hintText}</span> : null}
+        >
+          <div className="crypt-play__sample">
+            {!isDecrypt && (
+              <div className="crypt-play__line">
+                <span className="crypt-play__tag">Original</span>
+                <code>This is a test message.</code>
               </div>
             )}
-            <div className="answer-input">
-              <input 
-                type="text" 
-                value={userAnswer}
-                onChange={(e) => setUserAnswer(e.target.value)}
-                placeholder={
-                  selectedMode === 'decrypt' 
-                    ? "Enter decrypted message..." 
-                    : "Enter encryption algorithm name..."
-                }
-              />
-              
-              <button 
-                className="hint-btn"
+            <div className="crypt-play__line">
+              <span className="crypt-play__tag crypt-play__tag--lock">
+                <FiLock aria-hidden="true" /> Encrypted
+              </span>
+              <code>{currentChallenge.encryptedText}</code>
+            </div>
+          </div>
+
+          <form
+            className="crypt-play__form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (userAnswer.trim()) handleSubmit();
+            }}
+          >
+            <label className="crypt-play__label" htmlFor={inputId}>
+              {isDecrypt ? 'Decrypted message' : 'Algorithm name'}
+            </label>
+            <input
+              id={inputId}
+              className="crypt-play__input"
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              value={userAnswer}
+              onChange={(e) => setUserAnswer(e.target.value)}
+              placeholder={isDecrypt ? 'Enter decrypted message...' : 'Enter encryption algorithm name...'}
+            />
+            <div className="crypt-play__actions">
+              <button
+                type="button"
+                className="crypt-play__hint"
                 onClick={getHint}
                 title="Get a hint (costs 15 seconds)"
               >
-                Get Hint
+                <FiKey aria-hidden="true" /> Get hint <span className="crypt-play__cost">-15s</span>
               </button>
-              
-              <button 
-                className="submit-btn"
-                onClick={handleSubmit}
-                disabled={!userAnswer.trim()}
-              >
-                {challengeIndex < challenges.length - 1 ? 'Submit & Next' : 'Submit & Finish'}
+              <button type="submit" className="crypt-play__submit" disabled={!userAnswer.trim()}>
+                {isLast ? 'Submit and finish' : 'Submit and next'}
+                <FiArrowRight aria-hidden="true" />
               </button>
             </div>
-          </div>
-        </div>
+          </form>
+        </PracticeQuestion>
       )}
-      
-      {gameState === 'results' && (
-        <GameEndScreen
-          gameTitle="Encryption Challenge"
-          score={score}
-          bestScore={challenges.length} // Using challenge length as the best score for now
-          xpEarned={lastEarnedXP}
-          correctAnswers={score}
-          totalAttempts={challenges.length}
-          bestStreak={1} // This game doesn't track streaks, set to 1
-          isNewHighScore={score === challenges.length} // Perfect score is new high score
-          onPlayAgain={() => resetGame()}
-          onBackToMenu={() => {
-            setGameState('setup');
-            setSelectedMode(null);
-          }}
-        />
-      )}
-    </div>
+    </PracticePlay>
   );
 }
 

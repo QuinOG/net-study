@@ -1,3 +1,15 @@
+.nq-study-shell {
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+}
+
+[data-theme="light"] .nq-study-shell {
+  --color-canvas: #fff;
+  --color-text-primary: #093d36;
+  --color-text-secondary: #40625c;
+  --color-text-muted: #526e68;
+}
+
 :root,
 [data-theme="dark"] {
   color-scheme: dark;

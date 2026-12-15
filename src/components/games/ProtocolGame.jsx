@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useContext, useRef, useMemo } from 'react';
-import { useNavigate } from '../../router';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { UserContext } from '../../context/UserContext';
 import SoundManager from '../../utils/SoundManager';
 import '../../styles/games/ProtocolGame.css';
-import '../../styles/games/SharedGameTemplate.css';
-import { getAllGames, submitGameResults } from '../../services/api';
+import { getAllGames } from '../../services/api';
 import scrollToTop from '../../utils/ScrollHelper';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 import GameEndScreen from '../ui/GameEndScreen';
-import CollectXpButton from '../ui/CollectXpButton';
-import GameStatsRow from '../ui/GameStatsRow';
-import { FiClock, FiTarget, FiZap, FiSkipForward } from 'react-icons/fi';
+import {
+  PracticePlay, PracticeStatus, PracticeTools, PracticeQuestion, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
+import { FiCheck, FiClock, FiTarget, FiSkipForward, FiX, FiZap } from 'react-icons/fi';
 
 // Use the exact same port dictionary as in PortGame.js
 const PORT_DATA = {
@@ -49,12 +48,9 @@ const DIFFICULTY_LEVELS = {
   }
 };
 
-// Memoized GameStatsRow component - will be used in the render
-const MemoizedGameStatsRow = React.memo(GameStatsRow);
-
 function ProtocolGame() {
-  const navigate = useNavigate();
-  const { userStats, addXP, recordGameResult, updateStats, user } = useContext(UserContext);
+  const { addXP, recordGameResult, user } = useContext(UserContext);
+  const inputRef = useRef(null);
   const timerIdRef = useRef(null); // Add ref for timer ID
   const hasEndedRef = useRef(false);
   
@@ -97,11 +93,19 @@ function ProtocolGame() {
     skipQuestion: 1
   });
   
+  // Power-up notices show in the footer while no answer result is on screen.
   const [feedback, setFeedback] = useState({
     show: false,
     message: '',
     isCorrect: false
   });
+  // Last checked answer, shown in the feedback footer until its timer clears it.
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    if (!result) return;
+    const timeout = setTimeout(() => setResult(null), 1500);
+    return () => clearTimeout(timeout);
+  }, [result]);
   
   const [gameId, setGameId] = useState(null);
 
@@ -220,6 +224,8 @@ function ProtocolGame() {
     setDifficulty(diff);
     setGameStarted(true);
     setShowGameOver(false);
+    setResult(null);
+    setFeedback({ show: false, message: '', isCorrect: false });
     
     // Reset game state
     setCurrentQuestion(generateQuestion());
@@ -302,7 +308,7 @@ function ProtocolGame() {
   };
 
   // Handle correct answer with enhanced feedback
-  const handleCorrectAnswer = () => {
+  const handleCorrectAnswer = (typed) => {
     SoundManager.play('correct');
     
     // Calculate time taken to answer
@@ -361,35 +367,29 @@ function ProtocolGame() {
     setTimeout(() => setShowXpPreview(false), 2000);
     
     // Add time for time attack mode
+    let bonusTime = 0;
     if (gameMode === GAME_MODES.TIME_ATTACK) {
-      const bonusTime = 5 + Math.floor((newCombo / 5)); // Extra time for combos
+      bonusTime = 5 + Math.floor((newCombo / 5)); // Extra time for combos
       setTimeRemaining(prevTime => prevTime + bonusTime);
-      setFeedback({
-        show: true,
-        isCorrect: true,
-        message: `Correct! +${scoreIncrease} points (${totalMultiplier.toFixed(1)}x)${calculatedSpeedBonus > 0 ? `, +${calculatedSpeedBonus} speed bonus` : ''}, +${bonusTime}s`
-      });
-    } else {
-      setFeedback({
-        show: true,
-        isCorrect: true,
-        message: `Correct! +${scoreIncrease} points (${totalMultiplier.toFixed(1)}x)${calculatedSpeedBonus > 0 ? `, +${calculatedSpeedBonus} speed bonus` : ''}`
-      });
     }
-    
-    // Hide feedback after delay and generate new question
-    setTimeout(() => {
-      setFeedback({ show: false, isCorrect: true, message: '' });
-      setUserAnswer('');
-      setCurrentQuestion(generateQuestion()); // Generate new question
-    }, 1500);
+    setResult({
+      isCorrect: true,
+      typed,
+      port: currentQuestion.port,
+      protocol: currentQuestion.protocol,
+      category: currentQuestion.category,
+      points: scoreIncrease,
+      multiplier: totalMultiplier,
+      speedBonus: calculatedSpeedBonus,
+      timeDelta: bonusTime,
+    });
     
     // Update stats
     setCorrectAnswers(prev => prev + 1);
   };
 
   // Handle incorrect answer
-  const handleIncorrectAnswer = () => {
+  const handleIncorrectAnswer = (typed) => {
     SoundManager.play('incorrect');
     
     // Reset streak and combo
@@ -397,51 +397,34 @@ function ProtocolGame() {
     setCombo(0);
     setComboMultiplier(1);
     
-    const correctProtocol = currentQuestion.protocol;
     setIncorrectAnswers(prev => prev + 1);
     
+    const timePenalty = gameMode === GAME_MODES.TIME_ATTACK ? DIFFICULTY_LEVELS[difficulty].timePenalty : 0;
+    setResult({
+      isCorrect: false,
+      typed,
+      port: currentQuestion.port,
+      protocol: currentQuestion.protocol,
+      category: currentQuestion.category,
+      points: 0,
+      timeDelta: -timePenalty,
+    });
+
     // Apply time penalty in time attack mode
     if (gameMode === GAME_MODES.TIME_ATTACK) {
       // Calculate new time after penalty
-      const timePenalty = DIFFICULTY_LEVELS[difficulty].timePenalty;
       const newTime = Math.max(0, timeRemaining - timePenalty);
       setTimeRemaining(newTime);
       
-      // If time is now zero, end the game immediately
+      // If time is now zero, show feedback briefly, then end the game
       if (newTime <= 0) {
-        // Show feedback briefly before ending game
-        setFeedback({
-          show: true,
-          isCorrect: false,
-          message: `Incorrect. The correct answer is "${correctProtocol}". -${timePenalty}s time penalty`
-        });
-        
-        // Short delay before ending game
         setTimeout(() => {
           endGame();
         }, 1000);
         return;
       }
-      
-      setFeedback({
-        show: true,
-        isCorrect: false,
-        message: `Incorrect. The correct answer is "${correctProtocol}". -${timePenalty}s time penalty`
-      });
-    } else {
-      setFeedback({
-        show: true,
-        isCorrect: false,
-        message: `Incorrect. The correct answer is "${correctProtocol}"`
-      });
     }
     
-    // Hide feedback after delay and generate new question
-    setTimeout(() => {
-      setFeedback({ show: false, isCorrect: false, message: '' });
-      setUserAnswer('');
-      setCurrentQuestion(generateQuestion()); // Generate new question
-    }, 1500);
   };
 
   // Handle power-up usage
@@ -495,71 +478,24 @@ function ProtocolGame() {
     const answer = userAnswer.trim().toUpperCase();
     const correctProtocol = currentQuestion.protocol.toUpperCase();
     const isCorrect = answer === correctProtocol;
+    const typed = userAnswer.trim();
     if (isCorrect) {
-      handleCorrectAnswer();
+      handleCorrectAnswer(typed);
     } else {
-      handleIncorrectAnswer();
+      handleIncorrectAnswer(typed);
     }
     setUserAnswer('');
     setCurrentQuestion(generateQuestion());
+    inputRef.current?.focus();
   };
-
-  useEffect(() => {
-    if (!gameStarted || showGameOver) return undefined;
-    const handleKeyDown = (e) => {
-      const tag = e.target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
-      if (e.key >= '1' && e.key <= '4') {
-        const idx = Number(e.key) - 1;
-        const optionButtons = document.querySelectorAll('.protocol-game .answer-option');
-        const targetBtn = optionButtons[idx];
-        if (targetBtn && !targetBtn.disabled) {
-          e.preventDefault();
-          targetBtn.click();
-        }
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [gameStarted, showGameOver]);
-
-  // Memoize game stats row props to prevent unnecessary re-renders
-  const gameStatsProps = useMemo(() => ({
-    score,
-    streak: currentStreak,
-    combo,
-    comboMultiplier,
-    timeRemaining,
-    showXpPreview,
-    xpEarnedPreview,
-    showSpeedBonus,
-    speedBonus,
-    isTimeAttack: gameMode === GAME_MODES.TIME_ATTACK,
-    scoreAnimation,
-    streakAnimation
-  }), [
-    score, 
-    currentStreak, 
-    combo, 
-    comboMultiplier, 
-    timeRemaining, 
-    showXpPreview, 
-    xpEarnedPreview, 
-    showSpeedBonus, 
-    speedBonus, 
-    gameMode, 
-    scoreAnimation, 
-    streakAnimation
-  ]);
 
   // Game mode selection and rendering
   if (!gameStarted) {
     if (showDifficultySelect) {
       return (
-        <div className="protocol-game nq-game nq-game--protocol">
-          <h2 className="game-title">Protocol Challenge</h2>
-          
           <DifficultySelectScreen 
+            topic="Network protocols"
+            gameStats={gameStats}
             difficultyLevels={DIFFICULTY_LEVELS}
             onSelectDifficulty={(difficulty) => {
               initializeGame(GAME_MODES.TIME_ATTACK, difficulty);
@@ -570,18 +506,12 @@ function ProtocolGame() {
               scrollToTop();
             }}
           />
-        </div>
       );
     }
     
     return (
-      <div className="protocol-game nq-game nq-game--protocol">
-        <h2 className="game-title">Protocol Challenge</h2>
-        <p className="game-description">
-          Test your knowledge of network protocols and their functions!
-        </p>
-        
         <GameModeSelectScreen 
+          topic="Network protocols"
           gameStats={gameStats}
           onTimeAttackSelect={() => {
             setShowDifficultySelect(true);
@@ -592,7 +522,6 @@ function ProtocolGame() {
             scrollToTop();
           }}
         />
-      </div>
     );
   }
 
@@ -611,6 +540,8 @@ function ProtocolGame() {
         isNewHighScore={isNewHighScore}
         onPlayAgain={() => initializeGame(gameMode, difficulty)}
         onBackToMenu={() => {
+          setGameStarted(false);
+          setShowDifficultySelect(false);
           setShowGameOver(false);
           setGameMode(null);
           scrollToTop();
@@ -620,89 +551,118 @@ function ProtocolGame() {
   }
 
   // Main game interface
+  const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
+  const level = DIFFICULTY_LEVELS[difficulty];
+  const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+  const notice = !result && feedback.show ? feedback.message : '';
+
+  const resultMeta = (r) => {
+    if (r.isCorrect) {
+      const parts = [`+${r.points} points`, `${r.multiplier.toFixed(1)}x`];
+      if (r.speedBonus > 0) parts.push(`+${r.speedBonus} speed bonus`);
+      if (r.timeDelta > 0) parts.push(`+${r.timeDelta}s`);
+      return parts.join(' · ');
+    }
+    return `Streak reset${r.timeDelta < 0 ? ` · ${-r.timeDelta}s time penalty` : ''}`;
+  };
+
   return (
-    <div className="protocol-game nq-game nq-game--protocol nq-game--active">
-      {/* Game Mode Display at the top */}
-      <div className="game-mode-display">
-        <div className="mode-indicator">
-          {gameMode === GAME_MODES.TIME_ATTACK ? (
-            <><FiClock size={18} /> Time Attack</>
-          ) : (
-            <><FiTarget size={18} /> Practice Mode</>
-          )}
-          <span className="difficulty-badge">{DIFFICULTY_LEVELS[difficulty].name}</span>
-        </div>
-      </div>
-      
-      {/* Use memoized GameStatsRow component with memoized props */}
-      <MemoizedGameStatsRow {...gameStatsProps} />
-      
-      {/* Powerups (only in timed mode) */}
-      {gameMode === GAME_MODES.TIME_ATTACK && (
-        <div className="power-ups">
-          <button 
-            className={`power-up-btn ${powerUps.timeFreeze > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('timeFreeze')}
-            disabled={powerUps.timeFreeze <= 0}
-            title="Freeze the timer for 5 seconds"
-          >
-            <FiClock size={16} /> Freeze ({powerUps.timeFreeze})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.categoryReveal > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('categoryReveal')}
-            disabled={powerUps.categoryReveal <= 0 || currentQuestion?.showCategory}
-            title="Reveal the protocol category"
-          >
-            <FiTarget size={16} /> Category ({powerUps.categoryReveal})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.skipQuestion > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('skipQuestion')}
-            disabled={powerUps.skipQuestion <= 0}
-            title="Skip this question without penalty"
-          >
-            <FiSkipForward size={16} /> Skip ({powerUps.skipQuestion})
-          </button>
-        </div>
+    <PracticePlay
+      className="proto-play"
+      label="Protocol game"
+      status={(
+        <PracticeStatus
+          isTimeAttack={isTimeAttack}
+          levelName={level.name}
+          correct={correctAnswers}
+          timeRemaining={timeRemaining}
+          timeLimit={level.timeLimit}
+          score={score}
+          scoreBump={scoreAnimation}
+          streak={currentStreak}
+          multiplier={comboMultiplier}
+          streakBump={streakAnimation}
+          streakReset={Boolean(result && !result.isCorrect)}
+          onEnd={endGame}
+          xp={potentialXp}
+        />
       )}
-      
-      <div className="game-content">
-        {feedback.show && (
-          <div className={`feedback-message ${feedback.isCorrect ? 'correct' : 'incorrect'}`}>
-            {feedback.message}
-          </div>
-        )}
-        <div className="question-container">
-          <h3 className="question-text">What protocol is used for:</h3>
-          <div className="protocol-name">Port {currentQuestion?.port}</div>
-          <div className="protocol-description">{currentQuestion?.description}</div>
-          {(DIFFICULTY_LEVELS[difficulty].showHints || currentQuestion?.showCategory) && (
-            <div className="hint">
-              <span className="hint-label">Category:</span> {currentQuestion?.category}
-            </div>
+      tools={isTimeAttack && (
+        <PracticeTools
+          items={[
+            { id: 'timeFreeze', label: 'Freeze', icon: FiClock, count: powerUps.timeFreeze, title: 'Add 5 seconds', disabled: powerUps.timeFreeze <= 0, onClick: () => handlePowerUp('timeFreeze') },
+            { id: 'categoryReveal', label: 'Category', icon: FiTarget, count: powerUps.categoryReveal, title: 'Reveal the protocol category', disabled: powerUps.categoryReveal <= 0 || currentQuestion?.showCategory, onClick: () => handlePowerUp('categoryReveal') },
+            { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, count: powerUps.skipQuestion, title: 'Skip this question without penalty', disabled: powerUps.skipQuestion <= 0, onClick: () => handlePowerUp('skipQuestion') },
+          ]}
+        />
+      )}
+      footer={(
+        <PracticeFeedback
+          state={result ? (result.isCorrect ? 'correct' : 'incorrect') : notice ? 'info' : 'idle'}
+          idleText="Type the protocol name and press Enter."
+          icon={result ? (
+            <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true">
+              {result.isCorrect ? <FiCheck /> : <FiX />}
+            </span>
+          ) : (
+            <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true"><FiZap /></span>
           )}
-        </div>
-        <form className="answer-form" onSubmit={handleSubmit}>
-          <div className="input-container">
-            <label htmlFor="answer-input">Enter Protocol Name:</label>
-            <input
-              id="answer-input"
-              type="text"
-              value={userAnswer}
-              onChange={(e) => setUserAnswer(e.target.value)}
-              placeholder="e.g. HTTP"
-              autoFocus
-              required
-              aria-label="Protocol answer input"
-            />
-          </div>
-          <CollectXpButton className="collect-xp-btn" onClick={endGame} />
-        </form>
-      </div>
-    </div>
+          meta={result ? resultMeta(result) : null}
+          announce={false}
+        >
+          {result ? (
+            result.isCorrect ? (
+              <p><b className="proto-play__verdict is-right">Correct.</b> Port {result.port} carries <strong>{result.protocol}</strong>, a {result.category.toLowerCase()} protocol.</p>
+            ) : (
+              <p>
+                <b className="proto-play__verdict is-wrong">Incorrect.</b>{' '}
+                {result.typed ? <><em>{result.typed}</em> does not use port {result.port}. </> : null}
+                Port {result.port} carries <strong>{result.protocol}</strong>, a {result.category.toLowerCase()} protocol.
+              </p>
+            )
+          ) : (
+            <p>{notice}</p>
+          )}
+        </PracticeFeedback>
+      )}
+    >
+      {currentQuestion ? (
+        <PracticeQuestion
+          label="Name the protocol"
+          prompt={<>Which protocol uses port <span className="proto-play__port">{currentQuestion.port}</span>?</>}
+          shake={Boolean(result && !result.isCorrect)}
+          hint={(level.showHints || currentQuestion.showCategory)
+            ? <>Category: <b>{currentQuestion.category}</b></>
+            : null}
+        >
+          {currentQuestion.description && (
+            <p className="proto-play__desc">{currentQuestion.description}</p>
+          )}
+          <form className="proto-play__form" onSubmit={handleSubmit}>
+            <label className="proto-play__label" htmlFor="answer-input">Protocol name</label>
+            <div className="proto-play__row">
+              <input
+                id="answer-input"
+                ref={inputRef}
+                className="proto-play__input"
+                type="text"
+                value={userAnswer}
+                onChange={(e) => setUserAnswer(e.target.value)}
+                placeholder="e.g. HTTP"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck="false"
+                autoFocus
+                required
+              />
+              <button type="submit" className="proto-play__check">Check</button>
+            </div>
+          </form>
+        </PracticeQuestion>
+      ) : (
+        <p className="pp-label">Loading question...</p>
+      )}
+    </PracticePlay>
   );
 }
 

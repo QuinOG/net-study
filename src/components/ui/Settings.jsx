@@ -1,10 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { FiBell, FiBellOff, FiCheck, FiMonitor, FiMoon, FiRefreshCw, FiSliders, FiSun, FiUser, FiVolume2, FiVolumeX, FiX } from 'react-icons/fi';
+import { FiAlertCircle, FiBell, FiBellOff, FiCheck, FiInfo, FiMonitor, FiMoon, FiRefreshCw, FiSun, FiVolume2, FiVolumeX } from 'react-icons/fi';
 import '../../styles/ui/Settings.css';
 import { UserContext } from '../../context/UserContext';
 import { updateUserProfile } from '../../services/api';
 import SoundManager from '../../utils/SoundManager';
 import { useTheme } from '../../hooks/useTheme';
+import { LoadingState } from '../foundations/Primitives';
+import SupportingPage from './SupportingPage';
 
 const PREFIX = 'net-study-settings-';
 const SOUND_KEY = `${PREFIX}soundEnabled`;
@@ -119,138 +121,165 @@ export default function Settings() {
   };
 
   if (loading) {
-    return (
-      <div className="content">
-        <h3 className="section-title">Settings</h3>
-        <div className="settings-container"><div className="loading-message">Loading settings...</div></div>
-      </div>
-    );
+    return <SupportingPage title="Settings" className="nq-settings"><div className="nq-page__in"><LoadingState label="Loading settings..." /></div></SupportingPage>;
   }
 
+  const isGuest = !user || Boolean(user.isGuest);
+  const themes = [['system', 'System', FiMonitor], ['dark', 'Dark', FiMoon], ['light', 'Light', FiSun]];
+
   return (
-    <div className="content">
-      <header className="settings-page-header">
-        <span className="nq-eyebrow">Account & preferences</span>
-        <h1 className="section-title">Settings</h1>
-        <p>Manage your profile, experience, and gameplay defaults.</p>
-      </header>
-
-      {showSuccessMessage && (
-        <div className="settings-success-message" role="status" aria-live="polite">
-          <FiCheck size={18} /><span>Settings saved successfully!</span>
-        </div>
-      )}
-      {errorMessage && (
-        <div className="settings-error-message" role="alert">
-          <FiX size={18} /><span>{errorMessage}</span>
-        </div>
-      )}
-
-      <div className="settings-container">
-        <div className="settings-section">
-          <h4 className="settings-section-title"><FiUser size={20} /><span>Profile</span></h4>
-          <div className="settings-option">
-            <label htmlFor="username">Display name</label>
-            <input
-              type="text"
-              id="username"
-              className="settings-input"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter display name"
-              disabled={loading}
-            />
+    <SupportingPage title="Settings" className="nq-settings">
+      <div className="nq-page__in nq-page__body">
+        {(showSuccessMessage || errorMessage || isGuest) && (
+          <div className="nq-settings__notes">
+            {showSuccessMessage && (
+              <div className="nq-page__note nq-page__note--success" role="status" aria-live="polite">
+                <FiCheck aria-hidden="true" /><span>Settings saved successfully!</span>
+              </div>
+            )}
+            {errorMessage && (
+              <div className="nq-page__note nq-page__note--error" role="alert">
+                <FiAlertCircle aria-hidden="true" /><span>{errorMessage}</span>
+              </div>
+            )}
+            {isGuest && (
+              <p className="nq-page__note">
+                <FiInfo aria-hidden="true" />
+                <span><strong>Guest mode.</strong> Your settings stay on this device. Sign in to save them to your account.</span>
+              </p>
+            )}
           </div>
-          <div className="settings-option">
-            <label htmlFor="email">Email (account reference)</label>
-            <input
-              type="email"
-              id="email"
-              className="settings-input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter email"
-              disabled={Boolean(user && !user.isGuest)}
-            />
+        )}
+
+        <section className="nq-settings__group" aria-labelledby="settings-profile-title">
+          <div className="nq-settings__intro">
+            <h2 id="settings-profile-title">Profile</h2>
+            <p>How you appear on the leaderboard and in the app.</p>
           </div>
-          <div className="settings-option avatar-selection">
-            <span id="avatar-label">Select Avatar</span>
-            <div className="avatar-options">
-              {[1, 2, 3, 4, 5, 6].map((num) => {
-                const avatarFile = `avatar${num}.png`;
-                return (
-                  <button
-                    type="button"
-                    key={num}
-                    className={`avatar-option ${selectedAvatar === avatarFile ? 'selected' : ''}`}
-                    onClick={() => handleAvatarSelect(avatarFile)}
-                    aria-label={`Use avatar ${num}`}
-                    aria-pressed={selectedAvatar === avatarFile}
-                  >
-                    <img src={`/avatars/${avatarFile}`} alt={`Avatar ${num}`} title={`Avatar ${num}`} />
-                  </button>
-                );
-              })}
+          <div className="nq-settings__controls">
+            <div className="nq-settings__field">
+              <label htmlFor="username">Display name</label>
+              <input
+                type="text"
+                id="username"
+                className="nq-settings__input"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter display name"
+                disabled={loading}
+              />
+            </div>
+            <div className="nq-settings__field">
+              <label htmlFor="email">Email (account reference)</label>
+              <input
+                type="email"
+                id="email"
+                className="nq-settings__input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter email"
+                disabled={!isGuest}
+                aria-describedby={!isGuest ? 'email-hint' : undefined}
+              />
+              {!isGuest && <small id="email-hint" className="nq-settings__hint">Your account manages this address.</small>}
+            </div>
+            <fieldset className="nq-settings__field">
+              <legend>Avatar</legend>
+              <div className="nq-settings__avatars">
+                {[1, 2, 3, 4, 5, 6].map((num) => {
+                  const avatarFile = `avatar${num}.png`;
+                  const selected = selectedAvatar === avatarFile;
+                  return (
+                    <button
+                      type="button"
+                      key={num}
+                      className={`nq-settings__avatar${selected ? ' is-selected' : ''}`}
+                      onClick={() => handleAvatarSelect(avatarFile)}
+                      aria-label={`Use avatar ${num}`}
+                      aria-pressed={selected}
+                    >
+                      <img src={`/avatars/${avatarFile}`} alt="" />
+                      {selected && <span className="nq-settings__avatar-check" aria-hidden="true"><FiCheck /></span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section className="nq-settings__group" aria-labelledby="settings-appearance-title">
+          <div className="nq-settings__intro">
+            <h2 id="settings-appearance-title">Appearance</h2>
+            <p>System follows your device setting.</p>
+          </div>
+          <div className="nq-settings__controls">
+            <fieldset className="nq-settings__field">
+              <legend>Theme</legend>
+              <div className="nq-settings__choices">
+                {themes.map(([value, label, Icon]) => (
+                  <label key={value} className={`nq-settings__choice${theme === value ? ' is-active' : ''}`}>
+                    <input type="radio" name="theme" value={value} checked={theme === value} onChange={() => setTheme(value)} />
+                    <Icon aria-hidden="true" /><span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section className="nq-settings__group" aria-labelledby="settings-sound-title">
+          <div className="nq-settings__intro">
+            <h2 id="settings-sound-title">Sound and notifications</h2>
+            <p>Audio feedback during practice and daily reminders.</p>
+          </div>
+          <div className="nq-settings__controls">
+            <div className="nq-settings__row">
+              <span id="sound-label" className="nq-settings__row-label">Sound effects</span>
+              <button type="button" className={`nq-settings__toggle${soundEnabled ? ' is-on' : ''}`} onClick={toggleSound} aria-pressed={soundEnabled} aria-labelledby="sound-label sound-state">
+                {soundEnabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+                <span id="sound-state">{soundEnabled ? 'Enabled' : 'Disabled'}</span>
+              </button>
+            </div>
+            <div className="nq-settings__row">
+              <span id="notifications-label" className="nq-settings__row-label">Daily challenges</span>
+              <button type="button" className={`nq-settings__toggle${notificationsEnabled ? ' is-on' : ''}`} onClick={() => setNotificationsEnabled(!notificationsEnabled)} aria-pressed={notificationsEnabled} aria-labelledby="notifications-label notifications-state">
+                {notificationsEnabled ? <FiBell aria-hidden="true" /> : <FiBellOff aria-hidden="true" />}
+                <span id="notifications-state">{notificationsEnabled ? 'Enabled' : 'Disabled'}</span>
+              </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="settings-section">
-          <h4 className="settings-section-title"><FiSliders size={20} /><span>Appearance</span></h4>
-          <fieldset className="settings-option theme-choice">
-            <legend>Theme</legend>
-            <div className="settings-radio-group" role="radiogroup" aria-label="Theme preference">
-              <label className={theme === 'system' ? 'active' : ''}><input type="radio" name="theme" value="system" checked={theme === 'system'} onChange={() => setTheme('system')} /><FiMonitor size={18} /><span>System</span></label>
-              <label className={theme === 'dark' ? 'active' : ''}><input type="radio" name="theme" value="dark" checked={theme === 'dark'} onChange={() => setTheme('dark')} /><FiMoon size={18} /><span>Dark</span></label>
-              <label className={theme === 'light' ? 'active' : ''}><input type="radio" name="theme" value="light" checked={theme === 'light'} onChange={() => setTheme('light')} /><FiSun size={18} /><span>Light</span></label>
-            </div>
-          </fieldset>
-        </div>
-
-        <div className="settings-section">
-          <h4 className="settings-section-title"><FiVolume2 size={20} /><span>Sound</span></h4>
-          <div className="settings-option">
-            <span>Sound Effects</span>
-            <button type="button" className={`settings-toggle-btn ${soundEnabled ? 'active' : ''}`} onClick={toggleSound} aria-pressed={soundEnabled}>
-              {soundEnabled ? <><FiVolume2 size={18} /><span>Enabled</span></> : <><FiVolumeX size={18} /><span>Disabled</span></>}
-            </button>
+        <section className="nq-settings__group" aria-labelledby="settings-game-title">
+          <div className="nq-settings__intro">
+            <h2 id="settings-game-title">Game preferences</h2>
+            <p>Where new practice rounds start.</p>
           </div>
-        </div>
-
-        <div className="settings-section">
-          <h4 className="settings-section-title"><FiBell size={20} /><span>Notifications</span></h4>
-          <div className="settings-option">
-            <span>Daily Challenges</span>
-            <button type="button" className={`settings-toggle-btn ${notificationsEnabled ? 'active' : ''}`} onClick={() => setNotificationsEnabled(!notificationsEnabled)} aria-pressed={notificationsEnabled}>
-              {notificationsEnabled ? <><FiBell size={18} /><span>Enabled</span></> : <><FiBellOff size={18} /><span>Disabled</span></>}
-            </button>
+          <div className="nq-settings__controls">
+            <fieldset className="nq-settings__field">
+              <legend>Default difficulty</legend>
+              <div className="nq-settings__choices">
+                {['easy', 'medium', 'hard'].map((level) => (
+                  <label key={level} className={`nq-settings__choice${defaultDifficulty === level ? ' is-active' : ''}`}>
+                    <input type="radio" name="difficulty" value={level} checked={defaultDifficulty === level} onChange={() => setDefaultDifficulty(level)} />
+                    <span>{level.charAt(0).toUpperCase() + level.slice(1)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
-        </div>
+        </section>
 
-        <div className="settings-section">
-          <h4 className="settings-section-title"><FiSliders size={20} /><span>Game Preferences</span></h4>
-          <div className="settings-option">
-            <span>Default Difficulty</span>
-            <div className="settings-radio-group">
-              {['easy', 'medium', 'hard'].map((level) => (
-                <label key={level} className={defaultDifficulty === level ? 'active' : ''}>
-                  <input type="radio" name="difficulty" value={level} checked={defaultDifficulty === level} onChange={() => setDefaultDifficulty(level)} />
-                  <span>{level.charAt(0).toUpperCase() + level.slice(1)}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="settings-actions">
-          <button type="button" className="settings-btn settings-reset" onClick={resetSettings} disabled={isSaving}>
-            <FiRefreshCw size={18} /><span>Reset to Default</span>
+        <div className="nq-settings__actions">
+          <button type="button" className="nq-page__quiet" onClick={resetSettings} disabled={isSaving}>
+            <FiRefreshCw aria-hidden="true" /><span>Reset to Default</span>
           </button>
-          <button type="button" className="settings-btn settings-save" onClick={saveSettings} disabled={isSaving}>
-            <FiCheck size={18} /><span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
+          <button type="button" className="nq-page__cta" onClick={saveSettings} disabled={isSaving}>
+            <FiCheck aria-hidden="true" /><span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
           </button>
         </div>
       </div>
-    </div>
+    </SupportingPage>
   );
 }

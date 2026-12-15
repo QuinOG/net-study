@@ -1,454 +1,98 @@
-/* Subnetting Challenge Styles */
-.subnetting-game {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  color: #e2e8f0;
-}
+/* Subnetting active practice. Layout, chips and footer come from src/styles/ui/PracticePlay.css.
+   Every rule here is scoped to .subnet-play. */
 
-.game-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  text-align: center;
-  color: #f7fafc;
-  text-shadow: 0 2px 10px rgba(66, 153, 225, 0.5);
-}
-
-.game-description {
-  text-align: center;
-  font-size: 1.2rem;
-  margin-bottom: 3rem;
-  color: #cbd5e0;
-}
-
-/* Stats Container */
-.subnetting-game .stats-container {
-  background-color: rgba(45, 55, 72, 0.7);
-  border-radius: 12px;
-  padding: 1.2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.subnetting-game .stats-container h3 {
-  text-align: center;
-  margin-bottom: 1rem;
-  color: #f7fafc;
-  font-size: 1.3rem;
-}
-
-.subnetting-game .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.8rem;
-}
-
-.subnetting-game .stat-item {
+.subnet-play .subnet-play__form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 0.7rem;
-  background-color: rgba(26, 32, 44, 0.5);
-  border-radius: 8px;
-  text-align: center;
-}
-
-.subnetting-game .stat-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #4299e1;
-  margin-bottom: 0.3rem;
-}
-
-.subnetting-game .stat-label {
-  font-size: 0.8rem;
-  color: #a0aec0;
-}
-
-/* Game Setup */
-.subnetting-game .game-setup {
-  margin-bottom: 2rem;
-}
-
-.subnetting-game .game-setup h3 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #f7fafc;
-  font-size: 1.8rem;
-}
-
-/* Main Game Interface */
-.game-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: rgba(26, 32, 44, 0.8);
-  border-radius: 12px;
-  padding: 1rem 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.game-info {
-  display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.mode-indicator {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  color: #f7fafc;
-}
-
-.difficulty-badge {
-  background-color: #3182ce;
-  color: white;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
-}
-
-.score-display, .time-display, .streak-display {
-  display: flex;
-  align-items: center;
-  color: #a0aec0;
-}
-
-.score-display span, .time-display span, .streak-display span {
-  color: #f7fafc;
-  font-weight: 600;
-  margin-left: 0.25rem;
-}
-
-.time-display.urgent {
-  color: #ed8936;
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.6; }
-  100% { opacity: 1; }
-}
-
-.power-ups {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.power-up-btn {
-  background-color: rgba(66, 153, 225, 0.2);
-  color: #f7fafc;
-  border: 1px solid rgba(66, 153, 225, 0.3);
-  border-radius: 4px;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.power-up-btn:hover:not(.disabled) {
-  background-color: rgba(66, 153, 225, 0.3);
-}
-
-.power-up-btn.disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Game Content */
-.game-content {
-  background-color: rgba(26, 32, 44, 0.7);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.feedback-message {
-  background-color: rgba(45, 55, 72, 0.8);
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
-  font-weight: 600;
-}
-
-.feedback-message.correct {
-  background-color: rgba(72, 187, 120, 0.2);
-  border-left: 4px solid #48bb78;
-  color: #9ae6b4;
-}
-
-.feedback-message.incorrect {
-  background-color: rgba(245, 101, 101, 0.2);
-  border-left: 4px solid #f56565;
-  color: #feb2b2;
-}
-
-/* Subnetting Challenge Specific */
-.challenge-container {
-  background-color: rgba(45, 55, 72, 0.5);
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.ip-display {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #f7fafc;
-  margin-bottom: 1.5rem;
-}
-
-.subnet-forms {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .subnet-forms {
-    grid-template-columns: 1fr;
-  }
-  .game-modes {
-    flex-direction: column;
-    max-width: 600px;
-    padding: 0 1rem;
-  }
-  
-  .game-mode-card {
-    width: 100%;
-    min-width: unset;
-  }
-  
-  .subnetting-game .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.subnet-input-group {
-  margin-bottom: 1.5rem;
-}
-
-.subnet-input-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #a0aec0;
-  font-weight: 500;
-}
-
-.subnet-input-group input {
+  gap: 24px;
   width: 100%;
-  padding: 0.75rem;
-  border-radius: 4px;
-  border: 1px solid #4a5568;
-  background-color: rgba(26, 32, 44, 0.6);
-  color: #f7fafc;
-  font-size: 1.1rem;
-  text-align: center;
+  max-width: 760px;
+  margin-top: 40px;
 }
 
-.subnet-input-group input:focus {
-  border-color: #3182ce;
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.4);
-}
-
-.subnet-input-group input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.submit-btn {
-  background-color: #3182ce;
-  color: white;
-  border: none;
-  padding: 0.75rem 2rem;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-top: 1rem;
-}
-
-.submit-btn:hover:not(.disabled) {
-  background-color: #2c5282;
-  transform: translateY(-2px);
-  box-shadow: 0 2px 10px rgba(49, 130, 206, 0.4);
-}
-
-.submit-btn.disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* Game Over */
-.game-over-stats {
-  background-color: rgba(26, 32, 44, 0.8);
-  border-radius: 12px;
-  padding: 2.5rem;
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.game-over-stats h2 {
-  font-size: 2.25rem;
-  margin-bottom: 2rem;
-  color: #f7fafc;
-}
-
-.final-stats {
+.subnet-play .subnet-play__fields {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  width: 100%;
 }
 
-.stat-item {
+.subnet-play .subnet-play__field {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  background-color: rgba(45, 55, 72, 0.5);
-  border-radius: 8px;
+  gap: 8px;
+  min-width: 0;
 }
 
-.stat-label {
-  color: #a0aec0;
-  font-size: 0.9rem;
+.subnet-play .subnet-play__field label {
+  color: var(--pp-ink-2);
+  font: 700 15px/1.2 var(--pp-display);
 }
 
-.stat-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #f7fafc;
+.subnet-play .subnet-play__field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 16px;
+  border: 2px solid var(--pp-line);
+  border-radius: 18px;
+  background: var(--pp-surface);
+  box-shadow: 0 5px 0 var(--pp-line);
+  color: var(--pp-ink);
+  font: 700 clamp(18px, 2.4vw, 22px)/1 var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: border-color .12s ease, box-shadow .12s ease;
 }
+.subnet-play .subnet-play__field input::placeholder { color: var(--pp-muted); opacity: .7; font-weight: 500; }
+.subnet-play .subnet-play__field input:hover:not(:disabled) { border-color: var(--pp-mint); }
+.subnet-play .subnet-play__field input:focus-visible { border-color: var(--pp-green); }
+.subnet-play .subnet-play__field input:disabled { opacity: .7; cursor: not-allowed; }
 
-.stat-value.highlight {
-  color: #f6e05e;
-  text-shadow: 0 0 10px rgba(246, 224, 94, 0.7);
-  animation: glow 1.5s infinite alternate;
+.subnet-play .subnet-play__field.is-right input {
+  border-color: var(--pp-mint);
+  background: var(--pp-right-bg);
+  color: var(--pp-right-ink);
+  box-shadow: 0 5px 0 var(--pp-green);
 }
-
-@keyframes glow {
-  from {
-    text-shadow: 0 0 5px rgba(246, 224, 94, 0.5);
-  }
-  to {
-    text-shadow: 0 0 20px rgba(246, 224, 94, 0.8);
-  }
+.subnet-play .subnet-play__field.is-wrong input {
+  border-color: var(--pp-wrong);
+  background: var(--pp-wrong-bg);
+  color: var(--pp-wrong-ink);
+  box-shadow: 0 5px 0 var(--pp-wrong-shadow);
 }
+.subnet-play .subnet-play__field.is-right label { color: var(--pp-right-ink); }
+.subnet-play .subnet-play__field.is-wrong label { color: var(--pp-wrong-ink); }
+.subnet-play .subnet-play__field.is-right label::after { content: " · Correct"; }
+.subnet-play .subnet-play__field.is-wrong label::after { content: " · Check this"; }
 
-.game-over-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.restart-btn, .home-btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  font-weight: 600;
+.subnet-play .subnet-play__submit {
+  min-height: 60px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--pp-green);
+  color: var(--pp-page);
+  box-shadow: 0 6px 0 var(--pp-green-press), 0 14px 22px -10px rgba(31, 143, 103, .6);
+  font: 800 19px/1 var(--pp-display);
   cursor: pointer;
-  transition: all 0.2s ease;
 }
+.subnet-play .subnet-play__submit:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 var(--pp-green-press); }
+.subnet-play .subnet-play__submit:disabled { opacity: .55; cursor: not-allowed; }
 
-.restart-btn {
-  background-color: #3182ce;
-  color: white;
-  border: none;
+.subnet-play .subnet-play__fixes {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9em;
 }
+.subnet-play .subnet-play__fixes strong,
+.subnet-play .subnet-play__fixes em { font-family: var(--pp-mono); font-size: .92em; }
 
-.restart-btn:hover {
-  background-color: #2c5282;
-  transform: translateY(-2px);
-  box-shadow: 0 2px 10px rgba(49, 130, 206, 0.4);
+@media (max-width: 760px) {
+  .subnet-play .subnet-play__form { margin-top: 28px; gap: 20px; }
+  .subnet-play .subnet-play__fields { grid-template-columns: 1fr; gap: 14px; }
+  .subnet-play .subnet-play__field input { min-height: 52px; border-radius: 14px; }
+  .subnet-play .subnet-play__submit { width: 100%; min-height: 52px; font-size: 17px; }
 }
-
-.home-btn {
-  background-color: transparent;
-  color: #a0aec0;
-  border: 1px solid #4a5568;
-}
-
-.home-btn:hover {
-  background-color: rgba(74, 85, 104, 0.3);
-  color: #e2e8f0;
-}
-
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-  .game-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .final-stats {
-    grid-template-columns: 1fr;
-  }
-  
-  .power-ups {
-    width: 100%;
-    justify-content: space-between;
-  }
-  
-  .power-up-btn {
-    flex: 1;
-    justify-content: center;
-  }
-  
-  .subnetting-game .game-modes {
-    max-width: 100%;
-    padding: 0 1rem;
-  }
-  
-  .subnetting-game .game-mode-card {
-    min-width: unset;
-    padding: 1.5rem;
-  }
-  
-  .subnetting-game .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Back Buttons */
-.subnetting-game .nav-buttons {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
-  width: 100%;
-}
-
-.subnetting-game .nav-buttons .back-button {
-  margin: 0;
-}
-
-/* Ensure proper alignment in game mode cards */
-.subnetting-game .game-mode-card h4,
-.subnetting-game .game-mode-card h3 {
-  text-align: left;
-  width: 100%;
-}
-
-.subnetting-game .game-mode-card p {
-  text-align: left;
-  width: 100%;
-} 

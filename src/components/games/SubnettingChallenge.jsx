@@ -7,8 +7,11 @@ import { getAllGames, submitGameResults } from '../../services/api';
 import GameEndScreen from '../ui/GameEndScreen';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
+import {
+  PracticePlay, PracticeStatus, PracticeTools, PracticeQuestion, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
+import { FiClock, FiGrid, FiSearch, FiSkipForward } from 'react-icons/fi';
 import '../../styles/games/SubnettingChallenge.css';
-import '../../styles/games/SharedGameTemplate.css';
 
 // Game modes
 const GAME_MODES = {
@@ -44,11 +47,21 @@ const DIFFICULTY_LEVELS = {
   }
 };
 
+const SUBNET_FIELDS = [
+  { key: 'network', id: 'network-input', label: 'Network address', short: 'Network', placeholder: 'e.g. 192.168.1.0' },
+  { key: 'broadcast', id: 'broadcast-input', label: 'Broadcast address', short: 'Broadcast', placeholder: 'e.g. 192.168.1.255' },
+  { key: 'firstUsable', id: 'first-usable-input', label: 'First usable IP', short: 'First usable', placeholder: 'e.g. 192.168.1.1' },
+  { key: 'lastUsable', id: 'last-usable-input', label: 'Last usable IP', short: 'Last usable', placeholder: 'e.g. 192.168.1.254' },
+];
+
 function SubnettingChallenge() {
   const navigate = useNavigate();
   const { userStats, addXP, recordGameResult, updateStats, user } = useContext(UserContext);
   const timerIdRef = useRef(null); // Add ref for timer ID
   const hasEndedRef = useRef(false);
+  const fieldRefs = useRef({});
+  // Display-only record of the last check, for field marks and the feedback footer.
+  const [lastCheck, setLastCheck] = useState(null);
   
   // Game state
   const [gameStarted, setGameStarted] = useState(false);
@@ -150,6 +163,7 @@ function SubnettingChallenge() {
     
     // Clear feedback
     setFeedback({ show: false, isCorrect: false, message: '' });
+    setLastCheck(null);
     
     // Get prefix range based on difficulty
     const prefixRange = DIFFICULTY_LEVELS[difficulty].prefixRange;
@@ -230,6 +244,7 @@ function SubnettingChallenge() {
         setFeedback({
           show: true,
           isCorrect: true,
+          kind: 'info',
           message: "Time freeze activated! +15 seconds"
         });
         break;
@@ -239,6 +254,7 @@ function SubnettingChallenge() {
         setFeedback({
           show: true,
           isCorrect: true,
+          kind: 'info',
           message: "Network address revealed!"
         });
         break;
@@ -248,6 +264,7 @@ function SubnettingChallenge() {
         setFeedback({
           show: true,
           isCorrect: true,
+          kind: 'info',
           message: "Question skipped!"
         });
         break;
@@ -280,6 +297,8 @@ function SubnettingChallenge() {
   }, []);
 
   // End the game and update stats
+  const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+
   const endGame = async () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
@@ -303,7 +322,6 @@ function SubnettingChallenge() {
     setGameStats(updatedStats);
     localStorage.setItem('subnettingGameStats', JSON.stringify(updatedStats));
 
-    const xpEarned = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
     const durationMs = startTime ? Date.now() - startTime : 0;
     try {
       if (recordGameResult) {
@@ -367,6 +385,17 @@ function SubnettingChallenge() {
     };
   }, []);
 
+  // Keyboard flow: focus the first field for each new challenge, and the first
+  // wrong field once the retry cooldown ends.
+  useEffect(() => {
+    if (!gameStarted || showGameOver) return;
+    if (submitCooldown) return;
+    const firstWrong = lastCheck && !lastCheck.ok
+      ? SUBNET_FIELDS.find(({ key }) => !lastCheck.fields[key].ok)?.key
+      : null;
+    fieldRefs.current[firstWrong || 'network']?.focus();
+  }, [ip, prefix, submitCooldown, gameStarted, showGameOver]);
+
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -388,8 +417,24 @@ function SubnettingChallenge() {
     const broadcastCorrect = broadcastAnswer.trim() === correctBroadcast;
     const firstUsableCorrect = firstUsableAnswer.trim() === correctFirstUsable;
     const lastUsableCorrect = lastUsableAnswer.trim() === correctLastUsable;
+    const allCorrect = networkCorrect && broadcastCorrect && firstUsableCorrect && lastUsableCorrect;
+    setLastCheck({
+      ok: allCorrect,
+      ip,
+      prefix,
+      points: allCorrect ? Math.round(100 * DIFFICULTY_LEVELS[difficulty].multiplier) : 0,
+      timeDelta: gameMode === GAME_MODES.TIME_ATTACK
+        ? (allCorrect ? 10 : -DIFFICULTY_LEVELS[difficulty].timePenalty)
+        : 0,
+      fields: {
+        network: { ok: networkCorrect, expected: correctNetwork, given: networkAnswer },
+        broadcast: { ok: broadcastCorrect, expected: correctBroadcast, given: broadcastAnswer },
+        firstUsable: { ok: firstUsableCorrect, expected: correctFirstUsable, given: firstUsableAnswer },
+        lastUsable: { ok: lastUsableCorrect, expected: correctLastUsable, given: lastUsableAnswer },
+      },
+    });
     
-    if (networkCorrect && broadcastCorrect && firstUsableCorrect && lastUsableCorrect) {
+    if (allCorrect) {
       // All answers correct
       
       // Update streak and score
@@ -484,10 +529,9 @@ function SubnettingChallenge() {
   if (!gameStarted) {
     if (showDifficultySelect) {
       return (
-        <div className="subnetting-game nq-game nq-game--subnetting">
-          <h2 className="game-title">Subnetting Challenge</h2>
-          
           <DifficultySelectScreen 
+            topic="Subnetting"
+            gameStats={gameStats}
             difficultyLevels={DIFFICULTY_LEVELS}
             onSelectDifficulty={(difficulty) => {
               initializeGame(GAME_MODES.TIME_ATTACK, difficulty);
@@ -498,18 +542,12 @@ function SubnettingChallenge() {
               scrollToTop();
             }}
           />
-        </div>
       );
     }
     
     return (
-      <div className="subnetting-game nq-game nq-game--subnetting">
-        <h2 className="game-title">Subnetting Challenge</h2>
-        <p className="game-description">
-          Test your subnetting skills and calculate network addresses, broadcast addresses, and more!
-        </p>
-        
         <GameModeSelectScreen 
+          topic="Subnetting"
           gameStats={gameStats}
           onTimeAttackSelect={() => {
             setShowDifficultySelect(true);
@@ -520,7 +558,6 @@ function SubnettingChallenge() {
             scrollToTop();
           }}
         />
-      </div>
     );
   }
 
@@ -532,13 +569,15 @@ function SubnettingChallenge() {
         gameTitle="Subnetting Challenge"
         score={score}
         bestScore={gameStats.bestScore}
-        xpEarned={Math.round(score / 10)}
+        xpEarned={xpEarned}
         correctAnswers={correctAnswers}
         totalAttempts={correctAnswers + incorrectAnswers}
         bestStreak={Math.max(currentStreak, gameStats.bestStreak)}
         isNewHighScore={isNewHighScore}
         onPlayAgain={() => initializeGame(gameMode, difficulty)}
         onBackToMenu={() => {
+          setGameStarted(false);
+          setShowDifficultySelect(false);
           setShowGameOver(false);
           setGameMode(null);
           scrollToTop();
@@ -548,150 +587,147 @@ function SubnettingChallenge() {
   }
 
   // Main game interface
+  const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
+  const level = DIFFICULTY_LEVELS[difficulty];
+  const values = {
+    network: [networkAnswer, setNetworkAnswer],
+    broadcast: [broadcastAnswer, setBroadcastAnswer],
+    firstUsable: [firstUsableAnswer, setFirstUsableAnswer],
+    lastUsable: [lastUsableAnswer, setLastUsableAnswer],
+  };
+  // A mark holds only while the field still shows the checked value.
+  const fieldState = (key) => {
+    const field = lastCheck?.fields[key];
+    if (!field || values[key][0] !== field.given) return '';
+    return field.ok ? 'right' : 'wrong';
+  };
+
+  const powerUpItems = isTimeAttack ? [
+    { id: 'timeFreeze', label: 'Freeze', icon: FiClock, title: 'Add 15 seconds' },
+    { id: 'showFirst', label: 'Show network', icon: FiSearch, title: 'Fill in the network address' },
+    { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, title: 'Skip this question without penalty' },
+  ].map((item) => ({
+    ...item,
+    count: powerUps[item.id],
+    disabled: powerUps[item.id] <= 0,
+    onClick: () => handlePowerUp(item.id),
+  })) : [];
+
+  let footerState = 'idle';
+  if (feedback.show && feedback.kind === 'info') footerState = 'info';
+  else if (lastCheck) footerState = lastCheck.ok ? 'correct' : 'incorrect';
+
+  const blockSize = lastCheck ? 2 ** (32 - lastCheck.prefix) : 0;
+  let footerText = null;
+  let footerMeta = null;
+  if (footerState === 'info') {
+    footerText = <p>{feedback.message}</p>;
+  } else if (footerState === 'correct') {
+    const { network, broadcast } = lastCheck.fields;
+    footerText = (
+      <p>
+        <strong>{network.expected} to {broadcast.expected}</strong> is the /{lastCheck.prefix} block.
+        {' '}It holds {blockSize} addresses, {Math.max(0, blockSize - 2)} usable.
+      </p>
+    );
+    footerMeta = `+${lastCheck.points} points${lastCheck.timeDelta > 0 ? ` · +${lastCheck.timeDelta}s` : ''}`;
+  } else if (footerState === 'incorrect') {
+    const wrong = SUBNET_FIELDS.filter(({ key }) => !lastCheck.fields[key].ok);
+    footerText = (
+      <>
+        <p>A /{lastCheck.prefix} block holds {blockSize} addresses.</p>
+        <ul className="subnet-play__fixes">
+          {wrong.map(({ key, short }) => {
+            const { given, expected } = lastCheck.fields[key];
+            return (
+              <li key={key}>
+                {short}: {given.trim() ? <><em>{given.trim()}</em> should be </> : <>should be </>}
+                <strong>{expected}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
+    footerMeta = `Streak reset${lastCheck.timeDelta < 0 ? ` · ${-lastCheck.timeDelta}s time penalty` : ''} · Fix the marked fields and check again`;
+  }
+
   return (
-    <div className="subnetting-game nq-game nq-game--subnetting nq-game--active">
-      <div className="game-header">
-        <div className="game-info">
-          <div className="mode-indicator">
-            {gameMode === GAME_MODES.TIME_ATTACK ? 'Time Attack' : 'Practice Mode'}
-            <span className="difficulty-badge">{DIFFICULTY_LEVELS[difficulty].name}</span>
-          </div>
-          
-          <div className="score-display">
-            Score: <span>{score}</span>
-          </div>
-          
-          {gameMode === GAME_MODES.TIME_ATTACK && (
-            <div className={`time-display ${timeRemaining < 15 ? 'urgent' : ''}`}>
-              Time: <span>{timeRemaining}s</span>
-            </div>
+    <PracticePlay
+      className="subnet-play"
+      label="Subnetting Challenge"
+      status={(
+        <PracticeStatus
+          isTimeAttack={isTimeAttack}
+          levelName={level.name}
+          correct={correctAnswers}
+          timeRemaining={timeRemaining}
+          timeLimit={level.timeLimit}
+          lowTimeAt={14}
+          score={score}
+          streak={currentStreak}
+          streakReset={Boolean(lastCheck && !lastCheck.ok)}
+          xp={xpEarned}
+          onEnd={isTimeAttack ? undefined : endGame}
+        />
+      )}
+      tools={<PracticeTools items={powerUpItems} />}
+      footer={(
+        <PracticeFeedback
+          state={footerState}
+          announce={footerState !== 'info'}
+          idleText="Fill in all four addresses, then press Enter to check."
+          icon={footerState !== 'idle' && (
+            <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true"><FiGrid /></span>
           )}
-          
-          <div className="streak-display">
-            Streak: <span>{currentStreak}</span>
-          </div>
-        </div>
-        
-        <div className="power-ups">
-          <button 
-            className={`power-up-btn ${powerUps.timeFreeze > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('timeFreeze')}
-            disabled={gameMode === GAME_MODES.PRACTICE || powerUps.timeFreeze <= 0}
-          >
-            ⏱️ Freeze ({powerUps.timeFreeze})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.showFirst > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('showFirst')}
-            disabled={gameMode === GAME_MODES.PRACTICE || powerUps.showFirst <= 0}
-          >
-            🔍 Show Network ({powerUps.showFirst})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.skipQuestion > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('skipQuestion')}
-            disabled={gameMode === GAME_MODES.PRACTICE || powerUps.skipQuestion <= 0}
-          >
-            ⏭️ Skip ({powerUps.skipQuestion})
-          </button>
-        </div>
-      </div>
-      
-      <div className="game-content">
-        {feedback.show && (
-          <div className={`feedback-message ${feedback.isCorrect ? 'correct' : 'incorrect'}`}>
-            {feedback.message.split('\n').map((line, i) => (
-              <div key={i}>{line}</div>
-            ))}
-          </div>
+          meta={footerMeta}
+        >
+          {footerText}
+        </PracticeFeedback>
+      )}
+    >
+      <PracticeQuestion
+        label="Find the subnet boundaries"
+        prompt={<>{ip}/{prefix}</>}
+        size="lg"
+        mono
+        hint={level.showHints && (
+          <>Hint: a /{prefix} block holds {2 ** (32 - prefix)} addresses</>
         )}
-        
-        <div className="challenge-container">
-          <div className="ip-display">
-            {ip}/{prefix}
+      >
+        <form className="subnet-play__form" onSubmit={handleSubmit}>
+          <div className="subnet-play__fields">
+            {SUBNET_FIELDS.map(({ key, id, label, placeholder }) => {
+              const [value, setValue] = values[key];
+              const state = fieldState(key);
+              return (
+                <div key={key} className={`subnet-play__field ${state ? `is-${state}` : ''}`}>
+                  <label htmlFor={id}>{label}</label>
+                  <input
+                    id={id}
+                    ref={(node) => { fieldRefs.current[key] = node; }}
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    placeholder={placeholder}
+                    autoFocus={key === 'network'}
+                    required
+                    disabled={submitCooldown}
+                    aria-invalid={state === 'wrong' ? true : undefined}
+                  />
+                </div>
+              );
+            })}
           </div>
-          
-          <form onSubmit={handleSubmit}>
-            <div className="subnet-forms">
-              <div className="subnet-input-group">
-                <label htmlFor="network-input">Network Address:</label>
-                <input
-                  id="network-input"
-                  type="text"
-                  value={networkAnswer}
-                  onChange={(e) => setNetworkAnswer(e.target.value)}
-                  placeholder="e.g. 192.168.1.0"
-                  autoFocus
-                  required
-                  disabled={submitCooldown}
-                />
-              </div>
-              
-              <div className="subnet-input-group">
-                <label htmlFor="broadcast-input">Broadcast Address:</label>
-                <input
-                  id="broadcast-input"
-                  type="text"
-                  value={broadcastAnswer}
-                  onChange={(e) => setBroadcastAnswer(e.target.value)}
-                  placeholder="e.g. 192.168.1.255"
-                  required
-                  disabled={submitCooldown}
-                />
-              </div>
-              
-              <div className="subnet-input-group">
-                <label htmlFor="first-usable-input">First Usable IP:</label>
-                <input
-                  id="first-usable-input"
-                  type="text"
-                  value={firstUsableAnswer}
-                  onChange={(e) => setFirstUsableAnswer(e.target.value)}
-                  placeholder="e.g. 192.168.1.1"
-                  required
-                  disabled={submitCooldown}
-                />
-              </div>
-              
-              <div className="subnet-input-group">
-                <label htmlFor="last-usable-input">Last Usable IP:</label>
-                <input
-                  id="last-usable-input"
-                  type="text"
-                  value={lastUsableAnswer}
-                  onChange={(e) => setLastUsableAnswer(e.target.value)}
-                  placeholder="e.g. 192.168.1.254"
-                  required
-                  disabled={submitCooldown}
-                />
-              </div>
-            </div>
-            
-            <button 
-              type="submit" 
-              className={`submit-btn ${submitCooldown ? 'disabled' : ''}`}
-              disabled={submitCooldown}
-            >
-              Submit
-            </button>
-          </form>
-        </div>
-      </div>
-      
-      {/* Back to menu and End Game buttons */}
-      <div style={{ marginTop: '2rem', textAlign: 'center', display: 'flex', justifyContent: 'center', gap: '1rem' }}>
-        {gameMode === GAME_MODES.PRACTICE && (
-          <button 
-            className="restart-btn"
-            onClick={() => endGame()}
-          >
-            End Game & Collect XP
+          <button type="submit" className="subnet-play__submit" disabled={submitCooldown}>
+            Check answers
           </button>
-        )}
-      </div>
-    </div>
+        </form>
+      </PracticeQuestion>
+    </PracticePlay>
   );
 }
 

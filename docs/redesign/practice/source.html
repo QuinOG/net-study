@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port practice prototype</title>
+<!-- Editable source. Run build.mjs to produce the self-contained index.html. -->
+<style>
+@font-face{font-family:Jakarta;src:url(__JAKARTA__) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:DM;src:url(__DM__) format("woff2");font-weight:100 1000;font-display:swap}
+
+:root{
+  --page:#fff;--surface:#fff;--surface-2:#f6f8f4;--ink:#093d36;--muted:#4a6862;--soft:#55716b;
+  --green:#007757;--green-2:#078562;--line:#e5ebe4;--line-2:#cfe6db;--mint:#ddfaec;
+  --gold:#f2b01e;--gold-bg:#fff4d6;--gold-ink:#7a5300;
+  --right:#dff9e8;--right-line:#60b995;--right-ink:#0b6040;
+  --wrong:#ffede4;--wrong-line:#eab38e;--wrong-ink:#933d15;
+  --mast-top:#ecfcf4;--mast-mid:#dbf9ed;--glow:#d6fbee;
+  --focus:#e8a518;--tile-edge:#cfe0d8;
+  --shadow:0 1px 0 #133d300a,0 12px 30px #28605011;
+  --mono:ui-monospace,"Cascadia Code",SFMono-Regular,Consolas,monospace;
+  --display:Jakarta,"Plus Jakarta Sans",Arial,sans-serif;
+  --text:DM,"DM Sans",Arial,sans-serif;
+  --gutter:56px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#11201d;--surface:#152824;--surface-2:#152824;--ink:#e3f4ed;--muted:#a3bdb5;--soft:#86a39a;
+  --green:#3fd29e;--green-2:#0f8d68;--line:#1f3631;--line-2:#28463f;--mint:#123a31;
+  --gold:#f5bd3a;--gold-bg:#3a2f12;--gold-ink:#ffd978;
+  --right:#123a2c;--right-line:#3a9c76;--right-ink:#8ff0c6;--wrong:#3a2219;--wrong-line:#a45a35;--wrong-ink:#ffb995;
+  --mast-top:#0f2620;--mast-mid:#133429;--glow:#17402f;--tile-edge:#0b1714;
+  --shadow:0 1px 0 #0006,0 12px 30px #0005;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --page:#11201d;--surface:#152824;--surface-2:#152824;--ink:#e3f4ed;--muted:#a3bdb5;--soft:#86a39a;
+  --green:#3fd29e;--green-2:#0f8d68;--line:#1f3631;--line-2:#28463f;--mint:#123a31;
+  --gold:#f5bd3a;--gold-bg:#3a2f12;--gold-ink:#ffd978;
+  --right:#123a2c;--right-line:#3a9c76;--right-ink:#8ff0c6;--wrong:#3a2219;--wrong-line:#a45a35;--wrong-ink:#ffb995;
+  --mast-top:#0f2620;--mast-mid:#133429;--glow:#17402f;--tile-edge:#0b1714;
+  --shadow:0 1px 0 #0006,0 12px 30px #0005;color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.5 var(--text);letter-spacing:-.01em;min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.03em}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:60px;padding:0 var(--gutter);
+  background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar__back,.bar__exit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:10px;
+  background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer}
+.bar__back:hover,.bar__exit:hover{background:var(--surface-2);color:var(--ink)}
+.bar__back{margin-left:-12px}
+.brand{display:inline-flex;align-items:center;gap:8px;margin:0 auto;font:800 18px/1 var(--display);letter-spacing:-.03em}
+.brand svg{width:30px;height:26px}
+.bar__exit{margin-right:-12px}
+.bar svg.i{width:18px;height:18px}
+
+main{min-height:calc(100vh - 60px)}
+[hidden]{display:none!important}
+
+/* Mode select */
+.mast{position:relative;padding:48px var(--gutter) 0;isolation:isolate}
+.mast::before{content:"";position:absolute;inset:0 0 -120px;z-index:-1;
+  background:radial-gradient(ellipse 60% 70% at 78% 40%,var(--glow) 0 30%,transparent 70%),
+  linear-gradient(180deg,var(--mast-top),var(--mast-mid) 55%,var(--page))}
+.mast__in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(220px,340px);gap:32px;align-items:end}
+.eyebrow{font-weight:700;font-size:14px;color:var(--green);margin:0 0 10px}
+.mast h1{font-size:clamp(36px,5.4vw,60px);line-height:1;font-weight:800;max-width:12ch}
+.mast__copy{margin:16px 0 0;max-width:44ch;color:var(--muted);font-size:18px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 36px;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column}
+.stats b{font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--soft)}
+.mast__pip{width:100%;height:auto;align-self:center;mask-image:radial-gradient(ellipse 51% 51%,#000 88%,transparent 100%)}
+
+.modes{max-width:calc(1080px + 2 * var(--gutter));margin:0 auto;padding:12px var(--gutter) 64px;display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.mode{display:grid;grid-template-columns:72px 1fr 24px;align-items:center;gap:20px;padding:24px 22px 24px 24px;text-align:left;
+  border:1px solid var(--line-2);border-radius:22px;background:var(--surface);box-shadow:var(--shadow),0 4px 0 var(--tile-edge);
+  cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.mode:hover{transform:translateY(-2px);border-color:var(--right-line);box-shadow:var(--shadow),0 6px 0 var(--tile-edge)}
+.mode:active{transform:translateY(3px);box-shadow:var(--shadow),0 1px 0 var(--tile-edge)}
+.mode svg.art{width:72px;height:72px}
+.mode h2{font-size:22px;font-weight:800}
+.mode p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.mode__meta{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--green)}
+.chev{width:24px;height:24px;color:var(--soft)}
+
+/* Difficulty */
+.narrow{max-width:760px;margin:0 auto;padding:48px var(--gutter) 64px}
+.narrow h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.narrow .lede{color:var(--muted);margin:8px 0 28px}
+.diffs{display:grid;gap:14px}
+.diff{display:grid;grid-template-columns:1fr auto 24px;gap:16px;align-items:center;padding:20px 22px;text-align:left;
+  border:1px solid var(--line-2);border-radius:18px;background:var(--surface);box-shadow:0 3px 0 var(--tile-edge);cursor:pointer;
+  transition:transform .15s,border-color .15s}
+.diff:hover{border-color:var(--right-line);transform:translateY(-1px)}
+.diff h2{font-size:20px;font-weight:800}
+.diff p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.diff__time{font:800 28px/1 var(--display);color:var(--ink);text-align:right}
+.diff__time small{display:block;font:600 12px/1.4 var(--text);color:var(--soft)}
+
+/* Play */
+.play{max-width:860px;margin:0 auto;padding:24px var(--gutter) 48px}
+.hud{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.hud b{color:var(--ink);font:700 16px/1 var(--display);font-variant-numeric:tabular-nums}
+.hud__item{display:flex;align-items:baseline;gap:6px}
+.hud__time.low b{color:var(--wrong-ink)}
+.hud__mode{margin-right:auto;font-weight:700;color:var(--green)}
+.track{height:6px;border-radius:9px;background:var(--surface-2);margin:14px 0 0;overflow:hidden;border:1px solid var(--line)}
+.track i{display:block;height:100%;background:var(--green-2);border-radius:9px;transition:width .3s}
+.q{text-align:center;padding:44px 0 8px}
+.q__ask{margin:0;color:var(--muted);font-size:18px;font-weight:500}
+.q__value{display:block;margin:6px 0 0;font:800 clamp(64px,13vw,112px)/1 var(--mono);letter-spacing:-.04em;color:var(--ink)}
+.q__value.word{font-family:var(--display);font-size:clamp(56px,11vw,96px)}
+.q__hint{min-height:24px;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.feedback{min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 16px;font-weight:600;font-size:16px}
+.feedback svg{width:22px;height:22px;flex:none}
+.feedback.ok{color:var(--right-ink)}
+.feedback.no{color:var(--wrong-ink)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ans{position:relative;display:flex;align-items:center;justify-content:center;min-height:88px;padding:16px 44px;
+  border:1px solid var(--line-2);border-radius:18px;background:var(--surface);box-shadow:0 4px 0 var(--tile-edge);
+  font:800 26px/1.1 var(--display);letter-spacing:-.02em;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s,background .12s}
+.ans.num{font-family:var(--mono)}
+.ans:hover:not(:disabled){border-color:var(--right-line);transform:translateY(-1px)}
+.ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--tile-edge)}
+.ans:disabled{cursor:default}
+.ans kbd{position:absolute;left:14px;top:12px;min-width:22px;padding:1px 6px;border:1px solid var(--line-2);border-radius:6px;
+  font:600 12px/18px var(--text);color:var(--soft);background:var(--surface-2)}
+.ans .mark{position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px}
+.ans.is-right{background:var(--right);border-color:var(--right-line);color:var(--right-ink)}
+.ans.is-wrong{background:var(--wrong);border-color:var(--wrong-line);color:var(--wrong-ink)}
+.ans.is-dim{opacity:.55}
+.tools{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;
+  background:var(--surface);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.tool:hover:not(:disabled){color:var(--ink);border-color:var(--right-line)}
+.tool:disabled{opacity:.45;cursor:default}
+.tool svg{width:16px;height:16px}
+.tool span{font-variant-numeric:tabular-nums;color:var(--soft)}
+.next{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;
+  background:var(--green-2);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #04563f}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #04563f}
+.btn--quiet{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:0 3px 0 var(--tile-edge)}
+.next[hidden]{display:none}
+
+/* Results */
+.results{text-align:center}
+.results .lede{margin:8px auto 28px}
+.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 24px;padding:20px 0;list-style:none;border-block:1px solid var(--line)}
+.res-stats li{display:flex;flex-direction:column-reverse;gap:2px}
+.res-stats b{font:800 28px/1.1 var(--display)}
+.res-stats span{font-size:13px;color:var(--soft)}
+.xp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold-ink);font-weight:700;font-size:15px}
+.xp svg{width:22px;height:22px}
+.res-actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+
+/* Milestone dialog */
+dialog{border:0;padding:0;border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px #0a2e2633;max-width:min(400px,calc(100vw - 32px))}
+dialog::backdrop{background:#062d2659}
+.ms{padding:32px 28px 24px;text-align:center}
+.ms svg.medal{width:76px;height:76px}
+.ms h2{font-size:26px;font-weight:800;margin-top:10px}
+.ms p{margin:8px 0 0;color:var(--muted)}
+.ms .reward{display:inline-flex;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--gold-bg);color:var(--gold-ink);font-weight:700;font-size:14px}
+.ms .btn{width:100%;margin-top:22px}
+
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:30;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--page);font-size:14px;font-weight:600;max-width:calc(100vw - 32px)}
+
+/* Review nav */
+.review{position:fixed;right:12px;bottom:12px;z-index:20;font-size:13px}
+.review summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);color:var(--soft);box-shadow:var(--shadow)}
+.review summary::-webkit-details-marker{display:none}
+.review nav{position:absolute;right:0;bottom:40px;display:grid;gap:2px;padding:8px;min-width:170px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.review a{padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.review a:hover,.review a[aria-current]{background:var(--mint)}
+
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .mast{padding-top:28px}
+  .mast__in{grid-template-columns:1fr 132px;gap:8px}
+  .mast__copy{font-size:16px}
+  .mast__pip{margin-bottom:12px}
+  .stats{margin:20px 0 24px;gap:8px 20px}
+  .stats b{font-size:19px}
+  .modes{grid-template-columns:1fr;gap:14px;padding-bottom:72px}
+  .mode{grid-template-columns:52px 1fr 20px;gap:14px;padding:18px 14px 18px 16px}
+  .mode svg.art{width:52px;height:52px}
+  .mode h2{font-size:19px}
+  .narrow{padding-top:28px}
+  .q{padding-top:28px}
+  .answers{gap:10px}
+  .ans{min-height:72px;font-size:21px;padding:14px 34px}
+  .ans kbd{display:none}
+  .res-stats{grid-template-columns:1fr 1fr;gap:16px 0}
+  .bar__back .lbl,.bar__exit .lbl{display:none}
+  .hud{gap:14px}
+}
+@media (max-width:360px){
+  .mast__in{grid-template-columns:1fr 96px}
+  .mast h1{font-size:32px}
+  .ans{font-size:18px;padding:12px 26px}
+  .tools .tool{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="bar__back" id="back" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="lbl" id="backLbl">Dashboard</span></button>
+  <span class="brand">
+    <svg viewBox="0 0 50 42" fill="none" aria-hidden="true"><path d="M12 17 7 5m31 12 5-12" stroke="#008661" stroke-width="5" stroke-linecap="round"/><rect x="1" y="11" width="48" height="30" rx="13" fill="#04785c"/><rect x="2" y="9" width="46" height="29" rx="12" fill="#2dce96"/><rect x="6" y="13" width="38" height="21" rx="9" fill="#083d36"/><g stroke="#fffbe3" stroke-width="3.3" stroke-linecap="round"><path d="M15 20v4m20-4v4"/><path d="M22 25q3 4 6 0" stroke-width="2.3"/></g><circle cx="25" cy="36" r="1.2" fill="#ffda48"/></svg>
+    NetQuest
+  </span>
+  <button class="bar__exit" id="exit" type="button"><span class="lbl">Exit</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</header>
+
+<main id="main">
+  <!-- Mode select -->
+  <section class="view" id="v-modes" aria-labelledby="t-modes">
+    <div class="mast"><div class="mast__in">
+      <div>
+        <p class="eyebrow">Practice game</p>
+        <h1 id="t-modes">Ports and protocols</h1>
+        <p class="mast__copy">Match services like SSH and DNS to their port numbers.</p>
+        <ul class="stats" aria-label="Your Port stats">
+          <li><b>1,240</b><span>Best score</span></li>
+          <li><b>9</b><span>Best streak</span></li>
+          <li><b>86%</b><span>Accuracy</span></li>
+          <li><b>14</b><span>Rounds played</span></li>
+        </ul>
+      </div>
+      <img class="mast__pip" src="__PIP_READING__" alt="" width="340" height="340">
+    </div></div>
+    <div class="modes">
+      <button class="mode" type="button" data-go="difficulty">
+        <svg class="art" viewBox="0 0 72 72" aria-hidden="true">
+          <circle cx="36" cy="41" r="25" fill="#04785c"/><circle cx="36" cy="39" r="25" fill="#2dce96"/>
+          <circle cx="36" cy="39" r="19" fill="#fffdf4"/>
+          <rect x="30" y="6" width="12" height="7" rx="3" fill="#083d36"/><rect x="34" y="11" width="4" height="5" fill="#083d36"/>
+          <rect x="54" y="14" width="7" height="5" rx="2" transform="rotate(45 57 16)" fill="#083d36"/>
+          <path d="M36 39V26" stroke="#083d36" stroke-width="3.4" stroke-linecap="round"/><path d="M36 39l8 5" stroke="#f2b01e" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="36" cy="39" r="2.6" fill="#083d36"/>
+          <g stroke="#9dd9c2" stroke-width="2" stroke-linecap="round"><path d="M36 22v2M53 39h-2M36 56v-2M19 39h2"/></g>
+        </svg>
+        <span><h2>Time attack</h2><p>Race the clock. Wrong answers cost seconds.</p><span class="mode__meta">Choose a difficulty next</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button class="mode" type="button" data-go="practice">
+        <svg class="art" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M8 22c10-4 19-3 28 3v36c-9-6-18-7-28-3z" fill="#04785c"/><path d="M64 22c-10-4-19-3-28 3v36c9-6 18-7 28-3z" fill="#04785c"/>
+          <path d="M10 18c9-3 18-2 26 4v35c-8-6-17-7-26-4z" fill="#fffdf4"/><path d="M62 18c-9-3-18-2-26 4v35c8-6 17-7 26-4z" fill="#ecfcf4"/>
+          <path d="M36 22v35" stroke="#2dce96" stroke-width="2.4"/>
+          <g stroke="#9dd9c2" stroke-width="2.2" stroke-linecap="round"><path d="M16 27c5-1 9-.5 14 2M16 34c5-1 9-.5 14 2M16 41c5-1 9-.5 14 2"/><path d="M42 29c5-2.5 9-3 14-2M42 36c5-2.5 9-3 14-2"/></g>
+          <path d="M50 16v15l4-3 4 3V15" fill="#f2b01e"/>
+        </svg>
+        <span><h2>Practice</h2><p>No timer, hints on. Learn at your own pace.</p><span class="mode__meta">Starts right away</span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Difficulty -->
+  <section class="view narrow" id="v-difficulty" aria-labelledby="t-diff" hidden>
+    <p class="eyebrow">Time attack</p>
+    <h1 id="t-diff">Choose your difficulty</h1>
+    <p class="lede">Harder levels give less time and cost more per miss, but multiply your score.</p>
+    <div class="diffs" id="diffs"></div>
+  </section>
+
+  <!-- Play -->
+  <section class="view play" id="v-play" aria-labelledby="q-label" hidden>
+    <div class="hud" role="group" aria-label="Round status">
+      <span class="hud__mode" id="hudMode">Practice</span>
+      <span class="hud__item hud__time" id="hudTime"><span>Time</span><b id="time">60</b></span>
+      <span class="hud__item"><span>Score</span><b id="score">0</b></span>
+      <span class="hud__item"><span>Streak</span><b id="streak">0</b></span>
+      <span class="hud__item"><b id="count">1/6</b></span>
+    </div>
+    <div class="track" aria-hidden="true"><i id="progress"></i></div>
+    <div class="q">
+      <p class="q__ask" id="q-label">Which protocol uses port</p>
+      <span class="q__value" id="qValue">22</span>
+      <p class="q__hint" id="qHint"></p>
+    </div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="answers" id="answers"></div>
+    <div class="tools">
+      <button class="tool" type="button" id="tReveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Reveal category <span id="nReveal">1</span></button>
+      <button class="tool" type="button" id="tSkip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 8 7-8 7zM17 5v14"/></svg>Skip <span id="nSkip">1</span></button>
+      <button class="tool" type="button" id="tFreeze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg>Freeze 5s <span id="nFreeze">1</span></button>
+      <button class="btn next" type="button" id="next" hidden>Next <svg class="chev" style="color:inherit;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="view narrow results" id="v-results" aria-labelledby="t-res" hidden>
+    <p class="eyebrow" id="resMode">Practice</p>
+    <h1 id="t-res" tabindex="-1">Round complete</h1>
+    <p class="lede" id="resLede">You matched 5 of 6 ports.</p>
+    <ul class="res-stats">
+      <li><b id="rScore">500</b><span>Score</span></li>
+      <li><b id="rAcc">83%</b><span>Accuracy</span></li>
+      <li><b id="rStreak">5</b><span>Best streak</span></li>
+      <li><b id="rTime">0:42</b><span id="rTimeLbl">Time</span></li>
+    </ul>
+    <span class="xp" id="xp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b01e"/><circle cx="12" cy="12" r="7" fill="#ffcf4a"/><path d="m12 7.5 1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#7a5300"/></svg><span id="xpText">+50 XP earned</span></span>
+    <div class="res-actions">
+      <button class="btn" type="button" id="retry">Play again</button>
+      <button class="btn btn--quiet" type="button" id="toModes">Back to modes</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="milestone" aria-labelledby="ms-title">
+  <div class="ms">
+    <svg class="medal" viewBox="0 0 76 76" aria-hidden="true">
+      <path d="M24 4h12l-6 24h-12zM52 4H40l6 24h12z" fill="#2dce96"/>
+      <circle cx="38" cy="46" r="24" fill="#c78a0c"/><circle cx="38" cy="44" r="24" fill="#f2b01e"/><circle cx="38" cy="44" r="17" fill="#ffcf4a"/>
+      <text x="38" y="52" text-anchor="middle" font-family="Jakarta,Arial" font-weight="800" font-size="22" fill="#7a5300">5</text>
+    </svg>
+    <h2 id="ms-title">Five in a row</h2>
+    <p>Streak milestone reached. Keep it going for 10.</p>
+    <span class="reward">+1 Reveal category</span>
+    <button class="btn" type="button" id="msClose">Keep playing</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<details class="review">
+  <summary>Review states</summary>
+  <nav aria-label="Prototype states" id="reviewNav">
+    <a href="#modes">Mode select</a>
+    <a href="#difficulty">Difficulty</a>
+    <a href="#question">Question</a>
+    <a href="#timed">Timed question</a>
+    <a href="#correct">Correct feedback</a>
+    <a href="#incorrect">Incorrect feedback</a>
+    <a href="#milestone">Milestone</a>
+    <a href="#results">Results</a>
+  </nav>
+</details>
+
+<script>
+// Real contracts from src/constants/gameConstants.js
+const PORT_DATA = {20:{protocol:'FTP',category:'File Transfer'},22:{protocol:'SSH',category:'Remote Access'},23:{protocol:'Telnet',category:'Remote Access'},25:{protocol:'SMTP',category:'Email'},53:{protocol:'DNS',category:'Name Resolution'},67:{protocol:'DHCP',category:'Network Management'}};
+const DIFFICULTY = {
+  EASY:{name:'Easy',timeLimit:60,timePenalty:3,multiplier:1,showHints:true},
+  MEDIUM:{name:'Medium',timeLimit:45,timePenalty:5,multiplier:1.5,showHints:false},
+  HARD:{name:'Hard',timeLimit:30,timePenalty:7,multiplier:2,showHints:false}};
+const BASE_POINTS = 100, MILESTONE = 5, ROUND = 6;
+const ports = Object.keys(PORT_DATA).map(Number);
+// Compressed sample round: fixed order so review states are predictable.
+const SAMPLE = [
+  {type:'protocol',port:22},{type:'port',port:53},{type:'protocol',port:25},
+  {type:'port',port:67},{type:'protocol',port:20},{type:'port',port:23}];
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let s, timerId = null, autoId = null, review = false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+function build(q, seed){
+  const pool = ports.filter(p => p !== q.port);
+  const picks = seed ? pool.slice(0,3) : shuffle(pool).slice(0,3);
+  const opts = (seed ? [q.port,...picks].sort((a,b)=>a-b) : shuffle([q.port,...picks]));
+  return {...q, options: opts.map(p => q.type === 'protocol' ? PORT_DATA[p].protocol : String(p)),
+    answer: q.type === 'protocol' ? PORT_DATA[q.port].protocol : String(q.port)};
+}
+function newRound(mode, diff='EASY', seed=false){
+  clearTimers();
+  s = {mode, diff, i:0, score:0, streak:0, best:0, correct:0, answered:0, locked:false,
+    time: DIFFICULTY[diff].timeLimit, start: Date.now(), frozenUntil:0, revealed:false, milestoneShown:false,
+    tools:{reveal:1, skip:1, freeze: mode==='timed' ? 1 : 0},
+    qs: SAMPLE.map(q => build(q, seed))};
+}
+function clearTimers(){ clearInterval(timerId); clearTimeout(autoId); timerId = autoId = null }
+
+const views = ['modes','difficulty','play','results'];
+function show(v, focusSel){
+  views.forEach(n => $('v-'+n).hidden = n !== v);
+  $('backLbl').textContent = v === 'modes' ? 'Dashboard' : v === 'difficulty' ? 'Modes' : 'Modes';
+  $('back').dataset.to = v === 'modes' ? 'dashboard' : 'modes';
+  const f = focusSel && document.querySelector(focusSel);
+  if (f) f.focus({preventScroll:true});
+  scrollTo(0,0);
+}
+
+// Difficulty list
+$('diffs').innerHTML = Object.entries(DIFFICULTY).map(([k,d]) => `
+  <button class="diff" type="button" data-diff="${k}">
+    <span><h2>${d.name}</h2><p>${d.timePenalty}s penalty per miss · ${d.multiplier}x score${d.showHints?' · hints on':''}</p></span>
+    <span class="diff__time">${d.timeLimit}s<small>on the clock</small></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </button>`).join('');
+
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--page)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_NO = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="var(--page)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+function renderQuestion(){
+  const q = s.qs[s.i], timed = s.mode === 'timed';
+  s.locked = false; s.revealed = false;
+  $('hudMode').textContent = timed ? `Time attack · ${DIFFICULTY[s.diff].name}` : 'Practice';
+  $('hudTime').hidden = !timed;
+  $('tFreeze').hidden = !timed;
+  $('q-label').textContent = q.type === 'protocol' ? 'Which protocol uses port' : 'Which port does this protocol use?';
+  const v = $('qValue');
+  v.textContent = q.type === 'protocol' ? q.port : PORT_DATA[q.port].protocol;
+  v.classList.toggle('word', q.type !== 'protocol');
+  const hints = !timed || DIFFICULTY[s.diff].showHints;
+  $('qHint').textContent = hints ? `Hint: ${PORT_DATA[q.port].category.toLowerCase()}` : '';
+  $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
+  $('next').hidden = true;
+  $('answers').innerHTML = q.options.map((o,n) => `<button class="ans${q.type==='port'?' num':''}" type="button" data-a="${o}"><kbd>${n+1}</kbd>${o}</button>`).join('');
+  renderHud();
+}
+function renderHud(){
+  $('time').textContent = Math.max(0, Math.ceil(s.time));
+  $('hudTime').classList.toggle('low', s.time <= 10);
+  $('score').textContent = s.score.toLocaleString();
+  $('streak').textContent = s.streak;
+  $('count').textContent = `${Math.min(s.i+1, ROUND)}/${ROUND}`;
+  $('progress').style.width = `${(s.i / ROUND) * 100}%`;
+  $('nReveal').textContent = s.tools.reveal; $('tReveal').disabled = !s.tools.reveal || s.locked || s.revealed;
+  $('nSkip').textContent = s.tools.skip; $('tSkip').disabled = !s.tools.skip || s.locked;
+  $('nFreeze').textContent = s.tools.freeze; $('tFreeze').disabled = !s.tools.freeze || s.locked;
+}
+
+function answer(choice){
+  if (s.locked) return;
+  const q = s.qs[s.i], ok = choice === q.answer;
+  s.locked = true; s.answered++;
+  [...$('answers').children].forEach(b => {
+    b.disabled = true;
+    const a = b.dataset.a;
+    if (a === q.answer){ b.classList.add('is-right'); b.insertAdjacentHTML('beforeend', `<span class="mark" style="color:var(--right-ink)">${ICON_OK}</span>`) }
+    else if (a === choice){ b.classList.add('is-wrong'); b.insertAdjacentHTML('beforeend', `<span class="mark" style="color:var(--wrong-ink)">${ICON_NO}</span>`) }
+    else b.classList.add('is-dim');
+  });
+  const fact = `${PORT_DATA[q.port].protocol} uses port ${q.port}.`;
+  const fb = $('feedback');
+  if (ok){
+    s.correct++; s.streak++; s.best = Math.max(s.best, s.streak);
+    const mult = s.mode === 'timed' ? DIFFICULTY[s.diff].multiplier : 1;
+    s.score += Math.round(BASE_POINTS * mult);
+    fb.className = 'feedback ok'; fb.innerHTML = `${ICON_OK}<span>Correct. ${fact}</span>`;
+  } else {
+    s.streak = 0;
+    if (s.mode === 'timed') s.time = Math.max(0, s.time - DIFFICULTY[s.diff].timePenalty);
+    const picked = q.type === 'protocol' ? `${choice} uses port ${ports.find(p=>PORT_DATA[p].protocol===choice)}` : `Port ${choice} is ${PORT_DATA[choice].protocol}`;
+    fb.className = 'feedback no';
+    fb.innerHTML = `${ICON_NO}<span>Not quite. ${picked}. ${fact}${s.mode==='timed'?` −${DIFFICULTY[s.diff].timePenalty}s`:''}</span>`;
+  }
+  $('next').hidden = false;
+  $('next').textContent = s.i === ROUND - 1 ? 'See results' : 'Next';
+  renderHud();
+  $('next').focus({preventScroll:true});
+  if (ok && s.streak === MILESTONE && !s.milestoneShown){ s.milestoneShown = true; s.tools.reveal++; renderHud(); openMilestone(); return }
+  if (s.mode === 'timed' && !review) autoId = setTimeout(advance, 1600);
+}
+function advance(){
+  clearTimeout(autoId);
+  if ($('milestone').open) return;
+  if (s.i >= ROUND - 1 || (s.mode==='timed' && s.time <= 0)) return finish();
+  s.i++; renderQuestion(); $('answers').firstElementChild.focus({preventScroll:true});
+}
+function startTimer(){
+  if (s.mode !== 'timed' || review) return;
+  let last = Date.now();
+  timerId = setInterval(() => {
+    const now = Date.now(), dt = (now - last)/1000; last = now;
+    if ($('milestone').open || now < s.frozenUntil) return;
+    s.time -= dt; renderHud();
+    if (s.time <= 0){ s.time = 0; finish() }
+  }, 200);
+}
+function finish(){
+  clearTimers();
+  const timed = s.mode === 'timed';
+  const xp = s.score > 0 ? Math.max(10, Math.floor(s.score / 10)) : 0; // real XP contract
+  $('resMode').textContent = timed ? `Time attack · ${DIFFICULTY[s.diff].name}` : 'Practice';
+  $('t-res').textContent = timed && s.time <= 0 ? 'Time is up' : 'Round complete';
+  $('resLede').textContent = `You matched ${s.correct} of ${ROUND} ports.`;
+  $('rScore').textContent = s.score.toLocaleString();
+  $('rAcc').textContent = `${s.answered ? Math.round(s.correct/s.answered*100) : 0}%`;
+  $('rStreak').textContent = s.best;
+  const secs = timed ? Math.ceil(s.time) : Math.round((Date.now()-s.start)/1000);
+  $('rTime').textContent = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
+  $('rTimeLbl').textContent = timed ? 'Time left' : 'Time';
+  $('xp').hidden = !xp; $('xpText').textContent = `+${xp} XP earned`;
+  show('results', '#retry');
+}
+
+// Milestone dialog, returns focus to the element that had it.
+let msReturn = null;
+function openMilestone(){
+  msReturn = document.activeElement;
+  $('milestone').showModal();
+  $('msClose').focus();
+}
+$('msClose').onclick = () => $('milestone').close();
+$('milestone').addEventListener('close', () => {
+  if (msReturn && document.contains(msReturn)) msReturn.focus({preventScroll:true});
+  if (s && s.mode === 'timed' && s.locked && !review) autoId = setTimeout(advance, 900);
+});
+
+// Events
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'), d = e.target.closest('[data-diff]'), a = e.target.closest('.ans');
+  if (go){ review = false; if (go.dataset.go === 'difficulty'){ setHash('difficulty'); show('difficulty', '.diff') } else { startPlay('practice') } }
+  if (d){ review = false; startPlay('timed', d.dataset.diff) }
+  if (a && !a.disabled) answer(a.dataset.a);
+});
+function startPlay(mode, diff){
+  newRound(mode, diff); setHash(mode === 'timed' ? 'timed' : 'question');
+  show('play'); renderQuestion(); startTimer();
+  $('answers').firstElementChild.focus({preventScroll:true});
+}
+$('next').onclick = advance;
+$('tSkip').onclick = () => { if (!s.tools.skip) return; s.tools.skip--; advance() };
+$('tReveal').onclick = () => {
+  if (!s.tools.reveal) return; s.tools.reveal--; s.revealed = true;
+  $('qHint').textContent = `Category: ${PORT_DATA[s.qs[s.i].port].category}`; renderHud();
+};
+$('tFreeze').onclick = () => { if (!s.tools.freeze) return; s.tools.freeze--; s.frozenUntil = Date.now()+5000; renderHud() };
+$('retry').onclick = () => { review = false; startPlay(s.mode, s.diff) };
+$('toModes').onclick = () => { clearTimers(); setHash('modes'); show('modes', '[data-go]') };
+$('back').onclick = () => {
+  if ($('back').dataset.to === 'dashboard') return flash('Returns to the dashboard in the app.');
+  clearTimers(); setHash('modes'); show('modes', '[data-go]');
+};
+$('exit').onclick = () => flash('Exit returns to the dashboard in the app.');
+function flash(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(flash.id); flash.id = setTimeout(() => t.hidden = true, 2400) }
+
+document.addEventListener('keydown', e => {
+  if ($('v-play').hidden || $('milestone').open || e.altKey || e.ctrlKey || e.metaKey) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= 4 && !s.locked){ const b = $('answers').children[n-1]; if (b){ e.preventDefault(); answer(b.dataset.a) } }
+});
+
+// Review states via URL hash
+function setHash(h){ history.replaceState(null, '', '#'+h); markNav(h) }
+function markNav(h){ document.querySelectorAll('#reviewNav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#'+h)) }
+function route(){
+  const h = location.hash.slice(1) || 'modes';
+  markNav(h); clearTimers(); if ($('milestone').open) $('milestone').close();
+  review = true;
+  switch (h){
+    case 'difficulty': return show('difficulty');
+    case 'question': newRound('practice','EASY',true); show('play'); return renderQuestion();
+    case 'timed': newRound('timed','MEDIUM',true); s.time = 31; s.i = 2; s.score = 300; s.streak = 2; s.best = 2; s.correct = 2; s.answered = 2; show('play'); return renderQuestion();
+    case 'correct': newRound('practice','EASY',true); s.i = 1; s.score = 100; s.streak = 1; s.best = 1; s.correct = 1; s.answered = 1; show('play'); renderQuestion(); return answer('53');
+    case 'incorrect': newRound('timed','EASY',true); s.time = 38; s.i = 3; s.score = 300; s.streak = 3; s.best = 3; s.correct = 3; s.answered = 3; show('play'); renderQuestion(); return answer('22');
+    case 'milestone': newRound('practice','EASY',true); s.i = 4; s.score = 400; s.streak = 4; s.best = 4; s.correct = 4; s.answered = 4; show('play'); renderQuestion(); return answer('FTP');
+    case 'results': newRound('practice','EASY',true); Object.assign(s,{score:500,correct:5,answered:6,best:5,start:Date.now()-42000}); return finish();
+    default: review = false; return show('modes');
+  }
+}
+addEventListener('hashchange', route);
+document.querySelectorAll('#reviewNav a').forEach(a => a.addEventListener('click', e => {
+  if (a.hash === location.hash){ e.preventDefault(); route() }
+  a.closest('details').open = false;
+}));
+route();
+</script>
+</body>
+</html>

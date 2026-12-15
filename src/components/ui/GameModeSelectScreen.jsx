@@ -1,39 +1,61 @@
-import React from 'react';
-import TimeAttackCard from './TimeAttackCard';
-import PracticeModeCard from './PracticeModeCard';
-import StatsBar from './StatsBar';
-import DashboardButton from './DashboardButton';
+import React, { useId } from 'react';
+import PracticeSetupFrame, { ArrowIcon } from './PracticeSetupFrame';
 import '../../styles/ui/GameModeSelectScreen.css';
 
+const MODES = [
+  {
+    key: 'practice',
+    title: 'Practice',
+    description: 'Get hints and take as long as you need.',
+    action: 'Start practice',
+  },
+  {
+    key: 'time-attack',
+    title: 'Time attack',
+    description: 'Race the clock to beat your best score.',
+    action: 'Choose difficulty',
+  },
+];
+
 /**
- * A screen component for selecting game modes
- * 
- * @param {Object} props Component props
- * @param {Object} props.gameStats The game statistics to display
- * @param {Function} props.onTimeAttackSelect Function to call when Time Attack mode is selected
- * @param {Function} props.onPracticeModeSelect Function to call when Practice mode is selected
- * @returns {JSX.Element} A game mode selection screen
+ * Mode selection screen shared by every practice game.
+ *
+ * @param {Object} props
+ * @param {string} [props.topic] Game identity shown in the top bar
+ * @param {Object} [props.gameStats] Game stats; bestScore is shown in the top bar
+ * @param {Function} props.onTimeAttackSelect Called when Time attack is chosen
+ * @param {Function} props.onPracticeModeSelect Called when Practice is chosen
+ * @param {React.ReactNode} [props.notice] Status message shown under the heading
  */
-function GameModeSelectScreen({ 
-  gameStats, 
-  onTimeAttackSelect, 
-  onPracticeModeSelect 
-}) {
+function GameModeSelectScreen({ topic, gameStats, practiceDescription, onTimeAttackSelect, onPracticeModeSelect, notice }) {
+  const headingId = useId();
+  const handlers = { practice: onPracticeModeSelect, 'time-attack': onTimeAttackSelect };
+
   return (
-    <div className="game-mode-select-screen">
-      <StatsBar stats={gameStats} />
-      
-      <div className="game-setup">
-        <h3 className="mode-selection-title">Select Game Mode</h3>
-        <div className="game-modes">
-          <TimeAttackCard onClick={onTimeAttackSelect} />
-          <PracticeModeCard onClick={onPracticeModeSelect} />
-        </div>
-      </div>
-      
-      <DashboardButton />
-    </div>
+    <PracticeSetupFrame topic={topic} gameStats={gameStats} screen="mode" labelledBy={headingId}>
+      <h1 id={headingId} className="nq-setup__title">Choose your pace</h1>
+      {notice && <div className="nq-setup__notice">{notice}</div>}
+      <ul className="nq-mode__choices">
+        {MODES.map((mode) => (
+          <li key={mode.key} className={`nq-mode__card nq-mode__card--${mode.key}`}>
+            <div className="nq-mode__art" aria-hidden="true" />
+            <div className="nq-mode__content">
+              <h2 className="nq-mode__name">{mode.title}</h2>
+              <p className="nq-mode__copy">{mode.key === 'practice' && practiceDescription ? practiceDescription : mode.description}</p>
+              <button
+                type="button"
+                className="nq-setup__go nq-mode__go"
+                onClick={handlers[mode.key]}
+              >
+                {mode.action}
+                <ArrowIcon />
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </PracticeSetupFrame>
   );
 }
 
-export default GameModeSelectScreen; 
+export default GameModeSelectScreen;

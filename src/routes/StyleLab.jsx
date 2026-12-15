@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
 import { useTheme } from '../hooks/useTheme';
+import GameModeSelectScreen from '../components/ui/GameModeSelectScreen';
+import DifficultySelectScreen from '../components/ui/DifficultySelectScreen';
+import GameEndScreen from '../components/ui/GameEndScreen';
+import {
+  PracticeChoices, PracticeFeedback, PracticePlay, PracticeQuestion, PracticeStatus,
+} from '../components/ui/practice/PracticePlay';
+import { DIFFICULTY_LEVELS } from '../constants/gameConstants';
 import {
   AnswerOption,
   Badge,
@@ -32,6 +39,61 @@ import '../styles/dev/StyleLab.css';
 
 const tabs = [{ id: 'progress', label: 'Progress' }, { id: 'rewards', label: 'Rewards' }, { id: 'history', label: 'History' }];
 
+const practiceTabs = [
+  { id: 'modes', label: 'Modes' },
+  { id: 'difficulty', label: 'Difficulty' },
+  { id: 'question', label: 'Question' },
+  { id: 'results', label: 'Results' },
+];
+const sampleStats = { bestScore: 1240, bestStreak: 9, gamesPlayed: 14, correctAnswers: 86, totalAttempts: 100 };
+
+function SampleQuestion({ onFinish }) {
+  const [choice, setChoice] = useState(null);
+  const options = ['FTP', 'SSH', 'SMTP', 'DNS'];
+  const correct = choice === 'DNS';
+  const state = choice ? (correct ? 'correct' : 'incorrect') : 'idle';
+  function handleKey(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (!choice && /^[1-4]$/.test(event.key)) setChoice(options[Number(event.key) - 1]);
+  }
+  return (
+    <div onKeyDown={handleKey}>
+      <PracticePlay label="Sample practice question"
+        status={<PracticeStatus correct={correct ? 1 : 0} score={correct ? 100 : 0}
+          onEnd={onFinish} endLabel="View sample results" />}
+        footer={<PracticeFeedback state={state} idleText="Pick an answer."
+          onNext={choice ? onFinish : undefined} nextLabel="Results" nextKey={null}>
+          {choice && <>{!correct && <em>{choice} is incorrect. </em>}<strong>DNS uses port 53.</strong> It translates domain names into IP addresses.</>}
+        </PracticeFeedback>}>
+        <PracticeQuestion label="Pick the protocol" prompt="Which protocol uses port 53?">
+          <PracticeChoices options={options} compact selected={choice} correct={choice ? 'DNS' : null}
+            disabled={Boolean(choice)} onSelect={setChoice} />
+        </PracticeQuestion>
+      </PracticePlay>
+    </div>
+  );
+}
+
+function PracticePreview() {
+  const [screen, setScreen] = useState('modes');
+  const showModes = () => setScreen('modes');
+  const showResults = () => setScreen('results');
+  const topic = 'Ports and protocols';
+  return <>
+    <Tabs label="Practice screens" items={practiceTabs} activeId={screen} onChange={setScreen} panelId="lab-practice" />
+    <div id="lab-practice" role="tabpanel" aria-labelledby={`lab-practice-${screen}-tab`}>
+      {screen === 'modes' && <GameModeSelectScreen topic={topic} gameStats={sampleStats}
+        onTimeAttackSelect={() => setScreen('difficulty')} onPracticeModeSelect={() => setScreen('question')} />}
+      {screen === 'question' && <SampleQuestion onFinish={showResults} />}
+      {screen === 'difficulty' && <DifficultySelectScreen topic={topic} difficultyLevels={DIFFICULTY_LEVELS}
+        onSelectDifficulty={showResults} onBackClick={showModes} />}
+      {screen === 'results' && <GameEndScreen gameTitle={topic} score={500} bestScore={sampleStats.bestScore}
+        xpEarned={50} correctAnswers={5} totalAttempts={6} bestStreak={5} isNewHighScore={false}
+        onPlayAgain={showModes} onBackToMenu={showModes} />}
+    </div>
+  </>;
+}
+
 function LabSection({ id, title, description, children }) {
   return <section id={id} className="style-lab__section" aria-labelledby={`${id}-title`}><SectionHeader headingId={`${id}-title`} title={title} description={description} />{children}</section>;
 }
@@ -48,10 +110,10 @@ export default function StyleLab() {
   return <main className="style-lab" data-route-focus tabIndex="-1">
     <a className="style-lab__skip" href="#lab-content">Skip to components</a>
     <div className="style-lab__topology" data-motion="decorative" aria-hidden="true" />
-    <PageHeader eyebrow="Development only · Phase 1" title="NetQuest visual laboratory" description="Semantic foundations and reusable interaction states for The Living Network. Use Tab and arrow keys to review behavior; switch themes without leaving this page." actions={<><Badge tone="info">Resolved: {resolvedTheme}</Badge><Button variant="secondary" onClick={() => window.location.assign('/')}>Return to app</Button></>} />
+    <PageHeader eyebrow="Development only" title="NetQuest visual laboratory" description="Semantic foundations and reusable interaction states for The Living Network. Use Tab and arrow keys to review behavior; switch themes without leaving this page." actions={<><Badge tone="info">Resolved: {resolvedTheme}</Badge><Button variant="secondary" onClick={() => window.location.assign('/')}>Return to app</Button></>} />
 
     <nav className="style-lab__toc" aria-label="Laboratory sections">
-      {['Foundations', 'Actions', 'Forms', 'Progress', 'Feedback', 'States', 'Game'].map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
+      {['Foundations', 'Actions', 'Forms', 'Progress', 'Feedback', 'States', 'Game', 'Practice'].map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
     </nav>
 
     <div id="lab-content" className="style-lab__content">
@@ -94,8 +156,11 @@ export default function StyleLab() {
         <div className="style-lab__state-grid"><Surface padding="lg"><Skeleton width="42%" height="1.25rem" /><div className="style-lab__skeleton-lines"><Skeleton /><Skeleton width="78%" /><Skeleton width="56%" /></div></Surface><LoadingState label="Loading mission data…" /><EmptyState title="No completed missions" action={<Button size="sm">Choose a mission</Button>}>Finish a mission to see your results here.</EmptyState><ErrorState title="Could not load progress" action={<Button size="sm" variant="secondary">Try again</Button>}>Your saved progress is safe.</ErrorState></div>
       </LabSection>
 
-      <LabSection id="game" title="Shared game grammar" description="A stable HUD, center challenge, and bottom answer zone provide the visual contract for Phase 3.">
+      <LabSection id="game" title="Game components" description="Use the answer toggle above to compare correct and incorrect states.">
         <GameFrame><GameHUD stats={[{ label: 'Score', value: '1,240' }, { label: 'Streak', value: '6 ×2' }, { label: 'Time', value: '01:24' }, { label: 'Progress', value: '4 / 10' }]} /><FeedbackNotice correct title="Correct · +240 points">Port 443 carries HTTPS traffic.</FeedbackNotice><Surface padding="lg" className="style-lab__question"><Badge tone="info">Port → Service</Badge><p>Which service commonly listens on this port?</p><strong data-technical>443</strong><small data-technical>TCP · SECURE WEB TRAFFIC</small></Surface><div className="style-lab__answer-grid"><AnswerOption index="1">HTTP</AnswerOption><AnswerOption index="2" selected={answer === 'https'} result={answer === 'https' ? 'correct' : undefined}>HTTPS</AnswerOption><AnswerOption index="3" selected={answer === 'ssh'} result={answer === 'ssh' ? 'incorrect' : undefined}>SSH</AnswerOption><AnswerOption index="4" disabled>DNS · cooldown</AnswerOption></div></GameFrame>
+      </LabSection>
+      <LabSection id="practice" title="Practice screens" description="Try a sample practice question or preview timed results. No progress or XP is saved.">
+        <PracticePreview />
       </LabSection>
     </div>
   </main>;

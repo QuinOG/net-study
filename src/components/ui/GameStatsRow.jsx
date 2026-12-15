@@ -5,7 +5,8 @@ import '../../styles/ui/GameStatsRow.css';
 const GameStatsRow = React.memo(({
   score,
   streak,
-  multiplier,
+  comboMultiplier,
+  multiplier = comboMultiplier ?? 1,
   timeRemaining,
   showXpPreview,
   xpEarnedPreview,

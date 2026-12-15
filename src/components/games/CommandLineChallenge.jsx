@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { useNavigate } from '../../router';
 import { UserContext } from '../../context/UserContext';
 import SoundManager from '../../utils/SoundManager';
 import scrollToTop from '../../utils/ScrollHelper';
@@ -7,9 +6,12 @@ import RewardAnimation from '../ui/RewardAnimation';
 import GameEndScreen from '../ui/GameEndScreen';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
 import DifficultySelectScreen from '../ui/DifficultySelectScreen';
+import {
+  PracticePlay, PracticeStatus, PracticeChip, PracticeTools,
+  PracticeQuestion, PracticeChoices, PracticeFeedback,
+} from '../ui/practice/PracticePlay';
+import { FiCheck, FiClock, FiLogOut, FiMonitor, FiSkipForward, FiTerminal, FiX } from 'react-icons/fi';
 import '../../styles/games/CommandLineChallenge.css';
-import '../../styles/games/SharedGameTemplate.css';
-import CollectXpButton from '../ui/CollectXpButton';
 
 // Command line commands and their descriptions for different operating systems
 const COMMAND_DATA = {
@@ -289,9 +291,11 @@ const DIFFICULTY_LEVELS = {
 };
 
 function CommandLineChallenge() {
-  const navigate = useNavigate();
   const { addXP, recordGameResult } = useContext(UserContext);
   const timerRef = useRef(null);
+  const advanceTimeoutRef = useRef(null);
+  const advanceRef = useRef(null);
+  const handleAnswerRef = useRef(null);
   const hasEndedRef = useRef(false);
   const [statusError, setStatusError] = useState('');
   
@@ -345,6 +349,7 @@ function CommandLineChallenge() {
         clearInterval(timerRef.current);
         timerRef.current = null;
       }
+      clearTimeout(advanceTimeoutRef.current);
       
       // Reset game context when unmounting
       SoundManager.setGameContext('default');
@@ -526,11 +531,9 @@ function CommandLineChallenge() {
     // Show the examples for this command
     setShowExamples(true);
     
-    // Move to next question after delay
-    setTimeout(() => {
-      setFeedback({ show: false, message: '', isCorrect: null });
-      generateQuestion();
-    }, 2500);
+    // Move to next question after delay. Next skips the wait.
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 2500);
   };
 
   // Handle incorrect answer
@@ -552,12 +555,42 @@ function CommandLineChallenge() {
     // Show the examples for this command
     setShowExamples(true);
     
-    // Move to next question after delay
-    setTimeout(() => {
-      setFeedback({ show: false, message: '', isCorrect: null });
-      generateQuestion();
-    }, 3000);
+    // Move to next question after delay. Next skips the wait.
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 3000);
   };
+
+  // Moves to the next question. Runs from the auto-advance timer, the Next button or Enter.
+  const advance = () => {
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    if (hasEndedRef.current) return;
+    setFeedback({ show: false, message: '', isCorrect: null });
+    generateQuestion();
+  };
+  advanceRef.current = advance;
+  handleAnswerRef.current = handleAnswer;
+
+  useEffect(() => {
+    if (!gameStarted || showGameOver) return undefined;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const idx = Number(e.key) - 1;
+        if (idx < options.length && isCorrect === null) {
+          e.preventDefault();
+          handleAnswerRef.current?.(options[idx]);
+        }
+      } else if (e.key === 'Enter' && isCorrect !== null && tag !== 'button' && tag !== 'a') {
+        // A focused button already handles Enter itself.
+        e.preventDefault();
+        advanceRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameStarted, showGameOver, options, isCorrect]);
 
   // Handle power-up usage
   const handlePowerUp = (type) => {
@@ -614,6 +647,9 @@ function CommandLineChallenge() {
   const initializeGame = (mode, diff) => {
     try {
       hasEndedRef.current = false;
+      clearTimeout(advanceTimeoutRef.current);
+      advanceTimeoutRef.current = null;
+      setFeedback({ show: false, message: '', isCorrect: null });
       setStatusError('');
       // Reset game state
       setScore(0);
@@ -689,6 +725,7 @@ function CommandLineChallenge() {
           setOptions(newOptions);
           
           // Now that we have a valid question, start the game
+          setShowDifficultySelect(false);
           setGameStarted(true);
           
           // Set start time
@@ -714,6 +751,8 @@ function CommandLineChallenge() {
   const endGame = async () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
 
     // Clear interval
     if (timerRef.current) {
@@ -760,12 +799,6 @@ function CommandLineChallenge() {
     SoundManager.play('gameOver');
   };
 
-  // Return to home
-  const handleBack = () => {
-    SoundManager.play('click');
-    navigate('/dashboard');
-  };
-
   // Select game mode
   const handleModeSelect = (mode) => {
     SoundManager.play('click');
@@ -791,79 +824,58 @@ function CommandLineChallenge() {
     initializeGame(gameMode, difficulty);
   };
 
+  const setupNotice = statusError ? <p role="alert">{statusError}</p> : null;
+
   // Render the game menu
   if (!gameStarted && !showGameOver && !showDifficultySelect) {
     return (
-      <div className="command-line-game nq-game nq-game--command">
-        <h2 className="game-title">Command Line Challenge</h2>
-        <p className="game-description">
-          Test your knowledge of command line commands and their functions!
-        </p>
-        
-        {statusError && (
-          <div className="feedback-message incorrect" role="alert">
-            {statusError}
-          </div>
-        )}
-        <GameModeSelectScreen 
-          gameStats={gameStats}
-          onTimeAttackSelect={() => handleModeSelect(GAME_MODES.TIME_ATTACK)}
-          onPracticeModeSelect={() => handleModeSelect(GAME_MODES.PRACTICE)}
-        />
-      </div>
+      <GameModeSelectScreen
+        topic="Command line"
+        gameStats={gameStats}
+        notice={setupNotice}
+        onTimeAttackSelect={() => handleModeSelect(GAME_MODES.TIME_ATTACK)}
+        onPracticeModeSelect={() => handleModeSelect(GAME_MODES.PRACTICE)}
+      />
     );
   }
   
   // Rendering difficulty selection
   if (showDifficultySelect) {
     return (
-      <div className="command-line-game nq-game nq-game--command">
-        <h2 className="game-title">Command Line Challenge</h2>
-        
-        {statusError && (
-          <div className="feedback-message incorrect" role="alert">
-            {statusError}
+      <DifficultySelectScreen
+        timed={gameMode === GAME_MODES.TIME_ATTACK}
+        topic="Command line"
+        gameStats={gameStats}
+        notice={setupNotice}
+        difficultyLevels={DIFFICULTY_LEVELS}
+        onSelectDifficulty={handleDifficultySelect}
+        onBackClick={() => {
+          setShowDifficultySelect(false);
+          scrollToTop();
+        }}
+      >
+        <fieldset className="nq-setup__filter">
+          <legend>Filter by OS (optional)</legend>
+          <div className="nq-setup__chips">
+            {[
+              [null, 'All OS'],
+              ['Linux/Unix', 'Linux/Unix'],
+              ['Windows', 'Windows'],
+              ['macOS', 'macOS'],
+            ].map(([value, label]) => (
+              <button
+                key={label}
+                type="button"
+                className="nq-setup__chip"
+                aria-pressed={osFilter === value}
+                onClick={() => handleOsFilter(value)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-        )}
-        <DifficultySelectScreen
-          difficultyLevels={DIFFICULTY_LEVELS}
-          onSelectDifficulty={handleDifficultySelect}
-          onBackClick={() => {
-            setShowDifficultySelect(false);
-            scrollToTop();
-          }}
-        />
-        
-        <div className="os-filter">
-          <h3>Filter by OS (Optional)</h3>
-          <div className="os-buttons">
-            <button 
-              className={`os-button ${osFilter === null ? 'active' : ''}`}
-              onClick={() => handleOsFilter(null)}
-            >
-              All OS
-            </button>
-            <button 
-              className={`os-button ${osFilter === 'Linux/Unix' ? 'active' : ''}`}
-              onClick={() => handleOsFilter('Linux/Unix')}
-            >
-              Linux/Unix
-            </button>
-            <button 
-              className={`os-button ${osFilter === 'Windows' ? 'active' : ''}`}
-              onClick={() => handleOsFilter('Windows')}
-            >
-              Windows
-            </button>
-            <button 
-              className={`os-button ${osFilter === 'macOS' ? 'active' : ''}`}
-              onClick={() => handleOsFilter('macOS')}
-            >
-              macOS
-            </button>
-          </div>
-        </div>
-      </div>
+        </fieldset>
+      </DifficultySelectScreen>
     );
   }
   
@@ -882,6 +894,7 @@ function CommandLineChallenge() {
         isNewHighScore={isNewHighScore}
         onPlayAgain={() => initializeGame(gameMode, difficulty)}
         onBackToMenu={() => {
+          setGameStarted(false);
           setShowGameOver(false);
           setGameMode(null);
           setShowDifficultySelect(false);
@@ -892,148 +905,134 @@ function CommandLineChallenge() {
   }
   
   // Rendering main game interface
+  const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
+  const level = DIFFICULTY_LEVELS[difficulty];
+  const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+  const answered = isCorrect !== null;
+  const isCommandPrompt = currentQuestion?.type === 'command';
+  const commandDescription = currentQuestion ? COMMAND_DATA[currentQuestion.command]?.description : '';
+  const footerState = answered ? (isCorrect ? 'correct' : 'incorrect') : feedback.show ? 'info' : 'idle';
+
+  const leaveRound = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = null;
+    setGameStarted(false);
+    scrollToTop();
+  };
+
   return (
-    <div className="command-line-game nq-game nq-game--command nq-game--active">
-      {showReward && <RewardAnimation text={rewardText} onComplete={() => setShowReward(false)} />}
-      <div className="game-header">
-        <div className="game-info">
-          <div className="mode-indicator">
-            {gameMode === GAME_MODES.TIME_ATTACK ? 'Time Attack' : 'Practice Mode'}
-            <span className="difficulty-badge">{DIFFICULTY_LEVELS[difficulty].name}</span>
-          </div>
-          
-          <div className="score-display">
-            Score: <span>{score}</span>
-          </div>
-          
-          {gameMode === GAME_MODES.TIME_ATTACK && (
-            <div className={`time-display ${timeRemaining < 10 ? 'urgent' : ''}`}>
-              Time: <span>{timeRemaining}s</span>
-            </div>
+    <PracticePlay
+      className="cmd-play"
+      label="Command Line Challenge"
+      overlay={showReward && <RewardAnimation text={rewardText} onComplete={() => setShowReward(false)} />}
+      status={(
+        <PracticeStatus
+          isTimeAttack={isTimeAttack}
+          levelName={level.name}
+          correct={correctAnswers}
+          timeRemaining={timeRemaining}
+          timeLimit={level.timeLimit}
+          lowTimeAt={9}
+          score={score}
+          streak={currentStreak}
+          streakReset={answered && !isCorrect}
+          onEnd={isTimeAttack ? undefined : endGame}
+          xp={potentialXp}
+        >
+          {isTimeAttack && (
+            <PracticeChip as="button" className="cmd-play__leave" onClick={leaveRound}>
+              <FiLogOut aria-hidden="true" /> Back to menu
+            </PracticeChip>
           )}
-          
-          <div className="streak-display">
-            Streak: <span>{currentStreak}</span>
-          </div>
-        </div>
-        
-        <div className="power-ups">
-          <button 
-            className={`power-up-btn ${powerUps.timeFreeze > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('timeFreeze')}
-            disabled={gameMode === GAME_MODES.PRACTICE || powerUps.timeFreeze <= 0}
-          >
-            ⏱️ Freeze ({powerUps.timeFreeze})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.osReveal > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('osReveal')}
-            disabled={powerUps.osReveal <= 0}
-          >
-            💻 OS Hint ({powerUps.osReveal})
-          </button>
-          
-          <button 
-            className={`power-up-btn ${powerUps.skipQuestion > 0 ? '' : 'disabled'}`}
-            onClick={() => handlePowerUp('skipQuestion')}
-            disabled={gameMode === GAME_MODES.PRACTICE || powerUps.skipQuestion <= 0}
-          >
-            ⏭️ Skip ({powerUps.skipQuestion})
-          </button>
-        </div>
-      </div>
-      
-      <div className="game-content">
-        {feedback.show && (
-          <div className={`feedback-message ${feedback.isCorrect === true ? 'correct' : feedback.isCorrect === false ? 'incorrect' : ''}`}>
-            {feedback.message}
-          </div>
-        )}
-        
-        {currentQuestion ? (
-          <>
-            <div className="question-container">
-              <h3 className="question-text">{currentQuestion.question}</h3>
-              
-              {DIFFICULTY_LEVELS[difficulty].showHints && (
-                <div className="hint">
-                  <span className="hint-label">Hint:</span> 
-                  <span className="hint-text">Category: {currentQuestion.category}</span>
-                </div>
-              )}
-              
-              {gameMode === GAME_MODES.TIME_ATTACK && (
-                <div className="timer-bar-container">
-                  <div 
-                    className={`timer-bar ${timeRemaining < 10 ? 'urgent' : ''}`} 
-                    style={{width: `${(timeRemaining / DIFFICULTY_LEVELS[difficulty].timeLimit) * 100}%`}}
-                  ></div>
-                </div>
-              )}
-            </div>
-            
-            <div className="answer-options">
-              {options.map((option, index) => (
-                <button
-                  key={index}
-                  className={`answer-option ${userAnswer === option ? (isCorrect === true ? 'correct' : isCorrect === false ? 'incorrect' : '') : ''} ${isCorrect !== null && option === currentQuestion.answer ? 'correct' : ''}`}
-                  onClick={() => handleAnswer(option)}
-                  disabled={isCorrect !== null}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-            
-            {showExamples && currentQuestion.examples && (
-              <div className="examples-container">
-                <h4>Example usage of '{currentQuestion.command}':</h4>
-                <ul className="examples-list">
-                  {currentQuestion.examples.map((example, index) => (
-                    <li key={index} className="example-item">
-                      <code>{example}</code>
-                    </li>
+        </PracticeStatus>
+      )}
+      tools={(
+        <PracticeTools
+          items={[
+            { id: 'timeFreeze', label: 'Freeze', icon: FiClock, count: powerUps.timeFreeze, title: 'Add 5 seconds', disabled: !isTimeAttack || powerUps.timeFreeze <= 0 || answered, onClick: () => handlePowerUp('timeFreeze') },
+            { id: 'osReveal', label: 'OS hint', icon: FiMonitor, count: powerUps.osReveal, title: 'Show which operating system the command belongs to', disabled: powerUps.osReveal <= 0 || answered || !currentQuestion, onClick: () => handlePowerUp('osReveal') },
+            { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, count: powerUps.skipQuestion, title: 'Skip this question without penalty', disabled: !isTimeAttack || powerUps.skipQuestion <= 0 || answered, onClick: () => handlePowerUp('skipQuestion') },
+          ]}
+        />
+      )}
+      footer={(
+        <PracticeFeedback
+          state={footerState}
+          idleText={`Pick an answer. Keys 1 to ${options.length || 4} work too.`}
+          announce={false}
+          icon={(
+            <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true">
+              {answered ? (isCorrect ? <FiCheck /> : <FiX />) : <FiTerminal />}
+            </span>
+          )}
+          meta={answered && !isCorrect && isTimeAttack ? `Streak reset · ${level.timePenalty}s time penalty` : answered && !isCorrect ? 'Streak reset' : null}
+          onNext={answered ? () => advanceRef.current?.() : undefined}
+        >
+          {answered && currentQuestion ? (
+            <>
+              <p>
+                {isCorrect ? (
+                  <b className="cmd-play__verdict is-right">Correct.</b>
+                ) : (
+                  <b className="cmd-play__verdict is-wrong">Incorrect.</b>
+                )}{' '}
+                {!isCorrect && userAnswer && (
+                  isCommandPrompt
+                    ? <><em>{userAnswer}</em> is not what it does. </>
+                    : <><em className="cmd-play__code">{userAnswer}</em> is not it. </>
+                )}
+                <strong className="cmd-play__code">{currentQuestion.command}</strong>
+                {' '}({currentQuestion.os}): <strong>{commandDescription}</strong>.
+              </p>
+              {showExamples && currentQuestion.examples?.length > 0 && (
+                <ul className="cmd-play__examples" aria-label={`Examples of ${currentQuestion.command}`}>
+                  {currentQuestion.examples.map((example) => (
+                    <li key={example}><code>{example}</code></li>
                   ))}
                 </ul>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="loading-container">
-            <p>Loading question...</p>
+              )}
+            </>
+          ) : (
+            <p>{feedback.message}</p>
+          )}
+        </PracticeFeedback>
+      )}
+    >
+      {currentQuestion ? (
+        <PracticeQuestion
+          label={isCommandPrompt ? 'What does this command do?' : `Pick the ${currentQuestion.os} command`}
+          prompt={isCommandPrompt
+            ? <code className="cmd-play__prompt-code">{currentQuestion.command}</code>
+            : <>{commandDescription}</>}
+          size={isCommandPrompt ? 'lg' : 'md'}
+          mono={isCommandPrompt}
+          shake={answered && !isCorrect}
+          hint={level.showHints ? <>Category: <b>{currentQuestion.category}</b></> : null}
+        >
+          <div className={`cmd-play__choices ${isCommandPrompt ? 'is-descriptions' : 'is-commands'}`}>
+            <PracticeChoices
+              options={options}
+              onSelect={handleAnswer}
+              disabled={answered}
+              selected={answered ? userAnswer : null}
+              correct={answered ? currentQuestion.answer : null}
+              renderStatus={(option, state) => {
+                if (state === 'right') return option === userAnswer ? 'Correct · Your answer' : 'Correct answer';
+                if (state === 'wrong') return 'Wrong · Your answer';
+                return null;
+              }}
+              compact
+            />
           </div>
-        )}
-        
-        {currentStreak >= 3 && (
-          <div className="combo-display">
-            <span>Combo: <span className="combo-count">{currentStreak}</span></span>
-            <span>Multiplier: <span className="multiplier">x{(1 + (currentStreak * 0.1)).toFixed(1)}</span></span>
-          </div>
-        )}
-      </div>
-      
-      {/* Back to menu and End Game buttons */}
-      <div style={{ marginTop: '2rem', textAlign: 'center', display: 'flex', justifyContent: 'center', gap: '1rem' }}>
-        {gameMode === GAME_MODES.PRACTICE ? (
-          <CollectXpButton className="collect-xp-btn" onClick={endGame} />
-        ) : (
-          <button 
-            className="back-btn"
-            onClick={() => {
-              if (timerRef.current) {
-                clearInterval(timerRef.current);
-                timerRef.current = null;
-              }
-              setGameStarted(false);
-              scrollToTop();
-            }}
-          >
-            Back to Menu
-          </button>
-        )}
-      </div>
-    </div>
+        </PracticeQuestion>
+      ) : (
+        <p className="pp-label">Loading question...</p>
+      )}
+    </PracticePlay>
   );
 }
 

@@ -1,0 +1,195 @@
+/* Interactive lesson labs: dark teal dotted stage, gold controls, Pip guidance. */
+.nq-lab {
+  --lab-bg: #0c3538;
+  --lab-shadow: #09282a;
+  --lab-controls: #15494a;
+  --lab-ink: #9ee8ce;
+  --lab-gold: #ffcc53;
+  --lab-gold-hover: #ffde82;
+  --lab-gold-ink: #382900;
+  --lab-gold-edge: #bb8122;
+  --lab-line: #63968b;
+  --lab-focus: #ef9e15;
+  margin: 20px 0;
+  min-width: 0;
+}
+
+.nq-lab *,
+.nq-lab *::before,
+.nq-lab *::after { box-sizing: border-box; }
+
+.nq-lab__title {
+  margin: 0 0 8px;
+  font-family: var(--font-family-heading, inherit);
+  font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+  letter-spacing: -.03em;
+}
+
+.nq-lab__intro {
+  margin: 0 0 14px;
+  max-width: 68ch;
+  color: var(--color-text-secondary, inherit);
+}
+
+.nq-lab__card {
+  border-radius: 22px;
+  background: var(--lab-bg);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 5px 0 var(--lab-shadow);
+}
+
+.nq-lab__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px 0;
+  font: 600 12px/1.2 var(--font-family-mono, ui-monospace, monospace);
+  letter-spacing: .08em;
+  color: var(--lab-ink);
+}
+
+.nq-lab__stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(#b8f2dd21 1px, transparent 1.2px) 50% 50% / 16px 16px;
+}
+
+.nq-lab__zone { transition: opacity .25s ease; }
+
+.nq-lab__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--lab-controls);
+}
+
+.nq-lab button,
+.nq-lab select,
+.nq-lab input {
+  font: 700 14px var(--font-family-ui, system-ui);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.nq-lab button:focus-visible,
+.nq-lab select:focus-visible,
+.nq-lab input:focus-visible {
+  outline: 3px solid var(--lab-focus);
+  outline-offset: 2px;
+}
+
+.nq-lab__toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--lab-line);
+  border-radius: 9px;
+  background: transparent;
+  color: #fff;
+}
+
+.nq-lab__toggle:hover { background: #245252; }
+.nq-lab__toggle[aria-pressed="true"] { border-color: #8ff4cc; color: #8ff4cc; }
+
+.nq-lab__select,
+.nq-lab__cost input {
+  padding: 0 10px;
+  border: 1px solid var(--lab-line);
+  border-radius: 9px;
+  background: #0b3538;
+  color: #fff;
+}
+
+.nq-lab__send {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--lab-gold);
+  color: var(--lab-gold-ink);
+  box-shadow: 0 3px var(--lab-gold-edge);
+  white-space: nowrap;
+}
+
+.nq-lab__send:hover { background: var(--lab-gold-hover); }
+.nq-lab__send:active { transform: translateY(2px); box-shadow: 0 1px var(--lab-gold-edge); }
+
+.nq-lab__seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--lab-line);
+  border-radius: 11px;
+  background: #0b3538;
+}
+
+.nq-lab__seg button {
+  min-width: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d4f6eb;
+}
+
+.nq-lab__seg button:hover { background: #245252; }
+.nq-lab__seg button[aria-pressed="true"] { background: #d4f6eb; color: #0c3538; }
+
+.nq-lab__costs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 320px;
+}
+
+.nq-lab__cost {
+  display: grid;
+  gap: 2px;
+  font: 600 12px var(--font-family-ui, system-ui);
+  color: var(--lab-ink);
+}
+
+.nq-lab__cost input { width: 100%; min-width: 0; }
+
+.nq-lab__pip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 90px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.nq-lab__pip img {
+  flex: none;
+  width: 84px;
+  height: auto;
+  mask-image: radial-gradient(ellipse closest-side, #000 75%, transparent);
+}
+
+.nq-lab__pip strong { display: block; }
+.nq-lab__pip span { color: var(--color-text-secondary, inherit); }
+
+@media (max-width: 540px) {
+  .nq-lab__card { border-radius: 15px; }
+  .nq-lab__bar { padding: 8px 10px 0; font-size: 10px; }
+  .nq-lab__toggle { min-height: 44px; }
+  .nq-lab__controls { padding: 12px 10px; gap: 8px; }
+  .nq-lab__controls > * { flex: 1 1 auto; font-size: 13px; }
+  .nq-lab__send { padding-inline: 10px; font-size: 13px; }
+  .nq-lab__costs { grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
+  .nq-lab__seg button { flex: 1; min-width: 0; }
+  .nq-lab__stage .nq-lab__label { font-size: 21px; }
+  .nq-lab__pip { font-size: 14px; }
+  .nq-lab__pip img { width: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-lab__zone { transition: none; }
+  .nq-lab__send:active { transform: none; }
+}

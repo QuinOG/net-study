@@ -1,0 +1,53 @@
+/* Astra reward tokens shared by the results screen, XP toast and milestone dialog.
+   Source: docs/redesign/practice/directions/paired.html. */
+.nq-results,
+.nq-results-share,
+.nq-xp-toast,
+.nq-milestone {
+  --astra-paper: #fbf8f1;
+  --astra-paper-2: #f3eee2;
+  --astra-card: #ffffff;
+  --astra-ink: #093d36;
+  --astra-ink-2: #2f5f57;
+  --astra-ink-3: #4f6f69;
+  --astra-line: #e6dfcf;
+  --astra-green: #007757;
+  --astra-green-hover: #006a4d;
+  --astra-green-base: #00543c;
+  --astra-green-fg: #ffffff;
+  --astra-mint-l: #e3f6ec;
+  --astra-gold: #f3b432;
+  --astra-gold-text: #7a4f00;
+  --astra-gold-bg: #fff3d4;
+  --astra-gold-line: #ecc96f;
+  --astra-focus: #007757;
+  --astra-shadow: 0 0 0 1px #12342e10, 0 6px 0 var(--astra-line), 0 20px 38px -18px #143b352a;
+  --astra-backdrop: rgb(9 61 54 / .42);
+  font-family: var(--font-family-ui, DM, system-ui, sans-serif);
+  color: var(--astra-ink);
+}
+
+:root[data-theme="dark"] :is(.nq-results, .nq-results-share, .nq-xp-toast, .nq-milestone) {
+  --astra-paper: #0b201d;
+  --astra-paper-2: #102b27;
+  --astra-card: #133430;
+  --astra-ink: #f4efe2;
+  --astra-ink-2: #cddbd5;
+  --astra-ink-3: #a5bdb6;
+  --astra-line: #24463f;
+  --astra-green: #2dce96;
+  --astra-green-hover: #4fdaa9;
+  --astra-green-base: #11815c;
+  --astra-green-fg: #052b22;
+  --astra-mint-l: #173f35;
+  --astra-gold: #f3b432;
+  --astra-gold-text: #ffd47e;
+  --astra-gold-bg: #3a2f14;
+  --astra-gold-line: #8a6a1f;
+  --astra-focus: #7ff0c6;
+  --astra-shadow: 0 0 0 1px #00000040, 0 6px 0 #061512, 0 20px 38px -18px #00000080;
+  --astra-backdrop: rgb(2 12 10 / .72);
+}
+
+.nq-trophy__base { fill: #093d36; }
+:root[data-theme="dark"] .nq-trophy__base { fill: #f4efe2; }

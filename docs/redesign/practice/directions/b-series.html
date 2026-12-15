@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports and protocols | Practice concepts</title>
+<style>
+@font-face{font-family:"Jakarta";src:url("../../../../public/pip/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:block}
+@font-face{font-family:"DM";src:url("../../../../public/pip/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:block}
+:root{
+  --ink:#093d36;--ink-2:#2f5f57;--ink-3:#6b8a84;
+  --paper:#fbf8f1;--paper-2:#f3eee2;--line:#e6dfcf;
+  --mint:#3fbf8f;--mint-d:#1f8f67;--mint-l:#d9f5e8;--mint-xl:#edfaf3;
+  --lav:#7b63d9;--lav-d:#5440ad;--lav-l:#ece6ff;
+  --gold:#f3b432;--gold-d:#c9851a;
+  --coral:#f06a5a;--coral-d:#c94636;--coral-l:#ffe7e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"DM",system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;min-width:1440px;min-height:900px;overflow:hidden}
+h1,h2,h3,.brand,.key b,.prompt{font-family:"Jakarta","DM",sans-serif}
+body{background:
+  radial-gradient(1200px 500px at 50% -10%,#fffdf8 0,transparent 70%),
+  var(--paper)}
+
+/* top bar */
+.bar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.8)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
+.brand i{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 #052a25}
+.bar-r{display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 8px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.stat svg{width:28px;height:28px}
+.stat b{font-family:"Jakarta";font-weight:800;font-size:17px}
+.stat span{color:var(--ink-3);font-size:13px;font-weight:500}
+.close{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);margin-left:6px}
+
+/* views */
+.view-feedback{display:none}
+body:has(#feedback:target) .view-select{display:none}
+body:has(#feedback:target) .view-feedback{display:block}
+#feedback{position:absolute;top:0}
+
+/* select */
+.select{height:832px;display:flex;flex-direction:column;align-items:center;padding-top:44px}
+.select h1{font-size:54px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.posters{display:flex;gap:40px;margin-top:40px}
+.poster{width:560px;height:620px;border-radius:32px;background:#fff;position:relative;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(9,61,54,.07),0 10px 0 var(--edge),0 10px 0 1px rgba(9,61,54,.08),0 28px 50px -18px rgba(9,61,54,.28);
+  display:flex;flex-direction:column}
+.poster.a{--edge:#bfe9d4}
+.poster.b{--edge:#d6ccfb}
+.art{height:360px;position:relative;overflow:hidden;flex:none}
+.art svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.lower{flex:1;padding:30px 36px 34px;display:flex;flex-direction:column;position:relative}
+.lower::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--tick) 0 14px,transparent 14px 22px);opacity:.5}
+.a .lower{--tick:var(--mint)}.b .lower{--tick:var(--lav)}
+.tag{font-size:13px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.tag em{font-style:normal;padding:3px 9px;border-radius:8px;font-weight:700;font-size:12px}
+.a .tag em{background:var(--mint-l);color:var(--mint-d)}
+.b .tag em{background:var(--lav-l);color:var(--lav-d)}
+.lower h2{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1}
+.lower p{font-size:18px;color:var(--ink-2);margin-top:12px;line-height:1.4}
+.go{margin-top:auto;height:62px;border-radius:18px;border:0;display:flex;align-items:center;justify-content:center;gap:12px;font:800 19px "Jakarta";color:#fff;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
+.a .go{background:var(--mint-d);box-shadow:0 6px 0 #146a4b,0 12px 20px -8px rgba(31,143,103,.6)}
+.b .go{background:var(--lav);box-shadow:0 6px 0 var(--lav-d),0 12px 20px -8px rgba(123,99,217,.6)}
+.badge{position:absolute;top:22px;left:22px;height:34px;padding:0 14px;border-radius:12px;font:800 14px "Jakarta";display:flex;align-items:center;gap:7px;backdrop-filter:blur(6px)}
+.a .badge{background:rgba(255,255,255,.82);color:var(--mint-d)}
+.b .badge{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
+
+/* feedback */
+.quiz{height:832px;position:relative}
+.qwrap{width:1040px;margin:0 auto;padding-top:40px;display:flex;flex-direction:column;align-items:center}
+.qmeta{display:flex;align-items:center;gap:14px}
+.chip{height:38px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 0 var(--line);display:flex;align-items:center;gap:8px;font:700 15px "Jakarta"}
+.chip svg{width:20px;height:20px}
+.prog{width:220px;height:10px;border-radius:6px;background:var(--paper-2);overflow:hidden;box-shadow:inset 0 1px 0 rgba(9,61,54,.08)}
+.prog i{display:block;width:60%;height:100%;background:var(--mint);border-radius:6px}
+.qlabel{margin-top:44px;font-weight:700;font-size:15px;color:var(--ink-3)}
+.prompt{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:12px;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px;width:100%}
+.key{height:150px;border-radius:26px;background:#fff;border:2px solid var(--line);box-shadow:0 8px 0 var(--line),0 18px 28px -16px rgba(9,61,54,.25);position:relative;display:flex;align-items:center;justify-content:center}
+.key b{font-size:58px;font-weight:800;letter-spacing:-.03em}
+.key kbd{position:absolute;top:14px;left:16px;width:30px;height:30px;border-radius:9px;background:var(--paper-2);font:700 14px "DM";display:grid;place-items:center;color:var(--ink-3);box-shadow:inset 0 -2px 0 var(--line)}
+.key .st{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:700 13px "DM"}
+.key.wrong{background:var(--coral-l);border-color:var(--coral);box-shadow:0 8px 0 var(--coral-d),0 18px 28px -16px rgba(240,106,90,.5);color:var(--coral-d)}
+.key.wrong kbd{background:var(--coral);color:#fff;box-shadow:none}
+.key.right{background:var(--mint-l);border-color:var(--mint);box-shadow:0 8px 0 var(--mint-d),0 18px 28px -16px rgba(63,191,143,.55);color:var(--mint-d)}
+.key.right kbd{background:var(--mint-d);color:#fff;box-shadow:none}
+.key.dim{opacity:.55}
+.mark{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--paper)}
+.wrong .mark{background:var(--coral)}.right .mark{background:var(--mint-d)}
+.next{height:66px;padding:0 34px;border-radius:20px;background:var(--mint-d);color:#fff;font:800 20px "Jakarta";display:flex;align-items:center;gap:12px;box-shadow:0 6px 0 #146a4b,0 14px 22px -10px rgba(31,143,103,.6);text-decoration:none}
+.next kbd{font:700 12px "DM";padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.2)}
+
+:root{--mint-d:#007757;--lav:#7156cd;--ink-3:#52736c}
+.new-art{display:block}
+.tag{display:none}
+.lower{padding-top:25px}
+.lower h2{margin-top:6px}
+.lower p{font-size:20px}
+.qwrap{padding-top:56px}
+.qlabel{margin-top:54px}
+.band{display:flex;align-items:center;gap:26px;width:1040px;margin:76px auto 0;padding:34px 38px;border-radius:26px;background:#e0f6eb;border:1px solid #b5e4d0}
+.teach{flex:1;font:550 23px/1.48 DM;letter-spacing:-.015em;text-wrap:balance}
+.teach em,.teach strong{font-style:normal;font-weight:800}
+.teach em{color:#b43b2d}
+.teach strong{color:#007757}
+.lock{width:88px;height:88px;flex:none}
+.b1 .band{position:absolute;bottom:0;width:100%;border-radius:0;border-width:1px 0 0;padding:0 170px;height:212px;background:#ebfaf2}
+.b1 .lock{width:104px;height:104px}
+.b2 .band{background:#093d36;color:#fbf8f1;border:0;box-shadow:0 6px #052a26}
+.b2 .teach em{color:#ff9e89}
+.b2 .teach strong{color:#74f1c0}
+.b2 .next{background:#87f4c6;color:#083c34;box-shadow:0 5px #44b987}
+.b2 .next kbd{background:#0d6b5020}
+.b2 .lower{padding:32px 32px}
+.b2 .poster{border-radius:25px}
+.b2 .lower::before,.b3 .lower::before{display:none}
+.b2 .badge{display:none}
+.b2 .lower h2{display:flex;align-items:center;gap:14px}
+.b2 .lower h2::after{content:'Untimed';background:#daf6ea;color:#006f53;font:700 15px DM;letter-spacing:0;padding:5px 12px;border-radius:12px}
+.b2 .b .lower h2::after{content:'Timed';color:#5340a7;background:#eee9ff}
+.b3 .band{border:0;background:none;padding:22px 0;border-top:2px solid #e2dcce;border-radius:0}
+.b3 .lock{display:none}
+.b3 .teach{max-width:750px;font-size:25px}
+.b3 .next{margin-left:auto}
+.b3 .poster{height:590px}
+.b3 .lower{text-align:center;align-items:center;padding:20px 36px 30px}
+.b3 .go{width:100%}
+.b3 .badge{display:none}
+.b3 .posters{margin-top:54px}
+.b3 .lower h2{font-size:36px}
+.b3 .lower p{margin-top:10px}
+.b3 .lower .go{width:85%}
+</style>
+</head>
+<body>
+<script>const variant = ["b1","b2","b3"].find(v=>location.search.slice(1)===v)||"b1"; document.body.className=variant</script>
+<span id="feedback"></span>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="trophyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f3b432"/><stop offset="1" stop-color="#c9851a"/></linearGradient>
+    <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f0503c"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffc24a"/></linearGradient>
+    <symbol id="trophy" viewBox="0 0 32 32">
+      <path d="M9 6h14v6a7 7 0 0 1-14 0z" fill="url(#trophyG)"/>
+      <path d="M9 8H5.5a1 1 0 0 0-1 1.2C5 12.5 7 14.5 10 14.8M23 8h3.5a1 1 0 0 1 1 1.2c-.5 3.3-2.5 5.3-5.5 5.6" fill="none" stroke="#c9851a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M14 18.5h4l.8 4h-5.6z" fill="#c9851a"/>
+      <rect x="10" y="22.5" width="12" height="4.5" rx="1.6" fill="#093d36"/>
+      <path d="M12 7.5h2.5v6.5a5 5 0 0 1-2.5-4z" fill="#fff" opacity=".45"/>
+      <path d="M16 8.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff" opacity=".9"/>
+    </symbol>
+    <symbol id="flame" viewBox="0 0 32 32">
+      <path d="M16 3c1 4.5 7.5 7.5 7.5 15a7.5 7.5 0 0 1-15 0c0-3.6 1.8-5.6 3.4-7 .2 2 1.2 3.4 2.6 3.8C13.5 10.5 15 7 16 3z" fill="url(#flameG)"/>
+      <path d="M16 14.5c.6 2.4 4 3.8 4 7.4a4 4 0 0 1-8 0c0-2 1-3 2-3.8.3 1 .8 1.6 1.5 1.8-.3-2.2-.1-3.8.5-5.4z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13.5 2 4.5 13.5h6l-1 8.5 9-11.5h-6z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="brand"><svg width="38" height="34"  viewBox="0 0 50 42" fill="none">
+      <path d="M12 17 7 5m31 12 5-12" stroke="#008661" stroke-width="5" stroke-linecap="round" />
+      <rect x="1" y="11" width="48" height="30" rx="13" fill="#04785c" />
+      <rect x="2" y="9" width="46" height="29" rx="12" fill="#2dce96" />
+      <rect x="6" y="13" width="38" height="21" rx="9" fill="#083d36" />
+      <g  stroke="#fffbe3" stroke-width="3.3" stroke-linecap="round">
+        <path d="M15 20v4m20-4v4" />
+        <path d="M22 25q3 4 6 0" stroke-width="2.3" />
+      </g>
+      <circle cx="25" cy="36" r="1.2" fill="#ffda48" />
+    </svg>NetQuest</div>
+  <div class="bar-r">
+    <div class="stat"><svg><use href="#trophy"/></svg><b>18</b><span>personal best</span></div>
+    <div class="stat"><svg><use href="#flame"/></svg><b>6</b><span>day streak</span></div>
+    <a class="close" href="#" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="#093d36" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  </div>
+</header>
+
+<!-- MODE SELECTION -->
+<main class="view-select select">
+  <h1>Ports and protocols</h1>
+  <div class="posters">
+
+    <article class="poster a">
+      <div class="art">
+        <img class="new-art" width="560" height="360" alt="">
+        <div class="badge"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4 12 6c2-2 5-2 8-.5V19c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5z" fill="currentColor"/></svg>Untimed</div>
+      </div>
+      <div class="lower">
+        <div class="tag"><em>Hints on</em></div>
+        <h2>Practice</h2>
+        <p>Take your time. Get a hint when you need one.</p>
+        <a class="go" href="#feedback">Start practice <svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="poster b">
+      <div class="art">
+        <svg class="scene" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a86"/><stop offset=".55" stop-color="#7b63d9"/><stop offset="1" stop-color="#f4a9c4"/></linearGradient>
+            <linearGradient id="trackB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a44b8"/><stop offset="1" stop-color="#2e2170"/></linearGradient>
+            <radialGradient id="watchFace" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1ecff"/></radialGradient>
+            <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".45" stop-color="#f3b432"/><stop offset="1" stop-color="#b8741a"/></linearGradient>
+            <linearGradient id="goldSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3620f"/><stop offset="1" stop-color="#d9921f"/></linearGradient>
+            <radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd86a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd86a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+          </defs>
+          <rect width="560" height="360" fill="url(#skyB)"/>
+          <g fill="#fff">
+            <circle cx="40" cy="40" r="1.6"/><circle cx="96" cy="22" r="1.2"/><circle cx="150" cy="60" r="1.8"/><circle cx="214" cy="30" r="1.2"/><circle cx="420" cy="24" r="1.6"/><circle cx="480" cy="62" r="1.2"/><circle cx="520" cy="28" r="1.8"/><circle cx="60" cy="110" r="1.2"/><circle cx="500" cy="120" r="1.2"/><circle cx="350" cy="44" r="1"/>
+            <path d="M80 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffe08a"/>
+            <path d="M470 90l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#ffe08a"/>
+            <path d="M190 120l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z"/>
+          </g>
+          <circle cx="458" cy="56" r="20" fill="#ffe7f0" opacity=".9"/><circle cx="466" cy="50" r="18" fill="#5a44b8" opacity=".55"/>
+          <!-- horizon city -->
+          <path d="M0 220h30v-18h22v10h26v-26h18v34h30v-14h24v14h40V220h360v20H0z" fill="#4a3699" opacity=".45"/>
+          <!-- track -->
+          <path d="M0 236H560V360H0z" fill="url(#trackB)"/>
+          <g stroke="#fff" stroke-width="3" opacity=".75" fill="none">
+            <path d="M-40 360L230 236"/><path d="M120 360L260 236"/><path d="M300 360L290 236"/><path d="M460 360L320 236"/><path d="M620 360L350 236"/>
+          </g>
+          <path d="M0 236H560" stroke="#f4a9c4" stroke-width="2"/>
+          <g fill="#fff" opacity=".9"><rect x="276" y="300" width="30" height="7" rx="2"/></g>
+          <!-- speed streaks -->
+          <g stroke-linecap="round">
+            <path d="M24 150H190" stroke="url(#streak)" stroke-width="6"/>
+            <path d="M60 182H200" stroke="url(#streak)" stroke-width="4"/>
+            <path d="M10 214H170" stroke="url(#streak)" stroke-width="3"/>
+            <path d="M90 122H200" stroke="url(#streak)" stroke-width="3"/>
+          </g>
+          <!-- stopwatch -->
+          <circle cx="330" cy="170" r="140" fill="url(#glowB)"/>
+          <g transform="translate(330 172) rotate(10)">
+            <ellipse cx="6" cy="112" rx="88" ry="14" fill="#1c1450" opacity=".35"/>
+            <rect x="-17" y="-122" width="34" height="22" rx="7" fill="url(#goldSide)"/>
+            <rect x="-17" y="-126" width="34" height="18" rx="7" fill="url(#goldRim)"/>
+            <rect x="-9" y="-106" width="18" height="14" fill="#c9851a"/>
+            <g transform="rotate(42)"><rect x="-9" y="-112" width="18" height="16" rx="5" fill="url(#goldRim)"/></g>
+            <circle cx="8" cy="8" r="92" fill="url(#goldSide)"/>
+            <circle cx="0" cy="0" r="92" fill="url(#goldRim)"/>
+            <circle cx="0" cy="0" r="76" fill="#b8741a"/>
+            <circle cx="0" cy="2" r="74" fill="url(#watchFace)"/>
+            <g stroke="#093d36" stroke-linecap="round">
+              <path d="M0-64v12M0 52v12M-64 0h12M52 0h12" stroke-width="5"/>
+              <path d="M32-55.4l-4 7M55.4-32l-7 4M55.4 32l-7-4M32 55.4l-4-7M-32 55.4l4-7M-55.4 32l7-4M-55.4-32l7 4M-32-55.4l4 7" stroke-width="3" opacity=".5"/>
+            </g>
+            <path d="M0 0L0-62A62 62 0 0 1 53.7 31Z" fill="#7b63d9" opacity=".18"/>
+            <path d="M0 0L44 26" stroke="#f06a5a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M0 0L0-50" stroke="#093d36" stroke-width="5" stroke-linecap="round"/>
+            <circle r="9" fill="#093d36"/><circle r="3.5" fill="#f3b432"/>
+            <path d="M-60-30A68 68 0 0 1-30-60" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+            <path d="M-80-28A86 86 0 0 1-50-72" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>
+          </g>
+          <g fill="#ffe08a">
+            <path d="M462 160l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+            <path d="M200 70l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z"/>
+          </g>
+        </svg>
+        <div class="badge"><svg width="14" height="14" style="color:#ffe08a"><use href="#bolt"/></svg>Timed</div>
+      </div>
+      <div class="lower">
+        <div class="tag"><em>Beat 18</em> Combo multiplier</div>
+        <h2>Time attack</h2>
+        <p>Race the clock and beat your best score.</p>
+        <a class="go" href="#feedback">Choose difficulty <svg width="20" height="20"><use href="#bolt" style="color:#ffe08a"/></svg></a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- FEEDBACK -->
+<main class="view-feedback quiz">
+  <div class="qwrap">
+    <div class="qmeta">
+      <div class="chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#d9f5e8"/><path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="#1f8f67" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>6 correct</div>
+      <div class="prog"><i></i></div>
+      <div class="chip" style="color:var(--ink-3)">7 / 12</div>
+      <div class="chip"><svg><use href="#flame"/></svg>Streak reset</div>
+    </div>
+    <div class="qlabel">Pick the port number</div>
+    <div class="prompt">Which port does HTTPS use?</div>
+    <div class="keys">
+      <div class="key dim"><kbd>1</kbd><b>22</b></div>
+      <div class="key wrong"><kbd>2</kbd><b>80</b><span class="st">Your answer</span>
+        <span class="mark"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span></div>
+      <div class="key right"><kbd>3</kbd><b>443</b><span class="st">Correct</span>
+        <span class="mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="key dim"><kbd>4</kbd><b>53</b></div>
+    </div>
+  </div>
+  <section class="band">
+    <svg class="lock" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="brass" x2="0.3" y2="1"><stop stop-color="#fff3a6"/><stop offset=".44" stop-color="#ffca43"/><stop offset="1" stop-color="#efa31c"/></linearGradient>
+        <linearGradient id="steel"><stop stop-color="#6c9792"/><stop offset=".24" stop-color="#d6eee9"/><stop offset=".72" stop-color="#95bfb7"/><stop offset="1" stop-color="#5e9186"/></linearGradient>
+      </defs>
+      <ellipse cx="49" cy="91" rx="31" ry="4" fill="#003d3426"/>
+      <g transform="rotate(-9 50 50)">
+        <path d="M31 50V34a19 19 0 0 1 38 0v16" stroke="url(#steel)" stroke-width="12" fill="none"/>
+        <rect x="17" y="42" width="66" height="45" rx="12" fill="#bb7910"/>
+        <rect x="17" y="38" width="66" height="44" rx="12" fill="url(#brass)"/>
+        <path d="M23 51q0-8 9-8h29" fill="none" stroke="#fff8bd" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="57" r="7" fill="#72430e"/><path d="M47 59h6l2 12H45z" fill="#72430e"/>
+      </g>
+      <path fill="#efad23" d="M83 5q1 11 10 12-9 1-10 12-1-11-10-12Q82 16 83 5M12 25q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/>
+    </svg>
+    <p class="teach"><em>Port 80 is for plain HTTP.</em> HTTPS encrypts traffic with TLS and uses <strong>port 443</strong> by default.</p>
+    <a class="next" href="#">Next <kbd>Enter</kbd></a>
+  </section>
+</main>
+<script>
+document.querySelector('.new-art').src=variant+'.svg'
+if(variant==='b3'){
+  const descriptions=document.querySelectorAll('.lower p')
+  descriptions[0].textContent='Practice with hints and no timer.'
+  descriptions[1].textContent='Build a streak before time runs out.'
+}
+</script>
+</body></html>

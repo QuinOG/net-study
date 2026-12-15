@@ -1,23 +1,9 @@
-import React, { useContext, useMemo, useState } from 'react';
-import {
-  FiArrowRight,
-  FiBookOpen,
-  FiCheck,
-  FiCode,
-  FiCompass,
-  FiLock,
-  FiServer,
-  FiShare2,
-  FiShield,
-  FiTerminal,
-  FiWifi,
-  FiZap,
-} from 'react-icons/fi';
+import React, { useContext, useMemo, useRef, useState } from 'react';
 import { Link } from '../../router';
 import { UserContext } from '../../context/UserContext';
-import { ALL_LESSONS, getCompletedLessonKeys } from '../../data/lessonCatalog';
+import { ALL_LESSONS, LESSON_MODULES, getCompletedLessonKeys } from '../../data/lessonCatalog';
 import SoundManager from '../../utils/SoundManager';
-import { formatNumber, getLevelProgress } from '../../utils/progression';
+import { formatNumber, getLevelProgress, getRankTitle } from '../../utils/progression';
 import {
   CAREER_GOALS,
   computeDailyQuests,
@@ -27,20 +13,23 @@ import {
   getWeeklyActivityStrip,
   saveCareerGoalId,
 } from '../../utils/gamification';
-import { Badge, ButtonLink, SectionHeader, Surface } from '../foundations/Primitives';
 import CompactLeaderboard from './CompactLeaderboard';
+import { DeviceArt, DeviceDefs, Icon, LESSON_ART } from './DashboardArt';
 import '../../styles/dashboard/Dashboard.css';
+import '../../styles/dashboard/DashboardHome.css';
 
 const missions = [
-  { slug: 'port', title: 'Port Number Game', description: 'Match common networking ports with their services.', category: 'Network services', group: 'core', difficulty: 'Beginner', duration: '3-5 min', icon: <FiServer /> },
-  { slug: 'protocol', title: 'Protocol Matcher', description: 'Connect networking protocols with their core functions.', category: 'Protocols', group: 'core', difficulty: 'Beginner', duration: '4-6 min', icon: <FiWifi /> },
-  { slug: 'subnet', title: 'Subnetting Challenge', description: 'Calculate network ranges and broadcast addresses.', category: 'Addressing', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', icon: <FiCode /> },
-  { slug: 'acronym', title: 'Tech Acronym Quiz', description: 'Decode the terminology used across networking and IT.', category: 'Terminology', group: 'core', difficulty: 'Beginner', duration: '3-5 min', icon: <FiBookOpen /> },
-  { slug: 'command', title: 'Command Line Challenge', description: 'Practice essential commands across systems and devices.', category: 'Operations', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', icon: <FiTerminal /> },
-  { slug: 'network-topology', title: 'Network Topology', description: 'Build and analyze common network arrangements.', category: 'Architecture', group: 'preview', difficulty: 'Intermediate', duration: '5-8 min', icon: <FiShare2 />, preview: true },
-  { slug: 'firewall-rules', title: 'Firewall Rules', description: 'Configure access controls for realistic traffic scenarios.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '6-10 min', icon: <FiShield />, preview: true },
-  { slug: 'encryption-challenge', title: 'Encryption Challenge', description: 'Identify and work with common cryptographic methods.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '5-8 min', icon: <FiLock />, preview: true },
+  { slug: 'port', title: 'Port Number Game', description: 'Match common networking ports with their services.', category: 'Network services', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#e3f5ef' },
+  { slug: 'protocol', title: 'Protocol Matcher', description: 'Connect networking protocols with their core functions.', category: 'Protocols', group: 'core', difficulty: 'Beginner', duration: '4-6 min', tint: '#e1f8ec' },
+  { slug: 'subnet', title: 'Subnetting Challenge', description: 'Calculate network ranges and broadcast addresses.', category: 'Addressing', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', tint: '#e6f1fd' },
+  { slug: 'acronym', title: 'Tech Acronym Quiz', description: 'Decode the terminology used across networking and IT.', category: 'Terminology', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#fdeee7' },
+  { slug: 'command', title: 'Command Line Challenge', description: 'Practice essential commands across systems and devices.', category: 'Operations', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', tint: '#e8f0ee' },
+  { slug: 'network-topology', title: 'Network Topology', description: 'Build and analyze common network arrangements.', category: 'Architecture', group: 'preview', difficulty: 'Intermediate', duration: '5-8 min', tint: '#efebfd', preview: true },
+  { slug: 'firewall-rules', title: 'Firewall Rules', description: 'Configure access controls for realistic traffic scenarios.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '6-10 min', tint: '#fdeee7', preview: true },
+  { slug: 'encryption-challenge', title: 'Encryption Challenge', description: 'Identify and work with common cryptographic methods.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '5-8 min', tint: '#fdf5df', preview: true },
 ];
+
+const ROUTE_SIZE = 5;
 
 function readBestScore(slug, user, userStats) {
   const recorded = Number(userStats?.bestScores?.[slug]) || 0;
@@ -62,48 +51,123 @@ function readBestScore(slug, user, userStats) {
   }
 }
 
-function TopologyGraphic() {
+function prefersReducedMotion() {
+  try {
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
+function lessonPosition(lesson) {
+  const mod = LESSON_MODULES.find((m) => m.id === lesson.moduleId);
+  const index = mod ? mod.lessons.findIndex((l) => l.key === lesson.key) + 1 : Number(lesson.id) || 1;
+  return { moduleTitle: mod?.title || '', index, count: mod?.lessons.length || 1 };
+}
+
+// Five consecutive lessons around the next one. With every lesson done, the last five.
+function routeWindow(nextIndex) {
+  const anchor = nextIndex < 0 ? ALL_LESSONS.length : nextIndex;
+  const start = Math.max(0, Math.min(anchor - 1, ALL_LESSONS.length - ROUTE_SIZE));
+  return ALL_LESSONS.slice(start, start + ROUTE_SIZE);
+}
+
+// Cable through the stop centres of a 1000 x 100 box, alternating above and below the midline.
+function cablePath(count, upTo) {
+  const step = 1000 / count;
+  const x = (k) => step * k + step / 2;
+  let d = `M${x(0)} 50`;
+  for (let k = 1; k <= Math.min(upTo, count - 1); k += 1) {
+    d += k === 1
+      ? `C${x(0) + step / 4} 18 ${x(1) - step / 4} 18 ${x(1)} 50`
+      : `S${x(k) - step / 4} ${k % 2 === 0 ? 82 : 18} ${x(k)} 50`;
+  }
+  return d;
+}
+
+function LessonRoute({ stops, completed, nextKey }) {
+  const nowIndex = stops.findIndex((l) => l.key === nextKey);
+  const doneUpTo = nowIndex < 0 ? stops.length - 1 : nowIndex;
+  const progress = stops.length > 1 ? Math.round((doneUpTo / (stops.length - 1)) * 100) : 100;
   return (
-    <svg className="nq-hero-svg" viewBox="0 0 260 150" fill="none" aria-hidden="true">
-      <line x1="38" y1="108" x2="108" y2="46" stroke="var(--color-data-1)" strokeWidth="2" strokeOpacity="0.55" />
-      <line x1="108" y1="46" x2="178" y2="92" stroke="var(--color-data-2)" strokeWidth="2" strokeOpacity="0.65" />
-      <line x1="178" y1="92" x2="226" y2="44" stroke="var(--color-data-1)" strokeWidth="2" strokeOpacity="0.55" />
-      <line x1="38" y1="108" x2="178" y2="92" stroke="var(--color-border-strong)" strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.55" />
-      <circle cx="38" cy="108" r="8" fill="var(--color-surface-1)" stroke="var(--color-data-1)" strokeWidth="2.5" />
-      <circle cx="108" cy="46" r="10" fill="var(--color-info-bg)" stroke="var(--color-action-primary)" strokeWidth="2.5" />
-      <circle cx="108" cy="46" r="4" fill="var(--color-action-primary)" />
-      <circle cx="178" cy="92" r="8" fill="var(--color-surface-1)" stroke="var(--color-data-2)" strokeWidth="2.5" />
-      <circle cx="226" cy="44" r="7" fill="var(--color-surface-1)" stroke="var(--color-data-1)" strokeWidth="2" />
-    </svg>
+    <nav className="nq-dash__route" aria-label="Your lesson route">
+      <svg className="nq-dash__cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d={cablePath(stops.length, stops.length - 1)} className="nq-dash__cable-rest" />
+        {doneUpTo > 0 && <path d={cablePath(stops.length, doneUpTo)} className="nq-dash__cable-done" />}
+      </svg>
+      <ol style={{ '--nqd-cols': stops.length, '--nqd-p': `${progress}%` }}>
+        {stops.map((lesson) => {
+          const { index } = lessonPosition(lesson);
+          const state = lesson.key === nextKey ? 'now' : completed.has(lesson.key) ? 'done' : 'ahead';
+          const status = state === 'done' ? 'Completed, review' : state === 'now' ? 'Up next' : 'Not started';
+          return (
+            <li key={lesson.key} className={`is-${state}`}>
+              <Link
+                to={lesson.path}
+                className="nq-dash__stop"
+                aria-label={`Module ${lesson.moduleId}, lesson ${index}: ${lesson.title}. ${status}`}
+                aria-current={state === 'now' ? 'step' : undefined}
+                onClick={() => SoundManager.play('click')}
+              >
+                <span className="nq-dash__node">
+                  <DeviceArt name={LESSON_ART[lesson.key]} />
+                  {state === 'done' && <span className="nq-dash__check"><Icon name="check" /></span>}
+                </span>
+                <span className="nq-dash__stop-n">
+                  {lesson.moduleId}.{index}
+                  {state === 'now' && <span className="nq-dash__stop-next"> · up next</span>}
+                </span>
+                <span className="nq-dash__stop-t">{lesson.title}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
-function MissionCard({ mission, bestScore, goalMatch }) {
+function ShelfItem({ mission, bestScore, goalMatch, order }) {
+  const label = `${mission.title}. ${mission.category}${mission.preview ? ', preview lab' : ''}${goalMatch ? ', matches your goal' : ''}. ${bestScore ? `Best score ${formatNumber(bestScore)}` : 'Not played yet'}. ${mission.duration}. Start mission`;
   return (
-    <Surface className="nq-mission-card" padding="md">
-      <div className="nq-mission-card__top">
-        <span className="nq-mission-card__icon" aria-hidden="true">{mission.icon}</span>
-        <div className="nq-mission-card__badges">
-          {goalMatch && <Badge tone="xp">Goal match</Badge>}
-          {mission.preview && <Badge tone="neutral">Preview</Badge>}
-          <Badge tone={mission.difficulty === 'Advanced' ? 'warning' : mission.difficulty === 'Intermediate' ? 'info' : 'success'}>
-            {mission.difficulty}
-          </Badge>
-        </div>
-      </div>
-      <div className="nq-mission-card__body">
-        <span className="nq-eyebrow">{mission.category}</span>
-        <h3>{mission.title}</h3>
-        <p>{mission.description}</p>
-      </div>
-      <div className="nq-mission-card__meta">
-        <span data-technical>{bestScore ? `BEST ${formatNumber(bestScore)}` : 'READY'}</span>
-        <span>{mission.duration}</span>
-      </div>
-      <ButtonLink to={`/dashboard/${mission.slug}`} size="sm" onClick={() => SoundManager.play('click')}>
-        Start mission <FiArrowRight aria-hidden="true" />
-      </ButtonLink>
-    </Surface>
+    <li>
+      <Link
+        to={`/dashboard/${mission.slug}`}
+        className="nq-dash__item"
+        style={{ animationDelay: `${order * 30}ms` }}
+        aria-label={label}
+        onClick={() => SoundManager.play('click')}
+      >
+        <span className="nq-dash__art" style={{ '--nqd-tint': mission.tint }}>
+          <DeviceArt name={mission.slug} />
+        </span>
+        <span className="nq-dash__item-title">{mission.title}</span>
+        <span className="nq-dash__item-sub">
+          {mission.category}
+          {goalMatch && <em className="nq-dash__goal-tag"> · Goal</em>}
+          {mission.preview && ' · Preview'}
+        </span>
+        <span className="nq-dash__best">
+          {bestScore ? (
+            <>
+              <span className="nq-dash__meter" aria-hidden="true"><i style={{ width: `${Math.min(100, bestScore / 10)}%` }} /></span>
+              <b className="nq-dash__mono">{formatNumber(bestScore)}</b>
+            </>
+          ) : (
+            <span className="nq-dash__new">Not played</span>
+          )}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function Bar({ label, value, max, tone }) {
+  const pct = max ? Math.round((value / max) * 100) : 0;
+  return (
+    <div className={`nq-dash__bar${tone ? ` nq-dash__bar--${tone}` : ''}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
   );
 }
 
@@ -111,6 +175,8 @@ export default function Dashboard() {
   const { user, userStats } = useContext(UserContext);
   const [goalId, setGoalId] = useState(getSavedCareerGoalId);
   const [missionFilter, setMissionFilter] = useState('all');
+  const goalsHeadingRef = useRef(null);
+  const goalPickerRef = useRef(null);
 
   const activeGoal = getCareerGoal(goalId);
   const progress = getLevelProgress(userStats?.totalXP || 0);
@@ -133,29 +199,45 @@ export default function Dashboard() {
     [user?.id, userStats?.completedLessons]
   );
 
-  const nextLesson = ALL_LESSONS.find((lesson) => !completedLessonKeys.has(lesson.key)) || null;
+  const nextIndex = ALL_LESSONS.findIndex((lesson) => !completedLessonKeys.has(lesson.key));
+  const nextLesson = nextIndex >= 0 ? ALL_LESSONS[nextIndex] : null;
+  const prevLesson = nextIndex > 0 ? ALL_LESSONS[nextIndex - 1] : null;
   const goalMission = missions.find(
     (m) => activeGoal.focusSlugs.includes(m.slug) && readBestScore(m.slug, user, userStats) === 0
   );
   const nextMission = goalMission || missions.find((m) => readBestScore(m.slug, user, userStats) === 0) || missions[0];
 
-  const heroRecommendation = nextLesson
-    ? {
-        eyebrow: `Lesson · Module ${nextLesson.moduleId}`,
-        title: nextLesson.title,
-        description: nextLesson.description,
-        meta: [nextLesson.duration, nextLesson.difficulty, `+${nextLesson.xpReward} XP`],
-        to: nextLesson.path,
-        cta: completedLessonKeys.size > 0 ? 'Continue lesson' : 'Start next lesson',
-      }
-    : {
-        eyebrow: `${nextMission.category} · ${activeGoal.shortLabel}`,
-        title: nextMission.title,
-        description: nextMission.description,
-        meta: [nextMission.duration, nextMission.difficulty, '+60 XP'],
-        to: `/dashboard/${nextMission.slug}`,
-        cta: 'Start next mission',
-      };
+  const hasLessonHistory = completedLessonKeys.size > 0;
+  const isFirstVisit = !hasLessonHistory && !(Number(userStats?.totalXP) > 0) && !(Number(userStats?.gamesPlayed) > 0);
+  const welcome = isFirstVisit ? `Welcome to NetQuest, ${displayName}` : `Welcome back, ${displayName}`;
+
+  let hero;
+  if (nextLesson) {
+    const pos = lessonPosition(nextLesson);
+    hero = {
+      state: hasLessonHistory ? 'returning' : 'first',
+      eyebrow: `Module ${nextLesson.moduleId} · ${pos.moduleTitle}`,
+      title: nextLesson.title,
+      context: prevLesson && completedLessonKeys.has(prevLesson.key)
+        ? `You finished ${prevLesson.title}. ${nextLesson.description}`
+        : nextLesson.description,
+      to: nextLesson.path,
+      cta: hasLessonHistory ? 'Continue lesson' : 'Start first lesson',
+      meta: [nextLesson.duration, `+${nextLesson.xpReward} XP`],
+      pip: hasLessonHistory ? 'Pick up where you left off!' : 'Hi, I’m Pip! Start here.',
+    };
+  } else {
+    hero = {
+      state: 'complete',
+      eyebrow: `All ${ALL_LESSONS.length} lessons complete · ${activeGoal.shortLabel}`,
+      title: nextMission.title,
+      context: `${nextMission.description} Keep your recall sharp with a practice drill.`,
+      to: `/dashboard/${nextMission.slug}`,
+      cta: 'Start practice',
+      meta: [nextMission.duration, nextMission.difficulty],
+      pip: 'Every lesson done. Nice work!',
+    };
+  }
 
   const domainMastery = useMemo(
     () => computeDomainMastery((slug) => readBestScore(slug, user, userStats), completedLessonKeys),
@@ -165,7 +247,15 @@ export default function Dashboard() {
 
   const dailyQuests = useMemo(() => computeDailyQuests(userStats), [userStats]);
   const completedQuests = dailyQuests.filter((q) => q.done).length;
+  const questXp = dailyQuests.reduce((sum, q) => sum + q.xp, 0);
   const weeklyStrip = useMemo(() => getWeeklyActivityStrip(userStats), [userStats]);
+
+  const filters = [
+    { id: 'all', label: 'All', count: missions.length },
+    { id: 'goal', label: 'Goal match', count: activeGoal.focusSlugs.length },
+    { id: 'core', label: 'Core drills', count: missions.filter((m) => m.group === 'core').length },
+    { id: 'preview', label: 'Preview labs', count: missions.filter((m) => m.group === 'preview').length },
+  ];
 
   const visibleMissions = useMemo(() => {
     if (missionFilter === 'goal') return missions.filter((m) => activeGoal.focusSlugs.includes(m.slug));
@@ -174,205 +264,201 @@ export default function Dashboard() {
     return missions;
   }, [missionFilter, activeGoal.focusSlugs]);
 
+  const jumpTo = (target) => {
+    const el = target.current;
+    if (!el) return;
+    el.scrollIntoView?.({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+
+  const stops = routeWindow(nextIndex);
+
   return (
-    <div className="nq-dashboard">
-      <header className="nq-dashboard__top">
-        <div className="nq-dashboard__greeting">
-          <span className="nq-eyebrow">Network operations academy</span>
-          <h1>Welcome back, {displayName}</h1>
-          <p>{activeGoal.why}</p>
-        </div>
-
-        <div className="nq-goal-picker" role="group" aria-label="Training goal">
-          <span className="nq-goal-picker__label">
-            <FiCompass aria-hidden="true" /> Training goal
-          </span>
-          <div className="nq-goal-picker__pills">
-            {CAREER_GOALS.map((goal) => (
-              <button
-                key={goal.id}
-                type="button"
-                className={`nq-pill-btn ${goal.id === goalId ? 'is-active' : ''}`}
-                aria-pressed={goal.id === goalId}
-                onClick={() => handleSelectGoal(goal.id)}
-              >
-                {goal.shortLabel}
+    <div className="nq-dash" data-state={hero.state}>
+      <DeviceDefs />
+      <div className="nq-dash__mast">
+        <div className="nq-dash__in">
+          <div className="nq-dash__top">
+            <div className="nq-dash__hello-row">
+              <h1 className="nq-dash__hello">{welcome}</h1>
+              <button type="button" className="nq-dash__goal-link" onClick={() => jumpTo(goalPickerRef)}>
+                <span aria-hidden="true">· </span>{activeGoal.label} goal<span className="nq-dash__sr">. Change training goal</span>
               </button>
-            ))}
+            </div>
+            <div className="nq-dash__top-end">
+              <button
+                type="button"
+                className="nq-dash__today"
+                aria-label={`${completedQuests} of ${dailyQuests.length} goals done today. Jump to today's goals`}
+                onClick={() => jumpTo(goalsHeadingRef)}
+              >
+                <span className="nq-dash__ticks" aria-hidden="true">
+                  {dailyQuests.map((q) => <i key={q.id} className={q.done ? 'is-on' : undefined} />)}
+                </span>
+                <span><b className="nq-dash__mono">{completedQuests}/{dailyQuests.length}</b> today</span>
+              </button>
+              <Link
+                to="/dashboard/achievements"
+                className={`nq-dash__streak${streak ? '' : ' is-zero'}`}
+                aria-label={`${streak} day streak. View achievements`}
+              >
+                <Icon name="flame" />
+                <span><span className="nq-dash__mono">{streak}</span> day streak</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </header>
 
-      <div className="nq-dashboard__grid">
-        <div className="nq-dashboard__main">
-          <Surface className="nq-dashboard__continue" padding="lg">
-            <div className="nq-dashboard__continue-copy">
-              <div className="nq-dashboard__continue-tags">
-                <Badge tone="info">Up next</Badge>
-                <span className="nq-eyebrow">{heroRecommendation.eyebrow}</span>
-              </div>
-              <h2>{heroRecommendation.title}</h2>
-              <p>{heroRecommendation.description}</p>
-              <div className="nq-dashboard__continue-meta">
-                {heroRecommendation.meta.map((item) => (
-                  <span key={item} data-technical={item.includes('XP') ? '' : undefined}>{item}</span>
-                ))}
-              </div>
-              <div className="nq-dashboard__continue-actions">
-                <ButtonLink to={heroRecommendation.to} size="md" onClick={() => SoundManager.play('click')}>
-                  {heroRecommendation.cta} <FiArrowRight aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink to="/dashboard/learning-paths" variant="secondary" size="md">
-                  View full path
-                </ButtonLink>
-              </div>
-            </div>
-            <div className="nq-dashboard__network" data-motion="decorative" aria-hidden="true">
-              <TopologyGraphic />
-            </div>
-          </Surface>
-
-          <section className="nq-dashboard__section" aria-labelledby="mastery-title">
-            <SectionHeader
-              title="Skill mastery map"
-              description={`${masteredCount} of ${domainMastery.length} networking domains mastered. Practice drills and lessons raise each tier.`}
-              headingId="mastery-title"
-            />
-            <div className="nq-mastery-grid">
-              {domainMastery.map((domain) => (
-                <Link
-                  key={domain.id}
-                  to={`/dashboard/${domain.slug}`}
-                  className="nq-mastery-card"
-                  onClick={() => SoundManager.play('click')}
-                >
-                  <div className="nq-mastery-card__top">
-                    <span className="nq-mastery-card__title">{domain.title}</span>
-                    <Badge tone={domain.tone}>{domain.tier}</Badge>
-                  </div>
-                  <div className="nq-mastery-card__bar" aria-hidden="true">
-                    <span style={{ width: `${Math.max(domain.percent, 4)}%` }} data-tone={domain.tone} />
-                  </div>
-                  <div className="nq-mastery-card__foot">
-                    <span data-technical>{domain.percent}%</span>
-                    <span>{domain.detail}</span>
-                  </div>
+          <section className="nq-dash__hero" aria-labelledby="nq-dash-title">
+            <div className="nq-dash__copy">
+              <p className="nq-dash__eyebrow">{hero.eyebrow}</p>
+              <h2 id="nq-dash-title" className="nq-dash__title">{hero.title}</h2>
+              <p className="nq-dash__context">{hero.context}</p>
+              <div className="nq-dash__actions">
+                <Link to={hero.to} className="nq-dash__cta" onClick={() => SoundManager.play('click')}>
+                  {hero.cta}
+                  <Icon name="arrow" />
                 </Link>
-              ))}
-            </div>
-          </section>
-
-          <section className="nq-dashboard__section" aria-labelledby="library-title">
-            <div className="nq-dashboard__section-bar">
-              <SectionHeader
-                title="Practice missions"
-                description="Focused 3-to-8 minute drills that build recall under real network constraints."
-                headingId="library-title"
-              />
-              <div className="nq-filter-pills" role="group" aria-label="Filter missions">
-                {[
-                  { id: 'all', label: 'All (8)' },
-                  { id: 'goal', label: 'Goal match' },
-                  { id: 'core', label: 'Core drills' },
-                  { id: 'preview', label: 'Preview labs' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    className={`nq-pill-btn ${missionFilter === tab.id ? 'is-active' : ''}`}
-                    aria-pressed={missionFilter === tab.id}
-                    onClick={() => setMissionFilter(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+                <span className="nq-dash__meta">
+                  <span className="nq-dash__mono">{hero.meta[0]}</span>
+                  {' · '}
+                  <span className={`nq-dash__mono${hero.meta[1].includes('XP') ? ' nq-dash__xp' : ''}`}>{hero.meta[1]}</span>
+                </span>
+                <Link to="/dashboard/learning-paths" className="nq-dash__quiet">View full path</Link>
               </div>
             </div>
-            <div className="nq-dashboard__library">
-              {visibleMissions.map((mission) => (
-                <MissionCard
-                  key={mission.slug}
-                  mission={mission}
-                  bestScore={readBestScore(mission.slug, user, userStats)}
-                  goalMatch={activeGoal.focusSlugs.includes(mission.slug)}
-                />
-              ))}
+            <div className="nq-dash__pip">
+              <span className="nq-dash__glow" aria-hidden="true" />
+              <img src="/pip/pip-reading.webp" width="340" height="340" alt="Pip, the NetQuest router mascot, reading a networking book" />
+              <p className="nq-dash__talk" aria-hidden="true">{hero.pip}</p>
             </div>
           </section>
         </div>
+      </div>
 
-        <aside className="nq-dashboard__rail" aria-label="Daily habits and rankings">
-          <Surface padding="md" className="nq-habit-card">
-            <div className="nq-habit-card__header">
-              <div className="nq-habit-streak">
-                <span className="nq-habit-streak__icon" aria-hidden="true"><FiZap /></span>
-                <div>
-                  <strong data-technical>{streak} day{streak === 1 ? '' : 's'}</strong>
-                  <span>Active streak</span>
-                </div>
-              </div>
-              <Badge tone="streak">
-                <FiShield aria-hidden="true" /> {shields} shield{shields === 1 ? '' : 's'}
-              </Badge>
-            </div>
-            <div className="nq-week-strip" aria-label="Last 7 days activity">
-              {weeklyStrip.map((day) => (
-                <div
-                  key={day.iso}
-                  className={`nq-week-day ${day.active ? 'is-active' : ''} ${day.isToday ? 'is-today' : ''}`}
-                  title={`${day.iso}${day.active ? ' (active)' : ''}`}
-                >
-                  <span className="nq-week-day__dot">{day.active ? <FiCheck aria-hidden="true" /> : null}</span>
-                  <span className="nq-week-day__label">{day.label}</span>
-                </div>
+      <div className="nq-dash__in nq-dash__body">
+        <LessonRoute stops={stops} completed={completedLessonKeys} nextKey={nextLesson?.key} />
+
+        <section className="nq-dash__practice" aria-labelledby="nq-dash-library">
+          <div className="nq-dash__head">
+            <h2 id="nq-dash-library">Practice missions</h2>
+            <p>Focused drills for ports, protocols, subnetting and more.</p>
+            <div className="nq-dash__tabs" role="group" aria-label="Filter missions">
+              {filters.map((f) => (
+                <button key={f.id} type="button" aria-pressed={missionFilter === f.id} onClick={() => setMissionFilter(f.id)}>
+                  {f.label} <span className="nq-dash__mono">{f.count}</span>
+                </button>
               ))}
             </div>
-            <div className="nq-habit-meta">
-              <span>Level {progress.level}</span>
-              <span data-technical>{progress.current} / {progress.required} XP</span>
-            </div>
-          </Surface>
+          </div>
+          <ul className="nq-dash__shelf" aria-live="polite">
+            {visibleMissions.map((mission, i) => (
+              <ShelfItem
+                key={mission.slug}
+                mission={mission}
+                order={i}
+                bestScore={readBestScore(mission.slug, user, userStats)}
+                goalMatch={activeGoal.focusSlugs.includes(mission.slug)}
+              />
+            ))}
+          </ul>
+        </section>
 
-          <Surface padding="md" className="nq-quests-card">
-            <div className="nq-quests-card__header">
-              <div>
-                <h2>Daily quests</h2>
-                <p>{completedQuests} of {dailyQuests.length} complete today</p>
-              </div>
-              <Badge tone="xp">+100 XP</Badge>
+        <section className="nq-dash__goals" aria-labelledby="nq-dash-goals">
+          <div className="nq-dash__head">
+            <h2 id="nq-dash-goals" ref={goalsHeadingRef} tabIndex={-1}>Today’s goals</h2>
+            <p>
+              {completedQuests} of {dailyQuests.length} done · <span className="nq-dash__mono">+{questXp} XP</span> available
+            </p>
+          </div>
+          <ol className="nq-dash__quests">
+            {dailyQuests.map((quest) => (
+              <li key={quest.id} className={quest.done ? 'is-done' : undefined}>
+                <span className="nq-dash__tick"><Icon name="check" /></span>
+                <span className="nq-dash__q">
+                  <b>{quest.title}</b>
+                  <Bar label={quest.title} value={quest.current} max={quest.target} />
+                  <span className="nq-dash__mono">{quest.current}/{quest.target} · +{quest.xp} XP</span>
+                </span>
+              </li>
+            ))}
+            <li className="nq-dash__lv">
+              <span className="nq-dash__lvn nq-dash__mono" aria-hidden="true">{progress.level}</span>
+              <span className="nq-dash__q">
+                <b>Level {progress.level} · {getRankTitle(progress.level)}</b>
+                <Bar label={`XP toward level ${progress.level + 1}`} value={progress.current} max={progress.required} tone="green" />
+                <span className="nq-dash__mono">{progress.current} / {progress.required} XP</span>
+              </span>
+            </li>
+          </ol>
+
+          <div className="nq-dash__goal-picker" ref={goalPickerRef} tabIndex={-1} role="group" aria-label="Training goal">
+            <span className="nq-dash__goal-label">Training goal</span>
+            <div className="nq-dash__pills">
+              {CAREER_GOALS.map((goal) => (
+                <button key={goal.id} type="button" aria-pressed={goal.id === goalId} onClick={() => handleSelectGoal(goal.id)}>
+                  {goal.shortLabel}
+                </button>
+              ))}
             </div>
-            <ul className="nq-quests-list">
-              {dailyQuests.map((quest) => {
-                const pct = Math.round((quest.current / quest.target) * 100);
-                return (
-                  <li key={quest.id} className={`nq-quest-item ${quest.done ? 'is-done' : ''}`}>
-                    <div className="nq-quest-item__top">
-                      <span className="nq-quest-item__title">
-                        {quest.done && <FiCheck aria-hidden="true" />} {quest.title}
-                      </span>
-                      <span className="nq-quest-item__xp" data-technical>+{quest.xp} XP</span>
-                    </div>
-                    <div className="nq-quest-item__bar-row">
-                      <div
-                        className="nq-quest-item__track"
-                        role="progressbar"
-                        aria-label={quest.title}
-                        aria-valuemin={0}
-                        aria-valuemax={quest.target}
-                        aria-valuenow={quest.current}
-                      >
-                        <span style={{ width: `${pct}%` }} className={quest.done ? 'is-done' : ''} />
-                      </div>
-                      <span className="nq-quest-item__count" data-technical>{quest.current}/{quest.target}</span>
-                    </div>
-                  </li>
-                );
-              })}
+            <p className="nq-dash__goal-why">{activeGoal.why}</p>
+          </div>
+        </section>
+
+        <div className="nq-dash__below">
+          <section className="nq-dash__mastery" aria-labelledby="nq-dash-mastery">
+            <div className="nq-dash__head">
+              <h2 id="nq-dash-mastery">Skill mastery map</h2>
+              <p>{masteredCount} of {domainMastery.length} networking domains mastered. Practice drills and lessons raise each tier.</p>
+            </div>
+            <ul className="nq-dash__domains">
+              {domainMastery.map((domain) => (
+                <li key={domain.id}>
+                  <Link to={`/dashboard/${domain.slug}`} className="nq-dash__domain" onClick={() => SoundManager.play('click')}>
+                    <span className="nq-dash__domain-top">
+                      <span className="nq-dash__domain-title">{domain.title}</span>
+                      <span className="nq-dash__tier" data-tone={domain.tone}>{domain.tier}</span>
+                    </span>
+                    <span className="nq-dash__meter" aria-hidden="true"><i style={{ width: `${Math.max(domain.percent, 4)}%` }} data-tone={domain.tone} /></span>
+                    <span className="nq-dash__domain-foot">
+                      <span className="nq-dash__mono">{domain.percent}%</span>
+                      <span>{domain.detail}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </Surface>
+          </section>
 
-          <CompactLeaderboard />
-        </aside>
+          <aside className="nq-dash__side" aria-label="Activity and rankings">
+            <section className="nq-dash__activity" aria-labelledby="nq-dash-activity">
+              <h2 id="nq-dash-activity">Activity</h2>
+              <div className="nq-dash__streak-row">
+                <span className="nq-dash__flame" aria-hidden="true"><Icon name="flame" /></span>
+                <span>
+                  <strong className="nq-dash__mono">{streak} day{streak === 1 ? '' : 's'}</strong>
+                  <small>Active streak</small>
+                </span>
+                <span className="nq-dash__shields">
+                  <Icon name="shield" /> {shields} shield{shields === 1 ? '' : 's'}
+                </span>
+              </div>
+              <div className="nq-dash__week" aria-label="Last 7 days activity">
+                {weeklyStrip.map((day) => (
+                  <span
+                    key={day.iso}
+                    className={`${day.active ? 'is-on' : ''} ${day.isToday ? 'is-today' : ''}`.trim() || undefined}
+                    title={`${day.iso}${day.active ? ' (active)' : ''}`}
+                  >
+                    <i aria-hidden="true" />
+                    <b aria-hidden="true">{day.label}</b>
+                    <span className="nq-dash__sr">{day.iso}{day.isToday ? ' (today)' : ''}: {day.active ? 'active' : 'no activity'}</span>
+                  </span>
+                ))}
+              </div>
+            </section>
+            <CompactLeaderboard />
+          </aside>
+        </div>
       </div>
     </div>
   );

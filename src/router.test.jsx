@@ -42,7 +42,15 @@ describe('production routing configuration', () => {
   test('unauthenticated dashboard redirects to public content', async () => { render(production('/dashboard', { authenticated:false })); await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/')); expect(screen.getByTestId('content-landing')).toBeInTheDocument(); });
   test('unknown production path shows recovery', () => { render(production('/unknown')); expect(screen.getByRole('heading', { name:/page not found/i })).toBeInTheDocument(); expect(screen.getByRole('link', { name:/return home/i })).toBeInTheDocument(); });
 
-  test('guest entry settles on concrete usable UI', async () => { localStorage.clear(); window.history.replaceState({}, '', '/?mode=guest'); render(<App />); await waitFor(() => expect(window.location.search).toBe('')); await waitFor(() => expect(screen.getByRole('heading', { name:/welcome back, guest user/i })).toBeInTheDocument()); expect(screen.getByRole('button', { name:/continue to dashboard/i })).toBeInTheDocument(); });
+  test('guest entry exposes the guest dashboard and clears the query', async () => {
+    localStorage.clear();
+    window.history.replaceState({}, '', '/?mode=guest');
+    render(<App />);
+    expect(await screen.findByText('Guest session active')).toBeInTheDocument();
+    expect(window.location.search).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: 'Dashboard' }));
+    expect(await screen.findByRole('heading', { name: /welcome to netquest, guest user/i })).toBeInTheDocument();
+  });
 
   test('production retry recovers a route in place and hides thrown detail', async () => { let shouldThrow = true; function Flaky() { if (shouldThrow) throw new Error('hidden route detail'); return <div>Recovered route</div>; } const { rerender } = render(production('/dashboard/stats', { pages:{ ...pages, stats:<Flaky /> } })); expect(screen.getByRole('heading', { name:/could not load this page/i })).toBeInTheDocument(); expect(screen.queryByText('hidden route detail')).not.toBeInTheDocument(); shouldThrow = false; fireEvent.click(screen.getByRole('button', { name:/try again/i })); expect(await screen.findByText('Recovered route')).toBeInTheDocument(); rerender(production('/dashboard/stats', { pages:{ ...pages, stats:<div>Safe route</div> } })); expect(screen.getByText('Safe route')).toBeInTheDocument(); });
 
