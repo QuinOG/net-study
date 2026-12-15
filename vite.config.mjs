@@ -7,6 +7,7 @@ export default defineConfig({
     host: process.env.VITE_HOST || 'localhost',
   },
   test: {
+    include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx,mjs,mts,cjs,cts}'],
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/setupTests.js',
