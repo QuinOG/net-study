@@ -2,8 +2,8 @@ import React from 'react';
 import { render, screen, within, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { UserContext } from '../../context/UserContext';
-import { PORT_DATA, QUESTION_TYPES } from '../../constants/gameConstants';
-import { getTeachingText } from './port/portTeaching';
+import { PORT_DATA } from '../../constants/gameConstants';
+import { PORT_SCENARIOS } from './port/portScenarios';
 import PortGame from './PortGame';
 
 const setupProps = {};
@@ -29,8 +29,11 @@ vi.mock('../ui/DifficultySelectScreen', () => ({
   },
 }));
 vi.mock('../ui/GameEndScreen', () => ({
-  default: ({ score, correctAnswers, totalAttempts }) => (
-    <p>Game over {score} {correctAnswers}/{totalAttempts}</p>
+  default: ({ score, correctAnswers, totalAttempts, onPlayAgain }) => (
+    <>
+      <p>Game over {score} {correctAnswers}/{totalAttempts}</p>
+      <button type="button" onClick={onPlayAgain}>Play again</button>
+    </>
   ),
 }));
 
@@ -46,16 +49,25 @@ const renderGame = (value = {}) => {
 
 const getTiles = () => within(screen.getByRole('group', { name: 'Answers' })).getAllByRole('button');
 
-// Reads the live question and returns the right and wrong tiles.
-const splitTiles = () => {
+// Works out the port being taught from what the player can see.
+const readQuestion = () => {
   const prompt = screen.getByRole('heading', { level: 1 }).textContent;
-  const portMatch = prompt.match(/Which port does (.+) use\?/);
+  const values = getTiles().map((tile) => tile.querySelector('.pp-tile__value').textContent);
+  const asked = prompt.match(/port (\d+)\?$/);
+  if (asked) return { port: asked[1], answer: PORT_DATA[asked[1]].protocol };
+  const named = prompt.match(/^Which (?:\S+ )?port does (.+) use\?$/);
+  const port = values.find((value) => (named
+    ? PORT_DATA[value].protocol === named[1]
+    : PORT_SCENARIOS[value].text === prompt));
+  return { port, answer: port };
+};
+
+const splitTiles = () => {
+  const { port, answer } = readQuestion();
   const tiles = getTiles();
   const valueOf = (tile) => tile.querySelector('.pp-tile__value').textContent;
-  const isRight = portMatch
-    ? (tile) => PORT_DATA[valueOf(tile)].protocol === portMatch[1]
-    : (tile) => PORT_DATA[prompt.match(/port (\d+)\?/)[1]].protocol === valueOf(tile);
-  return { right: tiles.find(isRight), wrong: tiles.find((t) => !isRight(t)), valueOf };
+  const isRight = (tile) => valueOf(tile) === answer;
+  return { port, right: tiles.find(isRight), wrong: tiles.find((t) => !isRight(t)), valueOf };
 };
 
 beforeEach(() => {
@@ -65,35 +77,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
-});
-
-describe('teaching copy', () => {
-  test('explains a wrong port pick with both facts', () => {
-    const question = { type: QUESTION_TYPES.PORT, protocol: 'SSH', correctAnswer: '22' };
-    expect(getTeachingText(question, '53', false)).toBe(
-      'Port 53 is DNS. SSH runs encrypted remote sessions. It uses port 22.'
-    );
-  });
-
-  test('explains a wrong protocol pick with both facts', () => {
-    const question = { type: QUESTION_TYPES.PROTOCOL, port: '25', correctAnswer: 'SMTP' };
-    expect(getTeachingText(question, 'Telnet', false)).toBe(
-      'Telnet uses port 23. Port 25 is SMTP, which sends email between mail servers.'
-    );
-  });
-
-  test('keeps multi-port services accurate', () => {
-    const question = { type: QUESTION_TYPES.PORT, protocol: 'FTP', correctAnswer: '20' };
-    expect(getTeachingText(question, '67', false)).toMatch(/It uses port 20 for file data\.$/);
-    expect(getTeachingText(question, '20', true)).toBe('Port 20 is FTP. It moves files between hosts.');
-  });
-
-  test('covers every port in the game data', () => {
-    Object.entries(PORT_DATA).forEach(([port, { protocol }]) => {
-      const text = getTeachingText({ type: QUESTION_TYPES.PROTOCOL, port, correctAnswer: protocol }, protocol, true);
-      expect(text).not.toMatch(/common network service|undefined/);
-    });
-  });
 });
 
 test('setup screens receive the topic and existing callbacks', async () => {
@@ -136,20 +119,87 @@ test('a wrong answer marks both tiles, teaches, and Enter moves on', async () =>
   getTiles().forEach((tile) => expect(tile).toBeEnabled());
 });
 
-test('a correct answer scores, then auto advances', () => {
+test('a correct timed answer scores, then auto advances', () => {
   vi.useFakeTimers();
   renderGame();
-  fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Time attack' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Medium' }));
   fireEvent.keyDown(window, { key: String(getTiles().indexOf(splitTiles().right) + 1) });
 
   const band = document.querySelector('.pp-feedback');
   expect(band).toHaveClass('is-correct');
   expect(band.querySelector('strong')).toBeInTheDocument();
-  expect(screen.getByText(/^\+\d+ points$/)).toBeInTheDocument();
+  expect(screen.getByText(/^\+\d+ points · \+5s$/)).toBeInTheDocument();
   expect(screen.getByText('1 correct')).toBeInTheDocument();
 
   act(() => { vi.advanceTimersByTime(1000); });
   expect(document.querySelector('.pp-feedback')).toHaveClass('is-idle');
+});
+
+test('practice holds the rationale until the player moves on', () => {
+  vi.useFakeTimers();
+  renderGame();
+  fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+  const { port, right } = splitTiles();
+  expect(document.body.textContent).not.toContain(PORT_DATA[port].context);
+  fireEvent.click(right);
+  act(() => { vi.advanceTimersByTime(60000); });
+  expect(document.querySelector('.pp-feedback').textContent).toContain(PORT_DATA[port].context);
+  fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+  expect(document.querySelector('.pp-feedback')).toHaveClass('is-idle');
+});
+
+test('replays continue through the whole bank, and the counter stays honest', async () => {
+  vi.mocked(Math.random).mockRestore();
+  const total = Object.keys(PORT_DATA).length;
+  renderGame();
+  fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+  expect(screen.getByText(`0 of ${total} ports answered`)).toBeInTheDocument();
+
+  const seen = [];
+  const answer = () => {
+    const { port, right, wrong } = splitTiles();
+    seen.push(port);
+    fireEvent.click(seen.length % 2 ? right : wrong);
+  };
+  for (let i = 0; i < total; i++) {
+    answer();
+    expect(screen.getByText(`${i + 1} of ${total} ports answered`)).toBeInTheDocument();
+    if (i % 7 === 6) {
+      // End on an answered question and start another round from the end screen.
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: /End and collect/ })); });
+      fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+    } else {
+      fireEvent.keyDown(window, { key: 'Enter' });
+    }
+  }
+  expect(new Set(seen).size).toBe(total);
+  answer();
+  expect(screen.getByText(`${total} of ${total} ports answered`)).toBeInTheDocument();
+  seen.slice(1).forEach((port, i) => expect(PORT_DATA[port].family).not.toBe(PORT_DATA[seen[i]].family));
+});
+
+test('a skipped port is not counted, scored, or asked again in the cycle', () => {
+  vi.useFakeTimers();
+  const total = Object.keys(PORT_DATA).length;
+  renderGame();
+  fireEvent.click(screen.getByRole('button', { name: 'Time attack' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Medium' }));
+  const skipped = splitTiles().port;
+  fireEvent.click(screen.getByRole('button', { name: /Skip/ }));
+  expect(screen.getByText(`0 of ${total} ports answered`)).toBeInTheDocument();
+  expect(screen.getByText('0 correct')).toBeInTheDocument();
+
+  let last = skipped;
+  for (let i = 1; i < total; i++) {
+    const { port, right } = splitTiles();
+    expect(port).not.toBe(skipped);
+    expect(PORT_DATA[port].family).not.toBe(PORT_DATA[last].family);
+    last = port;
+    fireEvent.click(right);
+    act(() => { vi.advanceTimersByTime(1000); });
+  }
+  expect(screen.getByText(`${total - 1} of ${total} ports answered`)).toBeInTheDocument();
 });
 
 test('a penalty that uses the last seconds finishes the round once', async () => {

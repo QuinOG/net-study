@@ -1,0 +1,735 @@
+[
+  {
+    "code": "220-1201",
+    "title": "A+ Core 1",
+    "source": "https://assets.ctfassets.net/82ripq7fjls2/1oSdlyujpaX3GrM0rir6Ge/91afb2be72785281e8fb4c0d9a70c6f4/CompTIA-A-220-1201-Exam-Objectives-3.0.pdf",
+    "domains": [
+      {
+        "name": "Mobile Devices",
+        "weight": 13,
+        "items": [
+          {
+            "id": "1.1",
+            "title": "Replace mobile hardware",
+            "lessons": [
+              "Identify replaceable mobile parts",
+              "Inspect and replace a failed component"
+            ],
+            "check": "Given a laptop with a failed wireless card, identify the compatible replacement and safe removal steps.",
+            "assets": []
+          },
+          {
+            "id": "1.2",
+            "title": "Select mobile connections and accessories",
+            "lessons": [
+              "Compare wired and wireless connections",
+              "Match accessories to device needs"
+            ],
+            "check": "Choose a dock and cable for a tablet that must connect to an external display and wired network.",
+            "assets": []
+          },
+          {
+            "id": "1.3",
+            "title": "Configure mobile connectivity and apps",
+            "lessons": [
+              "Set up cellular, Wi-Fi, and Bluetooth",
+              "Manage synchronization and device policies"
+            ],
+            "check": "Configure a managed phone to sync work mail over Wi-Fi while avoiding cellular data charges.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Networking",
+        "weight": 23,
+        "items": [
+          {
+            "id": "2.1",
+            "title": "Compare TCP, UDP, ports, and protocols",
+            "lessons": [
+              "Trace connection-oriented and connectionless traffic",
+              "Match common services to ports"
+            ],
+            "check": "Identify the transport and service port a client uses to resolve a name and load a secure website.",
+            "assets": [
+              "port",
+              "protocol"
+            ]
+          },
+          {
+            "title": "Wireless technologies",
+            "lessons": [
+              "Compare Wi-Fi bands, channels and standards",
+              "Choose Bluetooth, NFC or RFID for a short link"
+            ],
+            "check": "Choose a band for a crowded office and explain the tradeoff between range and throughput.",
+            "assets": [],
+            "id": "2.2"
+          },
+          {
+            "id": "2.3",
+            "title": "Identify network host services",
+            "lessons": [
+              "Match server roles to requests",
+              "Recognize network appliances and embedded systems"
+            ],
+            "check": "Choose which host should provide addresses, names, and shared files to a small office.",
+            "assets": [
+              "protocol"
+            ]
+          },
+          {
+            "id": "2.4",
+            "title": "Read a network configuration",
+            "lessons": [
+              "Read DNS records and DHCP scopes",
+              "Use VLANs and VPNs for network separation and access"
+            ],
+            "check": "Correct a DHCP reservation and DNS record so a workstation reaches the right internal server.",
+            "assets": [
+              "L3",
+              "protocol"
+            ]
+          },
+          {
+            "id": "2.5",
+            "title": "Choose networking hardware",
+            "lessons": [
+              "Compare routers, switches, and access points",
+              "Select edge devices and power options"
+            ],
+            "check": "Select the devices and PoE method needed to connect and power two office access points.",
+            "assets": [
+              "L1",
+              "topology"
+            ]
+          },
+          {
+            "id": "2.6",
+            "title": "Build a SOHO network",
+            "lessons": [
+              "Assign IPv4 and IPv6 settings",
+              "Configure wireless, wired, and guest access"
+            ],
+            "check": "Configure a router, printer, and laptop with valid addresses, gateway, DNS, and separated guest Wi-Fi.",
+            "assets": [
+              "L1",
+              "subnet"
+            ]
+          },
+          {
+            "title": "Internet connections and network types",
+            "lessons": [
+              "Compare fiber, cable, DSL, cellular and satellite links",
+              "Distinguish personal, local, storage and wide area networks"
+            ],
+            "check": "Pick a primary link for a rural office using the available latency and coverage figures.",
+            "assets": [
+              "L1"
+            ],
+            "id": "2.7"
+          },
+          {
+            "id": "2.8",
+            "title": "Install and inspect network tools",
+            "lessons": [
+              "Select a tool for a cable task",
+              "Interpret a tester or tap result"
+            ],
+            "check": "Use a cable tester result to locate an open pair before replacing a network drop.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Hardware",
+        "weight": 25,
+        "items": [
+          {
+            "id": "3.1",
+            "title": "Compare display technologies",
+            "lessons": [
+              "Compare panel and backlight types",
+              "Match resolution and refresh rate to use"
+            ],
+            "check": "Select a display for color work from its panel type, resolution, and color gamut.",
+            "assets": []
+          },
+          {
+            "id": "3.2",
+            "title": "Identify cables and connectors",
+            "lessons": [
+              "Recognize network and peripheral cables",
+              "Match video, storage, and power connectors"
+            ],
+            "check": "Choose an adapter that connects a USB-C laptop to a DisplayPort monitor at its supported resolution.",
+            "assets": []
+          },
+          {
+            "id": "3.3",
+            "title": "Compare RAM types",
+            "lessons": [
+              "Match DIMM and SODIMM to a system",
+              "Compare DDR, channels, and error correction"
+            ],
+            "check": "Select compatible memory for a laptop from its slot type and supported DDR generation.",
+            "assets": []
+          },
+          {
+            "id": "3.4",
+            "title": "Select storage devices",
+            "lessons": [
+              "Compare HDD and SSD form factors",
+              "Match interfaces and removable media to a workload"
+            ],
+            "check": "Choose a replacement drive for a workstation using its bay size and available interface.",
+            "assets": []
+          },
+          {
+            "id": "3.5",
+            "title": "Install and configure a motherboard and CPU",
+            "lessons": [
+              "Match processor and board features",
+              "Plan cooling, firmware security, and expansion"
+            ],
+            "check": "Select a compatible motherboard, CPU, cooler, and expansion card for a stated build.",
+            "assets": []
+          },
+          {
+            "id": "3.6",
+            "title": "Choose and install a power supply",
+            "lessons": [
+              "Calculate power and connector needs",
+              "Compare efficiency and redundant supplies"
+            ],
+            "check": "Choose a supply with sufficient wattage and the required connectors for a component list.",
+            "assets": []
+          },
+          {
+            "id": "3.7",
+            "title": "Deploy and configure a multifunction printer",
+            "lessons": [
+              "Install drivers and connect a printer",
+              "Set print, scan, sharing, and security options"
+            ],
+            "check": "Configure a shared office printer for duplex printing and authenticated scan-to-folder access.",
+            "assets": []
+          },
+          {
+            "title": "Printer maintenance",
+            "lessons": [
+              "Follow the laser printing cycle and replace worn parts",
+              "Match inkjet, thermal, impact and 3D printers to their maintenance needs"
+            ],
+            "check": "Choose a maintenance task for a receipt printer and explain why replacing ink would not help.",
+            "assets": [],
+            "id": "3.8"
+          }
+        ]
+      },
+      {
+        "name": "Virtualization and Cloud Computing",
+        "weight": 11,
+        "items": [
+          {
+            "id": "4.1",
+            "title": "Configure client virtualization",
+            "lessons": [
+              "Explain virtual machines and hypervisors",
+              "Set resource and network options for a VM"
+            ],
+            "check": "Assign CPU, memory, storage, and network access to a test VM on a laptop.",
+            "assets": []
+          },
+          {
+            "id": "4.2",
+            "title": "Compare cloud models and services",
+            "lessons": [
+              "Distinguish cloud service models",
+              "Compare public, private, hybrid, and community clouds"
+            ],
+            "check": "Choose a cloud model and service type for a team that needs hosted email and controlled storage.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Hardware and Network Troubleshooting",
+        "weight": 28,
+        "items": [
+          {
+            "id": "5.1",
+            "title": "Troubleshoot motherboards, RAM, CPU, and power",
+            "lessons": [
+              "Read POST and power symptoms",
+              "Isolate heat, memory, and board faults"
+            ],
+            "check": "Use symptoms and a POST code to choose the next safe check for a workstation that shuts down under load.",
+            "assets": []
+          },
+          {
+            "id": "5.2",
+            "title": "Troubleshoot drives and RAID",
+            "lessons": [
+              "Read drive health and performance symptoms",
+              "Protect data while diagnosing an array"
+            ],
+            "check": "Respond to a SMART warning and missing RAID member while preserving the remaining data.",
+            "assets": []
+          },
+          {
+            "id": "5.3",
+            "title": "Troubleshoot displays and projectors",
+            "lessons": [
+              "Check signal path and input selection",
+              "Diagnose image, color, and lamp symptoms"
+            ],
+            "check": "Restore a projector image by checking the source, cable, and display settings in order.",
+            "assets": []
+          },
+          {
+            "id": "5.4",
+            "title": "Troubleshoot mobile devices",
+            "lessons": [
+              "Diagnose power, charging, and touch faults",
+              "Check connectivity, apps, and physical damage"
+            ],
+            "check": "Choose the next check for a phone that overheats, drains quickly, and loses Wi-Fi.",
+            "assets": []
+          },
+          {
+            "id": "5.5",
+            "title": "Troubleshoot network connectivity",
+            "lessons": [
+              "Separate wireless, addressing, and name failures",
+              "Use network tools to isolate a fault"
+            ],
+            "check": "Use a failed address and ping result to identify whether a workstation has a local or gateway problem.",
+            "assets": [
+              "command",
+              "subnet"
+            ]
+          },
+          {
+            "id": "5.6",
+            "title": "Troubleshoot printers",
+            "lessons": [
+              "Trace print jobs through queue and driver",
+              "Diagnose jams, quality, and connectivity"
+            ],
+            "check": "Resolve a job stuck in one user queue while other users can print successfully.",
+            "assets": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "220-1202",
+    "title": "A+ Core 2",
+    "source": "https://assets.ctfassets.net/82ripq7fjls2/6I8WL66IBa1AUovioDGrnM/f74a7eca336fd4e4c8e723a1f893086d/CompTIA-A-220-1202-Exam-Objectives-3.0.pdf",
+    "domains": [
+      {
+        "name": "Operating Systems",
+        "weight": 28,
+        "items": [
+          {
+            "id": "1.1",
+            "title": "Compare operating systems and filesystems",
+            "lessons": [
+              "Match desktop and mobile OS roles",
+              "Choose a filesystem and check lifecycle limits"
+            ],
+            "check": "Choose an OS and filesystem for a shared removable drive used by Windows and macOS.",
+            "assets": []
+          },
+          {
+            "id": "1.2",
+            "title": "Install and upgrade operating systems",
+            "lessons": [
+              "Choose boot and installation methods",
+              "Plan partitions, drivers, and upgrade checks"
+            ],
+            "check": "Plan a clean installation that preserves user files and supports the target device hardware.",
+            "assets": []
+          },
+          {
+            "id": "1.3",
+            "title": "Compare Windows editions and requirements",
+            "lessons": [
+              "Compare edition features and limits",
+              "Choose an upgrade path that meets hardware requirements"
+            ],
+            "check": "Select a Windows edition for a laptop that needs BitLocker and domain membership.",
+            "assets": []
+          },
+          {
+            "id": "1.4",
+            "title": "Use Windows tools and consoles",
+            "lessons": [
+              "Find processes, services, and devices",
+              "Use management consoles to inspect system state"
+            ],
+            "check": "Use the appropriate Windows console to identify a failed service and its related event.",
+            "assets": []
+          },
+          {
+            "id": "1.5",
+            "title": "Use Windows command-line tools",
+            "lessons": [
+              "Navigate files and inspect network settings",
+              "Select commands for repair and diagnostics"
+            ],
+            "check": "Use command-line tools to verify IP configuration and test name resolution on a Windows client.",
+            "assets": [
+              "command"
+            ]
+          },
+          {
+            "id": "1.6",
+            "title": "Configure Windows settings and utilities",
+            "lessons": [
+              "Manage apps, accounts, and display settings",
+              "Configure accessibility and built-in utilities"
+            ],
+            "check": "Set up a local account and accessibility options for a new workstation user.",
+            "assets": []
+          },
+          {
+            "id": "1.7",
+            "title": "Configure Windows networking",
+            "lessons": [
+              "Set addressing, DNS, and firewall options",
+              "Connect to shares, VPN, and wireless networks"
+            ],
+            "check": "Configure a laptop to reach an office file share through VPN using the assigned network settings.",
+            "assets": [
+              "subnet",
+              "protocol"
+            ]
+          },
+          {
+            "id": "1.8",
+            "title": "Use macOS tools and features",
+            "lessons": [
+              "Manage apps, files, and system settings",
+              "Use backup, security, and diagnostic tools"
+            ],
+            "check": "Use macOS settings and Disk Utility to prepare a managed Mac for a new employee.",
+            "assets": []
+          },
+          {
+            "id": "1.9",
+            "title": "Use Linux desktop tools",
+            "lessons": [
+              "Navigate files and permissions in a shell",
+              "Manage packages and system settings"
+            ],
+            "check": "Use Linux commands to locate a file, inspect permissions, and copy it to a user folder.",
+            "assets": [
+              "command"
+            ]
+          },
+          {
+            "id": "1.10",
+            "title": "Install applications",
+            "lessons": [
+              "Choose a deployment method",
+              "Check device, network, and business impact"
+            ],
+            "check": "Select an application deployment method for remote laptops with limited bandwidth.",
+            "assets": []
+          },
+          {
+            "id": "1.11",
+            "title": "Configure cloud productivity tools",
+            "lessons": [
+              "Set up mail, storage, and collaboration",
+              "Manage identity sync and license assignment"
+            ],
+            "check": "Configure a user's cloud mail and shared storage while assigning the correct license.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Security",
+        "weight": 28,
+        "items": [
+          {
+            "id": "2.1",
+            "title": "Select physical and logical security controls",
+            "lessons": [
+              "Match physical controls to threats",
+              "Apply least privilege, MFA, and identity controls"
+            ],
+            "check": "Choose controls for a server room and a user who needs temporary access to one folder.",
+            "assets": []
+          },
+          {
+            "id": "2.2",
+            "title": "Configure Windows security settings",
+            "lessons": [
+              "Set antivirus, firewall, and account controls",
+              "Apply permissions and device encryption"
+            ],
+            "check": "Configure a standard user account and firewall rule that permit one approved application.",
+            "assets": [
+              "encryption",
+              "firewall"
+            ]
+          },
+          {
+            "title": "Wireless authentication",
+            "lessons": [
+              "Compare WPA2 and WPA3 protections",
+              "Choose personal or enterprise authentication"
+            ],
+            "check": "Choose how staff should sign in to Wi-Fi when each person needs a separate account.",
+            "assets": [],
+            "id": "2.3"
+          },
+          {
+            "id": "2.4",
+            "title": "Detect and remove malware",
+            "lessons": [
+              "Recognize malware behavior and infection paths",
+              "Contain, scan, and recover an affected device"
+            ],
+            "check": "Respond to a workstation showing fake security alerts and unauthorized file changes.",
+            "assets": []
+          },
+          {
+            "id": "2.5",
+            "title": "Use social engineering defenses",
+            "lessons": [
+              "Identify phishing and impersonation attempts",
+              "Verify requests and report suspicious contact"
+            ],
+            "check": "Assess a message requesting an urgent password reset and state how to verify it.",
+            "assets": []
+          },
+          {
+            "title": "Recover a small office PC after malware",
+            "lessons": [
+              "Isolate the device and plan a safe recovery",
+              "Verify recovery and explain prevention to the user"
+            ],
+            "check": "Put the response steps in order for an infected workstation and identify when it can reconnect.",
+            "assets": [],
+            "id": "2.6"
+          },
+          {
+            "id": "2.7",
+            "title": "Apply workstation security practices",
+            "lessons": [
+              "Secure accounts, data, and physical access",
+              "Choose safe habits for daily device use"
+            ],
+            "check": "Prepare a shared workstation for secure use by staff with different roles.",
+            "assets": []
+          },
+          {
+            "id": "2.8",
+            "title": "Secure mobile devices",
+            "lessons": [
+              "Set lock, encryption, and update controls",
+              "Manage lost devices and approved applications"
+            ],
+            "check": "Apply policy to a lost managed phone that may contain company mail.",
+            "assets": []
+          },
+          {
+            "title": "Retire storage safely",
+            "lessons": [
+              "Compare erasure, sanitization and destruction",
+              "Record custody and disposal evidence"
+            ],
+            "check": "Choose a disposal method for a failed drive under a stated retention policy.",
+            "assets": [],
+            "id": "2.9"
+          },
+          {
+            "id": "2.10",
+            "title": "Secure wireless and SOHO networks",
+            "lessons": [
+              "Harden router administration and placement",
+              "Set wireless encryption, guest access, and firewall rules"
+            ],
+            "check": "Configure a home router to isolate guest devices and block unused inbound services.",
+            "assets": [
+              "firewall"
+            ]
+          },
+          {
+            "id": "2.11",
+            "title": "Apply browser security settings",
+            "lessons": [
+              "Manage browser components and updates",
+              "Set download, privacy, and connection controls"
+            ],
+            "check": "Block an untrusted extension and verify a site's certificate before entering credentials.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Software Troubleshooting",
+        "weight": 23,
+        "items": [
+          {
+            "id": "3.1",
+            "title": "Troubleshoot Windows problems",
+            "lessons": [
+              "Read boot, crash, and performance symptoms",
+              "Use logs and tools to isolate system faults"
+            ],
+            "check": "Use a boot error and event log entry to choose a repair for a Windows workstation.",
+            "assets": [
+              "command"
+            ]
+          },
+          {
+            "id": "3.2",
+            "title": "Troubleshoot mobile OS and app issues",
+            "lessons": [
+              "Diagnose app, update, and battery faults",
+              "Check connectivity and device settings"
+            ],
+            "check": "Resolve an app that will not update and a phone that cannot connect over Bluetooth.",
+            "assets": []
+          },
+          {
+            "id": "3.3",
+            "title": "Troubleshoot mobile security issues",
+            "lessons": [
+              "Recognize unsafe apps and device modifications",
+              "Contain suspicious traffic and data exposure"
+            ],
+            "check": "Respond to a phone with unexplained data use after a sideloaded app was installed.",
+            "assets": []
+          },
+          {
+            "id": "3.4",
+            "title": "Troubleshoot PC security issues",
+            "lessons": [
+              "Recognize malware and browser symptoms",
+              "Contain the device and restore trusted operation"
+            ],
+            "check": "Respond to a workstation with browser redirects, missing files, and antivirus warnings.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Operational Procedures",
+        "weight": 21,
+        "items": [
+          {
+            "id": "4.1",
+            "title": "Document and manage support work",
+            "lessons": [
+              "Write clear ticket notes and severity",
+              "Track assets, changes, and knowledge records"
+            ],
+            "check": "Write a ticket update with the issue, impact, tests, and next escalation step.",
+            "assets": []
+          },
+          {
+            "title": "Manage a change",
+            "lessons": [
+              "Document impact, risk and approvals",
+              "Schedule the work and plan a rollback"
+            ],
+            "check": "Review a proposed update and identify the missing rollback step.",
+            "assets": [],
+            "id": "4.2"
+          },
+          {
+            "title": "Back up and restore a workstation",
+            "lessons": [
+              "Compare full, incremental and differential backups",
+              "Restore a file and verify the result"
+            ],
+            "check": "Select the backups needed to recover a folder as it was on Tuesday.",
+            "assets": [],
+            "id": "4.3"
+          },
+          {
+            "id": "4.4",
+            "title": "Apply workplace safety procedures",
+            "lessons": [
+              "Use ESD and electrical safety controls",
+              "Plan lifting, fire, and protective equipment"
+            ],
+            "check": "List the safety steps required before opening and servicing a desktop computer.",
+            "assets": []
+          },
+          {
+            "id": "4.5",
+            "title": "Manage environmental and power conditions",
+            "lessons": [
+              "Dispose of equipment and supplies correctly",
+              "Control heat, dust, humidity, and power events"
+            ],
+            "check": "Choose protection and disposal steps for a server closet with dust buildup and unstable power.",
+            "assets": []
+          },
+          {
+            "title": "Protect customer information and respect licenses",
+            "lessons": [
+              "Handle private data and prohibited content",
+              "Check software licenses and preserve incident records"
+            ],
+            "check": "Choose what to document and who to contact when a support ticket exposes private records.",
+            "assets": [],
+            "id": "4.6"
+          },
+          {
+            "id": "4.7",
+            "title": "Follow professional communication practices",
+            "lessons": [
+              "Set expectations and explain technical work",
+              "Protect privacy and adapt communication to the user"
+            ],
+            "check": "Explain a repair delay to a nontechnical user without exposing another customer's information.",
+            "assets": []
+          },
+          {
+            "id": "4.8",
+            "title": "Use scripting safely",
+            "lessons": [
+              "Recognize script types and automation tasks",
+              "Review script effects before running"
+            ],
+            "check": "Review a script that maps a drive and identify its permissions and system-change risks.",
+            "assets": []
+          },
+          {
+            "id": "4.9",
+            "title": "Use remote access tools securely",
+            "lessons": [
+              "Choose a remote access method for the task",
+              "Verify identity, consent, and secure session settings"
+            ],
+            "check": "Select a secure method to troubleshoot a remote employee's device without exposing the session.",
+            "assets": [
+              "protocol"
+            ]
+          },
+          {
+            "id": "4.10",
+            "title": "Use AI tools responsibly",
+            "lessons": [
+              "Check AI output for accuracy and bias",
+              "Protect private data and follow usage policy"
+            ],
+            "check": "Review an AI-generated troubleshooting answer and verify its claims before sharing it with a user.",
+            "assets": []
+          }
+        ]
+      }
+    ]
+  }
+]

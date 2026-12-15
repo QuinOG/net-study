@@ -1,0 +1,207 @@
+[
+  {
+    "title": "Create VLANs and switch virtual interfaces",
+    "opening": "A school switch connects staff laptops, printers, and classroom devices. The administrator wants staff and classroom traffic separated while keeping the network manageable from the switch itself.",
+    "paragraphs": [
+      "A virtual local area network, or VLAN, creates a separate Layer 2 broadcast domain on a switch network. Devices in different VLANs do not exchange ordinary Ethernet frames directly, even when they use the same physical switch.",
+      "A VLAN database records VLAN identifiers and names on supported switches. VLAN membership usually comes from the configuration of each switch port. The VLAN identifier is carried in Ethernet frames on tagged links between switches.",
+      "A switch virtual interface, or SVI, is a logical Layer 3 interface associated with a VLAN. An SVI can provide an IP address for switch management or act as the default gateway for that VLAN when the switch supports routing and the SVI is enabled.",
+      "A VLAN alone does not provide routing between VLANs. Inter-VLAN traffic requires a Layer 3 device, such as a router or multilayer switch, plus appropriate routes and policies. Configure only the VLANs and gateways needed for the design."
+    ],
+    "example": "Create VLAN 20 named Staff and assign staff access ports to it. Configure an SVI with 192.168.20.1/24 if the multilayer switch will route for that VLAN. Hosts use that SVI address as their default gateway.",
+    "question": "A managed switch has VLAN 30 for printers. The switch must have an IP address reachable only through its management VLAN, and it will not route user traffic. What interface is appropriate for that management address?",
+    "choices": [
+      "An SVI associated with the management VLAN.",
+      "A voice VLAN assigned to every switch port.",
+      "A trunk port with an IP address on every VLAN tag."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An SVI gives the switch a logical Layer 3 address associated with the management VLAN.",
+      "A voice VLAN carries IP phone traffic on selected edge ports. It is unrelated to the switch management interface.",
+      "A trunk carries tagged frames for multiple VLANs. The switch management address belongs on an SVI, not as an address on each tag."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Create VLANs and switch virtual interfaces",
+      "items": [
+        {
+          "label": "VLAN",
+          "detail": "Separates Layer 2 broadcast domains"
+        },
+        {
+          "label": "SVI",
+          "detail": "Provides a routed interface for a VLAN"
+        },
+        {
+          "label": "Inter-VLAN",
+          "detail": "Requires a Layer 3 forwarding function"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Configure access, voice, and trunk ports",
+    "opening": "A desk has an IP phone and a computer connected through the phone's built-in switch. One switch cable must carry both staff data and voice traffic while a separate uplink carries several VLANs to another switch.",
+    "paragraphs": [
+      "An access port usually carries traffic for one data VLAN and connects an end device such as a computer. Frames on a standard access connection are normally sent untagged by the endpoint.",
+      "A voice VLAN lets an access port carry traffic for an IP phone as well as data traffic for a computer behind that phone. The phone can tag its voice traffic while the computer's traffic uses the data VLAN. Exact negotiation and configuration commands depend on the vendor.",
+      "A trunk port carries traffic for multiple VLANs between network devices. The trunk configuration must allow the VLANs that need to cross it. If the two ends disagree about allowed VLANs or tagging, connectivity can fail.",
+      "A trunk's native VLAN identifies traffic sent untagged on an 802.1Q trunk. Both ends should use a consistent native VLAN, and many designs use a dedicated unused VLAN to reduce accidental mixing. A trunk is not automatically a security boundary."
+    ],
+    "example": "On a desk port, configure data VLAN 10 and voice VLAN 40. On the uplink between switches, configure an 802.1Q trunk that allows VLANs 10 and 40, with the same native VLAN configured at both ends.",
+    "question": "A switch uplink must carry VLANs 10, 20, and 40 to another switch. Which port mode fits this requirement?",
+    "choices": [
+      "An access port in VLAN 10.",
+      "A trunk port that allows VLANs 10, 20, and 40.",
+      "A voice-only port in VLAN 40."
+    ],
+    "answer": 1,
+    "feedback": [
+      "An access port carries one data VLAN and cannot carry all three VLANs as separate tagged networks.",
+      "Correct. A trunk carries multiple VLANs, and its allowed list should include the required VLANs.",
+      "A voice VLAN supports phone traffic at an edge port. It does not carry multiple VLANs across a switch uplink."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Configure access, voice, and trunk ports",
+      "items": [
+        {
+          "label": "Access port",
+          "detail": "Carries one endpoint data VLAN"
+        },
+        {
+          "label": "Voice VLAN",
+          "detail": "Separates phone traffic on shared port"
+        },
+        {
+          "label": "Trunk",
+          "detail": "Carries multiple tagged VLANs between devices"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply 802.1Q tags and link aggregation",
+    "opening": "Two switches need to carry several VLANs and have more than one physical cable between them. The team must identify which feature labels VLAN traffic and which feature combines links.",
+    "paragraphs": [
+      "IEEE 802.1Q is the common Ethernet VLAN tagging standard. On a trunk, a tag identifies the VLAN associated with a frame so receiving switches can keep traffic in the correct broadcast domain. Untagged traffic may use the configured native VLAN.",
+      "A VLAN tag includes a VLAN identifier. It does not encrypt the frame or authenticate the sender. VLANs separate Layer 2 traffic, but traffic between VLANs still requires Layer 3 routing and may need access controls.",
+      "Link aggregation combines multiple physical Ethernet links into one logical link. It can increase available capacity across multiple flows and provide link resilience if one member fails. A single flow may still be limited by one member link because traffic is commonly distributed by a hash.",
+      "Link speed is the rate at which a port sends bits. Duplex describes whether it can send and receive at the same time. Full duplex allows both; half duplex takes turns. Both ends of a link need compatible speed and duplex settings. A mismatch can reduce performance or cause errors. Both ends also need compatible link aggregation and VLAN settings. A standards-based aggregation option is LACP, the Link Aggregation Control Protocol. Aggregation does not remove the need for spanning tree protections elsewhere in the topology."
+    ],
+    "example": "Two switches connect with two 1 Gbps links. Configure both as members of the same LACP group and carry the required VLANs on the resulting logical trunk. Several flows can be distributed across the links, but one flow is not guaranteed 2 Gbps throughput.",
+    "question": "An Ethernet frame crosses a switch trunk, and the receiving switch needs to know its VLAN. Which mechanism supplies that VLAN identifier?",
+    "choices": [
+      "An 802.1Q tag in the frame.",
+      "The LACP negotiation packet.",
+      "A spanning-tree bridge priority."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The 802.1Q tag identifies the VLAN for tagged traffic on a trunk.",
+      "LACP negotiates link aggregation membership. It does not label each data frame with its VLAN.",
+      "Bridge priority helps spanning tree choose roles and paths. It does not identify a frame's VLAN."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply 802.1Q tags and link aggregation",
+      "items": [
+        {
+          "label": "802.1Q",
+          "detail": "Identifies VLANs with frame tags"
+        },
+        {
+          "label": "Native VLAN",
+          "detail": "Carries configured untagged trunk traffic"
+        },
+        {
+          "label": "Link aggregation",
+          "detail": "Bundles links for capacity and resilience"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use spanning tree to prevent loops",
+    "opening": "A contractor connects a second cable between two access switches. Broadcast traffic surges, and the network becomes unstable. Redundant links can create an Ethernet loop unless the switching topology controls them.",
+    "paragraphs": [
+      "Ethernet switches forward broadcasts and unknown unicast frames within a VLAN. A physical Layer 2 loop can cause frames to circulate repeatedly because ordinary Ethernet frames have no time-to-live field to stop the circulation.",
+      "Spanning Tree Protocol, or STP, detects redundant Layer 2 paths and places selected ports into a blocking or discarding state. The topology keeps a loop-free forwarding path while retaining some links as backups.",
+      "Switches exchange bridge protocol data units, or BPDUs, to elect a root bridge and calculate port roles. The root bridge and path costs influence which ports forward and which redundant ports block. Rapid STP can restore forwarding faster after a topology change.",
+      "Do not disable spanning tree to make every link forward. Design root placement intentionally, use edge protections such as BPDU Guard where appropriate, and confirm port roles after changes. Link aggregation can combine parallel links that should operate as one logical connection."
+    ],
+    "example": "Three switches form a triangle. STP elects one switch as root and blocks one redundant port so each VLAN has a loop-free path. If a forwarding link fails, STP can move a backup path into service.",
+    "question": "After a second cable creates a redundant Layer 2 path between switches, which protocol should place a redundant port into a nonforwarding state to prevent a loop?",
+    "choices": [
+      "DHCP, Dynamic Host Configuration Protocol.",
+      "STP, Spanning Tree Protocol.",
+      "DNS, Domain Name System."
+    ],
+    "answer": 1,
+    "feedback": [
+      "DHCP assigns network configuration to clients. It does not manage redundant switch paths.",
+      "Correct. STP detects Layer 2 redundancy and blocks a selected path to prevent a switching loop.",
+      "DNS resolves names to data such as IP addresses. It does not control Ethernet forwarding paths."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use spanning tree to prevent loops",
+      "items": [
+        {
+          "label": "Loop risk",
+          "detail": "Redundant links can circulate Ethernet frames"
+        },
+        {
+          "label": "Root bridge",
+          "detail": "Provides the spanning-tree reference point"
+        },
+        {
+          "label": "Blocked port",
+          "detail": "Keeps a backup path from forwarding"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Match MTU to frame size",
+    "opening": "A server team enables jumbo frames for storage traffic. Soon, some paths work while others drop large packets. Every link and device along a path must support the selected maximum frame size.",
+    "paragraphs": [
+      "The maximum transmission unit, or MTU, is the largest Layer 3 packet a network interface can carry without fragmentation at that layer. Ethernet also has a maximum frame size, which includes the Layer 2 header and trailer around the packet.",
+      "Jumbo frames are Ethernet frames larger than the conventional 1500-byte IP MTU. Exact supported sizes vary by equipment and configuration. Jumbo frames can reduce per-packet processing overhead for some workloads, but they do not increase link bandwidth.",
+      "A path with inconsistent MTU settings can drop oversized packets or trigger fragmentation when the protocol and network allow it. Path MTU discovery helps a sender learn a usable packet size, but filtering required control messages can break this process.",
+      "Set compatible sizes on endpoints, switches, and routed interfaces across the entire path. Check vendor definitions because some devices report the IP MTU while others report a frame size that includes Ethernet overhead."
+    ],
+    "example": "A storage server sends frames with a 9000-byte IP MTU. If an intermediate switch port or router supports only 1500 bytes and cannot handle the larger packet, storage traffic can fail even though smaller pings work.",
+    "question": "Small packets pass between two servers, but large storage packets fail after jumbo frames are enabled on only the servers. What should the administrator check first?",
+    "choices": [
+      "Whether every interface along the path supports a compatible MTU and frame size.",
+      "Whether the DNS server has enough records for the storage subnet.",
+      "Whether spanning tree is disabled on all access ports."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. MTU mismatch along the path can drop packets that exceed an intermediate interface's supported size.",
+      "DNS records do not determine whether a network path can carry a large packet after name resolution succeeds.",
+      "Disabling spanning tree can create loops and does not fix packet-size limits."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Match MTU to frame size",
+      "items": [
+        {
+          "label": "MTU",
+          "detail": "Limits packet size on an interface"
+        },
+        {
+          "label": "Frame size",
+          "detail": "Includes link header and trailer"
+        },
+        {
+          "label": "Mismatch",
+          "detail": "Can cause fragmentation or dropped packets"
+        }
+      ]
+    }
+  }
+]

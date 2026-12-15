@@ -1,0 +1,418 @@
+[
+  {
+    "id": "command-01",
+    "question": "A Windows laptop shows an APIPA address and no default gateway. What is the best next step?",
+    "choices": [
+      "Check DHCP reachability, relay, and scope availability",
+      "Flush the DNS cache",
+      "Change the browser proxy",
+      "Inspect the mail client"
+    ],
+    "answer": 0,
+    "why": "An APIPA address indicates the client did not obtain a DHCP lease; verify the DHCP path before investigating DNS.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-02",
+    "question": "`ipconfig /all` shows the expected address and gateway, but the DNS server is an old address. What should you do next?",
+    "choices": [
+      "Correct the DHCP DNS option or local adapter setting",
+      "Replace the default route",
+      "Clear the ARP table",
+      "Change the subnet mask"
+    ],
+    "answer": 0,
+    "why": "The client has usable addressing but points to a stale resolver; correct the source of that DNS configuration.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-03",
+    "question": "`ping 127.0.0.1` succeeds, but pinging the local gateway fails. What should you check next?",
+    "choices": [
+      "Local link, VLAN, address, and gateway ARP resolution",
+      "Public DNS records",
+      "Remote application logs",
+      "The browser certificate"
+    ],
+    "answer": 0,
+    "why": "Loopback confirms the local TCP/IP stack only; gateway failure directs attention to local interface and Layer 2 connectivity.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-04",
+    "question": "A host can ping its gateway but not a known remote IP. Which command is the best next diagnostic step on Windows?",
+    "choices": [
+      "tracert to the remote IP",
+      "ipconfig /flushdns",
+      "arp -d *",
+      "net use"
+    ],
+    "answer": 0,
+    "why": "A route trace can show where replies stop beyond the local gateway and narrow the path issue.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-05",
+    "question": "`nslookup portal.example` returns NXDOMAIN, while the server is reachable by IP. What should be checked next?",
+    "choices": [
+      "The queried DNS zone and record name",
+      "The default gateway MAC",
+      "The TCP receive window",
+      "The wireless channel width"
+    ],
+    "answer": 0,
+    "why": "NXDOMAIN means the resolver reports no such name; verify the record and that the client is querying the intended DNS zone.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-06",
+    "question": "`netstat -ano` shows a server socket listening on loopback only. Remote clients cannot connect. What is the best next step?",
+    "choices": [
+      "Configure the service to listen on the intended interface",
+      "Add a client DNS alias",
+      "Renew the server DHCP lease",
+      "Clear browser cookies"
+    ],
+    "answer": 0,
+    "why": "A loopback-bound listener accepts local connections only; bind it to the correct server interface and maintain access controls.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-07",
+    "question": "`ip route` on Linux shows no default route, but the interface has a valid subnet address. What should you inspect?",
+    "choices": [
+      "Gateway configuration from DHCP or network manager",
+      "Local hostname file",
+      "SSH known-host entries",
+      "Disk capacity"
+    ],
+    "answer": 0,
+    "why": "A valid interface address does not provide off-subnet routing; inspect the configured gateway and route source.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-08",
+    "question": "`ss -lnt` shows an application listening on the expected TCP service, but clients time out. What should you examine next?",
+    "choices": [
+      "Host firewall and upstream network policy",
+      "The application package version only",
+      "The user's shell history",
+      "DNS search suffix first"
+    ],
+    "answer": 0,
+    "why": "A listening socket indicates a local service bind; a firewall or network policy may still block incoming traffic.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-09",
+    "question": "`dig app.corp` returns the wrong address only on one subnet. What is the best next comparison?",
+    "choices": [
+      "Query each subnet's configured resolver and check split-DNS views",
+      "Reboot the application server",
+      "Change the browser homepage",
+      "Disable the subnet gateway"
+    ],
+    "answer": 0,
+    "why": "Subnet-specific answers often result from different resolvers or split-horizon policy; compare the actual DNS paths and views.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-10",
+    "question": "`traceroute` reaches the destination network, but the application still fails. What should you test next?",
+    "choices": [
+      "Service resolution, listening state, and application-layer response",
+      "Replace every router in the path",
+      "Change the client MAC address",
+      "Disable all host firewalls"
+    ],
+    "answer": 0,
+    "why": "A completed route trace supports IP path reachability; investigate the target service and application behavior.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-11",
+    "question": "A Windows user can reach a server by IP but not by its short hostname. What command should you use first?",
+    "choices": [
+      "nslookup the short hostname and FQDN",
+      "route print",
+      "net use",
+      "chkdsk"
+    ],
+    "answer": 0,
+    "why": "Compare short-name and fully qualified DNS answers to find suffix-search or record problems.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-12",
+    "question": "A Linux interface is administratively down. Which command is an appropriate next step to inspect its state and addresses?",
+    "choices": [
+      "ip addr show",
+      "dig",
+      "journalctl -u ssh",
+      "ss -s"
+    ],
+    "answer": 0,
+    "why": "`ip addr show` reports interface state and assigned addresses, the immediate evidence needed before changing configuration.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-13",
+    "question": "`journalctl -u NetworkManager` reports repeated authentication failures after a Wi-Fi password change. What should be done next?",
+    "choices": [
+      "Update the saved wireless credentials and reconnect",
+      "Change the DNS A record",
+      "Add a static default route",
+      "Restart the web server"
+    ],
+    "answer": 0,
+    "why": "The logs identify authentication as the failure, so update the stored credential before troubleshooting IP settings.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-14",
+    "question": "A Linux host has an address but cannot reach outside its subnet. `ip route` has a default route via an unreachable gateway. What do you verify?",
+    "choices": [
+      "Gateway address and local VLAN connectivity",
+      "The remote server's hostname",
+      "The local SSH key format",
+      "The disk mount table"
+    ],
+    "answer": 0,
+    "why": "The configured next hop must be reachable on the local link; confirm gateway and VLAN settings.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-15",
+    "question": "`Get-NetIPConfiguration` shows a valid address and gateway. Only one internal name fails. Which check should follow?",
+    "choices": [
+      "Resolve the name using the configured DNS server",
+      "Reset the network stack",
+      "Change the subnet mask",
+      "Replace the switch"
+    ],
+    "answer": 0,
+    "why": "Working address and gateway narrow the problem; test the failing name against the resolver configured on that adapter.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-16",
+    "question": "`Get-NetTCPConnection` shows the client connection in SYN-SENT. What does that suggest, and what next?",
+    "choices": [
+      "No SYN-ACK arrived; check path and server listener",
+      "The TLS session completed; inspect certificates",
+      "The DNS lookup failed; flush all caches",
+      "The server closed cleanly; review user permissions"
+    ],
+    "answer": 0,
+    "why": "SYN-SENT means the TCP handshake has not completed; verify reachability, filtering, and that the server is listening.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-17",
+    "question": "A `ping` to a server fails, but users report its web app works. What is the best interpretation?",
+    "choices": [
+      "ICMP may be filtered; test the application directly",
+      "The server is definitely offline",
+      "DNS is certainly broken",
+      "The default route must be replaced"
+    ],
+    "answer": 0,
+    "why": "Ping tests ICMP, which may be blocked independently of the web service; validate the actual application path.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-18",
+    "question": "`arp -a` shows the same gateway IP alternating between two MAC addresses. What should be investigated?",
+    "choices": [
+      "Possible duplicate gateway or Layer 2 instability",
+      "A stale MX record",
+      "An expired TLS certificate",
+      "An incorrect NTP timezone"
+    ],
+    "answer": 0,
+    "why": "Competing MAC mappings for one local IP can indicate duplicate addressing or instability; validate switch and gateway ownership.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-19",
+    "question": "`tcpdump` shows repeated DHCP Discover messages but no Offer. What is the best next step?",
+    "choices": [
+      "Check DHCP server availability, relay, and VLAN scope",
+      "Change the client's DNS suffix",
+      "Restart the browser",
+      "Inspect the SMTP queue"
+    ],
+    "answer": 0,
+    "why": "Discover without Offer means the client broadcasts but receives no lease offer; check server, relay, and scope path.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-20",
+    "question": "A capture shows TCP SYNs reaching a server and immediate RST responses. What should the admin verify?",
+    "choices": [
+      "Whether the service is listening on that address and policy",
+      "Whether DHCP has enough leases",
+      "Whether DNS recursion is enabled",
+      "Whether NTP uses UTC"
+    ],
+    "answer": 0,
+    "why": "RST indicates the host or a device actively rejected the connection, commonly because no listener is bound or policy rejects it.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-21",
+    "question": "A capture shows a TCP handshake succeeds, then TLS negotiation fails with a certificate date error. What should be checked first?",
+    "choices": [
+      "Server certificate validity and system clock",
+      "The client's default gateway MAC",
+      "The DHCP lease pool size",
+      "The SMTP recipient domain"
+    ],
+    "answer": 0,
+    "why": "A certificate date error can arise from an expired/not-yet-valid certificate or incorrect client/server time.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-22",
+    "question": "A user reports intermittent Wi-Fi drops. `nmcli device` shows the interface disconnected after roaming. What evidence is most useful next?",
+    "choices": [
+      "Access point and client roam logs with signal history",
+      "The public DNS zone serial",
+      "The server's disk usage",
+      "The user's mail filters"
+    ],
+    "answer": 0,
+    "why": "Roaming disconnects call for correlated client/AP association events and signal data to distinguish coverage from authentication issues.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-23",
+    "question": "`route print` shows two matching routes, and traffic uses an unexpected interface. What should you compare?",
+    "choices": [
+      "Route prefix, metric, and interface selection",
+      "DNS MX preference",
+      "The local user's group membership",
+      "The TLS cipher list"
+    ],
+    "answer": 0,
+    "why": "When prefixes overlap, route metrics and interface selection determine the chosen path; inspect those entries before editing routes.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-24",
+    "question": "A Linux system can reach numeric IPs, but `getent hosts` cannot resolve names. What should you inspect?",
+    "choices": [
+      "Resolver configuration and name service status",
+      "The filesystem permissions on /tmp",
+      "The Ethernet duplex setting only",
+      "The default shell"
+    ],
+    "answer": 0,
+    "why": "Numeric connectivity works, so inspect configured resolvers and the system name-service path.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-25",
+    "question": "A Windows workstation receives a 169.254 address after moving to a new switch port. What comparison is most useful?",
+    "choices": [
+      "Check the port VLAN and DHCP relay against a working port",
+      "Compare browser versions",
+      "Review local printer drivers",
+      "Change its computer name"
+    ],
+    "answer": 0,
+    "why": "The link change correlates with DHCP failure; compare VLAN and relay configuration with a known working port.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-26",
+    "question": "`ss -s` shows a rapidly growing number of TCP sockets in TIME-WAIT during a load test. What is the best next action?",
+    "choices": [
+      "Correlate socket counts with connection rate and application design",
+      "Delete all sockets manually",
+      "Disable TCP reliability",
+      "Change DNS to a public resolver"
+    ],
+    "answer": 0,
+    "why": "TIME-WAIT is normal after closed TCP sessions; correlate volume and resource pressure before changing system settings.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-27",
+    "question": "A user can access an internal service by FQDN but not by short name. What is the likely next check?",
+    "choices": [
+      "DNS suffix search configuration",
+      "The server's subnet mask",
+      "The switch's spanning-tree root",
+      "The user's monitor resolution"
+    ],
+    "answer": 0,
+    "why": "FQDN success with short-name failure points to suffix search behavior or a missing short-name record.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-28",
+    "question": "A Linux service works locally but not from another subnet. `ss -lnt` shows it bound to 127.0.0.1. What is the next fix?",
+    "choices": [
+      "Bind to the intended interface and verify firewall policy",
+      "Add a host record on the client",
+      "Renew the local loopback address",
+      "Disable all routing"
+    ],
+    "answer": 0,
+    "why": "A loopback-only bind prevents remote connections; bind on the service interface and preserve appropriate filtering.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-29",
+    "question": "`ipconfig /all` shows a DHCP lease from an unexpected network after a switch change. What should you inspect?",
+    "choices": [
+      "VLAN assignment and unauthorized DHCP sources",
+      "The DNS cache only",
+      "The browser's saved passwords",
+      "The endpoint time zone"
+    ],
+    "answer": 0,
+    "why": "An unexpected lease can indicate the port is in the wrong VLAN or a rogue/incorrect DHCP server is answering.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-30",
+    "question": "`dig` returns SERVFAIL from a local resolver, while a second approved resolver answers correctly. What is the best next step?",
+    "choices": [
+      "Review local resolver forwarding, DNSSEC validation, and upstream logs",
+      "Change the client's IP address",
+      "Disable the application firewall",
+      "Flush the server ARP cache"
+    ],
+    "answer": 0,
+    "why": "SERVFAIL signals resolver processing failure; investigate forwarding, validation, and upstream reachability on that resolver.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-31",
+    "question": "A connection is slow, and `ping` shows stable latency with no loss. What is the best next diagnostic?",
+    "choices": [
+      "Measure application response and throughput along the path",
+      "Assume the network is faultless",
+      "Replace the gateway immediately",
+      "Disable encryption"
+    ],
+    "answer": 0,
+    "why": "Ping samples basic ICMP latency only; test the affected application's response and throughput to isolate transport or server delay.",
+    "objective": "N10-009 5.5"
+  },
+  {
+    "id": "command-32",
+    "question": "After a Linux configuration change, `ip addr` shows the expected address but the service remains unreachable. What should you check next?",
+    "choices": [
+      "The active route and firewall rules",
+      "The terminal color profile",
+      "The local package cache",
+      "The user's shell prompt"
+    ],
+    "answer": 0,
+    "why": "An address alone does not establish a usable path; inspect route selection and filtering for the service traffic.",
+    "objective": "N10-009 5.5"
+  }
+]

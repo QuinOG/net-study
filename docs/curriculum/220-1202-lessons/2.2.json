@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Set antivirus, firewall, and account controls",
+    "opening": "Defender Antivirus needs active protection and current definitions.",
+    "paragraphs": [
+      "Windows Firewall filters traffic by application, port, direction, and network profile.",
+      "Keep standard accounts for daily use and encrypt devices that hold sensitive data. Change only the control implicated by evidence. A verified app needs a specific inbound listener. Confirm its executable and port, then allow only that app on the required profile rather than disabling the firewall."
+    ],
+    "example": "A public Wi-Fi connection should block incoming file sharing. The public firewall profile can apply that restriction without changing office access.",
+    "question": "A verified application requires one inbound port on a managed laptop. What change is appropriate?",
+    "choices": [
+      "Create a narrowly scoped firewall rule for the app and required port",
+      "Disable the firewall on all profiles",
+      "Turn off Defender because it may block network traffic",
+      "Make the user an administrator and retry"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A rule limited to the verified app and its required inbound port permits the needed traffic while keeping other firewall protections active.",
+      "Disabling the firewall across all profiles removes protection for every connection, although only one application port is needed.",
+      "Turning off Defender removes endpoint protection and does not create a controlled exception for the required inbound traffic.",
+      "Administrator rights give the user broader system control and do not safely authorize the app?s specific network traffic."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Set antivirus, firewall, and account controls",
+      "items": [
+        {
+          "label": "Antivirus",
+          "detail": "Detect malicious files"
+        },
+        {
+          "label": "Firewall",
+          "detail": "Restrict connections"
+        },
+        {
+          "label": "Standard account",
+          "detail": "Limit privileged changes"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply permissions and device encryption",
+    "opening": "Standard users, role groups, NTFS permissions, and encryption protect different layers.",
+    "paragraphs": [
+      "BitLocker protects stored data if a device is lost; retain recovery material in the approved escrow.",
+      "Antivirus definitions and firewall protections should stay current and enabled. Issue a field laptop with BitLocker enabled and its recovery key escrowed; keep Defender current and grant the employee only assigned folder access."
+    ],
+    "example": "A stolen laptop contains private records. Disk encryption protects the powered-off drive even if someone removes it from the laptop.",
+    "question": "Which deployment best protects a laptop that stores customer records?",
+    "choices": [
+      "Enable BitLocker with escrowed recovery",
+      "Rely on a strong login password but leave the drive unencrypted",
+      "Encrypt the drive but disable antivirus",
+      "Grant local admin rights so the user can adjust protections"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. BitLocker encrypts customer records if the laptop is lost, and escrowed recovery information lets authorized support recover access when needed.",
+      "A strong sign-in password does not encrypt the drive; someone with physical access could read stored records outside the normal login.",
+      "Encrypting the drive is useful, but disabling antivirus removes a separate malware defense and is not required for customer data protection.",
+      "Local administrator rights expand what the user can change and do not encrypt the customer records stored on disk."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply permissions and device encryption",
+      "items": [
+        {
+          "label": "Permissions",
+          "detail": "Control access while signed in"
+        },
+        {
+          "label": "Disk encryption",
+          "detail": "Protect data on lost drives"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,42 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Network+ | NetQuest study reader</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#173e35,#ebf6ef));--green:var(--success,light-dark(#00654d,#77ddbb));--gold:var(--warning,light-dark(#915111,#ffcb69));--line:var(--border,light-dark(#cfdfd9,#36574f));--wash:color-mix(in srgb,var(--green) 8%,transparent);--r:var(--radius,15px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:740px;color:var(--ink);font:16px/1.6 var(--font-sans,system-ui);overflow-wrap:anywhere}header,nav,.pair,.banner{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin:12px 0}small,label{font:700 12px/1.5 var(--font-mono,monospace);color:var(--green);letter-spacing:.05em}button,select{color:inherit;font:inherit;font-size:14px;background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer;min-width:0;max-width:100%}select{width:100%;text-overflow:ellipsis}option{background:Canvas;color:CanvasText}.pair>div{width:50%;min-width:0}button:hover,button[aria-pressed=true]{background:var(--wash);border-color:var(--green)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}h1,h2,p{margin:0}h1{line-height:1.16;letter-spacing:-.04em;font-size:clamp(25px,4.7vw,35px)}h1:focus{outline:none}h2{font-size:18px;line-height:1.35}img{width:17%;max-width:100px;border-radius:50%}.banner{margin:24px 0 14px}#lead{font-size:18px;font-weight:550;line-height:1.5}#copy p{margin:15px 0}aside{padding:16px;border-radius:var(--r);background:var(--wash);margin:20px 0}aside p{margin-top:5px}#answers{display:grid;gap:8px;margin:14px 0}#answers button{text-align:left;display:flex;gap:12px;font-size:15px}#answers b{color:var(--green)}#result{border-left:3px solid var(--gold);padding-left:14px}#result:empty{display:none}#result.good{border-color:var(--green)}nav{border-top:1px solid var(--line);margin:20px 0;padding-top:16px}#next{font-weight:700;background:var(--wash);color:var(--green)}footer{font-size:13px;opacity:.8;margin-bottom:14px}@media(max-width:530px){.pair{flex-wrap:wrap;gap:5px}.pair>div{width:100%}body{font-size:15px}#lead{font-size:16px}header{font-size:14px}}
+summary{cursor:pointer;font-weight:700;padding:1rem 0}details{margin-bottom:1rem;border-block:1px solid #cbdad5}</style></head><body>
+<header><strong>NetQuest / Network+</strong><small>N10-009 · Study copy</small></header>
+<div class="pair"><div><label for="unit">Objective</label><select id="unit"></select></div><div><label for="lesson">Lesson</label><select id="lesson"></select></div></div>
+<main><div class="banner"><div><small id="position"></small><h1 tabindex="-1"></h1></div><img src="data:image/webp;base64,PIPDATA" alt=""></div>
+<p id="lead"></p><details id="depth"><summary>In-depth explanation</summary><div id="copy"></div></details><aside><small>Worked example</small><p id="example"></p></aside>
+<h2 id="question"></h2><div id="answers" role="group" aria-labelledby="question"></div><div id="result" role="status"></div></main>
+<nav><button id="prev">← Previous</button><button id="next">Next lesson →</button></nav><footer>Review copy. Answers stay in this session and do not change your XP.</footer>
+<script>
+const lessons=/*LESSONS*/;
+const $=s=>document.querySelector(s),picked=new Map();
+let current=0;
+for(const [i,l] of lessons.entries())if(l.id!==lessons[i-1]?.id)$('#unit').add(new Option(l.id+' · '+l.topic,i));
+function show(i,focus=true){
+ const l=lessons[i];current=i;
+ $('#unit').value=lessons.findIndex(x=>x.id===l.id);
+ $('#lesson').replaceChildren();
+ lessons.forEach((x,j)=>{if(x.id===l.id)$('#lesson').add(new Option(x.title,j))});
+ $('#lesson').value=i;
+ $('#position').textContent=l.domain+' · '+(i+1)+' of '+lessons.length;
+ $('h1').textContent=l.title;$('#lead').textContent=l.opening;
+ $('#depth').open=false;$('#copy').replaceChildren(...l.paragraphs.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+ $('#example').textContent=l.example;$('#question').textContent=l.question;
+ $('#result').textContent='';
+ $('#answers').replaceChildren(...l.choices.map((c,k)=>{
+ const b=document.createElement('button'),letter=document.createElement('b');letter.textContent='ABC'[k];b.append(letter,c);b.setAttribute('aria-pressed','false');b.onclick=()=>choose(k);return b}));
+ if(picked.has(i))choose(picked.get(i));
+ $('#prev').disabled=i===0;$('#next').textContent=i===lessons.length-1?'Back to start':'Next lesson →';
+ if(focus){$('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function choose(k){
+ picked.set(current,k);const l=lessons[current],ok=k===l.answer;
+ [...$('#answers').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ $('#result').className=ok?'good':'';
+ $('#result').textContent=(ok?'Correct. ':'Try again. ')+l.feedback[k].replace(/^(Correct|Incorrect|Not quite|Try again)[.!,:]?\s+/i,'');
+}
+$('#lesson').onchange=$('#unit').onchange=e=>show(Number(e.target.value));
+$('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show((current+1)%lessons.length);show(Math.max(0,lessons.findIndex(l=>l.id===location.hash.slice(1))),false);
+</script></body></html>

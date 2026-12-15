@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Manage apps, accounts, and display settings",
+    "opening": "Windows settings are split across Settings, Control Panel, and administrative tools.",
+    "paragraphs": [
+      "Use User Accounts for local identity, Windows Defender Firewall for network-profile rules, Network and Sharing Center for adapter and sharing status, and Device Manager for drivers.",
+      "File Explorer Options controls hidden files and extensions; Power Options controls sleep, lid behavior, and USB selective suspend. Ease of Access, time/language, privacy, personalization, apps, and update controls address user and system preferences. Prefer the current supported interface for the setting. For example, an administrator can use Settings > Accounts to review sign-in options, Settings > Accessibility to enable captions, and Control Panel > Power Options to adjust a managed sleep plan. A user looking for an installed program can use Apps, while File Explorer view settings control whether known extensions are visible; menu names vary by Windows version."
+    ],
+    "example": "A high-resolution monitor makes menus hard to read. Increasing display scaling enlarges text while preserving native resolution.",
+    "visual": {
+      "kind": "compare",
+      "title": "Manage apps, accounts, and display settings",
+      "items": [
+        {
+          "label": "Apps",
+          "detail": "Remove unwanted programs"
+        },
+        {
+          "label": "Accounts",
+          "detail": "Change sign-in options"
+        },
+        {
+          "label": "Display",
+          "detail": "Adjust scaling"
+        }
+      ]
+    },
+    "question": "A support tech must show file extensions to identify a suspicious download. Which setting should they change?",
+    "choices": [
+      "File Explorer Options, enable file name extensions",
+      "Power Options, enable fast startup",
+      "Devices and Printers, change default printer",
+      "Sound, disable system audio"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. File Explorer Options controls whether known extensions are hidden, making the full filename visible.",
+      "Not the best choice. Fast startup changes boot behavior, not filename display.",
+      "Not the best choice. Printer settings do not affect file display.",
+      "Not the best choice. Sound settings do not expose filename extensions."
+    ]
+  },
+  {
+    "title": "Configure accessibility and built-in utilities",
+    "opening": "Check the scope and side effects of a setting before changing it.",
+    "paragraphs": [
+      "Sleep and hibernate trade startup speed against power use; lid-close actions depend on whether the device is on battery or AC.",
+      "USB selective suspend can save power but may disrupt a device. Firewall exceptions should be narrow and application-specific, not broad disablement. User-account changes affect access, while privacy controls affect app permissions. Record the original value and verify the user's workflow after the change."
+    ],
+    "example": "A user wants spoken feedback when navigating menus. Narrator reads focused controls aloud, while Magnifier would only enlarge them.",
+    "visual": {
+      "kind": "compare",
+      "title": "Configure accessibility and built-in utilities",
+      "items": [
+        {
+          "label": "Magnifier",
+          "detail": "Enlarge part of the screen"
+        },
+        {
+          "label": "Narrator",
+          "detail": "Read screen content aloud"
+        }
+      ]
+    },
+    "question": "A laptop's USB headset disconnects after sleep, while other power saving is required. Which focused adjustment should be tested first?",
+    "choices": [
+      "Disable Windows Defender Firewall",
+      "Turn off USB selective suspend for the relevant power plan",
+      "Set every lid action to Shut down",
+      "Remove the user account"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Firewall state does not explain USB power suspension and weakening it adds risk.",
+      "Correct. Selective suspend can power down USB devices; test that focused setting and confirm whether the headset remains stable.",
+      "Not the best choice. Changing lid actions is unrelated to a device disconnect after sleep.",
+      "Not the best choice. Removing the account is destructive and cannot address USB power management."
+    ]
+  }
+]

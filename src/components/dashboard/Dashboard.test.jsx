@@ -40,8 +40,8 @@ test('shows current progress, daily quests, mastery map, and preserves every mis
   expect(screen.getByText('4 days')).toBeInTheDocument();
 
   const library = screen.getByRole('heading', { name: 'Practice missions' }).closest('section');
-  const routes = ['port', 'protocol', 'subnet', 'acronym', 'command', 'network-topology', 'firewall-rules', 'encryption-challenge'];
-  expect(within(library).getAllByRole('link', { name: /start mission/i })).toHaveLength(8);
+  const routes = ['port', 'subnet', 'acronym', 'command', 'network-topology', 'firewall-rules', 'encryption-challenge'];
+  expect(within(library).getAllByRole('link', { name: /start mission/i })).toHaveLength(routes.length);
   routes.forEach((route) => expect(library.querySelector(`a[href="/dashboard/${route}"]`)).toBeInTheDocument());
   expect(screen.getByRole('link', { name: /view full leaderboard/i })).toHaveAttribute('href', '/dashboard/stats');
 });

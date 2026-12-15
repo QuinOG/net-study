@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Plan MDF and IDF locations and rack airflow",
+    "opening": "A new office places its main network rack in a cramped storage room far from most desks. The network team must decide where to put the main distribution point and intermediate closets before installing permanent cabling.",
+    "paragraphs": [
+      "The main distribution frame, or MDF, is the primary location for a building's network distribution equipment and external connections. An intermediate distribution frame, or IDF, serves a floor or area and connects back to the MDF. A large site can have several IDFs.",
+      "Place closets to meet cable distance limits and give technicians safe access to equipment. Plan space for racks, service clearance, cable pathways, grounding, lighting, and secure entry. Lockable rooms and racks reduce unauthorized physical access.",
+      "Rack size is measured in rack units, or U. One rack unit is 1.75 inches high. Select a rack with enough space for current equipment, planned growth, cable management, and airflow. Heavy equipment generally belongs low in the rack for stability.",
+      "Equipment takes in cool air and exhausts warmer air. Check whether each device uses front-to-back, side-to-side, or another airflow pattern, and arrange racks and room cooling so hot exhaust does not recirculate into intakes. Follow equipment guidance for clearances."
+    ],
+    "example": "A three-floor office places its MDF near the provider handoff and core switch. It places an IDF on each floor close enough to serve desk cabling within Ethernet limits. The racks face cold aisles, and their exhaust flows toward the room's return air path.",
+    "question": "A floor's planned copper runs exceed Ethernet channel distance limits from the MDF. What installation change best addresses the physical layout problem?",
+    "choices": [
+      "Add an appropriately located IDF and connect it back to the MDF.",
+      "Install a larger UPS in the MDF without changing the cable path.",
+      "Use a wider rack in the MDF so the copper signal travels farther."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A nearby IDF shortens horizontal copper runs and can connect to the MDF over a suitable backbone link.",
+      "A UPS provides backup power. It does not increase a copper cable's supported distance.",
+      "Rack width affects equipment mounting space, not Ethernet cable distance."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan MDF and IDF locations and rack airflow",
+      "items": [
+        {
+          "label": "MDF",
+          "detail": "Hosts primary building network distribution"
+        },
+        {
+          "label": "IDF",
+          "detail": "Serves a floor and uplinks to MDF"
+        },
+        {
+          "label": "Rack airflow",
+          "detail": "Keeps intake and exhaust paths clear"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Organize copper and fiber with patch panels",
+    "opening": "A technician must move a user's desk connection to a different switch port. The permanent cable runs from the office to a closet, and direct termination into the switch would make future changes difficult.",
+    "paragraphs": [
+      "A copper patch panel terminates permanent horizontal cabling in a wiring closet. Short patch cords connect panel ports to switch ports. This arrangement protects switch ports from frequent cable moves and makes it easier to label and trace circuits.",
+      "A fiber distribution panel organizes and protects fiber terminations. It can hold adapters and splice trays, and it provides a managed point for patching fiber strands to transceivers or backbone links.",
+      "Label both ends of each cable and maintain a matching port map. Use bend radius and pulling tension limits specified for the cable. Fiber connectors and end faces need careful handling because dirt or damage can cause loss or link failure.",
+      "Use the right cable category, fiber type, connector, and transceiver for the link. Keep copper and fiber pathways neat and separated as required by local code and the installation design. Do not leave unused cables blocking airflow or service access."
+    ],
+    "example": "A permanent Cat 6 cable from a desk terminates on port 18 of a patch panel. A short labeled patch cord connects panel port 18 to switch port 7. The port map records both endpoints for later troubleshooting.",
+    "question": "A user move requires changing which switch port serves a permanent office cable. Where should the permanent cable normally terminate in a structured cabling design?",
+    "choices": [
+      "Directly into the switch, with no intermediate termination.",
+      "On a labeled patch panel, with a short patch cord to the switch.",
+      "On the UPS output receptacle next to the switch."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Permanent horizontal cabling is normally terminated on a patch panel so routine changes do not disturb the switch ports directly.",
+      "Correct. Patch panels provide an organized termination point, and patch cords make switch-port changes simple.",
+      "A UPS supplies electrical power. It is not a termination point for network cabling."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Organize copper and fiber with patch panels",
+      "items": [
+        {
+          "label": "Permanent run",
+          "detail": "Terminates building cable at patch panel"
+        },
+        {
+          "label": "Patch cord",
+          "detail": "Connects panel port to switch"
+        },
+        {
+          "label": "Labeling",
+          "detail": "Makes circuits easier to trace"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Size UPS and power distribution",
+    "opening": "An IDF holds two switches, a router, and a wireless controller. A brief power outage currently drops every connection on the floor, and the team must estimate backup power and distribute it safely.",
+    "paragraphs": [
+      "An uninterruptible power supply, or UPS, provides battery power during an outage and can condition power. Size it for the equipment load, required runtime, voltage, and expected growth. A larger runtime requires adequate battery capacity and may increase cost and space needs.",
+      "A power distribution unit, or PDU, distributes power to rack equipment. Some PDUs provide metering or remote outlet control. A PDU does not create backup power unless it is part of a UPS system.",
+      "Estimate the real power draw of all devices, including startup or peak needs where relevant. Check both watts and volt-amperes, outlet type, input voltage, circuit capacity, and the UPS's rated load. Do not exceed the lowest limit among the UPS, PDU, receptacle, and branch circuit.",
+      "Plan which devices need backup and for how long. Critical switches and routers may keep network service available long enough for a generator or orderly shutdown. Test batteries and alarms on a maintenance schedule, and document safe bypass procedures."
+    ],
+    "example": "If the rack load is 600 watts and the target runtime is 15 minutes, select a UPS whose rated output supports at least that load and whose battery runtime chart supports 15 minutes at the load. Connect rack devices through a correctly rated PDU, not through overloaded power strips.",
+    "question": "A rack UPS has sufficient battery runtime but its output rating is below the measured equipment load. What should the technician do?",
+    "choices": [
+      "Use it anyway because runtime is the only important rating.",
+      "Select a UPS and distribution path rated for the load, voltage, and required runtime.",
+      "Connect a second PDU to the first so the UPS rating doubles."
+    ],
+    "answer": 1,
+    "feedback": [
+      "A runtime estimate does not make an undersized UPS capable of supplying more power than its output rating.",
+      "Correct. The complete power path must meet the equipment load, voltage, outlet, and runtime requirements.",
+      "A PDU distributes power but does not increase the UPS's capacity. Cascading PDUs can also create unsafe loading."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Size UPS and power distribution",
+      "items": [
+        {
+          "label": "Load",
+          "detail": "Sum equipment power requirements"
+        },
+        {
+          "label": "Runtime",
+          "detail": "Choose battery capacity for outage duration"
+        },
+        {
+          "label": "Distribution",
+          "detail": "Balance circuits within power limits"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check temperature, humidity, and fire suppression",
+    "opening": "A closet's temperature alarm activates after a switch replacement. The door is locked, the cooling vent is partly blocked by stored cartons, and the room has no documented fire response plan.",
+    "paragraphs": [
+      "Network equipment has specified operating temperature and humidity ranges. High temperature can shorten equipment life or trigger shutdown. Very low humidity increases static discharge risk, while excessive humidity can contribute to condensation or corrosion.",
+      "Measure conditions at equipment air intakes, not only at a thermostat near the door. Keep vents and cold-air pathways clear, manage hot exhaust, and use monitoring with alerts so staff can respond before equipment reaches unsafe conditions.",
+      "Protect the room from water leaks, dust, and unauthorized storage. Keep liquids and unrelated materials out of equipment rooms. Fire detection and suppression should follow building codes and be suitable for occupied spaces and electrical equipment.",
+      "Fire suppression systems may use clean agents, pre-action sprinklers, or other approved methods depending on the facility. Water-based systems are not automatically prohibited in data rooms. Follow the site's fire plan, local requirements, and qualified facilities guidance."
+    ],
+    "example": "The technician removes stored cartons, restores clear airflow to the switch intake, checks the manufacturer's temperature and humidity limits, and confirms environmental alerts report to facilities staff. The facilities team reviews the room's compliant fire detection and suppression plan.",
+    "question": "A closet overheats after cartons block the cooling vent. What is the best immediate correction before changing equipment settings?",
+    "choices": [
+      "Clear the obstruction and verify airflow and room conditions at the equipment intake.",
+      "Disable temperature alerts so the equipment can continue running.",
+      "Raise humidity until the temperature alarm stops."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Restore the designed airflow and measure conditions where the equipment draws air.",
+      "Disabling the alert hides the symptom and leaves equipment exposed to unsafe temperatures.",
+      "Humidity does not correct blocked airflow. Changing it without measurement can introduce condensation or static risks."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check temperature, humidity, and fire suppression",
+      "items": [
+        {
+          "label": "Temperature",
+          "detail": "Stay inside equipment operating range"
+        },
+        {
+          "label": "Humidity",
+          "detail": "Avoid static and condensation conditions"
+        },
+        {
+          "label": "Suppression",
+          "detail": "Use systems safe for energized equipment"
+        }
+      ]
+    }
+  }
+]

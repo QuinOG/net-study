@@ -1,0 +1,160 @@
+[
+  {
+    "title": "Messages, attachments, and browser content",
+    "opening": "Message vectors include email, SMS, RCS, chat, and collaboration tools.",
+    "paragraphs": [
+      "Images, QR codes, embedded content, attachments, and deceptive CAPTCHA flows can carry lures.",
+      "Verify unexpected requests through a known channel. Example: a QR code in a collaboration message can conceal a link, and an embedded CAPTCHA may persuade a user to perform an unsafe step; verify the destination through a trusted channel. Review browser extensions and revoke suspicious session tokens after confirming impact. Defenders should monitor approved administrative tools for unusual use, validate biometric fallback controls, and segment OT and IoT devices because a compromised sensor or exposed radio signal can affect safety or availability.",
+      "A familiar RCS chat or team workspace can carry an unsafe link. A watering hole puts harmful content on a site a group already visits. A suspicious browser extension can expose session material, so responders may need to revoke sessions and review extension permissions even after a password change."
+    ],
+    "example": "An invoice arrives from a familiar name but uses a new reply address. The recipient checks the request through a previously verified channel.",
+    "visual": {
+      "kind": "compare",
+      "title": "Messages, attachments, and browser content",
+      "items": [
+        {
+          "label": "Message",
+          "detail": "Check sender context and unexpected requests"
+        },
+        {
+          "label": "Attachment",
+          "detail": "Inspect safely before opening"
+        },
+        {
+          "label": "Browser",
+          "detail": "Verify destination before entering credentials"
+        }
+      ]
+    },
+    "question": "Several employees receive a text message imitating the parcel carrier and linking to a credential page. One employee entered a password. Which response best addresses the attack path?",
+    "choices": [
+      "Treat it as a messaging-based phishing attempt, report the link, and secure the affected account",
+      "Block all web browsing on employee devices indefinitely",
+      "Assume the link was harmless because it arrived by text rather than email",
+      "Ask employees to forward the message to personal accounts for inspection"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Smishing uses text messages to deliver phishing; report the URL and respond to the potentially exposed credentials.",
+      "A broad browsing shutdown is disproportionate and does not directly address the exposed account.",
+      "The delivery channel does not make a credential-harvesting link safe.",
+      "Forwarding to personal accounts can expose more users and may lose useful reporting context."
+    ]
+  },
+  {
+    "title": "Network and remote access paths",
+    "opening": "Network and remote paths include infrastructure, virtual devices, session keys, VPN, remote desktop, and VNC.",
+    "paragraphs": [
+      "Require approved gateways, MFA, managed devices, time limits, least privilege, and logs.",
+      "Review whether each connection is still necessary, who owns it and what it reaches. A legitimate service can still expose more systems than intended."
+    ],
+    "example": "A forgotten remote support portal remains reachable after a contract ends. Disabling the obsolete service removes an unnecessary entry point.",
+    "visual": {
+      "kind": "compare",
+      "title": "Network and remote access paths",
+      "items": [
+        {
+          "label": "Network path",
+          "detail": "Map routes between users and services"
+        },
+        {
+          "label": "Remote path",
+          "detail": "Protect access beyond office boundaries"
+        }
+      ]
+    },
+    "question": "A support vendor needs to diagnose one server for two hours. The vendor requests direct internet access to its remote desktop service. What should the administrator arrange?",
+    "choices": [
+      "Expose the remote desktop port and change its number",
+      "Use the approved remote access gateway with MFA, scoped access, and session logging",
+      "Create a permanent shared administrator account for vendor staff",
+      "Permit access from any source and review firewall logs next month"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Changing a port does not provide strong access control or monitoring.",
+      "Correct. A controlled gateway, strong authentication, narrow scope, and logging limit and record the temporary access.",
+      "A permanent shared administrator account exceeds the need and weakens accountability.",
+      "Unrestricted access leaves the service exposed; delayed log review does not prevent misuse."
+    ]
+  },
+  {
+    "title": "People, devices, and physical access",
+    "opening": "People, endpoints, external media, IoT, OT, and physical access create entry paths.",
+    "paragraphs": [
+      "Challenge and escort visitors, control badges and USB media, and inventory devices including cameras, sensors, and printers.",
+      "A device can be authorized for one area and inappropriate in another. Check both the visitor's permission and the equipment policy.",
+      "A fingerprint check depends on the sensor and the enrollment record. A false acceptance admits the wrong person. A false rejection blocks an authorized user. Review the fallback process too. An unverified help desk override can defeat a strong biometric check."
+    ],
+    "example": "A visitor with an unfamiliar badge asks to borrow a logged-in workstation. The employee follows the visitor process and contacts the host.",
+    "visual": {
+      "kind": "compare",
+      "title": "People, devices, and physical access",
+      "items": [
+        {
+          "label": "People",
+          "detail": "Verify identity before granting entry"
+        },
+        {
+          "label": "Devices",
+          "detail": "Protect endpoints from loss and tampering"
+        },
+        {
+          "label": "Facilities",
+          "detail": "Restrict rooms to authorized visitors"
+        }
+      ]
+    },
+    "question": "An employee notices an unknown person following staff through a badge-controlled entrance into an office area. What is the appropriate response?",
+    "choices": [
+      "Challenge the entry according to site procedure and notify security",
+      "Share a badge so the visitor can register at reception later",
+      "Assume the visitor belongs there because an employee opened the door",
+      "Post the visitor's photo on a public social media account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Tailgating bypasses an individual badge check; follow the site's safe challenge and reporting process.",
+      "Sharing a badge defeats individual access control and obscures who entered.",
+      "An employee's presence does not verify the visitor's authorization.",
+      "Public posting can expose personal information and does not follow incident procedure."
+    ]
+  },
+  {
+    "title": "Third-party and supply chain exposure",
+    "opening": "Third-party, SaaS, managed-service, and logistics providers create supply-chain exposure.",
+    "paragraphs": [
+      "Map their access and data, restrict privileges, review incident terms, and monitor provider assurance.",
+      "A supplier's own subcontractors can handle the same sensitive data. Define which obligations follow that data beyond the first contract."
+    ],
+    "example": "A supplier handles payroll data through an integration. A review includes the supplier's access, update process and incident notification obligations.",
+    "visual": {
+      "kind": "compare",
+      "title": "Third-party and supply chain exposure",
+      "items": [
+        {
+          "label": "Supplier",
+          "detail": "Assess partner access and security controls"
+        },
+        {
+          "label": "Dependency",
+          "detail": "Track components that could affect service"
+        }
+      ]
+    },
+    "question": "A SaaS provider that stores customer records reports unauthorized access to its environment. The provider holds an integration token issued by your company. What should your response team do?",
+    "choices": [
+      "Review the incident notice, assess affected data, and revoke or rotate the token as warranted",
+      "Wait for the provider's annual audit before investigating",
+      "Grant the provider broader access so it can identify affected records",
+      "Delete the vendor record because the incident occurred outside your network"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Assess data and access exposure with the provider, and contain the integration credential based on its scope and status.",
+      "Annual assurance does not replace a timely response to a reported incident.",
+      "Broader access increases exposure while the provider's environment is under investigation.",
+      "Third-party incidents can affect company data and obligations, so the vendor record and evidence matter."
+    ]
+  }
+]

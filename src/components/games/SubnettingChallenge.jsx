@@ -11,6 +11,13 @@ import {
   PracticePlay, PracticeStatus, PracticeTools, PracticeQuestion, PracticeFeedback,
 } from '../ui/practice/PracticePlay';
 import { FiClock, FiGrid, FiSearch, FiSkipForward } from 'react-icons/fi';
+import { Scenario, Steps } from './network/QuestionParts';
+import {
+  createSubnetDeck,
+  getSubnetDetails,
+  buildSubnetHint,
+  buildSubnetSteps,
+} from './network/subnetLogic';
 import '../../styles/games/SubnettingChallenge.css';
 
 // Game modes
@@ -60,6 +67,7 @@ function SubnettingChallenge() {
   const timerIdRef = useRef(null); // Add ref for timer ID
   const hasEndedRef = useRef(false);
   const fieldRefs = useRef({});
+  const subnetDecksRef = useRef({});
   // Display-only record of the last check, for field marks and the feedback footer.
   const [lastCheck, setLastCheck] = useState(null);
   
@@ -74,6 +82,7 @@ function SubnettingChallenge() {
   // Challenge state
   const [ip, setIp] = useState('');
   const [prefix, setPrefix] = useState(24);
+  const [scenario, setScenario] = useState('');
   const [networkAnswer, setNetworkAnswer] = useState('');
   const [broadcastAnswer, setBroadcastAnswer] = useState('');
   const [firstUsableAnswer, setFirstUsableAnswer] = useState('');
@@ -108,53 +117,10 @@ function SubnettingChallenge() {
     };
   });
 
-  // Helper functions to convert IP to/from integer
-  const ipToInt = (ip) => {
-    if (!ip) return 0;
-    const parts = ip.split('.').map(Number);
-    return (((parts[0] << 24) >>> 0) + ((parts[1] << 16) >>> 0) + ((parts[2] << 8) >>> 0) + (parts[3] >>> 0)) >>> 0;
-  };
+  // Generate a new challenge based on difficulty without back-to-back prefix repeats
+  const generateChallenge = (diffOverride) => {
+    const activeDifficulty = diffOverride || difficulty;
 
-  const intToIp = (num) => {
-    return [
-      (num >>> 24) & 0xFF,
-      (num >>> 16) & 0xFF,
-      (num >>> 8) & 0xFF,
-      num & 0xFF
-    ].join('.');
-  };
-
-  // Given an IP and prefix, compute the network address
-  const getNetworkAddress = (ip, prefix) => {
-    const ipInt = ipToInt(ip);
-    const mask = ~((1 << (32 - prefix)) - 1) >>> 0;
-    const networkInt = ipInt & mask;
-    return intToIp(networkInt);
-  };
-
-  // Compute the broadcast address
-  const getBroadcastAddress = (ip, prefix) => {
-    const ipInt = ipToInt(ip);
-    const mask = ~((1 << (32 - prefix)) - 1) >>> 0;
-    const networkInt = ipInt & mask;
-    const broadcastInt = networkInt | ((1 << (32 - prefix)) - 1);
-    return intToIp(broadcastInt);
-  };
-
-  // Compute the first usable IP address
-  const getFirstUsable = (ip, prefix) => {
-    const network = ipToInt(getNetworkAddress(ip, prefix));
-    return intToIp(network + 1);
-  };
-
-  // Compute the last usable IP address
-  const getLastUsable = (ip, prefix) => {
-    const broadcast = ipToInt(getBroadcastAddress(ip, prefix));
-    return intToIp(broadcast - 1);
-  };
-
-  // Generate a new challenge based on difficulty
-  const generateChallenge = () => {
     // Clear previous answers
     setNetworkAnswer('');
     setBroadcastAnswer('');
@@ -165,24 +131,13 @@ function SubnettingChallenge() {
     setFeedback({ show: false, isCorrect: false, message: '' });
     setLastCheck(null);
     
-    // Get prefix range based on difficulty
-    const prefixRange = DIFFICULTY_LEVELS[difficulty].prefixRange;
-    
-    // Generate random IP and prefix
-    let randomOctet1 = Math.floor(Math.random() * 223) + 1; // Valid Class A, B, C
-    if (randomOctet1 === 127) randomOctet1 = 128; // Avoid loopback
-    
-    const randomOctet2 = Math.floor(Math.random() * 256);
-    const randomOctet3 = Math.floor(Math.random() * 256);
-    const randomOctet4 = Math.floor(Math.random() * 256);
-    
-    // Generate random prefix within difficulty range
-    const randomPrefix = Math.floor(Math.random() * (prefixRange[1] - prefixRange[0] + 1)) + prefixRange[0];
-    
-    const randomIp = `${randomOctet1}.${randomOctet2}.${randomOctet3}.${randomOctet4}`;
-    
-    setIp(randomIp);
-    setPrefix(randomPrefix);
+    if (!subnetDecksRef.current[activeDifficulty]) {
+      subnetDecksRef.current[activeDifficulty] = createSubnetDeck(activeDifficulty);
+    }
+    const next = subnetDecksRef.current[activeDifficulty].draw();
+    setIp(next.ip);
+    setPrefix(next.prefix);
+    setScenario(next.scenario);
     
     // Make sure cooldown is disabled after generating a new challenge
     setSubmitCooldown(false);
@@ -214,8 +169,8 @@ function SubnettingChallenge() {
       skipQuestion: 1
     });
     
-    // Generate first challenge
-    generateChallenge();
+    // Generate first challenge using the chosen difficulty
+    generateChallenge(diff);
     
     // Play start sound
     SoundManager.play('gameStart');
@@ -250,7 +205,7 @@ function SubnettingChallenge() {
         break;
       case 'showFirst':
         // Show the network address
-        setNetworkAnswer(getNetworkAddress(ip, prefix));
+        setNetworkAnswer(getSubnetDetails(ip, prefix).network);
         setFeedback({
           show: true,
           isCorrect: true,
@@ -396,6 +351,14 @@ function SubnettingChallenge() {
     fieldRefs.current[firstWrong || 'network']?.focus();
   }, [ip, prefix, submitCooldown, gameStarted, showGameOver]);
 
+  // Only whole octets guaranteed by the prefix can be supplied in advance.
+  const fixedOctets = Math.floor(prefix / 8);
+  const fixedPart = ip.split('.').slice(0, fixedOctets).join('.') + '.';
+  const expandAddress = (value) => {
+    const raw = value.trim();
+    return raw.split('.').length === 4 - fixedOctets ? fixedPart + raw : raw;
+  };
+
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -407,21 +370,23 @@ function SubnettingChallenge() {
     setSubmitCooldown(true);
     
     // Calculate correct answers
-    const correctNetwork = getNetworkAddress(ip, prefix);
-    const correctBroadcast = getBroadcastAddress(ip, prefix);
-    const correctFirstUsable = getFirstUsable(ip, prefix);
-    const correctLastUsable = getLastUsable(ip, prefix);
+    const details = getSubnetDetails(ip, prefix);
+    const correctNetwork = details.network;
+    const correctBroadcast = details.broadcast;
+    const correctFirstUsable = details.firstUsable;
+    const correctLastUsable = details.lastUsable;
     
     // Check user answers
-    const networkCorrect = networkAnswer.trim() === correctNetwork;
-    const broadcastCorrect = broadcastAnswer.trim() === correctBroadcast;
-    const firstUsableCorrect = firstUsableAnswer.trim() === correctFirstUsable;
-    const lastUsableCorrect = lastUsableAnswer.trim() === correctLastUsable;
+    const networkCorrect = expandAddress(networkAnswer) === correctNetwork;
+    const broadcastCorrect = expandAddress(broadcastAnswer) === correctBroadcast;
+    const firstUsableCorrect = expandAddress(firstUsableAnswer) === correctFirstUsable;
+    const lastUsableCorrect = expandAddress(lastUsableAnswer) === correctLastUsable;
     const allCorrect = networkCorrect && broadcastCorrect && firstUsableCorrect && lastUsableCorrect;
     setLastCheck({
       ok: allCorrect,
       ip,
       prefix,
+      details,
       points: allCorrect ? Math.round(100 * DIFFICULTY_LEVELS[difficulty].multiplier) : 0,
       timeDelta: gameMode === GAME_MODES.TIME_ATTACK
         ? (allCorrect ? 10 : -DIFFICULTY_LEVELS[difficulty].timePenalty)
@@ -617,6 +582,7 @@ function SubnettingChallenge() {
   if (feedback.show && feedback.kind === 'info') footerState = 'info';
   else if (lastCheck) footerState = lastCheck.ok ? 'correct' : 'incorrect';
 
+  const currentDetails = ip ? getSubnetDetails(ip, prefix) : null;
   const blockSize = lastCheck ? 2 ** (32 - lastCheck.prefix) : 0;
   let footerText = null;
   let footerMeta = null;
@@ -624,18 +590,22 @@ function SubnettingChallenge() {
     footerText = <p>{feedback.message}</p>;
   } else if (footerState === 'correct') {
     const { network, broadcast } = lastCheck.fields;
+    const maskText = lastCheck.details ? ` (mask ${lastCheck.details.mask})` : '';
     footerText = (
       <p>
-        <strong>{network.expected} to {broadcast.expected}</strong> is the /{lastCheck.prefix} block.
-        {' '}It holds {blockSize} addresses, {Math.max(0, blockSize - 2)} usable.
+        <strong>{network.expected} to {broadcast.expected}</strong> is the /{lastCheck.prefix} block{maskText}.
+        {' '}It holds {blockSize.toLocaleString()} addresses, {Math.max(0, blockSize - 2).toLocaleString()} usable.
       </p>
     );
     footerMeta = `+${lastCheck.points} points${lastCheck.timeDelta > 0 ? ` · +${lastCheck.timeDelta}s` : ''}`;
   } else if (footerState === 'incorrect') {
     const wrong = SUBNET_FIELDS.filter(({ key }) => !lastCheck.fields[key].ok);
+    const steps = lastCheck.details
+      ? buildSubnetSteps(lastCheck.details, wrong.map(({ key }) => key))
+      : [];
     footerText = (
       <>
-        <p>A /{lastCheck.prefix} block holds {blockSize} addresses.</p>
+        <p>A /{lastCheck.prefix} block holds {blockSize.toLocaleString()} addresses.</p>
         <ul className="subnet-play__fixes">
           {wrong.map(({ key, short }) => {
             const { given, expected } = lastCheck.fields[key];
@@ -647,6 +617,7 @@ function SubnettingChallenge() {
             );
           })}
         </ul>
+        {steps.length > 0 && <Steps steps={steps} />}
       </>
     );
     footerMeta = `Streak reset${lastCheck.timeDelta < 0 ? ` · ${-lastCheck.timeDelta}s time penalty` : ''} · Fix the marked fields and check again`;
@@ -676,7 +647,7 @@ function SubnettingChallenge() {
         <PracticeFeedback
           state={footerState}
           announce={footerState !== 'info'}
-          idleText="Fill in all four addresses, then press Enter to check."
+          idleText="Enter only the missing suffix, or paste a full IP. Press Enter to check."
           icon={footerState !== 'idle' && (
             <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true"><FiGrid /></span>
           )}
@@ -691,33 +662,36 @@ function SubnettingChallenge() {
         prompt={<>{ip}/{prefix}</>}
         size="lg"
         mono
-        hint={level.showHints && (
-          <>Hint: a /{prefix} block holds {2 ** (32 - prefix)} addresses</>
-        )}
+        hint={level.showHints && currentDetails && buildSubnetHint(currentDetails)}
       >
+        <Scenario text={scenario} />
         <form className="subnet-play__form" onSubmit={handleSubmit}>
           <div className="subnet-play__fields">
-            {SUBNET_FIELDS.map(({ key, id, label, placeholder }) => {
+            {SUBNET_FIELDS.map(({ key, id, label }) => {
               const [value, setValue] = values[key];
               const state = fieldState(key);
               return (
                 <div key={key} className={`subnet-play__field ${state ? `is-${state}` : ''}`}>
                   <label htmlFor={id}>{label}</label>
+                  <div className="subnet-play__address">
+                  <span id={id + '-fixed'}>{value.split('.').length === 4 ? '' : fixedPart}</span>
                   <input
                     id={id}
+                    aria-describedby={id + '-fixed'}
                     ref={(node) => { fieldRefs.current[key] = node; }}
                     type="text"
-                    inputMode="decimal"
+                    inputMode={fixedOctets === 3 ? 'numeric' : 'decimal'}
                     autoComplete="off"
                     spellCheck={false}
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
-                    placeholder={placeholder}
+                    placeholder={Array(4 - fixedOctets).fill('?').join('.')}
                     autoFocus={key === 'network'}
                     required
                     disabled={submitCooldown}
                     aria-invalid={state === 'wrong' ? true : undefined}
                   />
+                  </div>
                 </div>
               );
             })}

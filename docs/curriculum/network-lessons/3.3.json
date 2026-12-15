@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Set RPO, RTO, MTTR, and MTBF targets",
+    "opening": "A business asks how much transaction data it can lose and how long its order service can remain offline.",
+    "paragraphs": [
+      "Recovery point objective (RPO) is the maximum acceptable data loss measured in time. A 15-minute RPO requires recoverable data no more than 15 minutes behind the disruption.",
+      "Recovery time objective (RTO) is the maximum acceptable time to restore service. It is a business recovery target, not a promise that a particular backup method will meet it.",
+      "Mean time to repair (MTTR) estimates average repair time. Mean time between failures (MTBF) estimates average operating time between failures for a repairable system. These reliability measures inform planning but do not replace RPO and RTO."
+    ],
+    "example": "An order service with a 30-minute RTO and 5-minute RPO needs recovery within half an hour and transaction copies at intervals that limit loss to five minutes or less.",
+    "question": "Which metric sets the maximum acceptable amount of recent data lost during recovery?",
+    "choices": [
+      "MTBF",
+      "RTO",
+      "RPO"
+    ],
+    "answer": 2,
+    "feedback": [
+      "MTBF estimates operating time between failures.",
+      "RTO sets the allowed time to restore service.",
+      "Correct. RPO states the maximum acceptable data loss measured in time."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set RPO, RTO, MTTR, and MTBF targets",
+      "items": [
+        {
+          "label": "RPO",
+          "detail": "Sets acceptable data loss in time"
+        },
+        {
+          "label": "RTO",
+          "detail": "Sets maximum service restoration time"
+        },
+        {
+          "label": "MTTR",
+          "detail": "Measures average repair time"
+        },
+        {
+          "label": "MTBF",
+          "detail": "Measures average time between failures"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare cold, warm, and hot recovery sites",
+    "opening": "A company compares three alternate facilities for restoring services after its main data center becomes unavailable.",
+    "paragraphs": [
+      "A cold site provides space and basic facilities but little ready equipment or current data. It usually takes longer to activate and can cost less to maintain.",
+      "A warm site has some equipment and connectivity prepared but may need data restoration or additional setup. A hot site is equipped and kept ready for faster use, often at higher operating cost.",
+      "A site label does not guarantee a recovery target. Verify equipment capacity, data replication, connectivity, staffing, and tested activation time against the required RTO and RPO."
+    ],
+    "example": "A warm site has servers and network links installed, but its latest replicated database copy is an hour old. It may meet a two-hour RTO yet fail a 15-minute RPO until replication improves.",
+    "question": "What should a team verify before claiming a warm site meets recovery targets?",
+    "choices": [
+      "Its actual activation time, capacity, connectivity, and data currency.",
+      "Only the facility's label in a vendor brochure.",
+      "That the site has no configured network equipment."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The implementation and tested performance determine whether targets are met.",
+      "A label does not prove a specific RTO or RPO.",
+      "A warm site has some preparation. No configured equipment better describes a basic cold site."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare cold, warm, and hot recovery sites",
+      "items": [
+        {
+          "label": "Cold site",
+          "detail": "Space ready but equipment is limited"
+        },
+        {
+          "label": "Warm site",
+          "detail": "Some systems need restoration before use"
+        },
+        {
+          "label": "Hot site",
+          "detail": "Prepared systems can resume service quickly"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose active-active or active-passive service",
+    "opening": "A web service must remain available when one site or server fails.",
+    "paragraphs": [
+      "In active-active, two or more systems serve traffic at the same time. It can use capacity across systems, but applications and data must handle shared state and load distribution.",
+      "In active-passive, one system serves while a standby takes over after failure. The standby may need to start services or assume an address, so failover time and data replication affect recovery.",
+      "Both designs need health checks, capacity planning, and tested failover. Replication delay affects data loss, and the recovery procedure affects time to restore service."
+    ],
+    "example": "Two web servers in separate sites handle customer requests in active-active mode. A replicated database and load balancer are tested to confirm that one site can carry traffic if the other fails.",
+    "question": "In which design do multiple systems serve production traffic at the same time?",
+    "choices": [
+      "Cold site",
+      "Active-active",
+      "Active-passive"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Cold site describes recovery-site readiness, not how production systems share traffic.",
+      "Correct. Active-active systems handle traffic concurrently.",
+      "In active-passive, a standby takes over when the active system fails."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose active-active or active-passive service",
+      "items": [
+        {
+          "label": "Active-active",
+          "detail": "Multiple systems serve traffic together"
+        },
+        {
+          "label": "Active-passive",
+          "detail": "Standby system takes over after failure"
+        },
+        {
+          "label": "State handling",
+          "detail": "Applications must preserve data consistency"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Plan tabletop and validation tests",
+    "opening": "A written recovery plan exists, but staff have not practiced restoring the service.",
+    "paragraphs": [
+      "A tabletop exercise presents a disruption scenario and has participants discuss roles, decisions, communications, and plan steps. It tests understanding without necessarily changing production systems.",
+      "A validation test exercises recovery procedures, such as restoring a backup or failing over to a recovery site. Define scope, protect production, and record actual recovery time and data currency.",
+      "Use test findings to correct gaps, assign owners, and schedule a retest. A plan that has not been validated may fail because credentials, dependencies, or instructions changed."
+    ],
+    "example": "The team first holds a tabletop for a data center outage. Later, during an approved window, it restores a service in the recovery environment and measures whether RTO and RPO targets are met.",
+    "question": "Which activity provides direct evidence that a recovery procedure can restore a service?",
+    "choices": [
+      "A validation test that exercises the recovery steps.",
+      "A tabletop discussion alone.",
+      "An inventory count of office laptops."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A validation test exercises recovery and measures its result.",
+      "A tabletop tests discussion and readiness, but does not by itself prove technical recovery.",
+      "An inventory may support planning, but it does not test the recovery procedure."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan tabletop and validation tests",
+      "items": [
+        {
+          "label": "Tabletop",
+          "detail": "Discuss roles and decisions for a scenario"
+        },
+        {
+          "label": "Validation",
+          "detail": "Exercise recovery steps against real systems"
+        },
+        {
+          "label": "Follow-up",
+          "detail": "Record gaps and assign corrective actions"
+        }
+      ]
+    }
+  }
+]

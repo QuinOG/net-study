@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Screen vendors and perform due diligence",
+    "opening": "Due diligence reviews evidence relevant to the service, data, subcontractors, and incident practices.",
+    "paragraphs": [
+      "Due diligence examines a provider before selection. Ask what data it will receive, which controls protect that data and how the relationship will end.",
+      "Check the scope and date of independent reports. A report covering a different product may offer little assurance for the service being purchased."
+    ],
+    "example": "Procurement checks assurance evidence for the specific customer-record platform.",
+    "question": "A supplier would store sensitive customer records. Which evidence best establishes whether its controls meet the buyer's needs?",
+    "choices": [
+      "Relevant security questionnaire and assurance report",
+      "Marketing page and promise",
+      "Test report for unrelated product",
+      "Invoice and customer list"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Before onboarding, assess the service, data handled, access paths, subcontractors, incident history, security controls, resilience, and relevant independent assurance.",
+      "Marketing claims lack supporting tests.",
+      "An unrelated product can have different controls.",
+      "A customer list says nothing about control effectiveness."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Screen vendors and perform due diligence",
+      "items": [
+        {
+          "label": "Screen",
+          "detail": "Assess vendor security and financial health"
+        },
+        {
+          "label": "Evidence",
+          "detail": "Review controls before sharing sensitive data"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Match agreements to service needs",
+    "opening": "An SLA defines service targets.",
+    "paragraphs": [
+      "An SOW describes work, an NDA limits disclosure, and an MSA sets broad terms.",
+      "An SLA sets measurable service expectations. An NDA covers confidentiality, while a statement of work sets out specific deliverables."
+    ],
+    "example": "The agreement names a 15-minute alert acknowledgement target.",
+    "question": "A hosting customer wants written uptime targets and response deadlines with service credits. Which agreement fits?",
+    "choices": [
+      "Service-level agreement",
+      "Non-disclosure agreement",
+      "Memorandum of understanding",
+      "Statement of work"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Contracts should translate assessed needs into enforceable responsibilities: permitted data use, security controls, access restrictions, encryption, breach notice timing, audit evidence, retention and deletion, subcontractor approval, continuity, and exit support.",
+      "An NDA governs disclosure.",
+      "An MOU records shared intent.",
+      "A statement of work defines deliverables and scope."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Match agreements to service needs",
+      "items": [
+        {
+          "label": "Service level",
+          "detail": "Set measurable uptime and response targets"
+        },
+        {
+          "label": "Responsibility",
+          "detail": "Assign duties across provider and customer"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Monitor assurance and service performance",
+    "opening": "Vendor oversight continues after signature.",
+    "paragraphs": [
+      "Compare evidence with contract terms and track remediation.",
+      "Compare measured performance with the contract over the agreed period. A current assurance report and a missed uptime target answer different questions."
+    ],
+    "example": "The service owner records misses, requests a corrective plan, then checks later reports.",
+    "question": "A supplier has missed its contracted response time for three months. The contract specifies escalation and a cure period. What should the customer do first?",
+    "choices": [
+      "Document gaps and use SLA escalation process",
+      "Ignore monthly service data",
+      "Terminate immediately without review",
+      "Accept vendor self-certification"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Vendor oversight continues after contract signature.",
+      "The reports document a recurring breach.",
+      "Immediate termination skips the agreed cure process.",
+      "A general assurance does not resolve measured misses."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Monitor assurance and service performance",
+      "items": [
+        {
+          "label": "Assurance",
+          "detail": "Review independent control evidence"
+        },
+        {
+          "label": "Performance",
+          "detail": "Compare service metrics with agreement"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Account for legal, location, and lock-in limits",
+    "opening": "Third-party constraints include jurisdiction, transfer rules, portability, resources, and lock-in.",
+    "paragraphs": [
+      "Data location can include backups and support access. Review where each copy resides and which obligations apply before signing.",
+      "An exit plan should cover export format, transfer time, deletion confirmation and cost. Test that another system can actually use exported data."
+    ],
+    "example": "A buyer sets approved regions, export formats, and exit support before migration.",
+    "question": "A cloud provider may move stored files offshore. The customer also needs a way to retrieve them if the contract ends. What review is needed?",
+    "choices": [
+      "Assess jurisdiction, transfer duties, and exit options",
+      "Approve because encryption removes concerns",
+      "Let vendor choose the region later",
+      "Skip review due to certificate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Determine where data is stored, processed, backed up, and accessed, including subcontractors, because jurisdiction and contract obligations can vary by location.",
+      "Encryption alone cannot settle location restrictions.",
+      "Waiting loses the chance to set binding storage terms.",
+      "A certificate cannot guarantee export formats or deletion terms."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Account for legal, location, and lock-in limits",
+      "items": [
+        {
+          "label": "Data location",
+          "detail": "Match storage region to residency rules"
+        },
+        {
+          "label": "Exit terms",
+          "detail": "Plan export before vendor commitment"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Document impact, risk and approvals",
+    "opening": "A change request names the scope, impact, risk, approval path and people affected.",
+    "paragraphs": [
+      "The plan should include a measurable validation step and a tested rollback.",
+      "Schedule work within the approved window. Notify affected users, preserve a recovery option and record the result before closing the change."
+    ],
+    "example": "A DNS change affects every branch. The request identifies dependent services and records who approved the planned interruption.",
+    "question": "A manager requests an after-hours database client update for 12 finance laptops. The vendor notes a reboot, but the change request has no tested rollback or affected-user contact plan. What should the technician do before approving the change?",
+    "choices": [
+      "Attach the vendor release notes and schedule the update during the next maintenance window",
+      "Confirm the affected devices, test the rollback, and plan user notifications",
+      "Deploy to one laptop and treat a successful restart as approval for the rest",
+      "Send installation instructions to each user and let them choose a reboot time"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Vendor origin does not replace impact review or change approval.",
+      "The scope, tested rollback, and affected-user notification plan must be documented before this rebooting change is approved and scheduled.",
+      "A pilot can reveal problems, but a successful reboot does not establish how to undo the change or notify users.",
+      "Untracked installs create inconsistent versions and unclear support impact."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Document impact, risk and approvals",
+      "items": [
+        {
+          "label": "Scope",
+          "detail": "Identify affected services"
+        },
+        {
+          "label": "Risk",
+          "detail": "Estimate failure impact"
+        },
+        {
+          "label": "Approval",
+          "detail": "Confirm authority to proceed"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Schedule the work and plan a rollback",
+    "opening": "Decide how to reverse a change before starting it. Leave enough time in the maintenance window to do so.",
+    "paragraphs": [
+      "The plan should include a measurable validation step and a tested rollback.",
+      "Schedule work within the approved window. Notify affected users, preserve a recovery option and record the result before closing the change."
+    ],
+    "example": "A pilot update breaks checkout. The team reaches its rollback threshold and restores the previous release during the maintenance window.",
+    "question": "The change board approves a printer firmware update for one spare device at 18:00. Production printers must stay available, and the spare can be returned to the prior firmware image.",
+    "choices": [
+      "Schedule the test on the spare at 18:00",
+      "Update all printers together so they share a firmware version",
+      "Start at noon because fewer staff use the spare then",
+      "Skip the post-update print test because the installer reports success"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The approved scope, timing, rollback and validation support a controlled test on the spare.",
+      "The approval covers one spare, and production availability is a stated constraint.",
+      "Noon conflicts with the approved window.",
+      "Installer completion does not verify printer operation."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Schedule the work and plan a rollback",
+      "items": [
+        {
+          "label": "Window",
+          "detail": "Choose a low-impact time"
+        },
+        {
+          "label": "Rollback",
+          "detail": "Define when to restore prior settings"
+        }
+      ]
+    }
+  }
+]

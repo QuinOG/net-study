@@ -8,18 +8,27 @@ import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 import GameEndScreen from '../ui/GameEndScreen';
 import GameHUD from '../ui/GameHUD';
 import {
-  PracticePlay, PracticeStatus, PracticeTools, PracticeQuestion, PracticeChoices, PracticeFeedback,
+  PracticePlay, PracticeChip, PracticeStatus, PracticeTools, PracticeQuestion, PracticeChoices, PracticeFeedback,
 } from '../ui/practice/PracticePlay';
 import { FiClock, FiSkipForward, FiTarget } from 'react-icons/fi';
 import {
-  PORT_DATA, QUESTION_TYPES, GAME_MODES, DEFAULT_STATS,
+  PORT_DATA, GAME_MODES, DEFAULT_STATS,
   DIFFICULTY_LEVELS, BONUS_TYPES, PORT_GAME_SETTINGS
 } from '../../constants/gameConstants';
-import {
-  ServiceIcon, getOptionPair, getQuestionProtocol, getTeachingCopy,
-} from './port/portTeaching';
+import { ServiceIcon, getOptionPair, getTeachingCopy } from './port/portTeaching';
+import { QUESTION_KINDS, createQuestionSource } from './port/portQuestions';
+import './port/portGame.css';
 
 const TOPIC = 'Ports and protocols';
+const PORT_COUNT = Object.keys(PORT_DATA).length;
+
+const getPrompt = ({ type, scenario, port, protocol, transport }) => {
+  if (type === QUESTION_KINDS.SCENARIO) return scenario;
+  const prefix = transport ? `${transport} ` : '';
+  return type === QUESTION_KINDS.PROTOCOL
+    ? `Which protocol uses ${prefix}port ${port}?`
+    : `Which ${prefix}port does ${protocol} use?`;
+};
 
 function PortGame() {
   const { addXP, recordGameResult, user } = useContext(UserContext);
@@ -59,7 +68,9 @@ function PortGame() {
   const [feedback, setFeedback] = useState({ show: false, message: '', isCorrect: false });
   const [result, setResult] = useState(null);
   const [answerCooldown, setAnswerCooldown] = useState(false);
-  const [options, setOptions] = useState([]);
+  // The deck and the answered ports outlive a round, so replays keep working through the bank.
+  const [drawQuestion] = useState(() => createQuestionSource());
+  const [answeredPorts, setAnsweredPorts] = useState(() => new Set());
 
   const [answerAnimation, setAnswerAnimation] = useState('');
   const [scoreAnimation, setScoreAnimation] = useState(false);
@@ -162,62 +173,9 @@ function PortGame() {
     }
   }, [bonusTimeRemaining, gameStarted]);
 
-  const getRandomPort = () => {
-    const portList = Object.keys(PORT_DATA);
-    return portList[Math.floor(Math.random() * portList.length)];
-  };
-
-  const getRandomProtocol = () => {
-    const protocols = [...new Set(Object.values(PORT_DATA).map(data => data.protocol))];
-    return protocols[Math.floor(Math.random() * protocols.length)];
-  };
-
-  const generatePortOptions = (correctPort) => {
-    const portOptions = [correctPort];
-    const portList = Object.keys(PORT_DATA).filter(port => port !== correctPort).sort(() => 0.5 - Math.random());
-    portOptions.push(...portList.slice(0, 3));
-    return portOptions.sort(() => 0.5 - Math.random());
-  };
-
-  const generateProtocolOptions = (correctProtocol) => {
-    const uniqueProtocols = [...new Set(Object.values(PORT_DATA).map(data => data.protocol))]
-      .filter(protocol => protocol !== correctProtocol)
-      .sort(() => 0.5 - Math.random());
-    const protocolOptions = [correctProtocol, ...uniqueProtocols.slice(0, 3)];
-    return protocolOptions.sort(() => 0.5 - Math.random());
-  };
-
   const generateQuestion = () => {
     setAnswerStartTime(Date.now());
-    const questionType = Math.random() > 0.5 ? QUESTION_TYPES.PORT : QUESTION_TYPES.PROTOCOL;
-
-    if (questionType === QUESTION_TYPES.PORT) {
-      const protocol = getRandomProtocol();
-      const matchingPorts = Object.entries(PORT_DATA)
-        .filter(([, data]) => data.protocol === protocol)
-        .map(([port]) => port);
-      const correctPort = matchingPorts[Math.floor(Math.random() * matchingPorts.length)];
-      setOptions(generatePortOptions(correctPort));
-      return {
-        type: QUESTION_TYPES.PORT,
-        protocol,
-        correctAnswer: correctPort,
-        category: PORT_DATA[correctPort].category,
-        hint: `${PORT_DATA[correctPort].category.toLowerCase()}`,
-        showCategory: false
-      };
-    }
-    const port = getRandomPort();
-    const protocol = PORT_DATA[port].protocol;
-    setOptions(generateProtocolOptions(protocol));
-    return {
-      type: QUESTION_TYPES.PROTOCOL,
-      port,
-      correctAnswer: protocol,
-      category: PORT_DATA[port].category,
-      hint: `${PORT_DATA[port].category.toLowerCase()}`,
-      showCategory: false
-    };
+    return drawQuestion();
   };
 
   const resetPopups = () => {
@@ -226,6 +184,13 @@ function PortGame() {
     setShowBonusMessage(false);
     setScoreAnimation(false);
     setStreakAnimation(false);
+  };
+
+  // Timed rounds keep moving. Practice waits for Next so there is time to read the rationale.
+  const scheduleAdvance = (delay) => {
+    if (gameMode === GAME_MODES.TIME_ATTACK) {
+      answerTimeoutRef.current = setTimeout(() => advanceRef.current?.(), delay);
+    }
   };
 
   // Moves to the next question. Runs from the auto-advance timer or the Next button.
@@ -247,11 +212,14 @@ function PortGame() {
     resetPopups();
     setUserAnswer(selectedAnswer);
     setAnswerCooldown(true);
+    setAnsweredPorts(prev => new Set(prev).add(currentQuestion.port));
     currentQuestion.correctAnswer === selectedAnswer
       ? handleCorrectAnswer(selectedAnswer)
       : handleIncorrectAnswer(selectedAnswer);
   };
   handleAnswerClickRef.current = handleAnswerClick;
+
+  const options = currentQuestion?.options || [];
 
   useEffect(() => {
     if (!gameStarted || showGameOver) return undefined;
@@ -329,7 +297,7 @@ function PortGame() {
     if (timePenalty > 0) setTimeRemaining(prevTime => Math.max(0, prevTime + timePenalty));
 
     setResult({ question: currentQuestion, selected: selectedAnswer, isCorrect: true, points: scoreIncrease, timeDelta: timePenalty });
-    answerTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1000);
+    scheduleAdvance(1000);
 
     setCorrectAnswers(prev => prev + 1);
   };
@@ -344,7 +312,7 @@ function PortGame() {
     if (timePenalty > 0) setTimeRemaining(prevTime => Math.max(0, prevTime - timePenalty));
 
     setResult({ question: currentQuestion, selected: selectedAnswer, isCorrect: false, points: 0, timeDelta: -timePenalty });
-    answerTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1500);
+    scheduleAdvance(1500);
 
     setCumulativeIncorrectAnswers(prev => prev + 1);
   };
@@ -504,8 +472,10 @@ function PortGame() {
 
   const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
   const level = DIFFICULTY_LEVELS[difficulty];
-  const isPortQuestion = currentQuestion?.type === QUESTION_TYPES.PORT;
+  const isProtocolQuestion = currentQuestion?.type === QUESTION_KINDS.PROTOCOL;
+  const isScenario = currentQuestion?.type === QUESTION_KINDS.SCENARIO;
   const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
+  const showCategoryHint = level.showHints || currentQuestion?.showCategory;
   const keyRange = options.length > 1 ? `1 to ${options.length}` : '1';
 
   const renderTileStatus = (option, state) => {
@@ -513,7 +483,7 @@ function PortGame() {
     if (!pair) return null;
     return (
       <>
-        {isPortQuestion ? pair : `Port ${pair}`}
+        {pair}
         {state === 'right' && (option === result.selected ? ' · Your answer' : ' · Correct')}
         {state === 'wrong' && ' · Your answer'}
       </>
@@ -569,14 +539,18 @@ function PortGame() {
           streakReset={Boolean(result && !result.isCorrect)}
           xp={potentialXp}
           onEnd={endGame}
-        />
+        >
+          <PracticeChip title="Different ports answered since you opened this game. Skipped ports do not count.">
+            {answeredPorts.size} of {PORT_COUNT} ports answered
+          </PracticeChip>
+        </PracticeStatus>
       )}
       tools={<PracticeTools items={powerUpItems} />}
       footer={(
         <PracticeFeedback
           state={result ? (result.isCorrect ? 'correct' : 'incorrect') : 'idle'}
           idleText={`Pick an answer. Keys ${keyRange} work too.`}
-          icon={result && <ServiceIcon protocol={getQuestionProtocol(result.question)} />}
+          icon={result && <ServiceIcon protocol={result.question.protocol} category={result.question.category} />}
           meta={result && (result.isCorrect
             ? `+${result.points} points${result.timeDelta > 0 ? ` · +${result.timeDelta}s` : ''}`
             : `Streak reset${result.timeDelta < 0 ? ` · ${-result.timeDelta}s time penalty` : ''}`)}
@@ -588,15 +562,19 @@ function PortGame() {
     >
       {currentQuestion ? (
         <PracticeQuestion
-          label={isPortQuestion ? 'Pick the port number' : 'Pick the protocol'}
+          label={isProtocolQuestion ? 'Pick the protocol' : 'Pick the port number'}
           promptRef={questionRef}
           shake={answerAnimation === 'incorrect-animation'}
-          prompt={isPortQuestion
-            ? <>Which port does {currentQuestion.protocol} use?</>
-            : <>Which protocol uses port {currentQuestion.port}?</>}
-          hint={(level.showHints || currentQuestion.showCategory) && (currentQuestion.showCategory
-            ? <>Category: <b>{currentQuestion.category}</b></>
-            : <>Hint: {currentQuestion.hint}</>)}
+          size={isScenario ? 'md' : 'xl'}
+          prompt={getPrompt(currentQuestion)}
+          hint={(currentQuestion.cue || showCategoryHint) && (
+            <>
+              {currentQuestion.cue && `${currentQuestion.cue}. `}
+              {showCategoryHint && (currentQuestion.showCategory
+                ? <>Category: <b>{currentQuestion.category}</b></>
+                : <>Hint: {currentQuestion.hint}</>)}
+            </>
+          )}
         >
           <PracticeChoices
             options={options}
@@ -605,7 +583,7 @@ function PortGame() {
             selected={userAnswer}
             correct={result ? currentQuestion.correctAnswer : null}
             renderStatus={renderTileStatus}
-            compact={!isPortQuestion}
+            compact={isProtocolQuestion}
           />
         </PracticeQuestion>
       ) : (

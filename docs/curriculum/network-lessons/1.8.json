@@ -1,0 +1,216 @@
+[
+  {
+    "title": "Compare SDN and SD-WAN control",
+    "opening": "A retailer operates dozens of branch offices. Each branch has broadband and a private circuit, and the network team wants application traffic to follow central policy without configuring every router by hand.",
+    "paragraphs": [
+      "Software-defined networking, or SDN, separates the control plane, which decides where traffic should go, from the data plane, which forwards packets. A controller can provide a central view and distribute policy to network devices. The devices still forward traffic.",
+      "Software-defined wide area networking, or SD-WAN, applies software-defined control to wide area connections between sites. It can use multiple transport types, such as broadband internet and private circuits, and choose paths according to application policy and link conditions.",
+      "Application-aware policy identifies traffic by application or service needs. For example, a voice application can prefer a low-delay path while a software update uses a less costly path. The system's ability to identify applications depends on its configuration and visibility.",
+      "Zero-touch provisioning lets a new device receive its configuration with little manual setup after it is connected and securely registered. Central policy management helps apply consistent rules, but teams still need to validate configuration and access controls.",
+      "SDN is a broad approach used in different network settings. SD-WAN is focused on wide area connectivity. Neither term means that all forwarding happens in a cloud controller or that local devices no longer matter."
+    ],
+    "example": "A branch router has a broadband link and a private WAN link. The SD-WAN policy sends voice calls over the link with acceptable delay and loss, and sends routine backups over the lower-cost link. If the preferred link fails, policy can move traffic to the working link.",
+    "question": "A new branch device should download its approved network configuration after secure registration, with minimal technician setup. Which SD-WAN capability addresses this need?",
+    "choices": [
+      "Zero-touch provisioning",
+      "East-west traffic flow",
+      "Variable length subnetting"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Zero-touch provisioning supplies an approved configuration to a registered device with little manual setup.",
+      "East-west describes traffic between systems inside a defined environment. It does not describe device setup.",
+      "Variable Length Subnet Masking sizes IP subnets. It does not provision a WAN device."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare SDN and SD-WAN control",
+      "items": [
+        {
+          "label": "SDN",
+          "detail": "Separates control decisions from forwarding"
+        },
+        {
+          "label": "Controller",
+          "detail": "Distributes policy to network devices"
+        },
+        {
+          "label": "SD-WAN",
+          "detail": "Steers paths across WAN links"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Explain VXLAN and data center interconnect",
+    "opening": "A company runs virtual machines in two data centers and wants them to use the same logical network segment. The data centers have routed IP connectivity between them.",
+    "paragraphs": [
+      "A Virtual Extensible LAN, or VXLAN, carries Layer 2 Ethernet frames inside Layer 3 IP packets. The outer IP network transports the encapsulated traffic between VXLAN endpoints, often called VTEPs, or VXLAN Tunnel Endpoints.",
+      "VXLAN uses a 24-bit network identifier called a VXLAN Network Identifier, or VNI. This allows many more logical segments than the 12-bit VLAN identifier space. A VNI identifies a VXLAN segment; it is not itself an IP subnet.",
+      "Data center interconnect, or DCI, links separate data centers. VXLAN can extend selected Layer 2 segments across an IP-based DCI, while the underlay routes the outer IP packets between endpoints.",
+      "The underlay is the IP network that carries encapsulated packets. The overlay is the logical VXLAN network built on top of that underlay. Both must have correct routing and sufficient capacity.",
+      "Extending Layer 2 between sites can support specific workload and migration needs, but it also carries broadcast and failure considerations across a wider area. VXLAN does not remove the need to design addressing, routing, security, and failure boundaries."
+    ],
+    "example": "A virtual machine sends an Ethernet frame on VNI 5001 in Data Center A. The local VTEP encapsulates it in an IP packet addressed to a remote VTEP in Data Center B. The routed underlay forwards that packet. The remote VTEP removes the outer headers and delivers the original frame on the matching VXLAN segment.",
+    "question": "In a VXLAN design, what carries the encapsulated IP packets between VTEPs across the routed network?",
+    "choices": [
+      "The VXLAN Network Identifier",
+      "The underlay IP network",
+      "A VLAN broadcast domain"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The VNI labels the logical VXLAN segment. It does not route the encapsulated packets between VTEPs.",
+      "Correct. The underlay IP network routes outer packets between the VXLAN endpoints.",
+      "A VLAN broadcast domain is a Layer 2 segment. The routed underlay transports the outer IP packets between sites."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Explain VXLAN and data center interconnect",
+      "items": [
+        {
+          "label": "Inner frame",
+          "detail": "Preserves Layer 2 traffic between sites"
+        },
+        {
+          "label": "Outer packet",
+          "detail": "Routes encapsulated traffic across IP"
+        },
+        {
+          "label": "VTEP",
+          "detail": "Encapsulates and decapsulates VXLAN frames"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply zero trust and SASE concepts",
+    "opening": "A contractor connects from a personal laptop to a company application. The company wants to grant only the required access and check the contractor's identity and device each time access is requested.",
+    "paragraphs": [
+      "Zero trust architecture, or ZTA, bases access on explicit policy decisions instead of assuming a user or device is safe because it is inside a corporate network. A request can be evaluated using identity, device condition, requested resource, and other policy inputs.",
+      "Authentication verifies an identity, such as a user proving control of an account. Authorization decides what that verified identity can do. Least privilege grants only the access needed for the task and time period.",
+      "A zero trust policy can require multifactor authentication, a managed device, and access only to a specific application. The policy should define what happens when a check fails, such as denying or limiting access.",
+      "Secure Access Service Edge, or SASE, combines wide area networking functions with cloud-delivered security services. Security Service Edge, or SSE, refers to the security service portion without the full WAN networking scope.",
+      "SASE and SSE can provide security controls closer to users and cloud services. They do not automatically create a sound access policy. Organizations still set identity rules, permitted resources, and logging requirements."
+    ],
+    "example": "A contractor signs in with multifactor authentication from a compliant laptop. Policy permits access to the project application but denies access to payroll and network administration. When the contract ends, removing the contractor's role removes that application authorization.",
+    "question": "After a contractor proves their identity, the policy grants access to one project application but denies access to all other company systems. Which principle does this access decision apply?",
+    "choices": [
+      "Least privilege authorization",
+      "Public address assignment",
+      "Zero-touch provisioning"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Authorization grants only the specific access needed, which applies least privilege.",
+      "A public address is an internet-routable IPv4 address category. It does not define what an authenticated user may access.",
+      "Zero-touch provisioning automates device configuration. It does not define a user's application permissions."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply zero trust and SASE concepts",
+      "items": [
+        {
+          "label": "Verify each request",
+          "detail": "Evaluate identity and device condition"
+        },
+        {
+          "label": "Least access",
+          "detail": "Grant only resource-specific permissions"
+        },
+        {
+          "label": "SASE",
+          "detail": "Combines network access and cloud security"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use infrastructure as code and version control",
+    "opening": "A network team must apply the same switch configuration to 30 branch sites. It also needs to review changes and identify which update caused a configuration error.",
+    "paragraphs": [
+      "Infrastructure as code, or IaC, stores infrastructure configuration in machine-readable files that tools can apply. Templates and reusable tasks reduce repeated manual entry, though a person still needs to review changes and deployment results.",
+      "Automation tools can use inventories to select devices and variables to adapt a common template to each site. A playbook is a set of automated steps. Teams should test changes against a safe environment or limited pilot when possible.",
+      "Configuration drift occurs when a device's running configuration differs from the approved intended configuration. Compliance checks compare current state with required settings and report or correct differences, depending on the tool and policy.",
+      "Version control records changes to configuration files in a repository. A commit captures a change, a branch lets someone work separately, and a review can catch errors before merging. Version history can help identify when a bad change entered the approved configuration.",
+      "Version control does not automatically back up or secure device secrets. Repositories need access controls, secret handling, and a deployment process that checks the target and expected result."
+    ],
+    "example": "An engineer edits a branch switch template on a separate version control branch and commits the change with a note. A reviewer compares the change, then merges it. Automation applies it to one pilot switch first. The team checks the running configuration before expanding deployment.",
+    "question": "A technician needs to identify which approved template change introduced a wrong VLAN setting. Which capability is most directly useful?",
+    "choices": [
+      "A centralized repository with version history",
+      "A larger VXLAN identifier",
+      "A zero trust access check"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Version history records prior changes and helps locate when the VLAN setting changed.",
+      "A VXLAN Network Identifier labels a logical overlay segment. It does not record template revisions.",
+      "A zero trust access check evaluates access requests. It does not show the history of a configuration file."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use infrastructure as code and version control",
+      "items": [
+        {
+          "label": "Declare state",
+          "detail": "Store desired infrastructure in files"
+        },
+        {
+          "label": "Review changes",
+          "detail": "Track edits and approvals in version control"
+        },
+        {
+          "label": "Apply safely",
+          "detail": "Preview and verify tool-driven deployment"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Explain IPv6 and transition methods",
+    "opening": "A branch office has IPv4-only printers and an IPv6-capable application service. The address team is planning for IPv6 while keeping current services available during migration.",
+    "paragraphs": [
+      "Internet Protocol version 6, or IPv6, uses 128-bit addresses. Its much larger address space helps address IPv4 exhaustion. IPv6 addresses are written as groups of hexadecimal digits separated by colons, and consecutive zero groups can be compressed once with a double colon.",
+      "IPv6 is not directly compatible with IPv4 at the packet level. A network that uses both protocols often deploys dual stack, where hosts and routers run IPv4 and IPv6 at the same time. Each protocol still needs its own addresses, routes, and security rules.",
+      "Tunneling carries packets for one protocol inside packets of another protocol to cross a network that does not support the carried protocol natively. A tunnel adds encapsulation and depends on compatible tunnel endpoints and a working transport path.",
+      "NAT64 allows IPv6-only clients to reach selected IPv4 services through a translator, commonly alongside DNS64, which synthesizes IPv6 DNS answers from IPv4 records. NAT64 is a translation method, not a general replacement for dual stack in every network.",
+      "Choose a transition method based on which systems support each protocol and what communication is required. Test name resolution, routing, and security policy for both protocol paths. IPv6's large address space does not remove the need for network planning."
+    ],
+    "example": "During migration, a branch router and application server run both IPv4 and IPv6. An IPv6-capable laptop can reach the server over IPv6, while an older printer continues to use IPv4. The network team tests both routes and applies filtering rules to both protocols.",
+    "question": "A company wants IPv4 and IPv6 hosts to communicate using their native protocols on the same network during a gradual migration. Which method fits this requirement?",
+    "choices": [
+      "Dual stack",
+      "NAT64 only",
+      "VXLAN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Dual stack runs IPv4 and IPv6 together, allowing capable devices to use their native protocol paths.",
+      "NAT64 translates traffic to let IPv6 clients reach IPv4 services. It does not mean hosts run both protocols natively.",
+      "VXLAN encapsulates Layer 2 frames over an IP network. It is not an IPv4 and IPv6 transition method."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Explain IPv6 and transition methods",
+      "items": [
+        {
+          "label": "IPv6",
+          "detail": "Uses 128-bit addresses"
+        },
+        {
+          "label": "SLAAC",
+          "detail": "Builds addresses from router advertisements"
+        },
+        {
+          "label": "Dual stack",
+          "detail": "Runs IPv4 and IPv6 together"
+        },
+        {
+          "label": "Transition",
+          "detail": "Tunnels or translates between protocols"
+        }
+      ]
+    }
+  }
+]

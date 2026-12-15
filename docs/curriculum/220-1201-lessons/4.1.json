@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Explain virtual machines and hypervisors",
+    "opening": "A technician must run legacy software and test an unsigned driver without changing an employee laptop.",
+    "paragraphs": [
+      "A VM presents virtual CPU, memory, storage, and network devices to a guest OS. The host is the physical computer and its OS. A hypervisor allocates host resources and separates guest execution from ordinary host processes.",
+      "A Type 1 hypervisor runs directly on hardware; a Type 2 runs as an application on a host OS and suits client labs. Isolation has limits: shared folders, clipboard, USB passthrough, or bridged networking can expose host or LAN resources.",
+      "Size CPU, memory, virtual disk, and network for the workload while preserving capacity for the host. Snapshots capture a restorable VM state, but consume storage and depend on the original disk. They are not independent backups.",
+      "Check host virtualization support, guest compatibility, security, network, and storage requirements. Use a clean snapshot before risky changes and remove test data when finished.",
+      "VDI presents centrally hosted desktop sessions to users, while application virtualization delivers an application environment without installing it conventionally on each endpoint. A container shares the host kernel, so it is lighter than a full VM but does not provide the same separate guest operating system boundary.",
+      "Use a sandbox or VM to isolate risky tests, but review shared folders, clipboard, USB, and network exposure. A container shares the host kernel; a VM runs a guest OS. VDI provides centrally hosted desktops. Application virtualization can support legacy or cross-platform software without a conventional local installation. Select the approach based on isolation, compatibility, network, storage, and host resource requirements.",
+      "Choose Type 1 hypervisors for virtualization directly on server hardware and Type 2 for hosted desktop labs. Size CPU, memory, and storage to the guest workload, restrict virtual network access for sensitive guests, and keep snapshots separate from backups. Containers share the host kernel, so use VMs when a separate guest operating system or stronger isolation boundary is required.",
+      "A Linux workstation running a Windows guest gives a Windows-only tool its own OS. Application virtualization packages the app and its dependencies for a compatible host. A container shares the host kernel, so packaging alone cannot supply a different kernel."
+    ],
+    "example": "A laptop has 16 GB RAM and uses 8 GB at idle. A 4 GB legacy guest runs in a Type 2 VM with sharing disabled and NAT. The technician snapshots its clean state, tests the driver, then reverts. The host retains about 4 GB for other work, while the guest can fetch updates without becoming a directly reachable LAN peer.",
+    "visual": {
+      "kind": "flow",
+      "title": "Safe VM test",
+      "items": [
+        {
+          "label": "Host",
+          "detail": "Allocate resources"
+        },
+        {
+          "label": "Guest VM",
+          "detail": "Install driver in isolation"
+        },
+        {
+          "label": "Snapshot",
+          "detail": "Restore known state"
+        }
+      ]
+    },
+    "question": "Which plan tests the driver while limiting host and LAN exposure?",
+    "choices": [
+      "Install on host and uninstall if problems occur",
+      "Type 2 VM with sufficient resources, disabled sharing, NAT, and a clean snapshot",
+      "Use a container sharing the host kernel",
+      "Use bridged networking with shared folders and no recovery point"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Install on host and uninstall if problems occur is incorrect. It changes the production host, and uninstall may not reverse damage.",
+      "Correct. A Type 2 VM suits a client lab; resource sizing, disabled sharing, NAT, and snapshot address the stated constraints.",
+      "Use a container sharing the host kernel is incorrect. A container shares the host kernel and is not equivalent to a separate guest OS for this driver test.",
+      "Use bridged networking with shared folders and no recovery point is incorrect. Bridging adds LAN presence, shared folders expose host data, and no snapshot removes rollback."
+    ]
+  },
+  {
+    "title": "Set resource and network options for a VM",
+    "opening": "A developer needs test VM updates, while office workstations must not initiate sessions to it.",
+    "paragraphs": [
+      "Give the guest enough CPU, memory, and virtual disk while leaving capacity for the host. Thin disks can grow; monitor host free space because a full host disk can affect all guests.",
+      "NAT lets the guest initiate outbound connections through the host. LAN devices ordinarily cannot initiate sessions to the guest unless a port is forwarded. Bridged mode gives the VM a physical-LAN presence and address.",
+      "Host-only connects the guest with the host and often other host-only VMs, but has no external path by itself. Select the mode from the required direction of traffic.",
+      "After choosing a mode, check guest address, gateway, DNS, and firewall. A virtual NIC alone does not ensure connectivity."
+    ],
+    "example": "The host has capacity for a guest assigned 2 vCPUs, 4 GB RAM, and a 60 GB virtual disk. NAT gives it an address and outbound access to update services. A second office workstation cannot initiate a session because no forwarding rule exists.",
+    "visual": {
+      "kind": "compare",
+      "title": "VM network modes",
+      "items": [
+        {
+          "label": "NAT",
+          "detail": "Outbound through host"
+        },
+        {
+          "label": "Bridged",
+          "detail": "Peer on physical LAN"
+        },
+        {
+          "label": "Host-only",
+          "detail": "Private VM network"
+        }
+      ]
+    },
+    "question": "Which mode provides outbound updates without ordinary inbound access from office devices?",
+    "choices": [
+      "Bridged, so the VM is a full LAN peer",
+      "NAT with no inbound port forwarding",
+      "Host-only with no host route or internet",
+      "Disconnected virtual adapter"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Bridged, so the VM is a full LAN peer is incorrect. Bridged gives LAN presence and does not itself prevent LAN-initiated traffic.",
+      "Correct. NAT supports guest-originated traffic; without forwarding, unsolicited inbound sessions are unavailable.",
+      "Host-only with no host route or internet is incorrect. Host-only as described has no route to update servers.",
+      "Disconnected virtual adapter is incorrect. A disconnected adapter cannot provide update access."
+    ]
+  }
+]

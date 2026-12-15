@@ -1,0 +1,81 @@
+[
+  {
+    "title": "Compare edition features and limits",
+    "opening": "Windows editions differ in management and security features.",
+    "paragraphs": [
+      "Home suits standalone consumer use; Pro adds business features such as domain join, BitLocker, and Group Policy; Enterprise adds organization-scale controls.",
+      "Pro for Workstations targets specialized high-performance hardware. N editions omit specified media technologies. Check the target feature, edition, hardware requirements, and upgrade path rather than assuming all editions are interchangeable. TPM and UEFI requirements can affect Windows 11 eligibility. For example, a remote worker who must host incoming Remote Desktop sessions needs a supported Pro-or-higher edition; an N edition omits specified media components, while Pro for Workstations targets demanding workloads. Check the exact Windows release documentation for RAM ceilings and edition-to-edition upgrade eligibility before buying or upgrading.",
+      "For Windows 11, Home supports up to 128 GB of physical memory, Pro supports 2 TB and Pro for Workstations supports 6 TB. A 256 GB build exceeds the Home limit even when every module fits. Check the board and processor limits too."
+    ],
+    "example": "A new PC must join a local Active Directory domain. Check its Windows edition before troubleshooting credentials on a Home installation.",
+    "visual": {
+      "kind": "compare",
+      "title": "Compare edition features and limits",
+      "items": [
+        {
+          "label": "Home",
+          "detail": "Everyday personal use"
+        },
+        {
+          "label": "Pro",
+          "detail": "Supports joining a business domain"
+        }
+      ]
+    },
+    "question": "A company laptop must join an on-premises domain and use BitLocker. Which edition is the minimum sensible choice?",
+    "choices": [
+      "Windows Home",
+      "Windows Pro",
+      "Windows N Home",
+      "Windows 10 Home in workgroup mode"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Home does not provide the required domain-join and BitLocker feature set.",
+      "Correct. Pro includes domain-join and BitLocker capabilities. Confirm the exact device and policy requirements.",
+      "Not the best choice. N editions omit media features and Home still lacks the required Pro management features.",
+      "Not the best choice. A workgroup configuration does not meet domain membership, and Home lacks the needed edition features."
+    ]
+  },
+  {
+    "title": "Choose an upgrade path that meets hardware requirements",
+    "opening": "Compare upgrade paths before purchasing or changing editions.",
+    "paragraphs": [
+      "In-place upgrade can retain supported apps and settings when the source edition, destination edition, and hardware qualify.",
+      "A clean install replaces the current environment and needs a backup and reinstall plan. Windows 10/11 Home, Pro, Pro for Workstations, and Enterprise have different features and RAM limits; Pro adds domain, BitLocker, and gpedit.msc features. Windows 11 also has TPM and UEFI requirements. Validate edition path and licensing first."
+    ],
+    "example": "A replacement CPU supports the target OS, but the installer still reports missing security hardware. Check the firmware TPM settings before buying parts.",
+    "visual": {
+      "kind": "compare",
+      "title": "Choose an upgrade path that meets hardware requirements",
+      "items": [
+        {
+          "label": "Compatibility",
+          "detail": "Check CPU and TPM requirements"
+        },
+        {
+          "label": "Upgrade",
+          "detail": "Retain supported apps and data"
+        },
+        {
+          "label": "Clean install",
+          "detail": "Rebuild from a fresh OS"
+        }
+      ]
+    },
+    "question": "A Windows 10 Home PC has compatible TPM and UEFI hardware. It needs Windows 11 Pro features, and the user wants apps retained. What should support verify first?",
+    "choices": [
+      "That the device can upgrade to Pro through a supported in-place path",
+      "That Home can join a domain if the user is an administrator",
+      "That disabling TPM will make the upgrade compatible",
+      "That a clean install preserves all applications automatically"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Edition path, license, and app compatibility determine whether an in-place upgrade can retain the environment.",
+      "Not the best choice. Local administrator rights do not add domain-join capabilities to Home.",
+      "Not the best choice. TPM is a Windows 11 requirement on supported configurations; disabling it moves away from compliance.",
+      "Not the best choice. A clean install removes the current app environment; applications usually must be reinstalled."
+    ]
+  }
+]

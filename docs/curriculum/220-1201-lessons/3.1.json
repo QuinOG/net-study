@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Compare panel and backlight types",
+    "opening": "LCD panels use liquid crystals to control light from a backlight. IPS panels usually keep color and contrast more consistent when viewed off-axis. TN panels often favor fast response at lower cost, while VA panels tend to provide stronger native contrast. Compare the specific model measurements because panel labels do not guarantee uniform performance.",
+    "paragraphs": [
+      "OLED pixels emit their own light, so a black pixel can turn off instead of blocking a backlight. This can produce deep blacks, but static interface elements can wear unevenly over time. Mini-LED remains an LCD design, with many small backlight zones that improve local dimming. A touch screen also needs a digitizer to detect finger or stylus input.",
+      "For photo review, compare IPS viewing angles and measured sRGB or DCI-P3 gamut coverage. For a bright room, consider brightness and reflections. For a fixed dashboard, consider OLED burn-in risk and whether an LCD is a better fit.",
+      "A static taskbar left on an OLED display for long periods can wear those pixels unevenly, producing burn-in. If touch input fails but the image remains normal, the digitizer path may be at fault; if an external mouse works, that helps separate touch input from display output.",
+      "Separate image generation from touch input when diagnosing a touchscreen: a normal image with failed touch directs attention to the digitizer or its connection. A faint image under a flashlight suggests the backlight path, including an inverter on older CCFL models. Pixel density describes detail per physical size; refresh rate describes redraw frequency; gamut describes reproducible colors."
+    ],
+    "example": "Older LCD designs may use a fluorescent backlight and an inverter to convert power for it. A failed inverter can leave a dim image that is easier to see with a flashlight. Modern LED-backlit LCDs do not use that older inverter arrangement. For example, if a laptop image is visible only under a flashlight, investigate backlight power rather than replacing the LCD panel first.",
+    "visual": {
+      "kind": "compare",
+      "title": "Display priorities",
+      "items": [
+        {
+          "label": "IPS",
+          "detail": "Wide viewing angles"
+        },
+        {
+          "label": "Color gamut",
+          "detail": "Measure color coverage"
+        },
+        {
+          "label": "Refresh rate",
+          "detail": "Updates per second"
+        }
+      ]
+    },
+    "question": "A laptop LCD looks dim, but a faint desktop image is visible when a flashlight shines on it. Which component path should be checked first?",
+    "choices": [
+      "The backlight power path, including the inverter if the model uses a CCFL backlight",
+      "The keyboard layout setting",
+      "The SSD SATA cable",
+      "The touch digitizer calibration"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A faint image under external light means the LCD is drawing an image but its backlight is not illuminating it. Older CCFL models use an inverter.",
+      "Keyboard layout does not affect panel illumination.",
+      "A storage cable cannot cause the panel backlight to fail.",
+      "Digitizer calibration affects touch input, not screen brightness."
+    ]
+  },
+  {
+    "title": "Match resolution and refresh rate to use",
+    "opening": "Resolution is the number of pixels in the image, such as 1920 by 1080. More pixels can show finer detail, but the graphics device must render them and the operating system may scale text. Pixel density depends on both resolution and physical screen size. A 4K image on a small panel has more pixels per inch than the same resolution on a large television.",
+    "paragraphs": [
+      "Refresh rate is how many times per second the display can redraw, measured in hertz. A 60 Hz panel refreshes up to 60 times each second; a 144 Hz panel can show more updates when the graphics source and connection provide them. A higher refresh rate can make pointer movement and games look smoother, but it does not improve static text detail.",
+      "Resolution, refresh rate, and color gamut describe different properties. A 4K panel can show fine detail at 60 Hz, while a 1080p panel may provide smoother motion at 144 Hz. Verify the port and cable can carry the requested combination before diagnosing a display that falls back to a lower mode.",
+      "Pixel density depends on pixel count and physical panel size, so the same resolution appears sharper on a smaller display. Color gamut is the range of colors a display can reproduce. For photo or print work, choose a panel that covers the required color space and calibrate it; for motion, prioritize refresh rate and verify the whole signal path."
+    ],
+    "example": "Check the whole signal path. The GPU, port, cable or adapter, and monitor must all support the requested resolution and refresh combination. For example, a monitor rated 4K at 120 Hz may fall back to 60 Hz when connected through an older HDMI adapter. Color gamut describes the range of colors a display can reproduce, so it matters more for photo work than refresh rate.",
+    "visual": {
+      "kind": "compare",
+      "title": "Smooth motion",
+      "items": [
+        {
+          "label": "Panel rate",
+          "detail": "Check supported refresh"
+        },
+        {
+          "label": "GPU output",
+          "detail": "Confirm frame capacity"
+        },
+        {
+          "label": "Cable path",
+          "detail": "Verify bandwidth support"
+        }
+      ]
+    },
+    "question": "A gamer wants smoother motion and has a GPU capable of 144 frames per second. Which display requirement directly supports that goal?",
+    "choices": [
+      "A panel with a refresh rate of at least 144 Hz and a connection that supports the mode",
+      "A larger SSD",
+      "A wider color gamut only",
+      "A 60 Hz panel with a higher pixel density"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The panel and complete connection path must support the higher refresh rate.",
+      "Storage capacity does not change display refresh.",
+      "Color gamut changes color range, not motion smoothness.",
+      "Pixel density improves detail, but a 60 Hz panel cannot refresh 144 times per second."
+    ]
+  }
+]

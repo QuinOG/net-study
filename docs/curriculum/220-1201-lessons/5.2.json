@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Read drive health and performance symptoms",
+    "opening": "A desktop reports a S.M.A.R.T. warning, slow file access, and an intermittent ?no bootable device? message.",
+    "paragraphs": [
+      "S.M.A.R.T. warnings, clicking or grinding, extended reads/writes, low IOPS, missing drives, and boot errors indicate possible storage failure. A warning cannot predict exact failure time, but it requires prompt data protection.",
+      "Identify whether the drive, cable, controller, or OS is involved. Check indicators, connections, firmware detection, and OS visibility without repeatedly stressing a suspect drive. Clicking or grinding from an HDD is especially concerning.",
+      "If data remains accessible, prioritize a verified backup or approved recovery before repair. Avoid formatting, initializing, rebuilding, or destructive tools until the recovery plan is clear. Record the device identity and error.",
+      "Slow access may also reflect interface faults, a full disk, or array degradation. Compare device and controller status; slowness alone does not prove drive failure.",
+      "Use status LEDs, noise, boot errors, SMART health, read/write time, and IOPS together. Clicking or grinding and SMART warnings raise failure risk; protect data before testing. Compare RAID tolerance: 0 none, 1 one member per mirror, 5 one member, 6 two members, and 10 one per mirror pair. Follow controller documentation for rebuilds and never treat redundancy as backup.",
+      "A boot-device error can mean the drive is missing, the firmware boot order is wrong, or the drive has no valid boot files. Confirm detection before changing data. Compare RAID levels by failure tolerance: RAID 0 has none, RAID 1 mirrors, RAID 5 tolerates one disk, RAID 6 two, and RAID 10 mirrors striped pairs; keep independent backups."
+    ],
+    "example": "A readable drive reports S.M.A.R.T. failure. The technician copies priority files to a verified destination, checks the copy, records the drive identity, then schedules replacement. Data protection comes before intensive diagnostics.",
+    "visual": {
+      "kind": "flow",
+      "title": "Drive warning response",
+      "items": [
+        {
+          "label": "Warning",
+          "detail": "SMART and read errors"
+        },
+        {
+          "label": "Protect",
+          "detail": "Copy critical data first"
+        },
+        {
+          "label": "Replace",
+          "detail": "Verify backup, service drive"
+        }
+      ]
+    },
+    "question": "What should be prioritized when a readable drive reports a S.M.A.R.T. failure?",
+    "choices": [
+      "Initialize it so the OS recreates its partition table",
+      "Verify a backup or recovery copy before replacement or intensive testing",
+      "Run repeated full-surface benchmarks first",
+      "Delete files until the warning clears"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Initialize it so the OS recreates its partition table is incorrect. Initialization can overwrite metadata and complicate recovery.",
+      "Correct. Preserve and verify accessible data first, then proceed under the recovery plan.",
+      "Run repeated full-surface benchmarks first is incorrect. Repeated scans increase activity and delay data protection.",
+      "Delete files until the warning clears is incorrect. Free space does not clear a hardware health warning."
+    ]
+  },
+  {
+    "title": "Protect data while diagnosing an array",
+    "opening": "A RAID controller alarms that one member is missing; the volume is accessible, but a second disk reports a health warning.",
+    "paragraphs": [
+      "RAID tolerance depends on level and member failures. RAID 0 has no redundancy; RAID 1 mirrors; RAID 5 tolerates one member; RAID 6 tolerates two; RAID 10 combines mirrors and striping but tolerates failures only when surviving mirror copies remain.",
+      "For an alarm or missing drive, identify RAID level, controller state, member identity, and backup status. Do not pull more drives or clear metadata based on an alarm alone.",
+      "A rebuild reads surviving members and writes a replacement, stressing remaining drives. Confirm the exact slot and compatible replacement, review recovery steps, and verify backup when data is accessible.",
+      "If a degraded array has another warned disk, escalate before rebuilding unless the approved procedure directs it. Preserve logs and configuration; never initialize over data that needs recovery."
+    ],
+    "example": "A RAID 5 array is degraded and a second member warns of failure. The technician records controller state, confirms backups, copies critical accessible data, and escalates. They defer a read-intensive rebuild until the recovery decision is approved.",
+    "visual": {
+      "kind": "flow",
+      "title": "Degraded array response",
+      "items": [
+        {
+          "label": "Identify",
+          "detail": "Match failed slot"
+        },
+        {
+          "label": "Protect",
+          "detail": "Verify backup or copy"
+        },
+        {
+          "label": "Rebuild",
+          "detail": "Follow controller procedure"
+        }
+      ]
+    },
+    "question": "What best protects data in this degraded RAID 5 case?",
+    "choices": [
+      "Rebuild immediately without checking backup",
+      "Record state, verify backup/recovery options, and escalate before a risky rebuild",
+      "Clear controller configuration and recreate the array",
+      "Assume RAID 5 tolerates two failed members"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Rebuild immediately without checking backup is incorrect. Another member may fail during a rebuild, so first establish a data plan.",
+      "Correct. A degraded RAID 5 has used its one-member tolerance; preserve state and avoid added risk without an approved plan.",
+      "Clear controller configuration and recreate the array is incorrect. Clearing configuration may destroy metadata needed to recover the array.",
+      "Assume RAID 5 tolerates two failed members is incorrect. RAID 5 does not provide two-member failure tolerance."
+    ]
+  }
+]

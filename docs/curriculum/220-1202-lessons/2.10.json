@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Harden router administration and placement",
+    "opening": "Harden routers by replacing default credentials, applying vendor firmware updates, restricting management access, and securing physical placement.",
+    "paragraphs": [
+      "Disable UPnP and unused services when unnecessary.",
+      "Filtering should answer a defined need; avoid internet-facing administration and unnecessary port forwarding. A router still uses factory credentials and old firmware. Update from the vendor, set a unique admin password, disable remote management and unnecessary UPnP, then review clients."
+    ],
+    "example": "A shop moves its router from a public shelf into a locked communications cabinet. Customers can no longer reach the reset button.",
+    "question": "Which change most directly reduces router exposure?",
+    "choices": [
+      "Update firmware",
+      "Hide the SSID but keep the default admin password",
+      "Enable UPnP and open every inbound port",
+      "Place the router in an accessible public area"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Current firmware patches known router flaws and directly reduces the chance that attackers can exploit exposed management or network services.",
+      "Hiding the SSID does not secure router administration; the default password can still let someone who reaches the admin interface take control.",
+      "UPnP and opening every inbound port expose services to unsolicited connections instead of reducing the router?s attack surface.",
+      "A router in a public area can be reached or reset by unauthorized people, increasing its physical and administrative exposure."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Harden router administration and placement",
+      "items": [
+        {
+          "label": "Admin password",
+          "detail": "Replace default credentials"
+        },
+        {
+          "label": "Placement",
+          "detail": "Limit physical access"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Set wireless encryption, guest access, and firewall rules",
+    "opening": "Use WPA2-AES or WPA3 according to client support, a unique passphrase, and isolated guest access.",
+    "paragraphs": [
+      "Disable unused firewall ports; forward only a documented service port.",
+      "SSID broadcast settings are not encryption. A screened subnet can isolate exposed services from the internal LAN. Visitors need internet but not access to shared drives. Enable an encrypted guest SSID, block guest-to-LAN traffic, and avoid inbound forwarding without a service requirement."
+    ],
+    "example": "Guests can browse the web but cannot reach the shop's register. The guest network permits internet traffic and blocks access to internal systems.",
+    "question": "Guests need internet access without reaching office devices. Configure what?",
+    "choices": [
+      "An encrypted isolated guest network that denies access to the internal LAN",
+      "Share the staff SSID and password",
+      "Disable encryption and hide the SSID",
+      "Forward all inbound ports to a workstation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Encryption protects guest wireless traffic, and isolation with a rule denying internal LAN access provides internet service without exposing office devices.",
+      "Sharing the staff credentials gives guests the same network access as employees and prevents separate control of guest access.",
+      "An open network does not encrypt wireless traffic, and hiding its name does not prevent clients from discovering or joining it.",
+      "Forwarding every inbound port to a workstation exposes services directly and does not isolate guests from office resources."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Set wireless encryption, guest access, and firewall rules",
+      "items": [
+        {
+          "label": "WPA3",
+          "detail": "Protect compatible wireless clients"
+        },
+        {
+          "label": "Guest SSID",
+          "detail": "Separate visitors from staff"
+        },
+        {
+          "label": "Firewall",
+          "detail": "Restrict inbound connections"
+        }
+      ]
+    }
+  }
+]

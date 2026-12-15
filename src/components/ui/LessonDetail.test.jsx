@@ -81,7 +81,7 @@ test('the dashboard lesson route opens a multi-section lesson and supports keybo
 test('shows a compact header, back path, XP and section progress', async () => {
   renderLesson();
   await screen.findByRole('tab', { name: 'Overview', selected: true });
-  expect(screen.getByRole('link', { name: /learning paths/i })).toHaveAttribute('href', '/dashboard/learning-paths');
+  expect(screen.getByRole('link', { name: /extra labs/i })).toHaveAttribute('href', '/dashboard/learning-paths?track=labs');
   expect(screen.getAllByText('+150 XP')[0]).toBeInTheDocument();
   expect(screen.getByText('Section 1 of 3')).toBeInTheDocument();
 });

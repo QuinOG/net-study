@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Compare HDD and SSD form factors",
+    "opening": "A hard disk drive stores data on spinning magnetic platters. Its spindle speed affects rotational delay, and moving parts make it more sensitive to shock. Common internal sizes are 2.5 inch for laptops and compact devices and 3.5 inch for desktop systems. An HDD can offer high capacity at lower cost per gigabyte.",
+    "paragraphs": [
+      "A solid-state drive stores data in flash memory and has no spinning platter. It usually responds faster and tolerates movement better than an HDD. SATA SSDs come in 2.5-inch and mSATA forms. M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol.",
+      "A drive can match a slot physically but still use the wrong protocol. An M.2 SATA module will not operate in every M.2 PCIe-only slot, and an NVMe module needs a compatible PCIe connection. Check the motherboard manual for slot key, module length, shared lanes, and boot support.",
+      "HDD spindle speed is measured in RPM. A 7200 RPM drive generally has lower rotational delay than a 5400 RPM drive, but workload, cache, and interface also affect performance. For example, faster spindle speed cannot make an HDD respond like an NVMe SSD for random access.",
+      "Do not infer protocol from shape: M.2 can carry SATA or PCIe/NVMe, while mSATA is a distinct interface. Match drive form factor and interface to the system. Higher HDD spindle speed can reduce access latency. RAID 0 has no redundancy; RAID 1 mirrors; RAID 5 tolerates one disk failure; RAID 6 tolerates two; RAID 10 combines mirrors and striping. RAID does not replace backup."
+    ],
+    "example": "Interface and form factor both matter. NVMe communicates over PCIe and typically provides lower latency and higher throughput than SATA. SAS appears in enterprise storage and is not interchangeable with SATA in every controller or bay. For a replacement, inspect the physical bay, connector, firmware support, and workload before ordering.",
+    "visual": {
+      "kind": "compare",
+      "title": "Drive fit",
+      "items": [
+        {
+          "label": "2.5-inch SATA",
+          "detail": "Fits matching drive bay"
+        },
+        {
+          "label": "M.2 NVMe",
+          "detail": "Needs compatible M.2 slot"
+        },
+        {
+          "label": "External SSD",
+          "detail": "Uses supported USB port"
+        }
+      ]
+    },
+    "question": "A desktop has a free M.2 slot that supports PCIe NVMe. Which drive fits the interface requirement?",
+    "choices": [
+      "An M.2 NVMe SSD supported by the slot",
+      "A 2.5-inch SATA HDD without an adapter",
+      "An mSATA drive in any M.2 slot",
+      "A 3.5-inch SAS drive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Verify the M.2 key, length, and supported PCIe generation in the board manual.",
+      "A 2.5-inch drive uses a different physical connection.",
+      "mSATA uses a different connector and protocol from a PCIe NVMe slot.",
+      "A 3.5-inch SAS drive requires a compatible bay and controller."
+    ]
+  },
+  {
+    "title": "Match interfaces and removable media to a workload",
+    "opening": "Choose storage by capacity, speed, durability, interface, and recovery needs. A 7200 RPM HDD can hold large files economically, while an SSD improves boot and application response. NVMe over PCIe can serve heavy transfer workloads, but a workload that mostly reads small documents may not benefit enough to justify the cost.",
+    "paragraphs": [
+      "Removable flash drives and memory cards are convenient for transfer, but they can be lost, damaged, or worn by repeated writes. Use encryption for sensitive files and verify that the computer has the matching card reader. Optical drives read or write discs; they are useful for legacy media and distribution but offer less convenient capacity and speed than current flash storage.",
+      "Choose RAID based on its failure behavior. RAID 1 keeps mirrored copies, RAID 5 tolerates one drive failure, RAID 6 tolerates two, and RAID 10 combines mirrors and striping. Confirm the controller supports the level and maintain a separate tested backup for recovery.",
+      "For an HDD replacement, match the bay form factor and interface, then choose capacity and spindle speed that meet the workload. SATA and SAS drives require controller support for their interface; a connector that appears similar does not guarantee compatibility. RAID 0 has no redundancy, RAID 1 mirrors, RAID 5 uses single parity, RAID 6 uses dual parity, and RAID 10 stripes mirrored pairs."
+    ],
+    "example": "RAID combines drives for performance, redundancy, or both. RAID 0 stripes data for speed but has no redundancy. RAID 1 mirrors data, while RAID 5 and 6 use parity and RAID 10 combines mirroring and striping. RAID is not a backup. Keep a separate backup because deletion, malware, controller failure, or multiple drive failures can still destroy an array.",
+    "visual": {
+      "kind": "compare",
+      "title": "Storage use",
+      "items": [
+        {
+          "label": "External SSD",
+          "detail": "Fast, reusable file transfer"
+        },
+        {
+          "label": "Optical disc",
+          "detail": "Low capacity, removable media"
+        },
+        {
+          "label": "Flash drive",
+          "detail": "Portable, check durability"
+        }
+      ]
+    },
+    "question": "A workstation uses RAID 0 for fast temporary video scratch files. Which statement describes the data risk?",
+    "choices": [
+      "RAID 0 stripes data but provides no redundancy, so a drive failure can lose the array",
+      "RAID 0 mirrors each file to a second drive",
+      "RAID 0 replaces the need for backup",
+      "RAID 0 corrects single-bit memory errors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 0 distributes data across disks for performance but has no fault tolerance.",
+      "Mirroring describes RAID 1.",
+      "RAID does not replace a separate backup.",
+      "Memory error correction is an ECC RAM function."
+    ]
+  }
+]

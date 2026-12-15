@@ -3,7 +3,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Dashboard from './Dashboard';
 import { UserContext } from '../../context/UserContext';
-import { ALL_LESSONS } from '../../data/lessonCatalog';
+import { ALL_LESSONS, COURSES, EXTRA_LESSONS } from '../../data/lessonCatalog';
+import { ACTIVE_TRACK_KEY } from '../../utils/activeTrack';
 import { CAREER_GOAL_KEY } from '../../utils/gamification';
 
 vi.mock('../../utils/SoundManager', () => ({ default: { play: vi.fn() } }));
@@ -45,7 +46,7 @@ test('returning learner continues at the first incomplete lesson with real histo
 
   expect(screen.getByRole('heading', { level: 1, name: 'Welcome back, Maya' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 2, name: next.title })).toBeInTheDocument();
-  expect(screen.getByText(`You finished ${prev.title}. ${next.description}`)).toBeInTheDocument();
+  expect(screen.getByText(`You finished ${prev.title}. Objective ${next.networkObjective}: ${next.objectiveTitle}.`)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /continue lesson/i })).toHaveAttribute('href', next.path);
 
   const stops = within(route()).getAllByRole('link');
@@ -59,10 +60,50 @@ test('returning learner continues at the first incomplete lesson with real histo
   expect(route().textContent).not.toMatch(/lock/i);
 });
 
+test('dashboard defaults to Network+ and tracks extra labs separately', () => {
+  renderDashboard({ completedLessons: [EXTRA_LESSONS[0].key, EXTRA_LESSONS[1].key] });
+  const first = ALL_LESSONS[0];
+
+  // Lab history makes this a return visit, but the Network+ course has not started.
+  expect(screen.getByRole('heading', { level: 1, name: 'Welcome back, Maya' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /start first lesson/i })).toHaveAttribute('href', first.path);
+  const bar = screen.getByRole('progressbar', { name: 'Network+ N10-009 progress' });
+  expect(bar).toHaveAttribute('aria-valuenow', '0');
+  expect(bar).toHaveAttribute('aria-valuemax', String(ALL_LESSONS.length));
+  expect(within(route()).getAllByRole('link')[0]).toHaveAccessibleName(`Objective 1.1, lesson 1: ${first.title}. Up next`);
+  expect(screen.getByRole('link', { name: 'View full path' })).toHaveAttribute('href', '/dashboard/learning-paths?track=network');
+  expect(screen.getByRole('link', { name: `Extra labs 2/${EXTRA_LESSONS.length} lessons done` }))
+    .toHaveAttribute('href', '/dashboard/learning-paths?track=labs');
+});
+
+test('choosing a course switches the hero, route and progress, and is remembered', () => {
+  const a1 = COURSES.find((c) => c.id === 'a1');
+  const userStats = { completedLessons: [a1.lessons[0].key, ...ALL_LESSONS.slice(0, 3).map((l) => l.key)] };
+  const first = renderDashboard(userStats);
+  const picker = () => screen.getByRole('group', { name: 'Course' });
+  expect(within(picker()).getByRole('button', { name: /^Network\+ 3\/97/ })).toHaveAttribute('aria-pressed', 'true');
+
+  const expectCoreOne = () => {
+    expect(within(picker()).getByRole('button', { name: /^A\+ Core 1 1\/54/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { level: 2, name: a1.lessons[1].title })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /continue lesson/i })).toHaveAttribute('href', a1.lessons[1].path);
+    expect(screen.getByRole('progressbar', { name: 'A+ Core 1 220-1201 progress' })).toHaveAttribute('aria-valuenow', '1');
+    expect(within(route()).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(a1.lessons.slice(0, 5).map((l) => l.path));
+    expect(screen.getByRole('link', { name: 'View full path' })).toHaveAttribute('href', '/dashboard/learning-paths?track=a1');
+  };
+  fireEvent.click(within(picker()).getByRole('button', { name: /^A\+ Core 1/ }));
+  expectCoreOne();
+  expect(localStorage.getItem(ACTIVE_TRACK_KEY)).toBe('a1');
+
+  first.unmount();
+  renderDashboard(userStats);
+  expectCoreOne();
+});
+
 test('all lessons complete falls back to a practice recommendation', () => {
   renderDashboard({ completedLessons: ALL_LESSONS.map((l) => l.key), totalXP: 1200 });
-  expect(screen.getByText(`All ${ALL_LESSONS.length} lessons complete · Network+ Prep`)).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 2, name: 'Port Number Game' })).toBeInTheDocument();
+  expect(screen.getByText(`All ${ALL_LESSONS.length} Network+ N10-009 lessons complete`)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: 'Ports & Protocols' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /start practice/i })).toHaveAttribute('href', '/dashboard/port');
 
   const stops = within(route()).getAllByRole('link');
@@ -79,10 +120,10 @@ test('filters narrow the practice shelf and goal choice drives goal match', () =
   const filters = within(library).getByRole('group', { name: 'Filter missions' });
   const shelfLinks = () => within(library).getAllByRole('link', { name: /start mission/i });
 
-  fireEvent.click(within(filters).getByRole('button', { name: /preview labs/i }));
+  fireEvent.click(within(filters).getByRole('button', { name: /applied labs/i }));
   expect(shelfLinks()).toHaveLength(3);
   fireEvent.click(within(filters).getByRole('button', { name: /core drills/i }));
-  expect(shelfLinks()).toHaveLength(5);
+  expect(shelfLinks()).toHaveLength(4);
 
   const picker = screen.getByRole('group', { name: 'Training goal' });
   fireEvent.click(within(picker).getByRole('button', { name: 'Security / SOC' }));
@@ -92,7 +133,7 @@ test('filters narrow the practice shelf and goal choice drives goal match', () =
 
   fireEvent.click(within(filters).getByRole('button', { name: /goal match/i }));
   const hrefs = shelfLinks().map((a) => a.getAttribute('href'));
-  expect(hrefs).toEqual(['/dashboard/port', '/dashboard/protocol', '/dashboard/firewall-rules', '/dashboard/encryption-challenge']);
+  expect(hrefs).toEqual(['/dashboard/port', '/dashboard/firewall-rules', '/dashboard/encryption-challenge']);
 });
 
 test('welcome row shows today and streak, and jumps to goals', () => {

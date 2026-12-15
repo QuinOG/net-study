@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Harden devices and disable unused services",
+    "opening": "A newly installed switch still has default management settings and several services that the office does not use.",
+    "paragraphs": [
+      "Device hardening reduces exposed functions and protects administrative access. Replace default passwords, use unique administrator accounts, and apply the organization's approved secure configuration.",
+      "Disable unused services and management interfaces. Each listening service can create another path that needs maintenance and monitoring. Keep required services patched and restrict them to the systems that need access.",
+      "Use encrypted management protocols and a dedicated management network where available. Limit administrator access to approved hosts, require multifactor authentication when supported, and log configuration changes. Manage cryptographic keys separately from the data they protect. Restrict key access, keep recovery copies under approved controls, rotate or revoke keys when policy or exposure requires it, and avoid placing secrets in scripts or shared configuration files.",
+      "Back up the known-good configuration and document approved exceptions. Review settings after updates or equipment changes so unused access does not return."
+    ],
+    "example": "The network team changes the switch's default credentials, enables approved encrypted management from the admin subnet, disables unused discovery and web services, and stores a reviewed configuration backup.",
+    "question": "A network printer has an unused remote administration service enabled for all subnets. What is the best hardening action?",
+    "choices": [
+      "Disable the service if it is not required, or restrict it to approved management hosts",
+      "Leave it enabled because the printer is behind a firewall",
+      "Give every employee the administrator password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Remove the unnecessary service or restrict necessary access to authorized management hosts.",
+      "A firewall can reduce exposure, but an unused service still increases risk and should be reviewed.",
+      "Shared broad credentials remove accountability and grant unnecessary access."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Harden devices and disable unused services",
+      "items": [
+        {
+          "label": "Defaults",
+          "detail": "Replace factory credentials before deployment"
+        },
+        {
+          "label": "Services",
+          "detail": "Disable unused listening functions"
+        },
+        {
+          "label": "Updates",
+          "detail": "Apply approved fixes and secure settings"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Control access with NAC, 802.1X, and port security",
+    "opening": "A visitor plugs a personal laptop into an open office jack. The switch should verify whether the device and user may join the network.",
+    "paragraphs": [
+      "Network access control (NAC) applies policy when a device connects. It can check identity or device state and place a device into an appropriate network, such as a restricted remediation segment.",
+      "IEEE 802.1X is a port-based access control standard. A client, called the supplicant, provides credentials to an authenticator such as a switch or wireless access point. The authenticator can consult an authentication server before granting network access.",
+      "Port security limits which device addresses a switch port accepts and can define how the switch responds to violations. MAC filtering uses a device's Media Access Control (MAC) address to allow or deny network access, but addresses can be observed or changed, so it is not strong identity proof. These controls help restrict access but do not prove a user's identity or replace 802.1X.",
+      "Choose controls that match the access method and policy. Document exceptions for devices that cannot use 802.1X, monitor violations, and avoid leaving unused wall ports active without a business need."
+    ],
+    "example": "The office uses 802.1X for employee laptops, places unknown devices in a restricted onboarding segment through NAC, and disables unused wired ports. A printer that cannot authenticate has a documented exception on a restricted port.",
+    "question": "A company wants employee identity checks before laptops use wired office access. Which control best fits?",
+    "choices": [
+      "802.1X authentication at the switch port",
+      "A static DHCP reservation for every laptop",
+      "Port security alone as proof of employee identity"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 802.1X can authenticate a user or device before granting network access.",
+      "A reservation assigns predictable addressing but does not authenticate the user.",
+      "Port security can limit device addresses but does not establish employee identity."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Control access with NAC, 802.1X, and port security",
+      "items": [
+        {
+          "label": "NAC",
+          "detail": "Applies policy when a device connects"
+        },
+        {
+          "label": "802.1X",
+          "detail": "Authenticates access at the network port"
+        },
+        {
+          "label": "Port security",
+          "detail": "Limits devices or addresses on a switch port"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Write ACL and content filtering rules",
+    "opening": "A branch office must allow staff to reach a payroll service while blocking unrelated traffic between the staff and server networks.",
+    "paragraphs": [
+      "An access control list (ACL) is an ordered set of permit and deny rules applied to traffic. Rules commonly match source, destination, protocol, and port. The device evaluates them according to its documented processing behavior.",
+      "Start with the required business flow. State which source needs which destination and service, then allow that specific traffic. Deny other traffic across the boundary when policy requires it.",
+      "Rule order matters on many devices. A broad permit placed before a specific deny can make the deny ineffective. Include a clear default action and check for implicit deny behavior in the platform documentation.",
+      "URL filtering applies policy to requested web addresses, while content filtering can apply policy to web destinations or categories. Use these controls to block known risky or prohibited content under organizational policy, and provide a review path for mistaken blocks. Log enough detail to investigate without collecting unnecessary user data."
+    ],
+    "example": "An ACL permits the payroll subnet to reach the payroll server on its documented secure web service, then denies other traffic from that subnet to the server zone. A URL or content filter blocks known malicious destinations and records the policy action.",
+    "question": "A rule set blocks all traffic to a server, then permits secure web traffic from the payroll subnet. What is the likely result when rules are evaluated in order and stop at the first match?",
+    "choices": [
+      "The permit allows payroll traffic because it is more specific",
+      "The earlier block matches first, so the later permit is not reached",
+      "Both rules combine and allow traffic only during business hours"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Specificity does not override an earlier matching rule in first-match processing.",
+      "Correct. Rule order causes the broad block to match before the later permit.",
+      "The stated rules contain no time condition, and they do not combine that way."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Write ACL and content filtering rules",
+      "items": [
+        {
+          "label": "ACL order",
+          "detail": "Evaluate permit and deny rules in sequence"
+        },
+        {
+          "label": "Match fields",
+          "detail": "Use source destination protocol and port"
+        },
+        {
+          "label": "Content filter",
+          "detail": "Restricts access to selected web categories"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Place services in trusted, untrusted, and screened zones",
+    "opening": "A public website must accept visitor connections, while its database must remain unreachable from the internet and ordinary office devices.",
+    "paragraphs": [
+      "A trusted zone contains systems with stronger access protections, such as internal application servers. An untrusted zone contains systems or networks outside the organization's control, including the public internet.",
+      "A screened zone, often called a demilitarized zone (DMZ), hosts services that must accept connections from less trusted networks. A firewall controls traffic into and out of this zone.",
+      "Permit only the required path. For a public website, allow the required web traffic from the internet to the web server. Allow the web server to reach the database only on the database service it needs. Block direct internet and user-network paths to the database.",
+      "Use separate firewall policies between zones and review both directions of a connection. Logging and monitoring help identify unexpected attempts. Segmentation limits exposure, but each server still needs updates, secure configuration, and access controls."
+    ],
+    "example": "The firewall places the public web server in a DMZ and permits inbound HTTPS to it. A separate rule allows that server to reach the database on its required service. The firewall denies internet and office client traffic directly to the database.",
+    "question": "A public HTTPS web server in a screened zone must query an internal database. Which policy is the minimum reasonable path?",
+    "choices": [
+      "Allow the internet to reach both the web server and database on all ports",
+      "Allow HTTPS from the internet to the web server and the required database service from that server only",
+      "Move the database into the public zone so both systems share the same rules"
+    ],
+    "answer": 1,
+    "feedback": [
+      "This exposes the database directly and permits unnecessary traffic.",
+      "Correct. The policy permits the public web service and limits database access to its application server and required service.",
+      "Putting the database in the public zone removes an important network boundary."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Place services in trusted, untrusted, and screened zones",
+      "items": [
+        {
+          "label": "Trusted",
+          "detail": "Contains systems under strong organizational control"
+        },
+        {
+          "label": "Untrusted",
+          "detail": "Includes networks outside organizational control"
+        },
+        {
+          "label": "Screened",
+          "detail": "Places public services behind controlled boundaries"
+        }
+      ]
+    }
+  }
+]

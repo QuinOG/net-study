@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Select a tool for a cable task",
+    "opening": "Choose a cable tool by the job. Tracing a run and attaching a plug require different tools.",
+    "paragraphs": [
+      "A crimper attaches modular plugs; a punchdown tool seats wires in jacks and panels; a stripper removes cable jacket. A toner and probe trace a run.",
+      "A continuity tester checks wire map and opens; a certifier measures category performance. A loopback tests a port path, and a tap copies traffic for analysis.",
+      "Use a crimper to attach modular plugs, a stripper to prepare cable, a punchdown tool to seat conductors, a toner/probe to trace runs, and a cable tester to check wire map. A Wi-Fi analyzer compares channels and signal conditions; a loopback plug tests a local interface path; a network tap exposes traffic for capture. Match the tool to the fault and interpret opens, shorts, and crossed pairs distinctly.",
+      "A crimper attaches a modular plug, while a punchdown tool seats conductors in a jack or patch panel. A wiremap verifies continuity and pin order; certification measures whether the installed cable meets performance limits for its category.",
+      "For a full 100 m copper channel, Cat 5e supports gigabit Ethernet and Cat 6A supports 10 gigabit Ethernet. A wiremap can pass even when crosstalk prevents the higher speed. Use a certifier to test the installed channel against its category."
+    ],
+    "example": "Choose based on whether the task is locating, terminating, testing, or capturing. Label live runs and coordinate any disconnection.",
+    "visual": {
+      "kind": "compare",
+      "title": "Select a tool for a cable task",
+      "items": [
+        {
+          "label": "Crimper",
+          "detail": "Attach a modular plug"
+        },
+        {
+          "label": "Punchdown tool",
+          "detail": "Seat wires in a jack"
+        },
+        {
+          "label": "Toner",
+          "detail": "Trace a cable"
+        }
+      ]
+    },
+    "question": "A cable tester reports an open on pair 3-6 at a wall jack. What is the best next step?",
+    "choices": [
+      "Inspect and retest the jack termination and cable path before replacing the run",
+      "Replace the network switch immediately",
+      "Change the workstation DNS server",
+      "Use a tone generator to supply PoE power"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An open on pair 3-6 points to a broken conductor or termination; inspect and retest that path before replacing the run.",
+      "The report identifies a cable pair fault, so replacing the switch does not address the likely open in the jack or run.",
+      "DNS settings affect name lookup, not the physical open reported by a cable tester.",
+      "A tone generator traces a cable; it does not supply PoE power."
+    ]
+  },
+  {
+    "title": "Interpret a tester or tap result",
+    "opening": "A cable tester checks the physical connection. A tap shows what crosses it.",
+    "paragraphs": [
+      "An open is a broken or unterminated conductor; a short joins wires that should remain separate; a miswire has incorrect pin mapping. Gigabit Ethernet uses all four twisted pairs, so an open pair can prevent link or reduce speed.",
+      "A wiremap tester does not certify bandwidth or crosstalk; use a certifier for category compliance. A tap copies packets, but encrypted payloads remain protected.",
+      "Cable category describes tested performance, not just wire order: a correct wiremap can still fail a category performance test. A packet tap can reveal source, destination, protocol, timing, and packet loss; encrypted application payload remains unreadable without authorized decryption keys."
+    ],
+    "example": "Retest after repair and record link speed and result.",
+    "visual": {
+      "kind": "compare",
+      "title": "Interpret a tester or tap result",
+      "items": [
+        {
+          "label": "Wire map",
+          "detail": "Check pin order and continuity"
+        },
+        {
+          "label": "Network tap",
+          "detail": "Copy traffic for analysis"
+        }
+      ]
+    },
+    "question": "A technician needs to trace an unlabeled copper run to its patch panel. Which tool helps locate the far end?",
+    "choices": [
+      "A loopback plug",
+      "A toner and probe",
+      "A crimper alone",
+      "A protocol analyzer connected to Wi-Fi"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A loopback plug tests a port or interface locally and does not identify the far end of an unlabeled cable.",
+      "Correct. A toner sends a signal through the copper run, and a probe locates it at the patch panel.",
+      "A crimper attaches connectors but cannot trace an installed run to its far end.",
+      "A Wi-Fi protocol analyzer examines wireless traffic and cannot trace an unlabeled copper cable."
+    ]
+  }
+]

@@ -1,0 +1,902 @@
+﻿[
+    {
+        "id":  "1.1",
+        "title":  "Compare operating systems and filesystems",
+        "question":  "A technician is preparing a removable drive for large video files that must work on current Windows and macOS systems. Which filesystem is the best fit?",
+        "choices":  [
+                        "exFAT for large files and Windows/macOS support",
+                        "FAT32, because it supports files of any size across both systems",
+                        "NTFS, because macOS writes to it natively without limits",
+                        "APFS, because Windows formats it by default"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. exFAT supports large files and is commonly supported for removable media on both platforms.",
+                         "FAT32 has broad compatibility but cannot store a file larger than 4 GB.",
+                         "NTFS is native to Windows, while macOS write support is limited without additional software.",
+                         "APFS is Apple\u0027s filesystem and is not the default Windows removable-drive format."
+                     ]
+    },
+    {
+        "id":  "1.2",
+        "title":  "Install and upgrade operating systems",
+        "question":  "A user wants to keep the existing OS and files while moving to a supported newer Windows release. Which installation approach should the technician choose?",
+        "choices":  [
+                        "Restore factory image and then copy user files manually",
+                        "Compatible in-place upgrade after a backup",
+                        "Network boot with disk formatting enabled",
+                        "Clean installation after deleting all partitions"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "A factory restore returns the device to its original image rather than upgrading it in place.",
+                         "Correct. An in-place upgrade preserves supported apps, settings, and files after compatibility checks.",
+                         "Formatting the disk would remove the current OS and its data.",
+                         "A clean install removes the current installation and may erase data."
+                     ]
+    },
+    {
+        "id":  "1.3",
+        "title":  "Compare Windows editions and requirements",
+        "question":  "A small business needs Windows clients to join its on-premises Active Directory domain. Which client edition should it deploy?",
+        "choices":  [
+                        "Windows S mode only",
+                        "Windows Home",
+                        "Windows Pro",
+                        "Windows IoT Core"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "S mode restricts application installation and is not a separate domain-capable edition by itself.",
+                         "Home does not provide the standard domain-join capability required here.",
+                         "Correct. Windows Pro supports joining a traditional Active Directory domain.",
+                         "IoT Core targets embedded devices rather than general business workstations."
+                     ]
+    },
+    {
+        "id":  "1.4",
+        "title":  "Use Windows tools and consoles",
+        "question":  "A workstation has low free disk space, and the technician needs a quick graphical view of which categories are consuming storage. What should be opened first?",
+        "choices":  [
+                        "Disk Management for a partition and volume overview",
+                        "Device Manager",
+                        "Event Viewer",
+                        "Storage settings"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Disk Management manages partitions and volumes, not a category breakdown of user storage.",
+                         "Device Manager displays hardware and driver status, not disk usage categories.",
+                         "Event Viewer records system events and does not provide a storage usage summary.",
+                         "Correct. Storage settings summarizes space use by category and offers cleanup actions."
+                     ]
+    },
+    {
+        "id":  "1.5",
+        "title":  "Use Windows command-line tools",
+        "question":  "A technician needs to display the current TCP/IP configuration, including DNS servers, from Command Prompt. Which command is appropriate?",
+        "choices":  [
+                        "ipconfig /all",
+                        "sfc /scannow",
+                        "tasklist /svc",
+                        "net use"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. ipconfig /all reports addresses, gateways, adapters, and DNS configuration.",
+                         "sfc checks protected Windows system files rather than reporting network configuration.",
+                         "tasklist /svc associates running processes with services and does not show IP settings.",
+                         "net use lists or connects network shares and mapped drives."
+                     ]
+    },
+    {
+        "id":  "1.6",
+        "title":  "Configure Windows settings and utilities",
+        "question":  "A user reports that the computer clock drifts after each reboot. Which setting should the technician verify first?",
+        "choices":  [
+                        "Default application associations",
+                        "Time zone and automatic time synchronization",
+                        "Taskbar alignment",
+                        "Display scaling and refresh rate"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Default apps determine which programs open files, not timekeeping.",
+                         "Correct. An incorrect time zone or disabled time synchronization can cause the clock to appear wrong or drift.",
+                         "Taskbar alignment changes the interface layout and cannot correct clock drift.",
+                         "Display options affect the screen, not the system clock."
+                     ]
+    },
+    {
+        "id":  "1.7",
+        "title":  "Configure Windows networking",
+        "question":  "A Windows laptop receives a 169.254.88.14 address and cannot reach the office network. Which action should the technician take first?",
+        "choices":  [
+                        "Assign the laptop the router\u0027s address as its own static address",
+                        "Disable DNS over HTTPS in the browser",
+                        "Enable automatic addressing and renew DHCP",
+                        "Change the workgroup name to match the router"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Using the router\u0027s address creates an IP conflict and does not provide a valid client lease.",
+                         "Browser DNS settings do not explain failure to obtain a DHCP address.",
+                         "Correct. A 169.254 address indicates APIPA, often because DHCP did not provide a lease.",
+                         "Workgroup names do not control DHCP addressing or basic network connectivity."
+                     ]
+    },
+    {
+        "id":  "1.8",
+        "title":  "Use macOS tools and features",
+        "question":  "A Mac user needs to see which application is consuming the most CPU before a video call. Which macOS utility should the technician open?",
+        "choices":  [
+                        "Migration Assistant",
+                        "Disk Utility",
+                        "Keychain Access",
+                        "Activity Monitor"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Migration Assistant transfers data between Macs or from another system.",
+                         "Disk Utility manages disks, volumes, and filesystems.",
+                         "Keychain Access stores credentials and certificates, not process resource metrics.",
+                         "Correct. Activity Monitor shows process CPU use and other live resource activity."
+                     ]
+    },
+    {
+        "id":  "1.9",
+        "title":  "Use Linux desktop tools",
+        "question":  "A Linux desktop user needs to change the wired network from DHCP to a fixed address using the graphical interface. Where should the technician look?",
+        "choices":  [
+                        "Wired connection IPv4 settings",
+                        "The software center\u0027s update history",
+                        "The file manager\u0027s permissions dialog",
+                        "The display compositor\u0027s theme panel"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. The wired connection\u0027s network settings expose its IPv4 addressing method.",
+                         "Update history records package changes rather than adapter configuration.",
+                         "File permissions control access to files and do not configure an interface address.",
+                         "Theme settings change appearance and do not set network addressing."
+                     ]
+    },
+    {
+        "id":  "1.10",
+        "title":  "Install applications",
+        "question":  "A user needs a line-of-business application installed on a managed Windows PC. The vendor provides a signed MSI package through the company portal. What is the best next step?",
+        "choices":  [
+                        "Disable endpoint protection before opening any installer",
+                        "Install the signed company-portal package",
+                        "Copy the program folder from another user\u0027s profile",
+                        "Download an unrelated portable copy from a third-party site"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Disabling protection increases risk and is not needed for an approved installer.",
+                         "Correct. The managed portal and vendor-signed package provide the approved installation source.",
+                         "Copying a program folder often omits services, registry entries, and required dependencies.",
+                         "A third-party copy may be untrusted, unlicensed, or modified."
+                     ]
+    },
+    {
+        "id":  "1.11",
+        "title":  "Configure cloud productivity tools",
+        "question":  "A user edits a shared document offline on a laptop. What should the technician confirm before the user assumes the team can see the changes?",
+        "choices":  [
+                        "The browser cache has been cleared",
+                        "The laptop has been removed from the organization\u0027s tenant",
+                        "Confirm the file synced after reconnecting",
+                        "The document was exported to a screenshot"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Clearing cache does not upload pending offline edits.",
+                         "Removing the device from the tenant can disrupt access and synchronization.",
+                         "Correct. Offline edits must sync successfully after connectivity returns before collaborators see them.",
+                         "A screenshot is not an editable synchronized copy of the document."
+                     ]
+    },
+    {
+        "id":  "1.4",
+        "title":  "Use Windows tools and consoles",
+        "question":  "A recently installed USB device appears with a warning icon, and the user needs the driver status. Which console gives the most direct view?",
+        "choices":  [
+                        "Windows Security: Firewall",
+                        "Resource Monitor: Memory",
+                        "Computer Management: Shared Folders",
+                        "Device Manager"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Firewall settings control network traffic, not local USB driver installation.",
+                         "Resource Monitor\u0027s Memory view does not diagnose a device driver.",
+                         "Shared Folders lists network shares and sessions, not USB driver health.",
+                         "Correct. Device Manager identifies the device and reports driver or hardware status."
+                     ]
+    },
+    {
+        "id":  "1.5",
+        "title":  "Use Windows command-line tools",
+        "question":  "A support script should list files in the current directory, including hidden items, from PowerShell. Which command is suitable?",
+        "choices":  [
+                        "Get-ChildItem -Force",
+                        "Get-Service -Name *",
+                        "Format-Volume -DriveLetter C",
+                        "Resolve-DnsName -Type MX"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Get-ChildItem lists directory contents, and -Force includes hidden or system entries.",
+                         "Get-Service lists Windows services rather than files.",
+                         "Format-Volume would format a volume and is destructive, not a listing command.",
+                         "Resolve-DnsName queries DNS records rather than local directory contents."
+                     ]
+    },
+    {
+        "id":  "1.6",
+        "title":  "Configure Windows settings and utilities",
+        "question":  "A user says a laptop sleeps while presenting even though the display should remain on when plugged in. Which configuration should be reviewed?",
+        "choices":  [
+                        "The mouse pointer scheme",
+                        "Review plugged-in sleep settings",
+                        "The default printer\u0027s paper size",
+                        "The system restore quota"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Pointer appearance does not control power management.",
+                         "Correct. Plugged-in sleep and screen timeout values determine whether the laptop sleeps during a presentation.",
+                         "Printer paper size does not affect system sleep behavior.",
+                         "Restore-point storage allocation is unrelated to sleep timers."
+                     ]
+    },
+    {
+        "id":  "2.1",
+        "title":  "Select physical and logical security controls",
+        "question":  "A clinic wants to prevent visitors from entering the records room while allowing staff access by badge. Which control best meets the need?",
+        "choices":  [
+                        "A screen saver timeout on reception PCs",
+                        "A software license inventory",
+                        "A badge reader on the records-room door",
+                        "A public Wi-Fi password posted at reception"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "A screen saver protects unattended screens but cannot control room access.",
+                         "A license inventory tracks software compliance rather than physical entry.",
+                         "Correct. A badge reader enforces physical access restrictions and can log authorized entry.",
+                         "A shared Wi-Fi password does not restrict entry to a physical room."
+                     ]
+    },
+    {
+        "id":  "2.2",
+        "title":  "Configure Windows security settings",
+        "question":  "A Windows PC is used by several employees. Which configuration best reduces the impact of a compromised standard user account?",
+        "choices":  [
+                        "Turn off User Account Control for convenience",
+                        "Store a shared administrator password in a desktop note",
+                        "Give all employees local administrator rights",
+                        "Use standard accounts; elevate approved tasks"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Disabling UAC removes an important prompt and does not limit user privileges.",
+                         "A desktop note exposes the shared credential to anyone with access to the PC.",
+                         "Admin rights let compromise affect system settings and software for all users.",
+                         "Correct. Separate standard accounts limit routine privileges, with elevation reserved for approved changes."
+                     ]
+    },
+    {
+        "id":  "2.3",
+        "title":  "Wireless authentication",
+        "question":  "A company wants each employee to authenticate to Wi-Fi with their own directory credentials and revoke access individually. Which setup is appropriate?",
+        "choices":  [
+                        "WPA2/3-Enterprise with 802.1X and RADIUS",
+                        "WEP with a rotating shared key",
+                        "WPA2-Personal with one shared passphrase",
+                        "An open SSID hidden from the broadcast list"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Enterprise authentication uses 802.1X and a backend such as RADIUS for per-user access.",
+                         "WEP is obsolete and a shared key still lacks per-user identity.",
+                         "A shared personal passphrase does not provide individual account revocation.",
+                         "Hiding an open SSID provides no authentication or encryption."
+                     ]
+    },
+    {
+        "id":  "2.4",
+        "title":  "Detect and remove malware",
+        "question":  "A workstation displays a fake antivirus warning and opens unfamiliar processes. What should the technician do first?",
+        "choices":  [
+                        "Enter payment details into the alert to stop the pop-ups",
+                        "Disconnect it and start incident response",
+                        "Disable security tools so the warning can finish installing",
+                        "Copy all files to a shared drive before investigation"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Fake alerts use payment prompts to exploit the user and may steal financial information.",
+                         "Correct. Isolating the system limits spread while preserving a controlled path for investigation and cleanup.",
+                         "Disabling protection can allow the suspected infection to persist or worsen.",
+                         "Copying files before assessment can spread malware to shared storage."
+                     ]
+    },
+    {
+        "id":  "2.5",
+        "title":  "Use social engineering defenses",
+        "question":  "A caller claims to be the CEO and asks the help desk to reset a mailbox password immediately. What should the technician do?",
+        "choices":  [
+                        "Send a password reset link to the number the caller provides",
+                        "Follow the request because the caller knows the CEO\u0027s name",
+                        "Verify identity by approved callback",
+                        "Ask the caller to read a one-time code from a personal phone"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "A caller-supplied destination could belong to the attacker.",
+                         "Knowing a name is not proof of identity, especially for a high-impact request.",
+                         "Correct. An independent, approved verification channel reduces impersonation risk.",
+                         "A code sent to an unverified personal device does not establish authorized identity."
+                     ]
+    },
+    {
+        "id":  "2.6",
+        "title":  "Recover a small office PC after malware",
+        "question":  "A small office PC is confirmed infected, and a clean backup exists. Which recovery sequence is safest?",
+        "choices":  [
+                        "Turn off the firewall and run the same installer again",
+                        "Delete the suspicious shortcut and return it to the user",
+                        "Reconnect it, copy the backup over the live system, then scan later",
+                        "Isolate, reimage from trusted media, restore verified data, patch, and scan"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Disabling the firewall and repeating an untrusted install increases exposure.",
+                         "Deleting one visible symptom does not remove the malware or establish system integrity.",
+                         "Reconnecting before remediation risks spreading the infection, and an unverified restore may reintroduce it.",
+                         "Correct. Containment, trusted recovery, verified data restoration, and validation reduce reinfection risk."
+                     ]
+    },
+    {
+        "id":  "2.7",
+        "title":  "Apply workstation security practices",
+        "question":  "A shared kiosk has completed a shift, and the next user must not access the previous user\u0027s session. What should staff do?",
+        "choices":  [
+                        "Sign out fully and verify the session is closed",
+                        "Leave the session open but minimize its windows",
+                        "Disable the screen lock for faster changeovers",
+                        "Share one account so settings remain consistent"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Signing out closes the user\u0027s session and prevents access to open data and applications.",
+                         "Minimizing windows leaves the authenticated session accessible.",
+                         "Removing the screen lock makes unattended access easier.",
+                         "A shared account prevents accountability and exposes prior session data."
+                     ]
+    },
+    {
+        "id":  "2.8",
+        "title":  "Secure mobile devices",
+        "question":  "An employee reports a company phone lost on public transit. The phone is managed and may hold work email. What should IT do promptly?",
+        "choices":  [
+                        "Publish the user\u0027s password so a finder can unlock it",
+                        "Use MDM to lock or wipe it and revoke access",
+                        "Remove the device from inventory without changing access",
+                        "Wait a week in case the employee finds it"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Sharing a password increases the risk and does not safely recover the device.",
+                         "Correct. MDM containment and access revocation reduce exposure while following the organization\u0027s lost-device policy.",
+                         "Inventory changes alone do not lock the phone or revoke its tokens.",
+                         "Delay leaves company data and sessions exposed."
+                     ]
+    },
+    {
+        "id":  "2.9",
+        "title":  "Retire storage safely",
+        "question":  "A failed SSD contained regulated customer records. The drive cannot be reliably sanitized. What disposal method is most appropriate?",
+        "choices":  [
+                        "Quick-format it and donate it",
+                        "Place it in general recycling after removing the label",
+                        "Physically destroy it and retain the disposal record",
+                        "Store it indefinitely on an unsecured shelf"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Quick formatting does not securely erase data, especially from flash storage.",
+                         "A failed device may retain recoverable data and general recycling is not controlled disposal.",
+                         "Correct. Approved destruction addresses data recovery when sanitization cannot be verified, with evidence retained.",
+                         "Unsecured storage leaves the records exposed and does not complete retirement."
+                     ]
+    },
+    {
+        "id":  "2.10",
+        "title":  "Secure wireless and SOHO networks",
+        "question":  "A small office router still uses its factory administrator password and allows remote management from the internet. What is the best remediation?",
+        "choices":  [
+                        "Hide the SSID but retain the factory password",
+                        "Forward all inbound ports to the office PC",
+                        "Enable WPS and leave remote management on",
+                        "Set a unique strong admin credential and disable WAN administration"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "SSID hiding does not protect the admin interface or replace a strong credential.",
+                         "Forwarding all ports exposes internal services unnecessarily.",
+                         "WPS and remote management add avoidable attack paths.",
+                         "Correct. A unique admin credential and disabled external management reduce common router takeover paths."
+                     ]
+    },
+    {
+        "id":  "2.11",
+        "title":  "Apply browser security settings",
+        "question":  "A browser warns that a banking site\u0027s certificate name does not match the address. What should the user do?",
+        "choices":  [
+                        "Verify the URL and certificate through a trusted route",
+                        "Proceed and enter credentials because the page looks familiar",
+                        "Install the first certificate offered by a pop-up",
+                        "Disable certificate warnings for the session"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. A name mismatch can indicate misconfiguration or interception, so the user should not enter credentials until verified.",
+                         "Visual similarity does not prove the site is authentic, and credentials could be intercepted.",
+                         "An unsolicited certificate prompt may install an attacker-controlled trust anchor.",
+                         "Disabling warnings removes a safeguard and does not resolve the trust problem."
+                     ]
+    },
+    {
+        "id":  "2.1",
+        "title":  "Select physical and logical security controls",
+        "question":  "A laptop containing customer data is used in an open reception area. Which control best protects data if the device is stolen while powered off?",
+        "choices":  [
+                        "A cable lock attached to a light chair",
+                        "Encrypt the disk and manage recovery keys",
+                        "An automatic desktop wallpaper rotation",
+                        "A privacy screen filter"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "A weakly anchored cable can be defeated and does not encrypt the data.",
+                         "Correct. Full-disk encryption protects stored data when the laptop is powered off or locked, assuming keys remain protected.",
+                         "Wallpaper changes provide no meaningful data protection.",
+                         "A privacy filter reduces shoulder surfing but does not protect a stolen drive."
+                     ]
+    },
+    {
+        "id":  "2.2",
+        "title":  "Configure Windows security settings",
+        "question":  "A Windows user needs to install an approved app, but the installer requests elevation. What is the appropriate practice?",
+        "choices":  [
+                        "Give the user the admin password for future installs",
+                        "Approve every elevation prompt automatically",
+                        "Verify the request; use an authorized admin credential",
+                        "Turn off security prompts until the project ends"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Giving out admin credentials removes accountability and enables unapproved changes.",
+                         "Automatic approval can allow malicious or unintended software to gain privileges.",
+                         "Correct. Verify the software and authorize only the needed elevation through the approved process.",
+                         "Disabling prompts weakens a control beyond the immediate task."
+                     ]
+    },
+    {
+        "id":  "2.4",
+        "title":  "Detect and remove malware",
+        "question":  "A user clicked a malicious attachment on a domain-connected PC. Which evidence is most useful to preserve for the incident team?",
+        "choices":  [
+                        "The user\u0027s password written in the ticket",
+                        "A list of unrelated personal websites visited last month",
+                        "Only a screenshot after deleting the message",
+                        "Preserve the message, attachment metadata, time, and device details"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Passwords should never be recorded in an incident ticket.",
+                         "Unrelated browsing history adds little and may collect unnecessary private information.",
+                         "Deleting the message can destroy useful evidence, and a screenshot alone may omit metadata.",
+                         "Correct. These details help establish the delivery vector, timeline, and scope without exposing credentials."
+                     ]
+    },
+    {
+        "id":  "3.1",
+        "title":  "Troubleshoot Windows problems",
+        "question":  "A Windows PC blue-screens shortly after a new storage driver was installed. It boots in Safe Mode. What is the best next step?",
+        "choices":  [
+                        "Roll back the driver and retest startup",
+                        "Disable all user accounts",
+                        "Format the system drive before checking logs",
+                        "Replace the monitor cable"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Safe Mode limits drivers, so reverting the recent driver change is a targeted diagnostic step.",
+                         "User account changes do not address a driver-related startup failure.",
+                         "Formatting is destructive and premature before testing the recent change.",
+                         "A monitor cable cannot cause a kernel crash tied to a new storage driver."
+                     ]
+    },
+    {
+        "id":  "3.2",
+        "title":  "Troubleshoot mobile OS and app issues",
+        "question":  "An Android app closes whenever it opens, but other apps work and storage is available. What should the technician try before reinstalling?",
+        "choices":  [
+                        "Factory-reset the entire phone immediately",
+                        "Force stop it, clear its cache, and check for updates",
+                        "Disable Wi-Fi and cellular permanently",
+                        "Remove the device\u0027s screen lock"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "A factory reset is disproportionate before app-level troubleshooting.",
+                         "Correct. Clearing a faulty app cache and checking its update are low-impact steps for an isolated app crash.",
+                         "Connectivity settings do not usually fix a repeatable launch crash and permanent disconnection is not acceptable.",
+                         "Removing the lock weakens security and does not repair the app."
+                     ]
+    },
+    {
+        "id":  "3.3",
+        "title":  "Troubleshoot mobile security issues",
+        "question":  "A managed phone begins sending large amounts of data after a user installed an app from an unofficial site. What should support do first?",
+        "choices":  [
+                        "Ignore it because mobile data plans can fluctuate",
+                        "Disable MDM so the user can investigate privately",
+                        "Restrict the device and investigate its app and traffic",
+                        "Install another unofficial cleaner app"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Unexpected data use after sideloading can indicate malicious or unauthorized activity.",
+                         "Disabling management removes controls needed to protect company data.",
+                         "Correct. Containment limits possible exfiltration while the suspicious app and network activity are investigated.",
+                         "Another untrusted app could increase the compromise and obscure its cause."
+                     ]
+    },
+    {
+        "id":  "3.4",
+        "title":  "Troubleshoot PC security issues",
+        "question":  "Several users report browser redirects on one PC, and endpoint protection flags a suspicious extension. What is the best response?",
+        "choices":  [
+                        "Disable endpoint protection to prevent further alerts",
+                        "Install a second extension from a pop-up that promises to repair search",
+                        "Clear the desktop icons and return the PC",
+                        "Remove the extension, scan, and verify browser settings"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Disabling endpoint protection hides warnings without resolving the infection.",
+                         "A pop-up repair extension is untrusted and could worsen the compromise.",
+                         "Desktop icons do not cause browser redirects or address the security alert.",
+                         "Correct. The flagged extension is a likely cause; remove it, scan, and verify configuration before returning the PC."
+                     ]
+    },
+    {
+        "id":  "3.1",
+        "title":  "Troubleshoot Windows problems",
+        "question":  "A user reports that Windows takes several minutes to become responsive after sign-in. Task Manager shows disk active time at 100 percent and one process continually reading files. What should be checked next?",
+        "choices":  [
+                        "Identify the process and check startup apps or updates",
+                        "Remove the computer from the domain immediately",
+                        "Change the monitor refresh rate",
+                        "Replace the keyboard because it may queue input"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. High sustained disk activity points to a process or startup workload that can be identified in Task Manager.",
+                         "Domain membership is an unrelated and disruptive change without supporting evidence.",
+                         "Refresh rate affects display output, not disk utilization.",
+                         "Keyboard input does not explain sustained disk saturation."
+                     ]
+    },
+    {
+        "id":  "3.2",
+        "title":  "Troubleshoot mobile OS and app issues",
+        "question":  "A user\u0027s iPhone cannot pair with a previously working headset, while the headset pairs with another phone. What should support try first?",
+        "choices":  [
+                        "Replace the headset despite its successful test",
+                        "Forget the headset, restart Bluetooth, and pair again",
+                        "Disable the phone\u0027s passcode",
+                        "Erase the phone and restore factory settings immediately"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "The headset works with another phone, so replacement is not the leading action.",
+                         "Correct. Removing the stale pairing and creating a fresh Bluetooth connection is a focused first step.",
+                         "The passcode does not affect Bluetooth pairing and should remain enabled.",
+                         "A factory erase is excessive before basic pairing remediation."
+                     ]
+    },
+    {
+        "id":  "4.1",
+        "title":  "Document and manage support work",
+        "question":  "A ticket is being escalated because a printer outage affects one department. Which note best helps the next technician?",
+        "choices":  [
+                        "User was annoyed, so I left.",
+                        "Printer probably needs replacement; no checks performed.",
+                        "Room 214 printer unavailable since 10:20; 12 staff affected; power and queue checked; error persists; network team requested to verify the switch port.",
+                        "Printer broken. Please fix soon."
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "This records emotion but gives no technical or operational context.",
+                         "It asserts a conclusion without evidence and does not help the next technician.",
+                         "Correct. It records scope, time, checks, current symptom, and a clear escalation action.",
+                         "This omits impact, timing, troubleshooting, and the requested next action."
+                     ]
+    },
+    {
+        "id":  "4.2",
+        "title":  "Manage a change",
+        "question":  "A proposed endpoint update affects all laptops. The plan lists installation steps and a maintenance window but no recovery method. What should be added before approval?",
+        "choices":  [
+                        "A request to bypass the change board",
+                        "A promise that the update cannot fail",
+                        "A larger distribution list for promotional notices",
+                        "A tested rollback plan and success criteria"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Bypassing governance increases risk and does not fill the missing plan.",
+                         "No update can be guaranteed failure-free; the plan needs actionable recovery steps.",
+                         "A distribution list does not provide a recovery path.",
+                         "Correct. A rollback plan defines how to restore service if the update causes problems."
+                     ]
+    },
+    {
+        "id":  "4.3",
+        "title":  "Back up and restore a workstation",
+        "question":  "A user needs a document restored to the version saved on Friday. The backup system takes a full backup Sunday and incrementals Monday through Friday. Which sets are needed?",
+        "choices":  [
+                        "Sunday full plus Monday-to-Friday incrementals",
+                        "Every full backup from the last year",
+                        "The Sunday full and Monday incremental only",
+                        "Only the Friday incremental backup"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Incrementals depend on the last full backup and each preceding incremental in sequence.",
+                         "Unrelated older full backups are unnecessary for this restore point.",
+                         "Monday\u0027s incremental omits later changes through Friday.",
+                         "An incremental contains only changes since the prior backup, not a complete file set."
+                     ]
+    },
+    {
+        "id":  "4.4",
+        "title":  "Apply workplace safety procedures",
+        "question":  "A technician must open a desktop PC after it has been running. What should happen before touching internal components?",
+        "choices":  [
+                        "Spray cleaner into the case while fans are spinning",
+                        "Shut it down, unplug power, and use ESD protection",
+                        "Leave it connected so the chassis stays grounded while parts are removed",
+                        "Remove the power supply cover to discharge it by hand"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Spraying liquid into operating equipment risks shock and damage.",
+                         "Correct. Disconnecting power and using ESD precautions reduces electrical and static damage risks.",
+                         "Live power should not remain connected while removing internal components.",
+                         "Power supplies can retain dangerous charge and should not be opened by a technician."
+                     ]
+    },
+    {
+        "id":  "4.5",
+        "title":  "Manage environmental and power conditions",
+        "question":  "A server closet is overheating because its air intake is blocked by boxes. What should facilities do first?",
+        "choices":  [
+                        "Increase the server CPU voltage to tolerate heat",
+                        "Spray water near the rack to cool it faster",
+                        "Clear airflow and check room cooling",
+                        "Cover the exhaust vents to redirect air"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Increasing voltage produces more heat and can damage equipment.",
+                         "Water near powered equipment creates electrical and equipment hazards.",
+                         "Correct. Restoring unobstructed airflow and checking cooling addresses the cause safely.",
+                         "Blocking exhaust worsens heat buildup."
+                     ]
+    },
+    {
+        "id":  "4.6",
+        "title":  "Protect customer information and respect licenses",
+        "question":  "A support technician finds a spreadsheet of customer records attached to a ticket opened by the wrong department. What should the technician do?",
+        "choices":  [
+                        "Forward the spreadsheet to the entire support team for awareness",
+                        "Delete the ticket silently and tell nobody",
+                        "Save a copy to a personal cloud drive for later review",
+                        "Restrict access and report it through the privacy process"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Broad forwarding expands disclosure to people without a need to know.",
+                         "Silent deletion may destroy evidence and prevents the privacy team from assessing impact.",
+                         "A personal cloud copy creates another uncontrolled exposure.",
+                         "Correct. Restricting exposure and reporting through the approved process supports containment and proper response."
+                     ]
+    },
+    {
+        "id":  "4.7",
+        "title":  "Follow professional communication practices",
+        "question":  "A repair will take an extra day because a replacement part is delayed. What is the best user update?",
+        "choices":  [
+                        "The part is delayed; I expect an update by 3 PM tomorrow and will contact you if that changes.",
+                        "It should probably be fixed soon, maybe.",
+                        "This is not our fault. Stop asking for updates.",
+                        "Another employee caused a similar problem last week."
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. This gives a clear reason, expectation, and next communication time without blaming others.",
+                         "The wording is uncertain and offers no concrete follow-up time.",
+                         "This is unprofessional and gives no useful timeline.",
+                         "Sharing another employee\u0027s issue violates privacy and does not resolve the user\u0027s concern."
+                     ]
+    },
+    {
+        "id":  "4.8",
+        "title":  "Use scripting safely",
+        "question":  "A PowerShell script from an unfamiliar email requests administrator execution policy bypass and recursively deletes files in a user profile. What should the technician do?",
+        "choices":  [
+                        "Run it as administrator because the script requests it",
+                        "Do not run it; review its source and effects",
+                        "Run it on the user\u0027s PC to see what it removes",
+                        "Disable antivirus before testing the script"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Administrator execution increases the potential damage.",
+                         "Correct. Untrusted source, elevated execution, and recursive deletion are strong reasons to stop and review safely.",
+                         "Testing destructive code on a user\u0027s workstation risks data loss and compromise.",
+                         "Disabling antivirus removes protection and does not establish that the script is safe."
+                     ]
+    },
+    {
+        "id":  "4.9",
+        "title":  "Use remote access tools securely",
+        "question":  "A remote employee asks for help with a payroll application. Which remote support approach is appropriate?",
+        "choices":  [
+                        "Ask the employee to email their password and let the technician log in later",
+                        "Leave a remote session open after the call for convenience",
+                        "Use approved encrypted support after identity verification and consent",
+                        "Use an unapproved public remote-control link without telling the employee"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Passwords should not be collected or sent by email.",
+                         "An unattended open session creates unauthorized access risk.",
+                         "Correct. Approved encryption, identity verification, and consent protect the user and the session.",
+                         "Unapproved tools can expose the device and bypass organizational controls."
+                     ]
+    },
+    {
+        "id":  "4.10",
+        "title":  "Use AI tools responsibly",
+        "question":  "An AI assistant suggests deleting a Windows system folder to fix an update error. What should the technician do before sharing or acting on the advice?",
+        "choices":  [
+                        "Run the deletion immediately because the response sounds confident",
+                        "Tell the user the AI guarantees the fix",
+                        "Paste the customer\u0027s full ticket and credentials into a public chatbot",
+                        "Check trusted documentation and test a supported fix"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Confidence does not make a destructive recommendation safe or accurate.",
+                         "No tool can guarantee the outcome, and this claim misrepresents uncertainty.",
+                         "Credentials and customer data should not be disclosed to an unapproved public service.",
+                         "Correct. AI output can be wrong; verify risky advice against authoritative sources and use supported procedures."
+                     ]
+    },
+    {
+        "id":  "4.1",
+        "title":  "Document and manage support work",
+        "question":  "An incident affects every workstation in one branch and blocks order entry. How should the service desk classify it?",
+        "choices":  [
+                        "By impact and urgency; use major-incident criteria",
+                        "As an individual low-priority request because only one site called",
+                        "As a change request with no incident ticket",
+                        "As closed because the network team owns the fix"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Impact and urgency guide priority, and widespread business disruption may meet major-incident criteria.",
+                         "A single caller can report an outage with broad impact; caller count alone is not severity.",
+                         "An outage is an incident; a change record may accompany remediation but does not replace it.",
+                         "Ownership transfer does not mean the incident is resolved."
+                     ]
+    },
+    {
+        "id":  "3.1",
+        "title":  "Troubleshoot Windows problems",
+        "question":  "A Windows laptop repeatedly loses its wireless connection after waking from sleep, while other devices stay connected. What should the technician inspect first?",
+        "choices":  [
+                        "The printer spool folder",
+                        "Check adapter power and driver settings, then retest",
+                        "The default PDF application",
+                        "The laptop display brightness profile"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "The spool folder applies to print jobs and is unrelated to Wi-Fi.",
+                         "Correct. Power management or a driver can disable the adapter on resume, so inspect those settings and retest.",
+                         "PDF associations do not affect network reconnection after sleep.",
+                         "Brightness changes do not control wireless adapter behavior."
+                     ]
+    },
+    {
+        "id":  "3.4",
+        "title":  "Troubleshoot PC security issues",
+        "question":  "A PC sends repeated outbound connections to an unfamiliar domain after its browser has been closed. What should support do?",
+        "choices":  [
+                        "Disable the network firewall to see whether the connections continue",
+                        "Assume the browser is still visible and ignore the traffic",
+                        "Isolate it per policy and review security telemetry",
+                        "Delete the user documents to stop the activity"
+                    ],
+        "answer":  2,
+        "feedback":  [
+                         "Disabling the firewall increases exposure and weakens useful controls.",
+                         "Closed browser windows do not rule out background malware or another process.",
+                         "Correct. Persistent outbound traffic warrants containment and investigation using endpoint and network evidence.",
+                         "Deleting user documents is destructive and does not identify or stop the responsible process."
+                     ]
+    },
+    {
+        "id":  "3.2",
+        "title":  "Troubleshoot mobile OS and app issues",
+        "question":  "A phone reports that an operating system update cannot install because it lacks space, although cloud storage is available. What should support explain?",
+        "choices":  [
+                        "Buy more cloud storage, which automatically becomes phone system storage",
+                        "Delete the mobile device management profile without approval",
+                        "Disable the device passcode to reclaim update space",
+                        "Free local storage or use the vendor update method"
+                    ],
+        "answer":  3,
+        "feedback":  [
+                         "Cloud plans store remote data and do not automatically enlarge local system storage.",
+                         "Removing management is unauthorized and does not solve the storage constraint safely.",
+                         "A passcode uses negligible space and is an important security control.",
+                         "Correct. The update needs adequate local working space; cloud capacity does not increase the device storage available to install it."
+                     ]
+    },
+    {
+        "id":  "3.3",
+        "title":  "Troubleshoot mobile security issues",
+        "question":  "A managed phone displays an unexpected certificate installation prompt while connected to public Wi-Fi. What should its user do?",
+        "choices":  [
+                        "Cancel and report the prompt",
+                        "Disable the phone lock screen and retry",
+                        "Share the prompt with nearby users and ask them to accept it",
+                        "Install the certificate so the Wi-Fi login completes faster"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. An unexpected trust certificate can enable interception, so the user should cancel and report it.",
+                         "The lock screen is unrelated and weakening it does not resolve certificate trust.",
+                         "Other users should not be encouraged to approve an unverified security prompt.",
+                         "Installing an unverified certificate could make attacker-controlled services trusted."
+                     ]
+    },
+    {
+        "id":  "3.4",
+        "title":  "Troubleshoot PC security issues",
+        "question":  "A user reports that endpoint protection is disabled after a browser toolbar appeared without approval. What is the best initial response?",
+        "choices":  [
+                        "Ask the user to enter their password into the toolbar settings",
+                        "Restrict the PC and investigate the toolbar and protection status",
+                        "Install a second toolbar to compare behavior",
+                        "Re-enable the icon only and close the ticket immediately"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Entering credentials into an untrusted toolbar could expose the account.",
+                         "Correct. Disabled protection plus unapproved software warrants containment and investigation before returning the system.",
+                         "Installing more unapproved software adds risk and obscures the cause.",
+                         "A visible icon change does not prove protection is working or remove unwanted software."
+                     ]
+    }
+]

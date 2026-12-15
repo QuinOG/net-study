@@ -1,0 +1,134 @@
+﻿[
+    {
+        "title":  "Compare copper, coax, and fiber links",
+        "opening":  "A campus is replacing an old link between two buildings. The team compares distance, speed, electrical interference, installation cost, and the equipment already at each end.",
+        "paragraphs":  [
+                           "Twisted-pair copper Ethernet cable carries electrical signals over paired conductors. Category, cable length, termination quality, and the Ethernet standard affect supported speed. Copper is common for office endpoint links and can carry Power over Ethernet when the equipment supports it.",
+                           "Coaxial cable has a center conductor, insulation, and a surrounding shield. The shielding makes it useful for cable television and broadband access, and for some radio-frequency systems. Its connectors and service standards differ from twisted-pair Ethernet.",
+                           "Fiber-optic cable carries light through glass or plastic fiber. It supports long distances and high data rates, and it resists electromagnetic interference. Fiber equipment needs compatible optical transceivers, and the cable can be more sensitive to handling and bend limits.",
+                           "Direct attach copper (DAC), also called twinaxial cable, combines short copper conductors with transceiver-style ends. It can provide a low-cost short link between nearby switches or servers, but distance is limited compared with fiber.",
+                           "Plenum-rated cable has a jacket approved for use in air-handling spaces under applicable building codes. Non-plenum cable is used where that rating is not required. Select cable based on the space and local code, not on data speed alone.",
+                           "IEEE 802.3 defines wired Ethernet standards, and each standard specifies supported rates and media. For example, 1000BASE-T carries 1 Gbps over twisted-pair copper, while 10GBASE-SR uses short-range multimode fiber. RJ45 connectors commonly terminate twisted-pair Ethernet; RJ11 is used for telephone wiring, F-type for coax services such as cable broadband, and BNC for some coaxial data or radio-frequency connections. Match the cable, connector, and interface standard at both ends."
+                       ],
+        "example":  "For a 70-meter office connection from an access switch to a workstation, category-rated twisted-pair Ethernet is a practical option. For a long outdoor building link near electrical equipment, fiber avoids electrical interference and supports greater distance.",
+        "question":  "A link must cross an area with strong electromagnetic interference and run between buildings. Which medium best avoids electrical interference on the data path?",
+        "choices":  [
+                        "Fiber-optic cable",
+                        "Twisted-pair copper Ethernet",
+                        "Coaxial cable"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. Fiber carries data as light and does not conduct the electromagnetic interference affecting electrical copper links.",
+                         "Twisted-pair construction helps reduce interference, but the cable still carries electrical signals.",
+                         "Coax shielding helps with interference, but it still carries electrical signals and does not provide fiber\u0027s electrical isolation."
+                     ],
+        "visual":  {
+                       "kind":  "compare",
+                       "title":  "Compare copper, coax, and fiber links",
+                       "items":  [
+                                     {
+                                         "label":  "Twisted pair",
+                                         "detail":  "Carries Ethernet over paired copper wires"
+                                     },
+                                     {
+                                         "label":  "Coax",
+                                         "detail":  "Uses a shielded central conductor"
+                                     },
+                                     {
+                                         "label":  "Fiber",
+                                         "detail":  "Carries data as light over distance"
+                                     }
+                                 ]
+                   }
+    },
+    {
+        "title":  "Select fiber mode, transceiver, and connector",
+        "opening":  "A network team needs a 10 Gbps link between buildings 600 meters apart. It must match the fiber, optical modules, and connectors at both ends before ordering parts.",
+        "paragraphs":  [
+                           "Multimode fiber has a larger core and carries multiple light paths. It is common for shorter links inside buildings or data centers. Single-mode fiber has a smaller core and carries light in one mode, making it suitable for longer distances when paired with the correct optics.",
+                           "A transceiver converts electrical signals from a device into light for fiber, and converts incoming light back to electrical signals. The module must match the device slot, data rate, Ethernet or Fibre Channel protocol, wavelength, fiber mode, and link distance.",
+                           "Small form-factor pluggable (SFP) and quad small form-factor pluggable (QSFP) describe transceiver form factors. A form factor does not by itself identify speed, wavelength, or media. Check the module specification and device compatibility list.",
+                           "Common fiber connectors include LC, SC, ST, and MPO. LC connectors are small and common on optical transceivers. MPO connectors hold multiple fibers in one connector and are used for some parallel-optics links. Both ends need compatible connector types and polished fiber interfaces.",
+                           "Ethernet and Fibre Channel are different protocols that can use optical transceivers. A transceiver that fits the slot can still be wrong for the protocol, speed, or fiber plant. Verify the link budget and manufacturer distance limits."
+                       ],
+        "example":  "For 600 meters between buildings, select a 10 Gbps Ethernet optical module and single-mode fiber rated for at least that distance. Confirm the switches support the module, then choose matching LC connectors if the selected optics use LC ports.",
+        "question":  "Two switches need a 10 Gbps Ethernet link over single-mode fiber. The selected optics have LC ports. Which connector should the fiber patch lead use at each optic?",
+        "choices":  [
+                        "LC",
+                        "RJ45",
+                        "MPO"
+                    ],
+        "answer":  0,
+        "feedback":  [
+                         "Correct. The patch lead must match the LC interfaces on the selected optics.",
+                         "RJ45 is a common connector for twisted-pair copper Ethernet, not the LC fiber ports in this scenario.",
+                         "MPO is a multi-fiber connector. It does not mate with the specified LC optic ports."
+                     ],
+        "visual":  {
+                       "kind":  "compare",
+                       "title":  "Select fiber mode, transceiver, and connector",
+                       "items":  [
+                                     {
+                                         "label":  "Multimode",
+                                         "detail":  "Larger core suits shorter building links"
+                                     },
+                                     {
+                                         "label":  "Single mode",
+                                         "detail":  "Narrow core supports longer distances"
+                                     },
+                                     {
+                                         "label":  "Transceiver",
+                                         "detail":  "Must match fiber type and wavelength"
+                                     },
+                                     {
+                                         "label":  "Connector",
+                                         "detail":  "Must fit the port and fiber"
+                                     }
+                                 ]
+                   }
+    },
+    {
+        "title":  "Choose wireless or cellular media for a link",
+        "opening":  "A field technician needs network access in a temporary work area where no cable is installed. The site has cellular coverage, and the office has a managed Wi-Fi network nearby.",
+        "paragraphs":  [
+                           "Wireless local area network technology based on IEEE 802.11, commonly called Wi-Fi, connects nearby devices through access points. Performance depends on band, channel use, distance, obstacles, interference, and client capabilities.",
+                           "Cellular networks connect devices through a mobile carrier\u0027s radio access network. A cellular modem or hotspot can provide a WAN connection where carrier coverage exists. Signal quality, plan limits, congestion, and carrier availability affect service.",
+                           "Satellite access can serve locations without practical wired or terrestrial wireless service. It requires a clear path to the satellite system and can have greater latency because signals travel long distances. Service characteristics vary by orbit and provider.",
+                           "Choose the medium that fits coverage, mobility, capacity, latency, security, and cost requirements. Wi-Fi is usually appropriate inside a site with an access point. Cellular is useful for mobile or temporary WAN access. Satellite can reach remote areas beyond terrestrial coverage.",
+                           "Wireless links still need security controls. Use approved encryption and authentication for Wi-Fi, and protect cellular equipment and accounts. A radio connection does not automatically mean that application traffic is encrypted end to end.",
+                           "IEEE 802.11 amendments define Wi-Fi capabilities. For example, 802.11ac operates in 5 GHz, while 802.11ax (Wi-Fi 6/6E) supports 2.4 and 5 GHz, with 6 GHz available for Wi-Fi 6E where permitted. Match client and access point support, band, and local regulatory rules."
+                       ],
+        "example":  "For a temporary field office with no wired service but reliable cellular coverage, a managed cellular router can provide WAN access. Staff devices can connect to its secured Wi-Fi network. If cellular coverage is absent, satellite service may be an alternative after checking latency and visibility requirements. A Wi-Fi 6E access point can offer 6 GHz to compatible clients where local regulations permit, while older 802.11ac clients continue on 5 GHz.",
+        "question":  "A technician must keep a laptop connected while traveling between customer sites and needs internet access wherever the mobile carrier has coverage. Which medium best fits this requirement?",
+        "choices":  [
+                        "Fixed point-to-point Wi-Fi between office access points",
+                        "Cellular data through a mobile hotspot",
+                        "A fiber-optic patch cable"
+                    ],
+        "answer":  1,
+        "feedback":  [
+                         "Fixed point-to-point Wi-Fi links connect fixed locations and do not provide the required moving coverage.",
+                         "Correct. A cellular hotspot can provide WAN access as the technician moves through areas covered by that carrier.",
+                         "Fiber can provide a high-speed fixed wired link, but it cannot maintain a mobile connection between customer sites."
+                     ],
+        "visual":  {
+                       "kind":  "compare",
+                       "title":  "Choose wireless or cellular media for a link",
+                       "items":  [
+                                     {
+                                         "label":  "Wi-Fi",
+                                         "detail":  "Serves local devices through access points"
+                                     },
+                                     {
+                                         "label":  "Cellular",
+                                         "detail":  "Uses carrier coverage beyond local sites"
+                                     },
+                                     {
+                                         "label":  "Radio conditions",
+                                         "detail":  "Distance and obstacles reduce signal quality"
+                                     }
+                                 ]
+                   }
+    }
+]

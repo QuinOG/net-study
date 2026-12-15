@@ -1,0 +1,418 @@
+[
+  {
+    "id": "protocol-01",
+    "question": "A branch office must resolve internal hostnames and public internet names from one service. Which design fits?",
+    "choices": [
+      "Recursive DNS with split-horizon zones",
+      "DHCP reservations only",
+      "NTP with local peers",
+      "SNMP polling"
+    ],
+    "answer": 0,
+    "why": "A recursive resolver can serve internal zones while forwarding or resolving public names; split-horizon answers can differ by client context.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-02",
+    "question": "A workstation receives an address but no default gateway after joining a new VLAN. What should the network team check first?",
+    "choices": [
+      "DNS TXT records",
+      "NTP stratum",
+      "SMTP relay policy",
+      "DHCP scope options for that VLAN"
+    ],
+    "answer": 3,
+    "why": "Address assignment succeeded, so inspect the DHCP scope's router option and relay path for the new subnet.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-03",
+    "question": "A public site must protect credentials and session data while users browse. Which service behavior is required?",
+    "choices": [
+      "TFTP with a checksum",
+      "SNMP read-only polling",
+      "HTTP over TLS",
+      "Plain HTTP with a strong password"
+    ],
+    "answer": 2,
+    "why": "TLS protects confidentiality and integrity in transit and allows the browser to authenticate the server.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-04",
+    "question": "Admins need encrypted interactive shell access to Linux servers. Which service is appropriate?",
+    "choices": [
+      "RIP",
+      "SSH",
+      "Telnet",
+      "TFTP"
+    ],
+    "answer": 1,
+    "why": "SSH provides encrypted remote command-line access; Telnet sends the session in clear text.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-05",
+    "question": "Staff need graphical access to a managed Windows desktop across a trusted private WAN. Which service best fits?",
+    "choices": [
+      "RDP restricted by VPN and policy",
+      "FTP with anonymous access",
+      "DNS zone transfer",
+      "Syslog forwarding"
+    ],
+    "answer": 0,
+    "why": "RDP provides remote graphical sessions; limiting it to a trusted VPN and authorized users reduces exposure.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-06",
+    "question": "A company wants outbound mail accepted by its designated mail gateway for delivery to other domains. Which service role is needed?",
+    "choices": [
+      "IMAP mailbox sync",
+      "LDAP directory lookup",
+      "NTP time sync",
+      "SMTP relay"
+    ],
+    "answer": 3,
+    "why": "SMTP handles message submission and transfer between mail systems; IMAP is for mailbox access.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-07",
+    "question": "A user wants messages to remain on the server and synchronize folders across phone and laptop. Which protocol fits?",
+    "choices": [
+      "TFTP",
+      "SNMP",
+      "IMAP",
+      "POP3 configured to delete"
+    ],
+    "answer": 2,
+    "why": "IMAP keeps mail on the server and synchronizes folders and state across clients.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-08",
+    "question": "A monitoring platform needs device health counters and interface status without changing device configuration. What access should be configured?",
+    "choices": [
+      "RDP to each device",
+      "SNMP read-only credentials",
+      "SSH shared admin login",
+      "TFTP write access"
+    ],
+    "answer": 1,
+    "why": "Read-only SNMP supports monitoring while minimizing the ability to change managed devices.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-09",
+    "question": "Authentication logs from several servers show inconsistent event times. Which shared service should be checked?",
+    "choices": [
+      "NTP",
+      "DHCP",
+      "FTP",
+      "ARP"
+    ],
+    "answer": 0,
+    "why": "NTP synchronizes clocks, making timestamps comparable across systems for troubleshooting and audit.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-10",
+    "question": "A new application needs centralized user and group lookups for authorization. Which directory service is most suitable?",
+    "choices": [
+      "TFTP server",
+      "NTP peer",
+      "ICMP echo",
+      "LDAP directory"
+    ],
+    "answer": 3,
+    "why": "LDAP provides standardized directory queries for identities and group attributes.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-11",
+    "question": "Windows users need shared folders with access controlled by domain identities. Which service is the typical fit?",
+    "choices": [
+      "DNS recursion",
+      "Syslog collection",
+      "SMB file sharing",
+      "RTP media transport"
+    ],
+    "answer": 2,
+    "why": "SMB supports shared files and printer resources with identity-based access controls.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-12",
+    "question": "An old device can transfer a boot image on a tightly isolated provisioning network but cannot authenticate. What is the safest service decision?",
+    "choices": [
+      "Disable network segmentation",
+      "Use TFTP only on the isolated segment",
+      "Expose TFTP to the internet",
+      "Use Telnet across the LAN"
+    ],
+    "answer": 1,
+    "why": "TFTP lacks authentication and encryption, so confine it to a controlled provisioning environment and protect the segment.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-13",
+    "question": "A vendor requires file transfer with encryption and interactive authentication. Which option is preferable to legacy FTP?",
+    "choices": [
+      "SFTP",
+      "TFTP",
+      "Plain FTP",
+      "SNMPv1"
+    ],
+    "answer": 0,
+    "why": "SFTP transfers files through an encrypted SSH session and supports authenticated access.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-14",
+    "question": "A voice gateway negotiates a call, but users hear no audio. Which traffic behavior is most likely missing?",
+    "choices": [
+      "DNS zone transfer",
+      "DHCP lease renewal",
+      "LDAP replication",
+      "RTP media flow allowed between endpoints"
+    ],
+    "answer": 3,
+    "why": "Call signaling can succeed while RTP media is blocked; verify the negotiated media path and its policy.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-15",
+    "question": "A softphone can register and ring, but audio begins only after several seconds. Which service should be examined for call setup?",
+    "choices": [
+      "SMB browsing",
+      "TFTP boot",
+      "SIP signaling",
+      "NTP polling"
+    ],
+    "answer": 2,
+    "why": "SIP establishes and manages sessions; delayed signaling or response handling can delay call setup.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-16",
+    "question": "A network team wants a centralized, searchable record of firewall and server events. Which service behavior should be enabled?",
+    "choices": [
+      "Store logs only in volatile memory",
+      "Forward syslog to a protected collector",
+      "Use ARP broadcasts",
+      "Enable public DNS recursion"
+    ],
+    "answer": 1,
+    "why": "Central syslog collection aggregates events for search and retention; protect the transport and collector.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-17",
+    "question": "Remote employees need encrypted access to internal applications over untrusted Wi-Fi. Which service category provides this?",
+    "choices": [
+      "VPN tunnel",
+      "TFTP transfer",
+      "Public recursive DNS",
+      "SNMP trap"
+    ],
+    "answer": 0,
+    "why": "A VPN creates an authenticated encrypted tunnel across an untrusted network to authorized resources.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-18",
+    "question": "A site-to-site tunnel must protect IP traffic between gateways and support integrity checking. Which technology is designed for this?",
+    "choices": [
+      "GRE alone",
+      "ARP",
+      "HTTP caching",
+      "IPsec"
+    ],
+    "answer": 3,
+    "why": "IPsec can provide peer authentication, confidentiality, and integrity; GRE alone encapsulates without encryption.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-19",
+    "question": "A routing engineer needs a simple tunnel to carry multicast traffic between two routers, with encryption supplied elsewhere. Which encapsulation may fit?",
+    "choices": [
+      "IMAP",
+      "DHCP",
+      "GRE",
+      "SFTP"
+    ],
+    "answer": 2,
+    "why": "GRE can encapsulate protocols and multicast traffic but does not encrypt, so a separate security layer may be needed.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-20",
+    "question": "A technician wants to test whether a host responds to basic IP reachability checks. Which protocol behavior is used by ping?",
+    "choices": [
+      "DHCP discovery",
+      "ICMP echo request and reply",
+      "TCP session setup",
+      "DNS recursion"
+    ],
+    "answer": 1,
+    "why": "Ping uses ICMP echo messages; filtering or host policy can prevent replies even when other services work.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-21",
+    "question": "A client knows a peer's IPv4 address on its local subnet but lacks its link-layer destination. What mechanism resolves it?",
+    "choices": [
+      "ARP",
+      "DNS",
+      "NTP",
+      "SMTP"
+    ],
+    "answer": 0,
+    "why": "ARP maps a local IPv4 address to a MAC address for delivery on the local network.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-22",
+    "question": "A switch link carries several tagged virtual networks to a router. Which standard behavior is required on the link?",
+    "choices": [
+      "RTP sequencing",
+      "TLS certificates",
+      "DHCP reservations",
+      "802.1Q VLAN tagging"
+    ],
+    "answer": 3,
+    "why": "802.1Q adds VLAN tags so a trunk can carry traffic for multiple VLANs.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-23",
+    "question": "A browser reports a certificate name mismatch on an internal portal. What should the administrator verify first?",
+    "choices": [
+      "The server uses IMAP",
+      "The client has an ARP entry",
+      "The certificate subject names match the portal hostname",
+      "The DHCP lease is longer"
+    ],
+    "answer": 2,
+    "why": "TLS hostname validation checks the requested name against certificate names; fix the certificate or the URL.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-24",
+    "question": "Users can resolve a service name but connect to an outdated server after a migration. What should be reviewed?",
+    "choices": [
+      "RTP jitter buffer",
+      "DNS record value and cache TTL",
+      "NTP timezone",
+      "SNMP polling interval"
+    ],
+    "answer": 1,
+    "why": "A stale or incorrect DNS record, or cached answer within its TTL, can direct clients to the old host.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-25",
+    "question": "A guest network should assign addresses but must not let clients reach corporate services. Which combination is best?",
+    "choices": [
+      "Separate DHCP scope and enforced VLAN ACLs",
+      "Shared flat VLAN and DNS filtering alone",
+      "Static addresses with no gateway",
+      "Enable SMB guest access"
+    ],
+    "answer": 0,
+    "why": "A separate scope supports the guest subnet, while network ACLs enforce isolation regardless of name resolution.",
+    "objective": "N10-009 3.4"
+  },
+  {
+    "id": "protocol-26",
+    "question": "A service is reachable by IP but not by its hostname. Which dependency should be investigated before changing firewall rules?",
+    "choices": [
+      "RTP codec",
+      "NTP leap status",
+      "SMB signing",
+      "Name resolution records and resolver path"
+    ],
+    "answer": 3,
+    "why": "Success by IP points toward DNS resolution or a hostname-specific application issue rather than basic routing.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-27",
+    "question": "An organization needs remote file access with encryption and centralized user authentication, while retaining familiar shared-folder workflows. What is the best fit?",
+    "choices": [
+      "TFTP over public Wi-Fi",
+      "Telnet file commands",
+      "SMB over an authenticated VPN",
+      "Anonymous FTP"
+    ],
+    "answer": 2,
+    "why": "SMB can provide shared-folder semantics; an authenticated VPN protects remote transport when no secure gateway is provided.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-28",
+    "question": "A DNS resolver is being abused to amplify external traffic. Which configuration change directly reduces this risk?",
+    "choices": [
+      "Enable anonymous FTP",
+      "Restrict recursion to authorized clients",
+      "Publish more zone records",
+      "Lower all client cache TTLs"
+    ],
+    "answer": 1,
+    "why": "An open recursive resolver can be abused by outsiders; limit recursion to trusted networks.",
+    "objective": "N10-009 4.1"
+  },
+  {
+    "id": "protocol-29",
+    "question": "An address-management team wants stable addresses for printers while keeping centralized assignment. What should it configure?",
+    "choices": [
+      "DHCP reservations",
+      "Manual DNS recursion",
+      "NTP broadcast",
+      "RTP static payloads"
+    ],
+    "answer": 0,
+    "why": "A DHCP reservation consistently assigns a chosen address based on client identity while retaining centralized administration.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-30",
+    "question": "An application transfers sensitive files but legacy FTP is required by a partner. What is the best compensating approach?",
+    "choices": [
+      "Permit it from any network",
+      "Reuse one anonymous account",
+      "Disable transfer logging",
+      "Place it behind a controlled VPN and restrict endpoints"
+    ],
+    "answer": 3,
+    "why": "Legacy FTP does not protect credentials or content, so a trusted encrypted tunnel and narrow access controls reduce exposure.",
+    "objective": "N10-009 4.1"
+  },
+  {
+    "id": "protocol-31",
+    "question": "A team needs to map a service name to an IPv4 address and IPv6 address for clients. Which DNS record types are appropriate?",
+    "choices": [
+      "SRV and TXT only",
+      "CNAME and SOA only",
+      "A and AAAA",
+      "MX and PTR"
+    ],
+    "answer": 2,
+    "why": "A records publish IPv4 addresses and AAAA records publish IPv6 addresses.",
+    "objective": "N10-009 1.4"
+  },
+  {
+    "id": "protocol-32",
+    "question": "A mail client must submit outgoing messages securely with user authentication. Which service mode is appropriate?",
+    "choices": [
+      "SNMP traps",
+      "Authenticated SMTP submission with TLS",
+      "Unauthenticated IMAP",
+      "TFTP upload"
+    ],
+    "answer": 1,
+    "why": "Authenticated SMTP submission with TLS protects credentials and supports controlled message sending.",
+    "objective": "N10-009 1.4"
+  }
+]

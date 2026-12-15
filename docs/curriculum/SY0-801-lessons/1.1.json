@@ -1,0 +1,158 @@
+[
+  {
+    "title": "Confidentiality, integrity, and availability",
+    "opening": "CIA distinguishes confidentiality (prevent disclosure), integrity (preserve accuracy), and availability (keep needed services usable).",
+    "paragraphs": [
+      "AAA separates identity proof, permission, and activity records.",
+      "Non-repudiation links an action to its origin. Example: a signed change record can support non-repudiation by linking an approved identity, timestamp, and integrity-protected record to an action; it does not prove the identity was uncompromised. A Zero Trust decision can combine identity, device health, location risk, and resource sensitivity. One safeguard can be administrative and preventive, such as an approved access policy, or technical and detective, such as an alert; classify by purpose and implementation. A warning sign is deterrent, a required procedure is directive, a substitute safeguard is compensating, and restoring a known-good state is corrective."
+    ],
+    "example": "A payroll file can be readable and still be wrong. An unauthorized edit breaks integrity even when the service stays online and nobody else sees the data.",
+    "visual": {
+      "kind": "compare",
+      "title": "Confidentiality, integrity, and availability",
+      "items": [
+        {
+          "label": "Confidentiality",
+          "detail": "Only authorized readers see information"
+        },
+        {
+          "label": "Integrity",
+          "detail": "Detect unwanted changes to information"
+        },
+        {
+          "label": "Availability",
+          "detail": "Keep services reachable when needed"
+        }
+      ]
+    },
+    "question": "A database restore completes, but several verified account balances now differ from the values in signed transaction records. Which security objective was directly affected?",
+    "choices": [
+      "Availability of the database service",
+      "Integrity of the stored account data",
+      "Confidentiality of customer records",
+      "Authentication of database operators"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Availability concerns whether users can reach a service; the service is running in this scenario.",
+      "Correct. The restored values no longer match trusted records, so the accuracy and completeness of data were affected.",
+      "Confidentiality concerns unauthorized disclosure, which the scenario does not describe.",
+      "Authentication verifies operator identity; it does not describe the changed data values."
+    ]
+  },
+  {
+    "title": "Identity checks and access decisions",
+    "opening": "Authentication does not grant every permission.",
+    "paragraphs": [
+      "Authorization checks the requested resource and action against role and context; accounting records the result for review.",
+      "Accounting answers a third question. After a user enters the system, which actions did the system record under that identity?"
+    ],
+    "example": "A signed-in contractor gets a denial on the payroll folder. Authentication succeeded, but the account lacks permission to read that resource.",
+    "visual": {
+      "kind": "compare",
+      "title": "Identity checks and access decisions",
+      "items": [
+        {
+          "label": "Authentication",
+          "detail": "Verify claimed identity with evidence"
+        },
+        {
+          "label": "Authorization",
+          "detail": "Grant actions allowed by policy"
+        }
+      ]
+    },
+    "question": "A verified contractor signs in successfully and then requests access to the payroll export. The contract permits work on inventory only. What should the access system do?",
+    "choices": [
+      "Grant payroll access because the identity check succeeded",
+      "Grant the request and record it for a later audit",
+      "Deny the request under the contractor's assigned permissions",
+      "Require the contractor to authenticate a second time"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Authentication establishes identity; it does not authorize every resource or action.",
+      "Logging a request does not make unauthorized access appropriate.",
+      "Correct. Authorization should enforce the inventory-only scope even after successful authentication.",
+      "A second identity check would not change the contractor's permitted role."
+    ]
+  },
+  {
+    "title": "Layered defense and least privilege",
+    "opening": "Defense in depth uses independent safeguards.",
+    "paragraphs": [
+      "Zero Trust checks each request, and least privilege grants only the access needed for assigned work.",
+      "Layering works best when controls fail independently. Two checks that depend on the same compromised account provide less separation than a device check and a separate approval."
+    ],
+    "example": "A stolen password alone cannot open the finance app when it also requires a managed device. A read-only role further limits what an approved session can change.",
+    "visual": {
+      "kind": "compare",
+      "title": "Layered defense and least privilege",
+      "items": [
+        {
+          "label": "Layers",
+          "detail": "Use independent controls across pathways"
+        },
+        {
+          "label": "Least privilege",
+          "detail": "Grant minimum access for assigned work"
+        }
+      ]
+    },
+    "question": "An attacker uses a stolen password, but the account cannot reach sensitive records from an unmanaged device and lacks the required role. Which design choices limited the damage?",
+    "choices": [
+      "A single network perimeter rule and a shared administrator account",
+      "Independent access checks and permissions limited to job needs",
+      "A longer password expiration period and broad default access",
+      "A central audit log without controls on record access"
+    ],
+    "answer": 1,
+    "feedback": [
+      "One perimeter rule and shared administrator access would weaken independent control and accountability.",
+      "Correct. Separate device and role checks provide layered defenses, while narrow permissions apply least privilege.",
+      "Broad default access increases impact; password expiration alone does not explain the blocked request.",
+      "Audit logs can support detection, but logging alone does not prevent the access attempt."
+    ]
+  },
+  {
+    "title": "Control categories and purposes",
+    "opening": "Categories describe delivery: technical, managerial, physical, operational.",
+    "paragraphs": [
+      "Types describe effect: preventive, detective, corrective, deterrent, directive, compensating.",
+      "A single safeguard may fit more than one dimension."
+    ],
+    "example": "Classify a control twice. A backup is technical by implementation and corrective when used to recover lost data.",
+    "visual": {
+      "kind": "compare",
+      "title": "Control categories and purposes",
+      "items": [
+        {
+          "label": "Preventive",
+          "detail": "Block unwanted actions before they occur"
+        },
+        {
+          "label": "Detective",
+          "detail": "Reveal events that need investigation"
+        },
+        {
+          "label": "Corrective",
+          "detail": "Restore a safer operating state"
+        }
+      ]
+    },
+    "question": "A company uses a badge reader to prevent entry to its server room and a camera to record who enters. How are the controls classified by purpose?",
+    "choices": [
+      "Both are detective controls because both involve security equipment",
+      "The badge reader is preventive; the camera is detective",
+      "The badge reader is corrective; the camera is deterrent",
+      "The badge reader is managerial; the camera is operational"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The camera records activity for detection; the badge reader actively restricts entry.",
+      "Correct. The reader prevents unauthorized entry, while recorded footage can help detect or investigate entry.",
+      "Neither control restores a system after an incident; the camera's primary described purpose is recording.",
+      "These labels describe delivery categories, not the controls' purposes in this scenario."
+    ]
+  }
+]

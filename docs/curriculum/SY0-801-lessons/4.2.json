@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Plan and acquire assets",
+    "opening": "Planning and scoping define purpose, data sensitivity, owner, capacity, location, support life, and security needs.",
+    "paragraphs": [
+      "Procurement verifies supplier, licensing, secure configuration, and support; untracked purchases create shadow IT.",
+      "Track status, location, user, configuration, versions, warranty, and classification. Reconcile endpoint, procurement, cloud, and IPAM sources. Restrict inventory access because it maps valuable assets."
+    ],
+    "example": "Before acquiring 40 laptops, record business need, approved model, encryption/MDM requirements, and service life. Verify vendor and warranty. On receipt, assign serial numbers to users, enroll in MDM, validate baseline, and reconcile purchase and enrollment records.",
+    "question": "A department bought unmanaged cloud storage containing customer exports; no one knows its owner or renewal date. What should security do first?",
+    "choices": [
+      "Identify owner and data, scope service risks, then document approval or migration and register the asset.",
+      "Delete it immediately before checking retention, ownership, or authoritative copies.",
+      "Record only the provider name and call inventory complete.",
+      "Allow it because the provider advertises encryption, without reviewing settings or terms."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Ownership and data context guide approval, securing, migration, or retirement; then register the decision.",
+      "Deletion may destroy needed or legally retained data; establish copies and retention first.",
+      "Provider name omits owner, scope, data, access, and lifecycle status.",
+      "A claim does not establish safe configuration, access, terms, or data suitability."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan and acquire assets",
+      "items": [
+        {
+          "label": "Plan",
+          "detail": "Define need lifecycle and security criteria"
+        },
+        {
+          "label": "Acquire",
+          "detail": "Verify supplier and configuration requirements"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Assign ownership and record inventory",
+    "opening": "Assignment/accounting ties an asset to a responsible person or team and records custody, location, status, and use.",
+    "paragraphs": [
+      "Hardware records identifiers; software records product, version, license, deployment, support; data records owner, class, location, and retention.",
+      "Inventory supports patching, access reviews, incident response, budgeting, and end-of-life planning. Set update triggers and review stale records. Report unknown assets instead of silently approving them."
+    ],
+    "example": "On laptop reassignment, record new user/location, verify encryption and MDM, remove old accounts/tokens, check software licenses, and update the record. The data owner confirms retained files remain needed.",
+    "question": "Endpoint management lists 312 active laptops; the asset register lists 286. What action improves accounting and preserves evidence?",
+    "choices": [
+      "Reconcile identifiers across procurement, directory, and endpoint systems; identify owners and investigate unmatched devices before correcting records.",
+      "Replace the register with 312 and assign every laptop to security as owner.",
+      "Remove unmatched devices from monitoring so counts agree.",
+      "Record only usernames; hardware identifiers and locations do not matter."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Reconciliation finds missing or stale records and ties devices to ownership and custody.",
+      "Counts do not reveal duplicates or unknown devices, and security is not every asset's business owner.",
+      "Removing devices hides the discrepancy and reduces incident visibility.",
+      "Usernames alone fail when accounts change or devices are shared; identifiers support tracking."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Assign ownership and record inventory",
+      "items": [
+        {
+          "label": "Asset owner",
+          "detail": "Assign someone to maintain each record"
+        },
+        {
+          "label": "Inventory",
+          "detail": "Track location purpose and status"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Track software and data changes",
+    "opening": "Software and data changes alter exposure and handling duties.",
+    "paragraphs": [
+      "Record approved installs, versions, configurations, data flows, ownership, retention, and location. Compare observed state with approved baselines to detect drift and additions.",
+      "Reconcile endpoint tools, package managers, cloud control planes, deployment records, and data catalogs. Preserve change records so responders can distinguish planned deployment from suspicious activity."
+    ],
+    "example": "During migration, a database becomes internet reachable. Record reason, owner, data class, exposure, dependencies, tests, approval, window, and rollback. Cloud monitoring compares actual state with approved target and alerts if exposure persists.",
+    "question": "Reconciliation finds an unsupported library on a public server, but the deployment ticket lists a supported version. What next?",
+    "choices": [
+      "Compare running version with deployment records, assess exposure/dependencies, then track a correction with owner and verification.",
+      "Edit inventory to show the supported version intended by the ticket.",
+      "Remove every production library immediately without dependency checks.",
+      "Ignore the mismatch until annual audit because deployment was approved."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Reconcile observed state; prioritize public exposure and track verified remediation.",
+      "Changing records to match intent hides the real running state.",
+      "Unscoped removal can break production; plan targeted remediation.",
+      "Approval does not prove success, and delay leaves a known exposure."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Track software and data changes",
+      "items": [
+        {
+          "label": "Version history",
+          "detail": "Record approved changes over time"
+        },
+        {
+          "label": "Integrity check",
+          "detail": "Detect unapproved modification"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Decommission and dispose securely",
+    "opening": "Before decommissioning, confirm owner, dependencies, replacement, classification, legal hold, retention, and recovery needs.",
+    "paragraphs": [
+      "Remove access paths and service identities in an order that avoids outages. Update inventory, diagrams, licenses, and monitoring.",
+      "Preserve required records, revoke certificates and credentials, remove DNS/firewall/management entries, and document custody. Record asset, data disposition, method, date, parties, and verification."
+    ],
+    "example": "For a returned laptop, check legal hold, transfer approved work data, revoke certificates and tokens, capture records, perform validated cryptographic erase, verify result, update inventory, and send to approved recycler with receipt.",
+    "question": "A cloud share is being retired while a legal hold applies to regulated records. What plan is appropriate?",
+    "choices": [
+      "Preserve held records under controlled access, migrate dependencies, remove active exposure, and dispose only after hold release and policy approval.",
+      "Delete share and backups immediately because decommissioning requires data removal.",
+      "Leave the share online indefinitely with broad existing access.",
+      "Accept provider deletion confirmation now without checking the hold."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Preserve held data, reduce unnecessary access, and dispose only when authorized.",
+      "Deleting held data can violate preservation duties; backups also need managed disposition.",
+      "Retention does not require broad active access; that creates needless exposure.",
+      "Provider evidence cannot override legal hold; confirm authorization first."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Decommission and dispose securely",
+      "items": [
+        {
+          "label": "Deprovision",
+          "detail": "Revoke access and remove registrations"
+        },
+        {
+          "label": "Sanitize",
+          "detail": "Make stored data unrecoverable"
+        }
+      ]
+    }
+  }
+]

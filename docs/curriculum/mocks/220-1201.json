@@ -1,0 +1,902 @@
+[
+  {
+    "id": "1.1",
+    "title": "Replace a failed laptop battery",
+    "question": "A user reports that a laptop shuts off as soon as its charger is removed. The battery is swollen. What should the technician do first?",
+    "choices": [
+      "Stop using the laptop and replace the battery using the service procedure",
+      "Press the case flat and recalibrate the battery",
+      "Update the wireless driver before testing again",
+      "Leave the charger connected and run a stress test"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A swollen lithium-ion battery is a safety hazard. Power down, isolate it, and replace it according to the service procedure.",
+      "Pressing a swollen battery can puncture it and cause fire or injury.",
+      "A wireless driver cannot correct a physically swollen battery or loss of battery power.",
+      "A stress test adds heat and load to a device with a hazardous battery. Stop using it instead."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Replace a laptop wireless card",
+    "question": "A laptop's internal Wi-Fi card is not detected after reseating its antenna leads. The service guide lists a compatible replacement. What should the technician do before removing the card?",
+    "choices": [
+      "Disconnect power and the internal battery if required",
+      "Leave the laptop in sleep mode so the card remains initialized",
+      "Pull the antenna leads by their wires while the laptop is powered",
+      "Remove the display panel to reset the wireless access point"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Removing power and following the service guide prevents accidental shorts and protects the system during replacement.",
+      "Sleep mode still supplies power to internal components and is not a safe state for card replacement.",
+      "Powered handling risks damage, and pulling the thin antenna wires can break their connectors.",
+      "A laptop display panel does not reset an external wireless access point or repair an undetected card."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Connect a tablet to wired networking",
+    "question": "A tablet has USB-C but no Ethernet jack. A user needs a wired network connection at a desk. Which accessory should the technician provide?",
+    "choices": [
+      "USB-C to Ethernet adapter",
+      "Passive USB-C charging cable",
+      "Bluetooth keyboard",
+      "NFC tag"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compatible USB-C Ethernet adapter provides the tablet with a wired network interface.",
+      "A charging cable alone has no Ethernet interface and cannot connect the tablet to the wired LAN.",
+      "A Bluetooth keyboard adds input capability but does not provide a network connection.",
+      "An NFC tag stores or transfers small amounts of data at close range. It is not a wired network adapter."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a laptop dock",
+    "question": "A laptop user wants one cable at the desk for an external monitor, keyboard, and network. The laptop supports USB-C DisplayPort Alt Mode. Which choice best meets the need?",
+    "choices": [
+      "A USB-C dock with video, USB, and Ethernet ports",
+      "A USB-A hub with extra charging ports",
+      "A Bluetooth mouse and USB-C charger",
+      "An HDMI coupler and a Wi-Fi repeater"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compatible USB-C dock can carry display and data signals and expose Ethernet through one connection.",
+      "A USB-A hub does not connect the external display through the laptop's USB-C video capability.",
+      "These accessories provide power and pointing input, but no monitor or wired network connection.",
+      "An HDMI coupler extends a video cable and a Wi-Fi repeater extends wireless coverage. Neither supplies a dock."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Reduce cellular data use",
+    "question": "A managed phone should sync work email only while connected to Wi-Fi. Which setting best meets the requirement?",
+    "choices": [
+      "Disable cellular data for the mail app and allow background sync on Wi-Fi",
+      "Turn on the mobile hotspot",
+      "Disable Wi-Fi sleep and leave cellular data enabled for mail",
+      "Unpair the phone from its Bluetooth headset"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Restricting the mail app's cellular access while permitting Wi-Fi sync prevents cellular mail transfers.",
+      "A hotspot shares the phone's cellular connection and can increase cellular data use.",
+      "Keeping cellular data enabled allows mail to sync over the cellular network.",
+      "Bluetooth pairing does not control the network path used by email synchronization."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Pair a phone with a vehicle",
+    "question": "A user wants a phone to connect to a vehicle for hands-free calls. The phone and vehicle are next to each other. Which technology should the technician configure?",
+    "choices": [
+      "Bluetooth pairing",
+      "NFC tag enrollment",
+      "GPS geofencing",
+      "Cellular tethering"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Bluetooth supports a short-range wireless connection for hands-free calling and audio.",
+      "NFC works at very close range for brief exchanges or initiation, not for an ongoing hands-free call link.",
+      "GPS geofencing detects location boundaries and does not connect the phone to the vehicle audio system.",
+      "Cellular tethering shares internet access. It does not pair the phone with the vehicle for calls."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Protect a lost work phone",
+    "question": "An employee reports a managed phone lost at an airport. Company policy requires the device to be secured and company data removed. What should IT do?",
+    "choices": [
+      "Lock and remotely wipe it through MDM",
+      "Change the employee's desktop wallpaper",
+      "Disable the office printer queue",
+      "Ask the employee to turn off Bluetooth on their laptop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. MDM can lock the lost phone and remove managed data under the organization's policy.",
+      "Changing desktop wallpaper has no effect on the missing phone or its company data.",
+      "Printer queue settings do not secure a lost mobile device.",
+      "Bluetooth on the employee's laptop is unrelated to the lost phone and its stored data."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Choose a reliable file transfer protocol",
+    "question": "A workstation must transfer a large file to an internal server and confirm delivery. Which transport is the best fit?",
+    "choices": [
+      "TCP",
+      "UDP",
+      "ICMP",
+      "ARP"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. TCP establishes a connection and retransmits lost data, supporting reliable file transfer.",
+      "UDP does not provide built-in delivery acknowledgments or retransmission for the application.",
+      "ICMP reports network conditions and errors; it does not carry the file transfer as an application transport.",
+      "ARP resolves local IPv4 addresses to link-layer addresses and does not transfer files between hosts."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Identify secure web traffic",
+    "question": "A browser connects to an online banking site using HTTPS. Which destination port should a basic firewall rule permit for the connection?",
+    "choices": [
+      "TCP 443",
+      "UDP 53",
+      "TCP 25",
+      "UDP 161"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. HTTPS commonly uses TCP port 443 for encrypted web sessions.",
+      "UDP 53 is commonly used for DNS queries, which resolve names before the browser connects.",
+      "TCP 25 is associated with SMTP mail transfer, not secure web browsing.",
+      "UDP 161 is used by SNMP for network management, not HTTPS."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Improve Wi-Fi coverage",
+    "question": "A user reports weak Wi-Fi in a distant room. The access point is in a utility closet behind metal shelving. What is the best first change?",
+    "choices": [
+      "Move the access point to a central location",
+      "Place the access point inside a metal cabinet",
+      "Set the radio to the narrowest channel available",
+      "Disable the access point's antennas"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A central position with fewer obstructions improves the signal path to client devices.",
+      "Metal blocks and reflects radio signals, so enclosing the access point would worsen coverage.",
+      "Channel width affects capacity and interference, but does not fix severe physical obstruction and poor placement.",
+      "The antennas transmit and receive Wi-Fi signals; disabling them would eliminate or severely reduce coverage."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Assign a DHCP service role",
+    "question": "New workstations receive no IP configuration, but manually configured devices communicate. Which service should the technician check first?",
+    "choices": [
+      "DHCP server or scope",
+      "Print server",
+      "NTP server",
+      "Media server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. DHCP supplies clients with addresses and related settings such as the gateway and DNS servers.",
+      "A print server manages print jobs and does not assign network configuration to workstations.",
+      "NTP synchronizes device clocks. It does not provide IP addresses to new clients.",
+      "A media server stores or streams content and is not responsible for client address assignment."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Correct a workstation gateway",
+    "question": "A workstation has a valid address and can reach devices on its subnet, but cannot reach the internet. Its configured default gateway is an unused address. What should the technician correct?",
+    "choices": [
+      "Set the router as the default gateway",
+      "Change the workstation's MAC address",
+      "Set DNS to the printer's IP address",
+      "Disable the workstation's subnet mask"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The default gateway must point to the router interface that forwards traffic to other networks.",
+      "The MAC address identifies the interface locally and does not replace a correct route to other networks.",
+      "A printer is not a DNS resolver. This would not provide a valid route to the internet.",
+      "The subnet mask is needed to determine local versus remote destinations. Disabling it breaks IP configuration."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Isolate guest wireless clients",
+    "question": "A small office wants visitors to use Wi-Fi but block access to internal file shares. Which configuration best supports this?",
+    "choices": [
+      "Put guest Wi-Fi on a restricted separate network",
+      "Give guests the same SSID and password used by employees",
+      "Reserve an internal file server address in DHCP",
+      "Enable file sharing on the guest access point"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A separate guest network with firewall restrictions can provide internet access while isolating internal resources.",
+      "Sharing the employee network credentials puts guests on the same network and does not isolate file shares.",
+      "A DHCP reservation keeps a server address consistent but does not restrict guest access.",
+      "Enabling file sharing on the access point exposes more resources instead of blocking access to internal shares."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Connect devices on one LAN",
+    "question": "A new office needs eight wired computers connected on the same local network. Which device should the technician install?",
+    "choices": [
+      "Ethernet switch",
+      "Cable modem",
+      "Wireless controller",
+      "DSL filter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An Ethernet switch connects multiple wired devices within a LAN.",
+      "A cable modem connects a network to a cable internet service and does not provide eight LAN ports by itself.",
+      "A wireless controller manages access points and does not connect the computers' Ethernet cables.",
+      "A DSL filter separates voice and DSL signals on a telephone line; it is not an Ethernet switch."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Choose a private IPv4 address",
+    "question": "A technician is setting a printer to a static address on a private office LAN. Which address is a private IPv4 address?",
+    "choices": [
+      "192.168.20.45",
+      "8.8.8.8",
+      "198.51.100.24",
+      "224.0.0.5"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 192.168.0.0/16 is a private IPv4 range commonly used on local networks.",
+      "8.8.8.8 is a publicly routable address, not a private LAN address.",
+      "198.51.100.0/24 is reserved for documentation examples, not a private-use LAN range.",
+      "224.0.0.5 is a multicast address, not a unicast private address for a printer."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Set a router as default gateway",
+    "question": "A laptop has address 192.168.20.30/24 and must use a router at 192.168.20.1 to reach other networks. Which value should be configured as its default gateway?",
+    "choices": [
+      "192.168.20.1 (router)",
+      "192.168.20.255",
+      "255.255.255.0",
+      "192.168.30.1"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The router's LAN address, 192.168.20.1, is on the laptop's subnet and is its next hop.",
+      "192.168.20.255 is the subnet's directed broadcast address, not a router interface.",
+      "255.255.255.0 is the subnet mask, not a gateway address.",
+      "192.168.30.1 is outside the laptop's 192.168.20.0/24 subnet and is not the stated local router address."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Select a low-latency internet link",
+    "question": "A rural office has cable internet available at 20 ms latency and satellite at 650 ms. Staff use interactive remote desktops. Which link should be preferred if both meet the bandwidth requirement?",
+    "choices": [
+      "Cable internet",
+      "Satellite internet",
+      "NFC",
+      "A local storage area network"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The cable link has much lower latency, which makes interactive remote desktop sessions more responsive.",
+      "The stated satellite latency is high and would make interactive sessions noticeably less responsive.",
+      "NFC is a very short-range device technology, not an internet service for an office.",
+      "A storage area network connects storage resources and does not provide the office with internet access."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Locate an open cable pair",
+    "question": "A cable tester reports an open on pins 4 and 5 at a wall jack. What is the best next step?",
+    "choices": [
+      "Repair the open pair",
+      "Replace the router's power supply",
+      "Change the DNS server address",
+      "Enable wireless roaming"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An open on those pins indicates a break or bad termination in that cable pair; inspect both ends and reterminate as needed.",
+      "A router power supply fault would not cause a cable tester to report an open on a specific twisted pair.",
+      "DNS settings affect name resolution and cannot repair a physical open in the Ethernet cable.",
+      "Wireless roaming settings do not affect the continuity of a wired cable pair."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Diagnose a dim laptop display",
+    "question": "A laptop screen is very dim, but a flashlight reveals a faint image. Which display component is the most likely failure on a modern LCD panel?",
+    "choices": [
+      "Backlight or its power circuitry",
+      "Ethernet transceiver",
+      "Keyboard controller",
+      "Hard drive spindle"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A faint image under a flashlight suggests the LCD is forming an image but its backlight is not illuminating it.",
+      "An Ethernet transceiver handles network signaling and has no role in screen illumination.",
+      "The keyboard controller processes key input and does not power the display backlight.",
+      "A storage spindle fault can affect data access but does not explain a visible image with failed illumination."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Connect a legacy monitor",
+    "question": "A monitor has a VGA input, while a replacement desktop has only HDMI video output. What does the technician need to connect them?",
+    "choices": [
+      "An active HDMI-to-VGA converter",
+      "An RJ-45 coupler",
+      "A USB-to-PS/2 adapter",
+      "A straight-through Ethernet cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. HDMI is digital and VGA is analog, so an active converter is needed to translate the signal.",
+      "An RJ-45 coupler joins Ethernet cable segments and does not convert video signals.",
+      "A USB-to-PS/2 adapter is for compatible input devices, not monitor video.",
+      "An Ethernet cable cannot connect HDMI video output to a VGA display."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Identify an internal storage connector",
+    "question": "A technician is replacing a 2.5-inch SATA SSD. Which cable carries data between the drive and motherboard?",
+    "choices": [
+      "SATA data cable",
+      "HDMI cable",
+      "RJ-11 cable",
+      "DisplayPort cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A SATA data cable connects a SATA drive to a SATA port on the motherboard.",
+      "HDMI carries digital audio and video to displays, not drive data to the motherboard.",
+      "RJ-11 is used for telephone connections and does not interface with a SATA drive.",
+      "DisplayPort carries video to a display and is not a storage interface."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Upgrade laptop memory",
+    "question": "A laptop has one empty memory slot and uses small-form-factor DDR4 memory. Which module should the technician install?",
+    "choices": [
+      "Compatible DDR4 SO-DIMM",
+      "DDR5 desktop UDIMM",
+      "DDR3 SO-DIMM",
+      "GDDR6 graphics memory"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A laptop slot designed for DDR4 SO-DIMM requires a compatible DDR4 SO-DIMM module.",
+      "DDR5 uses a different generation and a desktop UDIMM is physically incompatible with the laptop slot.",
+      "DDR3 SO-DIMM is an older generation with a different keying and electrical specification.",
+      "GDDR6 is graphics memory used on graphics hardware, not a system memory module for this laptop slot."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Choose fast storage for a boot drive",
+    "question": "A user wants the fastest practical boot drive for a motherboard with an available M.2 NVMe slot. Which drive should the technician select?",
+    "choices": [
+      "M.2 NVMe SSD for the OS",
+      "3.5-inch 7200 RPM hard drive",
+      "USB 2.0 flash drive",
+      "DVD-RW drive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An M.2 NVMe SSD uses the motherboard's high-speed PCIe storage interface and is well suited for a boot drive.",
+      "A mechanical hard drive has much higher access latency than an NVMe SSD.",
+      "A USB 2.0 flash drive is an external removable device with far lower performance than the supported NVMe slot.",
+      "A DVD-RW is optical removable storage and is not an appropriate fast system boot drive."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Add storage without replacing the boot drive",
+    "question": "A desktop has a free 3.5-inch bay and SATA port. The user needs low-cost bulk storage for archived files. Which device best fits?",
+    "choices": [
+      "A 3.5-inch SATA hard drive",
+      "A low-capacity NVMe cache module",
+      "A laptop SO-DIMM",
+      "A PCIe Wi-Fi card"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A high-capacity 3.5-inch SATA hard drive provides economical bulk storage and fits the available bay and port.",
+      "A small cache module is not the best match for inexpensive high-capacity archive storage.",
+      "A SO-DIMM is memory, not a storage device, and it does not fit a drive bay.",
+      "A Wi-Fi card adds wireless networking and does not provide archive capacity."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Verify CPU socket compatibility",
+    "question": "A replacement CPU is listed as compatible with a motherboard socket, but the board's firmware predates support for that CPU model. What should the technician do before installing it?",
+    "choices": [
+      "Update firmware with the supported CPU installed",
+      "Force the new CPU into the socket",
+      "Remove the motherboard standoffs",
+      "Install a larger case fan and skip the firmware update"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Updating to a firmware version that supports the new CPU before swapping processors avoids an unsupported boot state.",
+      "Forcing a CPU can bend socket pins or damage the processor. Socket compatibility does not override firmware support.",
+      "Standoffs prevent the motherboard from contacting the case. Removing them risks a short and does not add CPU support.",
+      "Cooling does not provide firmware support. The CPU may not initialize until the proper firmware is installed."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Apply thermal compound",
+    "question": "A technician removes a heatsink to replace a processor. What should be done before reinstalling the heatsink?",
+    "choices": [
+      "Clean the old thermal compound and apply a suitable fresh amount",
+      "Leave all old compound and add a thick layer on top",
+      "Apply thermal compound to the CPU socket pins",
+      "Install the heatsink without checking its mounting pressure"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Remove the old compound and apply a suitable fresh amount so heat transfers from the CPU to the heatsink.",
+      "Layering old and new compound too thickly can impair heat transfer and prevent proper seating.",
+      "Thermal compound belongs between the CPU heat spreader and heatsink, not on socket pins.",
+      "Incorrect mounting pressure or seating can cause poor contact and overheating even with fresh compound."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Size a power supply for a graphics upgrade",
+    "question": "A workstation's new graphics card requires one 8-pin PCIe power connector and a 550 W minimum PSU recommendation. Which PSU is appropriate?",
+    "choices": [
+      "A quality 650 W PSU with the required native PCIe connector",
+      "A 300 W PSU with a SATA-to-PCIe adapter",
+      "A 550 W unit with no PCIe connector and an improvised adapter",
+      "A 650 W unit with only a 4-pin CPU connector"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. This supply exceeds the stated minimum and has the required native connector for the graphics card.",
+      "A 300 W supply is below the card's stated minimum and the improvised adapter may overload a connector.",
+      "The wattage meets the minimum but the missing connector makes it an unsuitable choice; use the proper PSU connection.",
+      "A 4-pin CPU connector is not interchangeable with the graphics card's PCIe power connector."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Configure a shared multifunction printer",
+    "question": "A small office needs one printer available to all computers on the LAN. Which setup provides shared access without relying on one user's PC being on?",
+    "choices": [
+      "Network the printer and configure its queues",
+      "Attach it by USB to one employee's PC and turn that PC off",
+      "Pair it only with one user's Bluetooth phone",
+      "Install a separate local print driver without connecting the printer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A network-connected printer can accept jobs from multiple computers while the user's PC is off.",
+      "A USB printer shared through a PC is unavailable when that PC is turned off.",
+      "Pairing with one phone does not make the printer generally available to office computers on the LAN.",
+      "A local driver alone cannot send jobs to a printer that has no connection to the computer."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Choose a printer for duplex forms",
+    "question": "An office prints frequent two-sided black-and-white forms and wants low per-page cost. Which printer is the best fit?",
+    "choices": [
+      "Monochrome laser printer with automatic duplexing",
+      "Photo inkjet printer without duplex support",
+      "Thermal receipt printer",
+      "Large-format plotter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A monochrome laser printer with automatic duplexing suits frequent text output and reduces paper use and cost per page.",
+      "A photo inkjet without duplexing is a poor match for high-volume monochrome forms and two-sided output.",
+      "A thermal receipt printer uses specialized narrow paper and is not designed for standard office forms.",
+      "A plotter produces large-format drawings and is unnecessarily specialized for ordinary forms."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Clear recurring paper jams",
+    "question": "A laser printer jams repeatedly at the same location. The paper path contains a torn scrap near the exit rollers. What should the technician do first?",
+    "choices": [
+      "Inspect and clear the paper path",
+      "Increase the print resolution",
+      "Replace the workstation's network card",
+      "Change the Wi-Fi channel"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Remove the obstruction safely and inspect the affected rollers, since debris or roller damage can cause recurring jams.",
+      "Print resolution does not remove a physical obstruction or repair the paper path.",
+      "A workstation network card affects connectivity, not paper movement inside the printer.",
+      "Changing a Wi-Fi channel cannot correct a mechanical jam at the same printer location."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Improve faded laser output",
+    "question": "A laser printer produces uniformly faded pages, and the toner warning is displayed. What is the most likely corrective action?",
+    "choices": [
+      "Replace the toner cartridge",
+      "Clean the keyboard contacts",
+      "Replace the Ethernet patch cable",
+      "Increase the paper tray capacity setting"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Uniformly faded laser output with a toner warning points to depleted toner; install a compatible cartridge.",
+      "Keyboard contacts have no connection to the printer's image density.",
+      "An Ethernet cable fault may prevent jobs from arriving but does not cause faded output on printed pages.",
+      "Tray capacity affects paper handling and does not restore toner density."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Keep a test VM responsive",
+    "question": "A technician is setting up a Windows test VM on a laptop with 8 GB of RAM. The host must remain usable for support work. Which change is the best first step?",
+    "choices": [
+      "Assign 7 GB of RAM to the VM",
+      "Assign 4 GB of RAM to the VM and close other heavy applications",
+      "Disable the host operating system's memory management",
+      "Allocate all host CPU cores exclusively to the VM"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Leaving only 1 GB for the host is likely to cause paging and poor performance.",
+      "This provides the VM usable memory while preserving resources for the host.",
+      "The host still needs memory management to run reliably.",
+      "Exclusive CPU assignment is unnecessary and can starve the host."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Select VM networking",
+    "question": "A developer needs a VM to reach the internet through the laptop, but devices on the office LAN should not initiate connections to the VM. Which network mode should the technician choose?",
+    "choices": [
+      "Bridged networking to the physical LAN",
+      "Host-only networking",
+      "NAT networking",
+      "Promiscuous mode"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Bridged mode places the VM directly on the office LAN, where peers may reach it.",
+      "Host-only mode isolates the VM from the internet unless another service routes traffic.",
+      "NAT lets the VM make outbound connections through the host without exposing it directly to LAN peers.",
+      "Promiscuous mode affects frame capture and does not provide the requested isolation."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Recover a VM snapshot",
+    "question": "Before changing a test VM's network configuration, a technician wants a quick way to return its virtual disk and settings to the current state. What should the technician create?",
+    "choices": [
+      "A snapshot of the test VM",
+      "A second virtual switch",
+      "A copy of the virtual switch settings",
+      "A restore point on the host only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Creating a VM snapshot now captures its disk and settings so you can revert after testing the network change.",
+      "A virtual switch connects VMs and does not preserve their configuration state.",
+      "Switch settings alone cannot restore the virtual disk or the VM configuration.",
+      "A host restore point does not reliably capture the VM's virtual disk and settings."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Choose a cloud service model",
+    "question": "A small business wants hosted email and collaboration software. The provider will maintain the application and underlying servers. Which service model fits?",
+    "choices": [
+      "Infrastructure as a Service (IaaS)",
+      "PaaS",
+      "SaaS",
+      "On-premises virtualization"
+    ],
+    "answer": 2,
+    "feedback": [
+      "IaaS provides virtualized infrastructure, leaving the customer to manage the operating system and applications.",
+      "PaaS provides a platform for deploying applications, rather than finished email software.",
+      "SaaS delivers a complete application that the provider operates for customers.",
+      "On-premises virtualization keeps the infrastructure in the business's own environment."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Choose a hybrid cloud",
+    "question": "A clinic must keep its patient database in its own data center but wants to use a public cloud for its scheduling web application. Which cloud deployment model describes this arrangement?",
+    "choices": [
+      "Public cloud",
+      "Private cloud",
+      "Community cloud",
+      "A hybrid cloud environment"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A public cloud alone does not describe the retained on-premises database.",
+      "A private cloud alone does not include the public cloud application.",
+      "A community cloud is shared by organizations with common requirements; that is not the stated design.",
+      "A hybrid cloud combines private or on-premises resources with public cloud services."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Diagnose a no-POST system",
+    "question": "A desktop powers on, but no video appears. The motherboard's diagnostic LED remains lit at DRAM, and the system was recently upgraded with memory. What should the technician check first?",
+    "choices": [
+      "Reseat memory in the recommended slot",
+      "Replace the monitor cable",
+      "Reinstall the operating system",
+      "Replace the power supply without further checks"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A DRAM indicator after a memory change points to memory seating, compatibility, or slot placement.",
+      "A display cable would not explain a motherboard DRAM diagnostic indicator.",
+      "The system has not completed POST, so the operating system is not the first concern.",
+      "The power supply is providing power; the diagnostic points first to memory."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Investigate thermal shutdown",
+    "question": "A workstation shuts down during video rendering. The CPU temperature rises rapidly, and the fan is unusually quiet. What is the most likely next action?",
+    "choices": [
+      "Replace the SSD",
+      "Inspect the CPU cooler fan",
+      "Increase the monitor refresh rate",
+      "Disable the system's thermal protection"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Storage failure would not cause the observed rapid CPU temperature increase.",
+      "A stopped or disconnected cooler fan can cause overheating under sustained CPU load.",
+      "The display refresh rate does not explain a CPU thermal shutdown.",
+      "Thermal protection prevents damage and should not be disabled."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Resolve memory errors",
+    "question": "A desktop reports memory errors only when two newly installed DIMMs are used together. Each DIMM passes a diagnostic when tested alone. What should the technician verify?",
+    "choices": [
+      "Install DIMMs in the recommended paired slots",
+      "That the monitor supports the desktop's memory speed",
+      "That the system drive uses GPT",
+      "That the CPU fan uses a four-pin connector"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Paired memory must be installed in the board's specified channel slots for stable operation.",
+      "Monitor capabilities do not affect system memory testing.",
+      "The disk partition style is unrelated to DIMM errors.",
+      "Fan connector type does not explain errors that occur only with a memory pair."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Respond to a SMART warning",
+    "question": "A user's HDD reports a SMART failure warning, but files are still accessible. What should the technician do first?",
+    "choices": [
+      "Run a full surface repair that writes to every sector",
+      "Back up important data to a separate healthy device",
+      "Defragment the HDD",
+      "Clear the SMART warning in firmware"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A write-intensive repair can stress a failing drive and risk data loss.",
+      "Copying critical data while it remains accessible protects it before further diagnosis or replacement.",
+      "Defragmentation adds drive activity and does not correct failing hardware.",
+      "Clearing the warning hides evidence without fixing the drive."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Handle a degraded RAID array",
+    "question": "A RAID 5 array reports one failed disk and remains online. What is the safest next step?",
+    "choices": [
+      "Remove a second disk to confirm the failure",
+      "Replace the failed disk",
+      "Initialize the array to clear its warning",
+      "Format the remaining disks before replacement"
+    ],
+    "answer": 1,
+    "feedback": [
+      "RAID 5 can tolerate one failed member; a second removal can make the volume unavailable.",
+      "Replacing the confirmed failed member and allowing the rebuild restores redundancy while preserving the array.",
+      "Initialization may destroy array metadata and data.",
+      "Formatting remaining members would destroy the data the array is protecting."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Restore a projector image",
+    "question": "A conference-room projector displays 'No signal.' The laptop screen works, and the cable is firmly connected. What should the technician check next?",
+    "choices": [
+      "Select the correct projector input",
+      "Replace the projector lamp",
+      "Change the laptop's audio output",
+      "Clean the projector's air filter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A wrong source input is a common cause of 'No signal' when the source and cable are connected.",
+      "A failed lamp usually causes a dim or absent projected image, not a no-signal message.",
+      "Audio output does not determine whether video reaches the projector.",
+      "An air filter affects cooling, not the selected video input."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Correct a blurry external display",
+    "question": "A projector image is blurry, while the laptop display is sharp. The projected image has been enlarged beyond the screen area. What should the technician adjust first?",
+    "choices": [
+      "Set the projector native resolution",
+      "Replace the laptop's wireless adapter",
+      "Increase the projector's volume",
+      "Disable DHCP on the laptop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Matching the output resolution to the projector's native resolution improves image clarity and fit.",
+      "Wireless connectivity does not affect a wired projection image.",
+      "Audio volume does not change focus or pixel scaling.",
+      "DHCP is unrelated to display resolution and image quality."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Troubleshoot a phone that will not charge",
+    "question": "A phone charges only when its cable is held at an angle. The charger works with another phone. What should the technician inspect next?",
+    "choices": [
+      "Inspect the charging port",
+      "The cellular data plan",
+      "The screen timeout setting",
+      "The Bluetooth pairing list"
+    ],
+    "answer": 0,
+    "feedback": [
+      "An angle-dependent connection suggests debris, wear, or damage at the phone's charging port.",
+      "The cellular plan does not affect a physical charging connection.",
+      "Screen timeout may affect battery use but not cable contact.",
+      "Bluetooth pairing does not affect wired charging."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Isolate mobile Wi-Fi trouble",
+    "question": "A user's phone cannot join office Wi-Fi, but a laptop joins successfully and the phone connects to a hotspot. What should the technician check first?",
+    "choices": [
+      "Check date and time, then rejoin the office network",
+      "Replace the office access point immediately",
+      "Clear the phone's photo library",
+      "Disable the phone's cellular radio permanently"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Incorrect time can interfere with authentication, and rejoining refreshes saved network settings.",
+      "Other devices connect, so replacing the access point is premature.",
+      "Photo storage does not explain failure to authenticate to one Wi-Fi network.",
+      "Cellular service is separate from Wi-Fi and need not be disabled."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Identify a DHCP failure",
+    "question": "A Windows workstation shows an address of 169.254.18.7 and cannot reach the network. Other computers in the office work. What does this most strongly indicate?",
+    "choices": [
+      "The workstation received no DHCP address",
+      "The DNS server returned an incorrect web page",
+      "The monitor is using an unsupported resolution",
+      "The default gateway is blocking all office traffic"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A 169.254.x.x address is an automatic private address assigned when DHCP configuration fails.",
+      "DNS trouble would not normally cause the workstation to self-assign this address.",
+      "Display resolution cannot prevent DHCP from assigning an IP address.",
+      "A gateway issue may affect routing, but this client has not obtained a normal DHCP lease."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Separate DNS from connectivity",
+    "question": "A workstation can ping 8.8.8.8 but cannot open websites by name. Other devices work normally. Which check best tests the likely problem?",
+    "choices": [
+      "Query DNS with nslookup",
+      "Replace the workstation's Ethernet cable",
+      "Run a monitor self-test",
+      "Change the subnet mask to 255.0.0.0"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Successful IP connectivity with name-based failures points to DNS; nslookup tests name resolution directly.",
+      "The successful ping shows the network link can carry traffic, so a cable replacement is not the best first test.",
+      "A monitor test does not diagnose name resolution.",
+      "Changing the subnet mask arbitrarily can break connectivity and does not test DNS."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Trace a local network outage",
+    "question": "A desktop has a valid IP address and can ping its own address, but cannot ping its default gateway. Nearby wired users are also offline. What should the technician inspect first?",
+    "choices": [
+      "Check the local switch link",
+      "The workstation's browser cache",
+      "The remote web server's TLS certificate",
+      "The user's email password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Multiple nearby wired clients failing to reach the gateway suggests a local link or switch issue.",
+      "Browser cache does not affect a gateway ping.",
+      "A remote certificate is checked after reaching the remote site, not when the gateway is unreachable.",
+      "Email credentials do not affect local IP connectivity."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Clear a stalled print queue",
+    "question": "One employee's print jobs remain stuck, but other users can print to the shared printer. What should the technician try first?",
+    "choices": [
+      "Clear the user queue and resend a test page",
+      "Replace the printer's network card",
+      "Reinstall the printer for every user",
+      "Replace all printer toner cartridges"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Since only one user's jobs are affected, inspect that user's queue before changing shared hardware.",
+      "Other users can print, so the printer's network card is likely working.",
+      "Reinstalling for all users is broader than the evidence supports.",
+      "Toner does not usually cause jobs to remain stuck in one user's queue."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Diagnose repeated paper jams",
+    "question": "A laser printer jams repeatedly at the same point in the paper path, even with fresh paper from an opened ream. What should the technician inspect?",
+    "choices": [
+      "Inspect the rollers",
+      "The user's display driver",
+      "The printer's wireless password",
+      "The laptop's screen resolution"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A repeat jam at one location points to a worn roller or an obstruction in that part of the paper path.",
+      "A display driver cannot cause a mechanical paper jam.",
+      "A wireless password problem would prevent job delivery, not jam paper at a consistent location.",
+      "Screen resolution does not affect a printer's paper path."
+    ]
+  }
+]

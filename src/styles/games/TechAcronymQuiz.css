@@ -1,15 +1,19 @@
 /* Tech acronym quiz, active practice. Layout, chips, tiles, footer and tokens come from
    src/styles/ui/PracticePlay.css. Rules here stay under .acro-play. */
 
-/* Answers are full phrases, so the values run smaller than Port's numbers. */
+/* Scenario prompts read as short situations rather than single acronyms. */
+.acro-play .pp-prompt--md {
+  max-width: 44ch;
+  font-size: clamp(20px, 2.8vw, 30px);
+  line-height: 1.32;
+  letter-spacing: -.015em;
+}
+
 .acro-play .pp-tile { min-height: 132px; }
 .acro-play .pp-tiles.is-compact .pp-tile__value {
-  font-size: clamp(19px, 2.1vw, 25px);
-  line-height: 1.18;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  font-size: clamp(24px, 3.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
 }
 
 .acro-play .acro-play__quit { cursor: pointer; color: var(--pp-ink-2); font-size: 14px; }
@@ -25,9 +29,7 @@
   .acro-play .pp-tile { min-height: 112px; }
 }
 
-/* One column on small phones so long phrases wrap on word boundaries. */
 @media (max-width: 480px) {
-  .acro-play .pp-tiles { grid-template-columns: minmax(0, 1fr); }
-  .acro-play .pp-tile { min-height: 92px; padding: 28px 44px 30px; }
-  .acro-play .pp-tiles.is-compact .pp-tile__value { font-size: 19px; }
+  .acro-play .pp-tile { min-height: 96px; padding: 30px 14px 30px; }
+  .acro-play .pp-tiles.is-compact .pp-tile__value { font-size: 24px; }
 }

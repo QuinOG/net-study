@@ -1,0 +1,153 @@
+[
+  {
+    "title": "Cloud and on-premises models",
+    "opening": "On-premises infrastructure gives an organization direct control over hardware, physical access, power, and maintenance.",
+    "paragraphs": [
+      "It also owns capacity planning, patching, backup, and recovery. Cloud services shift some work to a provider, but customers still configure identities, data access, and workload protections. Example: a community cloud can serve several universities under shared governance and agreed access rules. In an infrastructure-as-code pipeline, review changes, protect deployment credentials, scan templates, and require approval before production. An open-source platform may offer inspectable code and broad integrations but require internal support; a proprietary service may include vendor support with higher licensing cost. Estimate compute and power from peak workload, device draw, and resilience margin before sizing.",
+      "Serverless allocates execution capacity when code runs, but customers still secure code, permissions, input handling, and stored data. Infrastructure as Code (IaC) describes resources in versioned files for review and repeatable deployment. A faulty template can repeat an insecure setting everywhere.",
+      "Several hospitals can share a community cloud under common access and audit rules. They still need an agreement naming who approves changes and responds to outages. For open source software, check who maintains dependencies and supplies fixes. For a proprietary service, check the support window and export options."
+    ],
+    "example": "For a clinic with state-bound patient records and a variable-load portal, keep records in an approved local environment and host the stateless portal in a compliant cloud region. Confirm location commitments, shared responsibilities, recovery, and full costs before deployment.",
+    "question": "A clinic must keep patient records in-state. Its stateless appointment portal has seasonal traffic. Which design fits both requirements?",
+    "choices": [
+      "Move records to any public cloud region because the provider secures its buildings.",
+      "Keep records on-premises and run the portal in an approved cloud region, with explicit data-flow controls.",
+      "Use private cloud for every component although it cannot handle seasonal peaks.",
+      "Replicate all records globally across several providers."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Move records to any public cloud region because the provider secures its buildings. This does not satisfy the scenario because it ignores a required security or business constraint. On-premises infrastructure gives an organization direct control over hardware, physical access, power, and maintenance. It also owns capacity planning, patching, backup, and recovery. Cloud services shift some work to a provider, but customers still configure identities, data access, and workload protections.",
+      "Correct. For a clinic with state-bound patient records and a variable-load portal, keep records in an approved local environment and host the stateless portal in a compliant cloud region. Confirm location commitments, shared responsibilities, recovery, and full costs before deployment.",
+      "Not the best choice. Use private cloud for every component although it cannot handle seasonal peaks. This does not satisfy the scenario because it ignores a required security or business constraint. On-premises infrastructure gives an organization direct control over hardware, physical access, power, and maintenance. It also owns capacity planning, patching, backup, and recovery. Cloud services shift some work to a provider, but customers still configure identities, data access, and workload protections.",
+      "Not the best choice. Replicate all records globally across several providers. This does not satisfy the scenario because it ignores a required security or business constraint. On-premises infrastructure gives an organization direct control over hardware, physical access, power, and maintenance. It also owns capacity planning, patching, backup, and recovery. Cloud services shift some work to a provider, but customers still configure identities, data access, and workload protections."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Cloud and on-premises models",
+      "items": [
+        {
+          "label": "Cloud",
+          "detail": "Provider operates shared infrastructure"
+        },
+        {
+          "label": "On premises",
+          "detail": "Organization operates local equipment"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Segmentation and air gaps",
+    "opening": "Segmentation limits which systems can communicate.",
+    "paragraphs": [
+      "Logical segmentation uses VLANs, routing rules, and firewalls. Physical segmentation uses separate hardware or cabling. Both need explicit allowed flows; a network label alone does not stop traffic.",
+      "Operational technology (OT) often prioritizes predictable operation and safety. A change routine for an office server may interrupt a control process. Map dependencies, use passive observation where possible, and test changes with the system owner."
+    ],
+    "example": "Place controllers in a restricted OT zone and the historian in a buffer zone. Permit only documented reporting queries. Keep office workstations out of the controller zone, monitor allowed flows, and establish controlled offline updates if needed.",
+    "question": "A utility needs historian reports, but office workstations must not reach controllers. Which design preserves reporting while limiting that path?",
+    "choices": [
+      "Put controllers and workstations on one VLAN and rely on antivirus.",
+      "Air-gap OT and copy data with personal USB drives.",
+      "Put the historian in a buffer zone, allow defined reporting queries, and deny workstation routes to controllers.",
+      "Allow all business traffic to the historian and trust its login prompt."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Not the best choice. Put controllers and workstations on one VLAN and rely on antivirus. This does not satisfy the scenario because it ignores a required security or business constraint. Segmentation limits which systems can communicate. Logical segmentation uses VLANs, routing rules, and firewalls. Physical segmentation uses separate hardware or cabling. Both need explicit allowed flows; a network label alone does not stop traffic.",
+      "Not the best choice. Air-gap OT and copy data with personal USB drives. This does not satisfy the scenario because it ignores a required security or business constraint. Segmentation limits which systems can communicate. Logical segmentation uses VLANs, routing rules, and firewalls. Physical segmentation uses separate hardware or cabling. Both need explicit allowed flows; a network label alone does not stop traffic.",
+      "Correct. Place controllers in a restricted OT zone and the historian in a buffer zone. Permit only documented reporting queries. Keep office workstations out of the controller zone, monitor allowed flows, and establish controlled offline updates if needed.",
+      "Not the best choice. Allow all business traffic to the historian and trust its login prompt. This does not satisfy the scenario because it ignores a required security or business constraint. Segmentation limits which systems can communicate. Logical segmentation uses VLANs, routing rules, and firewalls. Physical segmentation uses separate hardware or cabling. Both need explicit allowed flows; a network label alone does not stop traffic."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Segmentation and air gaps",
+      "items": [
+        {
+          "label": "Segmentation",
+          "detail": "Limit communication between network groups"
+        },
+        {
+          "label": "Air gap",
+          "detail": "Physically separate systems from networks"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Microservices and infrastructure as code",
+    "opening": "Microservices split an application into smaller services with defined interfaces.",
+    "paragraphs": [
+      "This can isolate faults and let teams scale components independently. Each service adds identities, APIs, configuration, and monitoring needs, so trust boundaries grow.",
+      "A shared credential or oversized role defeats service isolation. Give each service only the data and actions it needs. Store credentials in a managed secret system or use workload identity, and log access by service identity.",
+      "Run policy checks on the proposed infrastructure changes before deployment. Require a second reviewer for new public access and give the deployment job only the permissions it needs."
+    ],
+    "example": "If a shared module grants all payment services administrator access, replace it with per-service identities and roles. Test the plan outside production, then verify that the payment service works and unrelated services cannot read its storage.",
+    "question": "A payment platform's IaC grants every service administrator access to one storage account. What should the team do first?",
+    "choices": [
+      "Keep the shared administrator role and rotate its password weekly.",
+      "Remove identities and trust network location to authorize access.",
+      "Encrypt storage but retain the shared administrator role.",
+      "Give each service a distinct identity and scoped role, then review and test the IaC plan."
+    ],
+    "answer": 3,
+    "feedback": [
+      "Not the best choice. Keep the shared administrator role and rotate its password weekly. This does not satisfy the scenario because it ignores a required security or business constraint. Microservices split an application into smaller services with defined interfaces. This can isolate faults and let teams scale components independently. Each service adds identities, APIs, configuration, and monitoring needs, so trust boundaries grow.",
+      "Not the best choice. Remove identities and trust network location to authorize access. This does not satisfy the scenario because it ignores a required security or business constraint. Microservices split an application into smaller services with defined interfaces. This can isolate faults and let teams scale components independently. Each service adds identities, APIs, configuration, and monitoring needs, so trust boundaries grow.",
+      "Not the best choice. Encrypt storage but retain the shared administrator role. This does not satisfy the scenario because it ignores a required security or business constraint. Microservices split an application into smaller services with defined interfaces. This can isolate faults and let teams scale components independently. Each service adds identities, APIs, configuration, and monitoring needs, so trust boundaries grow.",
+      "Correct. If a shared module grants all payment services administrator access, replace it with per-service identities and roles. Test the plan outside production, then verify that the payment service works and unrelated services cannot read its storage."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Microservices and infrastructure as code",
+      "items": [
+        {
+          "label": "Microservices",
+          "detail": "Isolate small services with defined interfaces"
+        },
+        {
+          "label": "Infrastructure code",
+          "detail": "Review and version environment changes"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare ownership, risk, resilience, and cost",
+    "opening": "A provider may operate facilities, hardware, and parts of a hosted platform.",
+    "paragraphs": [
+      "The customer remains responsible for data classification, account permissions, endpoint configuration, and deciding what information may leave its environment.",
+      "Check availability, resilience, usability, compute, power, and ease of recovery. A design that staff cannot restore is not resilient. Industrial conditions may require local systems even when hosted analytics costs less.",
+      "If four identical servers share 900 requests per second, losing one leaves 300 requests per second on each survivor. Test that rate. At 400 watts per server, the full group draws 1,600 watts before storage, switches or cooling."
+    ],
+    "example": "Classify data, identify permitted regions, estimate growth and recovery targets, and assign control owners. A hybrid design may keep control functions local while sending approved, minimized telemetry to a regional hosted service.",
+    "question": "A plant has confidential telemetry, regional rules, and limited IT staff. Which recommendation best balances architecture concerns?",
+    "choices": [
+      "Confirm approved regions and provider duties, then compare local and hosted options using full operating and recovery costs.",
+      "Select the lowest monthly cloud price and assume the provider owns all security duties.",
+      "Keep everything on-premises without estimating power, staffing, or recovery.",
+      "Adopt multicloud immediately because it always reduces risk."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Classify data, identify permitted regions, estimate growth and recovery targets, and assign control owners. A hybrid design may keep control functions local while sending approved, minimized telemetry to a regional hosted service.",
+      "Not the best choice. Select the lowest monthly cloud price and assume the provider owns all security duties. This does not satisfy the scenario because it ignores a required security or business constraint. A provider may operate facilities, hardware, and parts of a hosted platform. The customer remains responsible for data classification, account permissions, endpoint configuration, and deciding what information may leave its environment.",
+      "Not the best choice. Keep everything on-premises without estimating power, staffing, or recovery. This does not satisfy the scenario because it ignores a required security or business constraint. A provider may operate facilities, hardware, and parts of a hosted platform. The customer remains responsible for data classification, account permissions, endpoint configuration, and deciding what information may leave its environment.",
+      "Not the best choice. Adopt multicloud immediately because it always reduces risk. This does not satisfy the scenario because it ignores a required security or business constraint. A provider may operate facilities, hardware, and parts of a hosted platform. The customer remains responsible for data classification, account permissions, endpoint configuration, and deciding what information may leave its environment."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare ownership, risk, resilience, and cost",
+      "items": [
+        {
+          "label": "Ownership",
+          "detail": "Identify who operates each component"
+        },
+        {
+          "label": "Tradeoff",
+          "detail": "Balance recovery capacity against cost"
+        }
+      ]
+    }
+  }
+]

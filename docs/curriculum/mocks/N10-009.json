@@ -1,0 +1,902 @@
+[
+  {
+    "id": "1.1",
+    "title": "OSI model",
+    "question": "A laptop can ping its default gateway, but a browser reports a certificate name mismatch after TCP connects to the server. Which layer’s function is most directly implicated?",
+    "choices": [
+      "Layer 1 physical signaling",
+      "Layer 3 packet forwarding",
+      "Layer 4 reliable transport",
+      "Layer 6 presentation and encoding"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Physical signaling is already sufficient for successful communication.",
+      "The gateway has forwarded packets, so routing is not the reported fault.",
+      "A completed TCP connection places the symptom above transport setup.",
+      "Certificate representation and encryption formats are presentation-layer concerns."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "OSI model",
+    "question": "A switch learns a workstation MAC address, yet the workstation cannot obtain an IP lease. Which layer should be checked first for the DHCP exchange?",
+    "choices": [
+      "Layer 3 network",
+      "Layer 4 transport",
+      "Layer 7 application",
+      "Layer 2 data link"
+    ],
+    "answer": 2,
+    "feedback": [
+      "IP assignment depends on network configuration, but the DHCP exchange itself is an application service.",
+      "DHCP uses transport, but a service configuration or relay issue is more likely than transport framing.",
+      "DHCP request and server scope behavior are application-layer functions.",
+      "MAC learning confirms local frame handling, not DHCP service behavior."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Network devices and services",
+    "question": "A branch needs to separate guest and staff traffic, inspect inbound sessions, and distribute requests across two web servers. Which design best meets the needs?",
+    "choices": [
+      "A router, media converter, and IDS sensor",
+      "A bridge, VPN concentrator, and packet broker",
+      "A hub, proxy, and repeater",
+      "A managed switch, stateful firewall and load balancer"
+    ],
+    "answer": 3,
+    "feedback": [
+      "The IDS observes traffic but does not enforce the requested segmentation or balance web sessions.",
+      "A VPN concentrator supports tunnels, while a packet broker only redirects copies of traffic.",
+      "A hub cannot provide VLAN separation, and the remaining devices do not balance web requests.",
+      "VLAN-capable switching separates traffic, a stateful firewall filters sessions, and a load balancer distributes requests."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Network devices and services",
+    "question": "A company wants to cache frequently requested public images near users in several regions. Which service is the best fit?",
+    "choices": [
+      "A protocol analyzer",
+      "A content delivery network",
+      "A network access control server",
+      "A site-to-site VPN"
+    ],
+    "answer": 1,
+    "feedback": [
+      "An analyzer captures traffic for inspection rather than serving images.",
+      "A CDN replicates or caches content near users to reduce latency and origin load.",
+      "NAC evaluates endpoint access and does not deliver cached content.",
+      "A VPN creates protected connectivity between networks, not regional content copies."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Cloud networking",
+    "question": "A firm hosts its application runtime with a provider but manages application code, while the provider operates the OS and infrastructure. Which model is this?",
+    "choices": [
+      "IaaS",
+      "PaaS",
+      "SaaS",
+      "Private cloud"
+    ],
+    "answer": 1,
+    "feedback": [
+      "IaaS leaves operating-system management to the customer.",
+      "PaaS provides a managed runtime while the customer controls application code.",
+      "SaaS delivers a finished application rather than a deployment platform.",
+      "Private cloud describes deployment ownership, not the managed service layer."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Cloud networking",
+    "question": "An application server in a public cloud must reach a database that remains in the company data center over a predictable private path. What should be deployed?",
+    "choices": [
+      "An internet gateway with public database addresses",
+      "A site-to-site VPN or dedicated private circuit",
+      "A security group allowing all outbound traffic",
+      "A public load balancer only"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Public database addresses expose the path to the public internet rather than keeping it private.",
+      "A site-to-site VPN or private circuit connects the networks using a protected private path.",
+      "An outbound rule alone provides no route or tunnel to the on-premises network.",
+      "A load balancer distributes application requests but does not connect the private sites."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "Ports, protocols, and traffic",
+    "question": "A monitoring station must query network devices for interface counters using a standard management protocol. Which destination port is commonly used for polling?",
+    "choices": [
+      "UDP 161",
+      "TCP 443",
+      "TCP 22",
+      "UDP 53"
+    ],
+    "answer": 0,
+    "feedback": [
+      "SNMP polling commonly uses UDP port 161.",
+      "TCP 443 is commonly used for HTTPS.",
+      "TCP 22 is commonly used for SSH administration.",
+      "UDP 53 is commonly used for DNS queries."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "Ports, protocols, and traffic",
+    "question": "A provider sends the same live market feed to many subscribed offices while avoiding a separate copy for each receiver. Which traffic type is designed for this?",
+    "choices": [
+      "Multicast",
+      "Unicast",
+      "Broadcast",
+      "Anycast"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Multicast delivers one stream to a subscribed group of receivers.",
+      "Unicast sends traffic from one source to one destination.",
+      "Broadcast reaches all hosts in a broadcast domain, including uninterested systems.",
+      "Anycast directs traffic to one of several receivers, usually the nearest route."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": "Media and transceivers",
+    "question": "Two buildings are 700 meters apart and require a 10 Gb/s link through outdoor conduit. Which medium is the strongest choice?",
+    "choices": [
+      "Cat 6 copper with RJ45 ends",
+      "Single-mode fiber with matched optics",
+      "Multimode fiber with telephone connectors",
+      "Coaxial cable with F-type ends"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Copper Ethernet is not a dependable 700-meter 10 Gb/s building link.",
+      "Single-mode fiber supports long distances and high bandwidth when optics match the fiber and wavelength.",
+      "Telephone connectors are not fiber optic connectors, and multimode reach may be limiting.",
+      "Coaxial cable with F-type connectors is not a standard 10 Gb/s interbuilding Ethernet link."
+    ]
+  },
+  {
+    "id": "1.6",
+    "title": "Network layouts and traffic flow",
+    "question": "A data center adds racks of servers and needs predictable low-latency paths between any pair of servers. Which topology is most appropriate?",
+    "choices": [
+      "Linear bus",
+      "Single ring",
+      "Extended hub-and-spoke WAN",
+      "Spine-leaf"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A bus creates a shared medium and a single fault domain.",
+      "A ring can constrain paths and throughput as the data center grows.",
+      "Hub-and-spoke is suited to site connectivity, not dense server-to-server traffic.",
+      "Spine-leaf provides multiple equal-hop paths for east-west server traffic."
+    ]
+  },
+  {
+    "id": "1.7",
+    "title": "IPv4 addressing and subnetting",
+    "question": "A team is assigned 192.168.40.0/26. Which address is the broadcast address for this subnet?",
+    "choices": [
+      "192.168.40.64",
+      "192.168.40.127",
+      "192.168.40.31",
+      "192.168.40.63"
+    ],
+    "answer": 3,
+    "feedback": [
+      ".64 begins the next /26 network.",
+      ".127 is the broadcast for the following /26 block.",
+      ".31 is the broadcast of the first /27, not this /26.",
+      "A /26 spans .0 through .63, making .63 its broadcast address."
+    ]
+  },
+  {
+    "id": "1.8",
+    "title": "Modern network designs",
+    "question": "A company wants centralized policy to connect branches to cloud services over multiple internet links, with automated path selection. Which approach fits best?",
+    "choices": [
+      "IPv6 SLAAC on each branch workstation",
+      "Traditional site-to-site VPN mesh managed per router",
+      "SD-WAN with central policies across multiple links",
+      "VXLAN overlays limited to one campus access switch"
+    ],
+    "answer": 2,
+    "feedback": [
+      "SLAAC configures IPv6 host addresses and does not control branch WAN paths.",
+      "A full mesh managed per router is harder to operate and does not provide centralized path policy.",
+      "SD-WAN applies centrally managed policies across multiple transports and chooses paths based on conditions.",
+      "VXLAN extends Layer 2 segments and does not itself manage WAN path selection."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Routing technologies",
+    "question": "A router has routes for 10.4.0.0/16 and 10.4.8.0/21. A packet targets 10.4.10.9. Which route is selected?",
+    "choices": [
+      "The /16 route because it covers more addresses",
+      "The /21 route because longest-prefix match is used",
+      "The route with the numerically lowest next hop",
+      "Both routes equally because they share a prefix"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A less specific route loses when a more specific matching prefix exists.",
+      "The /21 has the longest matching prefix and therefore wins forwarding selection.",
+      "Next-hop address magnitude does not determine prefix selection.",
+      "The prefixes differ, so the router selects the more specific match."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Routing technologies",
+    "question": "A small office must let 40 internal devices share one public IPv4 address for outbound browsing. Which feature should be configured?",
+    "choices": [
+      "PAT",
+      "VRRP",
+      "OSPF",
+      "Static routing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "PAT uses transport ports to map multiple internal sessions to one public address.",
+      "VRRP provides a virtual first-hop gateway for redundancy.",
+      "OSPF exchanges routes and does not perform address translation.",
+      "Static routing selects paths and does not translate many private hosts to one address."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Switching configuration",
+    "question": "A switch port connects to a phone and a workstation. The phone tags voice traffic, while workstation traffic is untagged. What port configuration is appropriate?",
+    "choices": [
+      "Access data VLAN with a configured voice VLAN",
+      "Routed port with no VLAN settings",
+      "Trunk with every VLAN tagged, including native data",
+      "Access port in voice VLAN only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A data access VLAN plus voice VLAN supports untagged workstation and tagged phone traffic.",
+      "A routed port removes the Layer 2 access VLAN behavior these devices need.",
+      "Tagging every VLAN may not match the phone and workstation access behavior.",
+      "A voice-only access VLAN would place untagged workstation traffic in the wrong segment."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Switching configuration",
+    "question": "Two switches are connected with a bundle of four links. To use the links as one logical connection with redundancy, what should be configured on both ends?",
+    "choices": [
+      "Static routes for each physical link",
+      "LACP with matching settings on all member links",
+      "Port mirroring on all four interfaces",
+      "Four unrelated access ports in one VLAN"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Static routes do not combine physical switch links.",
+      "LACP negotiates a logical aggregate when both ends have compatible settings.",
+      "Port mirroring copies traffic and does not combine link capacity.",
+      "Independent access links may create a loop and are not a single aggregate."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Wireless networks",
+    "question": "An office WLAN is crowded on 2.4 GHz, and nearby APs overlap on adjacent channels. Which change is the best first planning step?",
+    "choices": [
+      "Use nonoverlapping 2.4 GHz channels and favor 5 GHz",
+      "Set every AP to the widest 2.4 GHz channel",
+      "Increase transmit power on all APs to maximum",
+      "Create a different SSID for every access point"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Nonoverlapping 2.4 GHz channels reduce adjacent-channel contention, while 5 GHz offers more channel choices.",
+      "Wide 2.4 GHz channels consume more spectrum and worsen overlap.",
+      "Maximum power increases contention and can impair roaming symmetry.",
+      "A unique SSID per AP prevents seamless roaming and does not fix channel contention."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Wireless networks",
+    "question": "Employees should authenticate to Wi-Fi with their individual directory credentials and certificates. Which security setup best fits?",
+    "choices": [
+      "Open authentication with a captive portal",
+      "WPA3-Enterprise with 802.1X and RADIUS",
+      "WEP with rotating shared keys",
+      "WPA2-Personal with one shared passphrase"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A captive portal does not provide the requested enterprise Wi-Fi authentication.",
+      "Enterprise mode uses 802.1X and a backend such as RADIUS for per-user authentication.",
+      "WEP is obsolete and does not provide robust authentication or encryption.",
+      "A shared passphrase cannot provide individual identity-based authentication."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Physical network installations",
+    "question": "A new wiring closet has switches mounted tightly against a wall, with hot exhaust facing the intake of the next rack. What correction is most appropriate?",
+    "choices": [
+      "Remove blanking panels so air circulates between racks",
+      "Place the UPS directly in front of switch intakes",
+      "Align racks front to back with space for service access",
+      "Bundle power and data tightly to reduce cable length"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Blanking panels prevent hot air recirculation through unused rack space.",
+      "A UPS obstructing intakes can worsen equipment cooling.",
+      "Correct rack orientation and clearance support cooling airflow and technician access.",
+      "Tight bundling does not solve airflow and can complicate service."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Physical network installations",
+    "question": "A planned UPS supports 1,200 W of networking load. Which sizing approach is safest?",
+    "choices": [
+      "Connect the UPS output to a second UPS for additional runtime",
+      "Choose a UPS rated exactly 1,200 VA without checking power factor",
+      "Allow capacity above the measured 1,200 W load and reserve runtime",
+      "Use the smallest UPS and rely on its surge rating"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Cascading UPS units can create compatibility and charging problems rather than safe added capacity.",
+      "VA and W ratings differ, and exact capacity leaves no margin or runtime allowance.",
+      "Sizing above measured watts with runtime headroom accommodates load and outage needs.",
+      "Surge rating describes transient tolerance, not sustained backup capacity."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Network processes and records",
+    "question": "After replacing an access switch, which record set should be updated as part of change closure?",
+    "choices": [
+      "Only the vendor invoice",
+      "Inventory, port map, backup and change log",
+      "Only the building floor plan",
+      "The DHCP lease table and users’ browser history"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The invoice is a purchasing record and omits operational configuration details.",
+      "Inventory, connectivity documentation, saved configuration, and the change record preserve the new state.",
+      "A floor plan alone does not capture switch identity, ports, or configuration.",
+      "Lease data and browser history do not document the infrastructure replacement."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Monitoring networks",
+    "question": "Users report intermittent slowness, and interface counters show rising output drops on one uplink. Which evidence source best quantifies which conversations consume capacity?",
+    "choices": [
+      "A static IP address inventory",
+      "A rack elevation diagram",
+      "A DNS zone transfer",
+      "Flow records from NetFlow"
+    ],
+    "answer": 3,
+    "feedback": [
+      "IP inventory maps assignments but does not show traffic volume.",
+      "A rack diagram documents physical placement, not conversation bandwidth.",
+      "A DNS zone transfer lists records rather than active bandwidth use.",
+      "Flow telemetry summarizes source, destination, protocol, and volume to identify major conversations."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Monitoring networks",
+    "question": "A security team needs a central searchable record of firewall, VPN, and authentication events for incident correlation. What should collect these records?",
+    "choices": [
+      "A DHCP reservation list",
+      "An SNMP read-only community alone",
+      "Central syslog feeding a SIEM",
+      "A cable certifier"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Reservations map fixed leases, not firewall and authentication events.",
+      "SNMP polling gives device state metrics, not a searchable event correlation stream.",
+      "A syslog collector and SIEM centralize and correlate event records across systems.",
+      "A cable certifier tests physical cabling and collects no security event stream."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Disaster recovery",
+    "question": "A payment service must resume within 20 minutes and tolerate at most 2 minutes of data loss. Which pair of targets expresses these limits?",
+    "choices": [
+      "RTO 2 minutes, RPO 20 minutes",
+      "RTO 20 minutes, RPO 2 minutes",
+      "RPO 20 minutes, MTBF 2 minutes",
+      "MTTR 2 minutes, MTBF 20 minutes"
+    ],
+    "answer": 1,
+    "feedback": [
+      "This reverses the requested recovery-time and data-loss objectives.",
+      "RTO defines restoration time and RPO defines acceptable data loss interval.",
+      "RPO is not restoration time, and MTBF measures average time between failures.",
+      "MTTR is repair time and MTBF is reliability, not the stated recovery and data loss limits."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Disaster recovery",
+    "question": "A company needs near-continuous service across two regions and can maintain both environments simultaneously. Which recovery design best supports this goal?",
+    "choices": [
+      "Cold site with manual restoration",
+      "Active-active with tested replication",
+      "Warm site powered off until declared",
+      "Daily configuration export without service capacity"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A cold site requires substantial restoration time before taking service.",
+      "Active-active sites serve traffic concurrently and can continue through a regional outage if replication and failover are tested.",
+      "A powered-off warm site incurs startup and recovery delay.",
+      "Configuration exports alone do not provide running application capacity or replicated data."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Network services",
+    "question": "A new subnet has no local DHCP server. Clients send DHCP Discover broadcasts, but no leases arrive. What network service change is needed on the gateway?",
+    "choices": [
+      "Add a DNS CNAME record for the subnet",
+      "Enable SLAAC on the IPv4 interface",
+      "Change clients to use NTP",
+      "Enable DHCP relay toward the central server"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A CNAME maps DNS names and does not provide IPv4 leases.",
+      "SLAAC is an IPv6 autoconfiguration mechanism, not an IPv4 DHCP replacement.",
+      "NTP synchronizes clocks and does not assign addresses.",
+      "A DHCP relay forwards client broadcasts to the remote DHCP server across the routed boundary."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Network services",
+    "question": "An IPv6-only workstation receives an address but cannot locate an internal service by name. Which record should the DNS administrator verify for the host?",
+    "choices": [
+      "MX record",
+      "PTR record only",
+      "A record",
+      "AAAA record"
+    ],
+    "answer": 3,
+    "feedback": [
+      "MX records identify mail exchangers.",
+      "PTR records support reverse lookup and do not provide the forward name-to-address answer.",
+      "A records map names to IPv4 addresses.",
+      "AAAA records map names to IPv6 addresses required by the IPv6-only client."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Network access and management",
+    "question": "A router’s production interface is unreachable during an outage, but its dedicated management port connects to an isolated admin network. How should an engineer access it?",
+    "choices": [
+      "Disable the management ACL temporarily",
+      "Use SSH over the out-of-band management network",
+      "Enable Telnet on the public interface",
+      "Connect a guest Wi-Fi client to the production VLAN"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Removing the ACL increases exposure and does not restore the failed production path.",
+      "Out-of-band SSH can remain reachable when production forwarding fails while preserving encrypted access.",
+      "Telnet exposes credentials and the production interface is already unreachable.",
+      "Guest Wi-Fi should not provide privileged infrastructure access."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Network security concepts",
+    "question": "A vendor needs access for one week to a single internal application. Which access plan best follows least privilege?",
+    "choices": [
+      "Give the vendor temporary MFA access limited to that app",
+      "Share a network administrator account and rotate it later",
+      "Place the vendor on the staff VLAN with broad access",
+      "Allow any source to reach the application during business hours"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A named, expiring identity with MFA and narrow authorization limits both who can connect and what they can reach.",
+      "Shared privileged credentials remove accountability and grant excessive access.",
+      "The staff VLAN exposes unrelated internal resources.",
+      "A time window does not restrict the source identity or reachable services."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Network security concepts",
+    "question": "A switch administrator can log in successfully but receives permission denied when changing VLANs. Which distinction explains the result?",
+    "choices": [
+      "Authorization succeeded, while authentication failed",
+      "Encryption succeeded, while routing denied the action",
+      "Accounting succeeded, while DNS denied the action",
+      "Authentication succeeded, but authorization failed"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A failed authentication would prevent the successful login.",
+      "Encryption and routing do not determine administrative command privilege.",
+      "Accounting records activity and DNS resolution is unrelated to command permission.",
+      "Authentication established identity; authorization controls whether that identity may change VLANs."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Network attacks",
+    "question": "Several users are redirected to a fake banking page, and their devices have recently received an unauthorized gateway MAC mapping. Which attack is most likely?",
+    "choices": [
+      "Rogue access point causing radio interference only",
+      "VLAN hopping through a trunk negotiation flaw",
+      "ARP spoofing used for an on-path interception",
+      "SYN flood against the public web server"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Radio interference affects wireless availability but does not redirect wired gateway traffic.",
+      "VLAN hopping targets segmentation and does not explain a changed gateway MAC entry.",
+      "Forged ARP mappings can redirect local traffic through an attacker for interception.",
+      "A SYN flood exhausts connection resources and does not explain a false local gateway mapping."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Network attacks",
+    "question": "A wireless survey finds an unauthorized AP using the corporate SSID and stronger signal than the legitimate AP. What threat does this most directly represent?",
+    "choices": [
+      "MAC flooding",
+      "Evil twin impersonation",
+      "DNS cache poisoning",
+      "DHCP exhaustion"
+    ],
+    "answer": 1,
+    "feedback": [
+      "MAC flooding targets switch learning tables rather than wireless association.",
+      "An evil twin imitates a trusted wireless network to attract client connections.",
+      "DNS poisoning alters name resolution, not the observed wireless identity.",
+      "DHCP exhaustion consumes address leases and does not impersonate the SSID."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Network defenses",
+    "question": "A public web server must accept HTTPS, while its database should only accept connections from that web server. Which placement and rule set is best?",
+    "choices": [
+      "DMZ web tier on TCP 443, database access only from that tier",
+      "Place both servers on the public subnet and allow all inbound ports",
+      "Place the database in the DMZ and allow direct internet SQL access",
+      "Put both servers in the user VLAN and rely on hostnames to restrict access"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A screened web tier limits public exposure, and a narrow web-to-database rule isolates the database.",
+      "Allowing all inbound ports exposes both systems unnecessarily.",
+      "Direct internet SQL access exposes the sensitive database service.",
+      "Hostnames do not enforce network access controls, and the user VLAN mixes trust zones."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Network defenses",
+    "question": "A switch should block unknown personal devices before they can access internal VLANs, using user or device credentials. Which control is most suitable?",
+    "choices": [
+      "Port mirroring to a packet analyzer",
+      "Static NAT on the access switch",
+      "A content filter at the internet edge",
+      "802.1X access control with RADIUS"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Mirroring observes traffic but does not deny unauthenticated access.",
+      "NAT translates addresses and does not authenticate switch-port devices.",
+      "Content filtering controls web destinations, not initial LAN admission.",
+      "802.1X can authenticate endpoints at the port and NAC can apply the resulting access policy."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Network defenses",
+    "question": "An administrator wants to reduce device attack surface before deployment. Which hardening action is appropriate?",
+    "choices": [
+      "Use a shared default password on all devices",
+      "Expose the management interface to the internet for convenience",
+      "Disable unused services and restrict management interfaces",
+      "Enable every service so future troubleshooting is easier"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Shared defaults are easy to guess and prevent accountability.",
+      "Public management exposure increases risk and is not required for administration.",
+      "Disabling unnecessary services and limiting management reachability reduce available attack paths.",
+      "Enabled unused services add avoidable listening surfaces."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Troubleshooting method",
+    "question": "After a maintenance window, only one floor reports slow access to a file server. What should the technician do first?",
+    "choices": [
+      "Update firmware across all access points",
+      "Replace the floor switch immediately",
+      "Gather symptoms, affected scope, and recent changes",
+      "Roll back every network change without recording evidence"
+    ],
+    "answer": 2,
+    "feedback": [
+      "The symptom is file access on one floor, so mass AP updates are not a first diagnostic step.",
+      "Replacing hardware before isolating evidence risks an unnecessary outage.",
+      "Collecting scope and change history helps form a testable probable cause.",
+      "A broad rollback without evidence may remove unrelated working changes."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Troubleshooting method",
+    "question": "A technician identifies a duplex mismatch on one switch link. What is the best next action after confirming the diagnosis?",
+    "choices": [
+      "Match duplex settings, verify and document the fix",
+      "Replace all switches in the closet",
+      "Clear the syslog and close the incident",
+      "Disable the uplink and leave it down until the next maintenance cycle"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Matching settings address the cause; verification and documentation complete the troubleshooting process.",
+      "Replacing all switches is disproportionate to a confirmed link configuration issue.",
+      "Deleting logs removes useful evidence and does not correct the mismatch.",
+      "Leaving the uplink down does not restore service or validate a fix."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Cabling and interface faults",
+    "question": "A 1 Gb/s copper uplink shows rising CRC errors. A cable tester reports a split pair at one termination. What should be done?",
+    "choices": [
+      "Increase the switch buffer size",
+      "Change the VLAN native ID",
+      "Disable spanning tree on the uplink",
+      "Reterminate and retest the link"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Buffers do not correct incorrect pair termination.",
+      "A native VLAN setting does not resolve physical layer CRC errors.",
+      "Disabling spanning tree risks loops and does not repair cabling.",
+      "A split pair can cause signaling errors; correcting termination directly addresses the physical fault."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Cabling and interface faults",
+    "question": "A new access point repeatedly reboots when clients connect. The switch reports PoE budget exceeded. What is the likely fix?",
+    "choices": [
+      "Increase the wireless channel width",
+      "Configure a larger DHCP scope",
+      "Move to a higher-budget PoE switch",
+      "Replace its DNS record"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Channel width changes radio behavior, not PoE capacity.",
+      "DHCP scope size does not prevent a powered device from rebooting.",
+      "The switch cannot supply the required power budget, so adding capacity or redistributing load addresses the cause.",
+      "DNS records do not affect electrical power delivery."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Switching and addressing faults",
+    "question": "A laptop has address 169.254.22.8/16 and cannot reach the gateway. Other clients on the VLAN work. What should be checked first?",
+    "choices": [
+      "Whether the server rack has a redundant PDU",
+      "VLAN assignment and DHCP reachability",
+      "Whether the WAN BGP session is established",
+      "Whether the DNS MX record is valid"
+    ],
+    "answer": 1,
+    "feedback": [
+      "PDU redundancy does not explain this host’s DHCP failure.",
+      "An APIPA address indicates the laptop did not obtain a DHCP lease; port VLAN and DHCP reachability are direct checks.",
+      "BGP is unlikely to explain one client failing to obtain a local lease.",
+      "An MX record is unrelated to IPv4 address assignment."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Switching and addressing faults",
+    "question": "A host can reach local devices but not remote subnets. Its IP and mask are correct, and the host has no default gateway configured. What change is needed?",
+    "choices": [
+      "Set the subnet gateway",
+      "Add a DNS PTR record",
+      "Set the switch port to trunk mode",
+      "Increase the host MTU to 9000"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A default gateway provides the next hop for destinations outside the local subnet.",
+      "PTR records support reverse DNS and do not route packets.",
+      "A host access port generally should not be changed to trunk for ordinary routing.",
+      "Jumbo MTU does not supply a missing route off subnet."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Performance faults",
+    "question": "Video calls degrade only during busy hours. Tests show low packet loss but high variable delay on a saturated WAN circuit. What is the most likely issue?",
+    "choices": [
+      "A DNS zone transfer failure",
+      "An incorrect fiber connector polish",
+      "An exhausted DHCP lease pool",
+      "Congestion causing latency and jitter"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Zone transfer issues affect DNS data replication, not delay under load.",
+      "Connector polish faults usually cause optical errors or loss rather than time-correlated WAN queuing.",
+      "DHCP exhaustion prevents new leases rather than degrading active calls at busy times.",
+      "A saturated link queues traffic and creates variable delay that harms real-time media."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Performance faults",
+    "question": "Users at the edge of a warehouse lose Wi-Fi calls while moving between APs. Signal levels overlap poorly and clients remain attached to distant APs. Which improvement is most relevant?",
+    "choices": [
+      "Change the DNS resolver to a public service",
+      "Disable authentication to speed reassociation",
+      "Tune AP placement and power for roaming",
+      "Increase DHCP lease duration"
+    ],
+    "answer": 2,
+    "feedback": [
+      "DNS resolver choice does not improve signal or roaming behavior.",
+      "Disabling authentication would introduce serious exposure and does not correct poor RF design.",
+      "Coverage and cell design influence roaming decisions and call continuity.",
+      "Lease duration does not control radio handoff."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Troubleshooting tools",
+    "question": "Users report that a service fails by hostname but works when they use its known IP. Which tool should be used first to compare the name response with the expected address?",
+    "choices": [
+      "show spanning-tree",
+      "nslookup or dig",
+      "traceroute",
+      "A cable toner"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Spanning-tree output diagnoses Layer 2 loop prevention, not DNS answers.",
+      "A DNS lookup command reveals whether the hostname resolves to the expected address.",
+      "Traceroute examines path hops after an address is known.",
+      "A toner traces cable pairs and is unrelated to name resolution."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Troubleshooting tools",
+    "question": "A technician suspects a routing loop because traceroute shows the same hops repeatedly. Which command output should be inspected next on the router?",
+    "choices": [
+      "Routing table and protocol state",
+      "Wireless heat map",
+      "DHCP lease count only",
+      "Optical visual fault locator output"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The routing table and protocol state can reveal an incorrect or looping route.",
+      "A heat map shows radio coverage and cannot explain routed hop repetition.",
+      "Lease count does not identify the forwarding path.",
+      "A visual fault locator checks fiber continuity rather than route selection."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Troubleshooting tools",
+    "question": "A fiber link is down and the suspected fault lies somewhere in a long patch run. Which tool can locate a break by measuring reflected light over distance?",
+    "choices": [
+      "Cable toner",
+      "Protocol analyzer",
+      "Wi-Fi spectrum analyzer",
+      "OTDR"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A toner is used for tracing conductive copper cabling.",
+      "A protocol analyzer inspects frames and packets after a link is available.",
+      "A spectrum analyzer detects RF activity, not fiber breaks.",
+      "An OTDR measures optical reflections and loss along fiber to estimate fault location."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Routing technologies",
+    "question": "A branch router learns a preferred path through OSPF and also has a static route to the same prefix with a lower administrative distance. Which route is installed?",
+    "choices": [
+      "Both routes are installed and traffic is split equally",
+      "Neither route because identical prefixes are rejected",
+      "The static route because it has lower administrative distance",
+      "The OSPF route because dynamic routes always override static routes"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Equal-cost sharing is not implied when administrative distances differ.",
+      "Routers can choose among identical prefixes based on route preference.",
+      "Administrative distance selects between routes from different sources, and the lower value is preferred.",
+      "Dynamic routing does not automatically override a route with lower administrative distance."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Switching configuration",
+    "question": "A recently added redundant switch cable caused a broadcast storm. Which control should be verified to prevent a Layer 2 loop?",
+    "choices": [
+      "Port security allows unlimited learned MACs",
+      "Verify STP is active and converged",
+      "DHCP relay is configured on every access port",
+      "The uplink uses a /30 address"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Unlimited MAC learning can increase risk and does not prevent loops.",
+      "Spanning tree blocks a redundant Layer 2 path to prevent switching loops.",
+      "DHCP relay does not prevent frame loops.",
+      "A routed /30 address is unrelated to a Layer 2 switched loop."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Network access and management",
+    "question": "A remote employee needs all traffic, including internet browsing, routed through the company security stack while connected to the corporate VPN. Which setting meets this requirement?",
+    "choices": [
+      "Full tunnel",
+      "Split tunnel",
+      "Site-to-site tunnel",
+      "Local bridge mode"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Full tunneling directs both corporate and internet traffic through the VPN gateway.",
+      "Split tunneling sends only selected destinations over the tunnel.",
+      "Site-to-site describes connectivity between networks rather than an individual remote client policy.",
+      "Local bridging would bypass the requested centralized inspection path."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Performance faults",
+    "question": "A file transfer peaks far below the 1 Gb/s interface rate. Interface errors are clean, but a provider test shows the WAN service is provisioned at 100 Mb/s. What is the likely limit?",
+    "choices": [
+      "A duplex mismatch on the LAN port",
+      "A DNS response timeout",
+      "A spanning-tree topology change",
+      "Provisioned WAN bandwidth"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Clean interface counters make a duplex fault less likely, and it would not explain a known service cap.",
+      "DNS delays affect name lookup, not sustained transfer rate after the connection begins.",
+      "Topology changes can disrupt traffic but do not set a stable WAN bandwidth ceiling.",
+      "A 100 Mb/s service caps usable throughput below the 1 Gb/s local interface rate."
+    ]
+  }
+]

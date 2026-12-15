@@ -1,0 +1,741 @@
+[
+  {
+    "id": "1.1",
+    "taught": [
+      "All seven OSI layers, roles, encapsulation, routed frames, and packet forwarding."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Map each OSI layer to its job",
+      "Trace data down and up the layers"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Session and presentation layer symptoms still lack varied scored cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Frame delivery across a routed campus",
+      "OSI model",
+      "Locate a corrupted frame",
+      "Session layer interruption",
+      "Presentation format mismatch",
+      "Encryption versus session setup"
+    ]
+  },
+  {
+    "id": "1.2",
+    "taught": [
+      "Physical and virtual routers, switches, firewalls, IDS/IPS, proxies, load balancers, NAS/SAN, APs/controllers, VPN, QoS, TTL, and CDN."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare routers, switches, firewalls, and IDS or IPS",
+      "Choose proxies, load balancers, and storage appliances",
+      "Explain VPN, QoS, TTL, and content delivery networks"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "IDS/IPS, firewall, storage, controller, QoS, and CDN selection remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Secure remote administration",
+      "Network devices and services",
+      "Inspect an encrypted web session",
+      "Detect without blocking",
+      "Block a detected exploit",
+      "Choose shared storage",
+      "Centralize access point policy",
+      "Prioritize voice packets",
+      "Deliver content near users"
+    ]
+  },
+  {
+    "id": "1.3",
+    "taught": [
+      "Cloud deployment and service models; VPCs, security groups/lists, internet and NAT gateways, VPN and dedicated connectivity; NFV, scalability, elasticity, and multitenancy."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare public, private, and hybrid clouds",
+      "Distinguish SaaS, PaaS, and IaaS",
+      "Select gateways, security groups, and private connectivity",
+      "Explain elasticity, scalability, and multitenancy"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Security-list rule evaluation, NFV, and choosing between VPN and dedicated connectivity need more cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Scale a seasonal web workload",
+      "Cloud networking",
+      "Choose dedicated cloud connectivity",
+      "Evaluate a security list",
+      "Allow only a service port",
+      "Virtualize network appliances",
+      "Choose dedicated cloud connectivity",
+      "Connect a small remote office"
+    ]
+  },
+  {
+    "id": "1.4",
+    "taught": [
+      "Exam-listed services and ports; TCP, UDP, ICMP, GRE, IPsec AH/ESP/IKE; unicast, multicast, anycast, and broadcast."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match common services to port numbers",
+      "Compare TCP, UDP, ICMP, GRE, and IPsec",
+      "Distinguish unicast, multicast, anycast, and broadcast"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Most named service ports, multicast versus anycast, and AH versus ESP remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose a secure file transfer service",
+      "Ports, protocols, and traffic",
+      "Select secure remote access protocols",
+      "One-to-many transmission",
+      "Choose nearest shared service",
+      "Select IPsec integrity protection",
+      "Select encrypted IPsec transport"
+    ]
+  },
+  {
+    "id": "1.5",
+    "taught": [
+      "802.3/802.11, cellular and satellite; copper, coax, DAC/twinax, fiber modes, cable ratings/speeds, FC/Ethernet transceivers, SFP/QSFP, and listed connectors."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare copper, coax, and fiber links",
+      "Select fiber mode, transceiver, and connector",
+      "Choose wireless or cellular media for a link"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Connector identification, cable ratings, QSFP selection, and wireless or cellular media remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Connect a noisy industrial floor",
+      "Media and transceivers",
+      "Connect a long building run",
+      "Identify a fiber connector",
+      "Choose a plenum cable",
+      "Select high-density optics",
+      "Bridge a wireless gap",
+      "Connect a remote mobile site"
+    ]
+  },
+  {
+    "id": "1.6",
+    "taught": [
+      "Mesh, hybrid, star, spine-leaf, point-to-point, three-tier and collapsed-core designs; core/distribution/access roles and north-south/east-west flows."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare mesh, star, spine-leaf, and point-to-point layouts",
+      "Map core, distribution, and access roles",
+      "Trace north-south and east-west traffic"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Core, distribution, and access roles and tracing a north-south path need more applied cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose a campus topology",
+      "Network layouts and traffic flow",
+      "Scale a data center fabric",
+      "Place the access layer",
+      "Aggregate access switches",
+      "Trace north-south traffic"
+    ]
+  },
+  {
+    "id": "1.7",
+    "taught": [
+      "Public/private, RFC1918, APIPA, loopback and historical IPv4 classes; CIDR, subnet masks, ranges, usable hosts, and VLSM."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Separate public, private, loopback, and APIPA addresses",
+      "Read CIDR prefixes and subnet masks",
+      "Calculate subnet ranges and usable hosts",
+      "Apply VLSM to unequal network sizes"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "VLSM allocation across unequal host requirements and complete range calculations need more practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Allocate unequal IPv4 subnets",
+      "IPv4 addressing and subnetting",
+      "Allocate a small subnet",
+      "Allocate unequal subnets",
+      "Size a subnet for hosts",
+      "Find usable range",
+      "Choose a VLSM allocation"
+    ]
+  },
+  {
+    "id": "1.8",
+    "taught": [
+      "SDN/SD-WAN policy, application awareness, zero-touch and transport agnosticism; VXLAN L2 encapsulation/DCI; zero trust, SASE/SSE; IaC/source control; IPv6 dual stack, tunnels and NAT64."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare SDN and SD-WAN control",
+      "Explain VXLAN and data center interconnect",
+      "Apply zero trust and SASE concepts",
+      "Use infrastructure as code and version control",
+      "Explain IPv6 and transition methods"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "SD-WAN policy, VXLAN use, SASE/SSE boundaries, IaC review, and IPv6 tunnel selection remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Resolve an IPv6-only service gap",
+      "Modern network designs",
+      "Choose an IPv6 transition method",
+      "Apply application-aware SD-WAN policy",
+      "Extend a Layer 2 segment",
+      "Distinguish SASE from SSE",
+      "Review infrastructure code",
+      "Connect IPv6-only clients to IPv4 services",
+      "Carry IPv6 across IPv4 transport"
+    ]
+  },
+  {
+    "id": "2.1",
+    "taught": [
+      "Static/dynamic routes, BGP/EIGRP/OSPF, route selection, NAT/PAT, subinterfaces, and FHRP virtual gateways and failover."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare static and dynamic routes",
+      "Compare BGP, EIGRP, and OSPF roles",
+      "Select routes by prefix, distance, and metric",
+      "Apply NAT, PAT, and first-hop redundancy"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "NAT/PAT configuration and route selection across protocol metrics need additional applied cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Provide a resilient default gateway",
+      "Routing technologies",
+      "Provide a redundant default gateway",
+      "Choose PAT for a small office",
+      "Read NAT direction",
+      "Select the best route",
+      "Compare protocol path metrics"
+    ]
+  },
+  {
+    "id": "2.2",
+    "taught": [
+      "VLANs/SVIs and database, access/voice/trunk ports, 802.1Q/native VLAN, link aggregation, STP, speed/duplex, MTU and jumbo frames."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Create VLANs and switch virtual interfaces",
+      "Configure access, voice, and trunk ports",
+      "Apply 802.1Q tags and link aggregation",
+      "Use spanning tree to prevent loops",
+      "Match MTU to frame size"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "VLAN/trunk configuration, LAG choices, STP roles, and voice VLAN tagging remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Correct a trunk native VLAN mismatch",
+      "Switching configuration",
+      "Match MTU across a path",
+      "Configure a trunk",
+      "Choose a link aggregation protocol",
+      "Identify the STP root",
+      "Tag voice and data"
+    ]
+  },
+  {
+    "id": "2.3",
+    "taught": [
+      "2.4/5/6 GHz bands, channels/widths and regulatory rules; SSID/BSSID/ESSID, Wi-Fi modes, WPA2/WPA3, guest portals, antennas, AP types and management."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose bands, channels, and channel widths",
+      "Configure SSIDs and distinguish BSSID from ESSID",
+      "Select WPA2 or WPA3 and PSK or enterprise login",
+      "Plan guest access, antennas, and AP management"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Channel width/regulatory selection, antenna patterns, AP deployment type, and guest isolation need more cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Configure a guest wireless network",
+      "Wireless networks",
+      "Secure employee Wi-Fi authentication",
+      "Select a 2.4 GHz channel width",
+      "Choose an antenna pattern",
+      "Select an AP deployment type",
+      "Isolate guest clients"
+    ]
+  },
+  {
+    "id": "2.4",
+    "taught": [
+      "MDF/IDF placement, rack size/security/airflow, copper/fiber panels, UPS/PDU and voltage/load sizing, environmental controls and fire suppression."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Plan MDF and IDF locations and rack airflow",
+      "Organize copper and fiber with patch panels",
+      "Size UPS and power distribution",
+      "Check temperature, humidity, and fire suppression"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Rack airflow, fire suppression, panel selection, and PDU/voltage planning need more applied cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Size closet power distribution",
+      "Physical network installations",
+      "Size rack power protection",
+      "Maintain rack airflow",
+      "Choose fire suppression",
+      "Select a fiber panel",
+      "Plan PDU voltage and load"
+    ]
+  },
+  {
+    "id": "3.1",
+    "taught": [
+      "Physical/logical/rack/cable maps; inventory, licensing/warranty, IPAM, heat maps, SLAs and EOL/EOS; patch/decommission, change records and production/backup/golden configurations."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Read physical, logical, and rack diagrams",
+      "Maintain inventory, IPAM, and wireless heat maps",
+      "Track lifecycle, patches, and decommissioning",
+      "Use change and configuration management"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "IPAM and diagram interpretation, lifecycle decisions, and golden configuration comparisons remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Record a production change",
+      "Network processes and records",
+      "Record a production change",
+      "Update IPAM after a subnet change",
+      "Interpret a logical diagram",
+      "Evaluate end-of-support equipment",
+      "Compare a golden configuration"
+    ]
+  },
+  {
+    "id": "3.2",
+    "taught": [
+      "SNMP polling/traps, MIBs and versions/security; flow/packet data, baselines, syslog/SIEM, APIs, discovery, traffic, performance, availability and configuration monitoring."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Collect SNMP, flow, and packet data",
+      "Compare baselines and identify anomalies",
+      "Aggregate logs with syslog and SIEM",
+      "Choose discovery, traffic, availability, and configuration monitoring"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "SNMP version/security, syslog/SIEM use, packet capture, baselines, and availability monitoring need additional cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Detect brief link congestion",
+      "Monitoring networks",
+      "Investigate intermittent latency",
+      "Secure SNMP monitoring",
+      "Correlate syslog with SIEM",
+      "Use packet capture for retransmissions",
+      "Compare against a baseline",
+      "Monitor service availability"
+    ]
+  },
+  {
+    "id": "3.3",
+    "taught": [
+      "RPO/RTO/MTTR/MTBF, cold/warm/hot sites, active-active/passive, tabletop exercises, and recovery validation."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set RPO, RTO, MTTR, and MTBF targets",
+      "Compare cold, warm, and hot recovery sites",
+      "Choose active-active or active-passive service",
+      "Plan tabletop and validation tests"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Calculating RTO/RPO/MTTR/MTBF and selecting active-active versus passive designs need more practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Meet recovery targets",
+      "Disaster recovery",
+      "Meet a short recovery target",
+      "Calculate RPO",
+      "Calculate MTTR",
+      "Choose service continuity design",
+      "Distinguish MTBF from MTTR",
+      "Measure time between failures",
+      "Check both recovery targets"
+    ]
+  },
+  {
+    "id": "3.4",
+    "taught": [
+      "DHCP scopes, leases/options/exclusions/reservations/relays; SLAAC; DNS records/zones/authority/recursion and secure DNS; hosts file; NTP/PTP/NTS; VPN tunnel behavior."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Configure DHCP scopes, reservations, and relays",
+      "Use SLAAC for IPv6 addressing",
+      "Read DNS records, zones, and secure DNS options",
+      "Select time services and VPN tunnel behavior"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "DHCP reservations and options, SLAAC, NTP/PTP/NTS, DNS zone behavior, and secure DNS remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Set a DHCP scope safely",
+      "Network services",
+      "Publish an IPv6 host record",
+      "Configure a DHCP reservation",
+      "Choose a DHCP option",
+      "Use SLAAC",
+      "Select authenticated time service",
+      "Interpret DNS zone authority",
+      "Synchronize industrial clocks",
+      "Choose an encrypted resolver connection"
+    ]
+  },
+  {
+    "id": "3.5",
+    "taught": [
+      "Site-to-site, client and clientless VPNs; split/full tunnels; SSH/GUI/API/console, jump hosts, and in-band/out-of-band management."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare site-to-site and client VPNs",
+      "Choose split or full tunneling",
+      "Compare SSH, GUI, API, and console access",
+      "Select jump hosts and in-band or out-of-band management"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Clientless VPN, jump-host use, and SSH/API/GUI/console tradeoffs need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose remote user tunneling",
+      "Network access and management",
+      "Choose a narrow VPN tunnel",
+      "Choose clientless VPN",
+      "Use a jump host",
+      "Select out-of-band management"
+    ]
+  },
+  {
+    "id": "4.1",
+    "taught": [
+      "Encryption, PKI/self-signed certificates, MFA/SSO, RADIUS/LDAP/SAML/TACACS+, authentication/authorization, time/location controls, least privilege/RBAC, segmentation, physical security, decoys, risk/CIA/compliance/data locality, IoT/OT/SCADA/BYOD."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Protect data in transit and at rest",
+      "Use certificates, PKI, and identity controls",
+      "Separate authentication from authorization",
+      "Apply least privilege and role-based access",
+      "Segment regulated, guest, and operational devices"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Certificate validation, MFA, identity-provider roles, RBAC, physical controls, and IoT/OT segmentation remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Federate employee sign-in",
+      "Network security concepts",
+      "Protect a sensitive data link",
+      "Certificate validation",
+      "Certificate validation",
+      "MFA and identity roles",
+      "Identity provider roles",
+      "RBAC",
+      "Physical controls",
+      "IoT and OT segmentation"
+    ]
+  },
+  {
+    "id": "4.2",
+    "taught": [
+      "DoS, VLAN hopping, MAC flooding, ARP/DNS poisoning, rogue DHCP/AP/evil twin, on-path attacks, phishing, dumpster diving, shoulder surfing, tailgating, and malware."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize denial of service and switching attacks",
+      "Identify ARP and DNS spoofing or poisoning",
+      "Detect rogue DHCP, access points, and evil twins",
+      "Recognize on-path, social engineering, and malware risks"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "DoS, VLAN hopping, DNS poisoning, on-path attacks, social engineering, and malware behaviors need more cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Recognize a switching attack",
+      "Network attacks",
+      "Recognize a rogue wireless access point",
+      "Denial of service",
+      "VLAN hopping",
+      "DNS poisoning",
+      "On-path attack",
+      "Social engineering",
+      "Malware behavior"
+    ]
+  },
+  {
+    "id": "4.3",
+    "taught": [
+      "Device hardening/default credentials, NAC/802.1X/port security/MAC filtering, key management, ACLs/URL filtering, and trusted/untrusted/DMZ placement."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Harden devices and disable unused services",
+      "Control access with NAC, 802.1X, and port security",
+      "Write ACL and content filtering rules",
+      "Place services in trusted, untrusted, and screened zones"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Key management, URL filtering, hardening, and trusted versus untrusted zone placement need additional practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Write a least-access ACL",
+      "Network defenses",
+      "Admit managed endpoints",
+      "Key management",
+      "URL filtering",
+      "Device hardening",
+      "Security zones",
+      "Security zones"
+    ]
+  },
+  {
+    "id": "5.1",
+    "taught": [
+      "User questioning, symptoms/changes, reproduction, divide-and-conquer, separate issues, probable-cause testing, safe fixes, escalation, verification, ongoing documentation, and prevention."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Gather symptoms and identify recent changes",
+      "Form and test a probable cause",
+      "Plan and apply a low-impact fix",
+      "Verify service and document the result"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Ordering the full troubleshooting method and choosing escalation or prevention actions need more cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Test a likely cause safely",
+      "Troubleshooting method",
+      "Close the troubleshooting loop",
+      "Troubleshooting order",
+      "Probable cause and safe fix",
+      "Escalation and prevention",
+      "Verification and prevention"
+    ]
+  },
+  {
+    "id": "5.2",
+    "taught": [
+      "Cable/media ratings, STP/UTP, crosstalk/attenuation/termination and TX/RX; CRC/runts/giants/drops and port states; PoE standards/budgets and transceiver compatibility/signal."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match cable type and category to the link",
+      "Find signal loss, interference, and termination faults",
+      "Read interface errors and port states",
+      "Check PoE budgets and transceiver compatibility"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Port-state interpretation, PoE standards, transceiver mismatch, and cable ratings remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Interpret Ethernet counters",
+      "Cabling and interface faults",
+      "Check PoE capacity",
+      "Port-state interpretation",
+      "PoE standards",
+      "Transceiver mismatch",
+      "Cable rating"
+    ]
+  },
+  {
+    "id": "5.3",
+    "taught": [
+      "IPv4/IPv6 service faults, STP, VLAN/ACL, routes/default gateways, DHCP exhaustion, masks, gateways, and duplicate addressing."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Trace spanning-tree loops and port roles",
+      "Check VLAN assignment and access rules",
+      "Read route tables and default routes",
+      "Find DHCP exhaustion and incorrect host addressing"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Incorrect subnet masks, route/default-route evidence, ACL interactions, and IPv6 host faults need additional practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Find an incorrect IPv4 gateway",
+      "Switching and addressing faults",
+      "Find a duplicate IPv4 address",
+      "Subnet mask",
+      "Default route",
+      "ACL interaction",
+      "IPv6 host fault"
+    ]
+  },
+  {
+    "id": "5.4",
+    "taught": [
+      "Bandwidth/throughput, latency/loss/jitter, congestion/bottlenecks, wireless interference/coverage, disassociation and roaming."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Separate bandwidth limits from throughput",
+      "Interpret latency, loss, and jitter",
+      "Find congestion and bottlenecks",
+      "Diagnose wireless interference, coverage, and roaming"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Coverage planning, roaming standards, and separating interference from capacity symptoms need more scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Diagnose roaming call drops",
+      "Performance faults",
+      "Diagnose roaming disconnections",
+      "Coverage planning",
+      "Roaming",
+      "Interference or capacity",
+      "Interference or capacity"
+    ]
+  },
+  {
+    "id": "5.5",
+    "taught": [
+      "Ping/traceroute/DNS tools; netstat, interfaces/routes/ARP/VLAN, packet/Wi-Fi/cable analysis, Nmap, LLDP/CDP, speed tests, device show commands, taps, toners and VFL."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose ping, traceroute, and DNS lookup commands",
+      "Inspect interfaces, routes, ARP, and VLANs",
+      "Use packet, Wi-Fi, and cable analyzers",
+      "Select taps, toners, and visual fault locators"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Command output interpretation, LLDP/CDP, Nmap, speed testing, and safe toner/VFL selection remain lightly sampled."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose tools for a fiber fault",
+      "Troubleshooting tools",
+      "Locate a fiber break",
+      "Command output",
+      "LLDP and CDP",
+      "Nmap",
+      "Speed testing",
+      "Toner and VFL safety",
+      "Toner and VFL selection"
+    ]
+  }
+]

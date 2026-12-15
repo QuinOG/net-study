@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Recognize script types and automation tasks",
+    "opening": "Identify the script type, source, commands, permissions and target systems before execution.",
+    "paragraphs": [
+      "Treat file extensions and comments as clues, not proof of safety.",
+      "Review every system change and external dependency. Test approved scripts in a controlled context with the least privilege needed."
+    ],
+    "example": "A help desk runs the same inventory query on managed PCs. A PowerShell script collects the results in a consistent format.",
+    "question": "A helpdesk folder contains a .bat file that maps a shared drive, and a .ps1 file that removes old profiles. A technician asks which is safe to test on a user PC.",
+    "choices": [
+      "Run both as administrator to see which script returns an error",
+      "Identify each script's commands and target scope",
+      "Rename the PowerShell file to .txt and then run it",
+      "Send both files to users so they can choose"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Running unknown scripts as administrator can cause broad changes.",
+      "Review behavior, origin and scope. Use an approved test system for the relevant task.",
+      "Changing the extension does not make script contents safe.",
+      "Users should not be asked to run unreviewed scripts."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize script types and automation tasks",
+      "items": [
+        {
+          "label": "PowerShell",
+          "detail": "Windows administration scripts"
+        },
+        {
+          "label": "Bash",
+          "detail": "Shell automation"
+        },
+        {
+          "label": "Python",
+          "detail": "Cross-platform tasks"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Review script effects before running",
+    "opening": "Review which files a script changes, what permissions it needs and how to undo its effects.",
+    "paragraphs": [
+      "Treat file extensions and comments as clues, not proof of safety.",
+      "Review every system change and external dependency. Test approved scripts in a controlled context with the least privilege needed."
+    ],
+    "example": "A cleanup script targets a shared directory. The administrator reviews a preview of the affected files before approving any changes.",
+    "question": "A proposed login script maps drive P: and sets a registry value. The code uses a hard-coded server name that was retired last month.",
+    "choices": [
+      "Review commands, verify the server, test safely",
+      "Run the script on every workstation to see how many fail",
+      "Remove the registry command without checking what setting it controls",
+      "Grant the script domain administrator rights so the mapping succeeds"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Check the obsolete dependency and understand the registry change before a scoped test.",
+      "A fleet-wide test creates unnecessary failures and changes.",
+      "Removing an unknown setting may break a required configuration.",
+      "Elevated domain rights exceed what a drive mapping should need."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Review script effects before running",
+      "items": [
+        {
+          "label": "Scope",
+          "detail": "Identify affected files"
+        },
+        {
+          "label": "Test",
+          "detail": "Use an isolated environment"
+        },
+        {
+          "label": "Recovery",
+          "detail": "Prepare a rollback"
+        }
+      ]
+    }
+  }
+]

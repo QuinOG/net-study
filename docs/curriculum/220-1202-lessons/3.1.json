@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Read boot, crash, and performance symptoms",
+    "opening": "Windows startup and stability tickets need symptoms, scope and time-correlated evidence.",
+    "paragraphs": [
+      "Check firmware, event logs and Reliability Monitor before selecting a repair.",
+      "Compare the user's symptom with boot configuration and recorded failures. Change one relevant setting or component at a time, then repeat the same startup or workload check."
+    ],
+    "example": "A PC begins restarting after a graphics update. Recording the stop code and driver version gives support a specific change to investigate.",
+    "question": "A desktop shows 'Boot device not found' after its owner added a second SSD. BIOS lists the new SSD first, while the original Windows drive remains present.",
+    "choices": [
+      "Confirm the original drive appears in BIOS, restore its boot priority",
+      "Run Startup Repair before checking whether BIOS still detects the original drive",
+      "Format the new SSD so Windows can recreate its boot files there",
+      "Replace the motherboard because the message names a boot device"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The changed boot order matches the timing. Restore the known drive first and verify startup.",
+      "Startup Repair may not find Windows while firmware boots the wrong disk.",
+      "Formatting risks erasing data and does not establish which drive contains the working installation.",
+      "The drive remains visible, so the evidence does not point to a failed motherboard."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read boot, crash, and performance symptoms",
+      "items": [
+        {
+          "label": "Boot failure",
+          "detail": "Check the selected drive"
+        },
+        {
+          "label": "Crash",
+          "detail": "Note the stop code"
+        },
+        {
+          "label": "Slow response",
+          "detail": "Inspect resource use"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use logs and tools to isolate system faults",
+    "opening": "Start with the time the fault occurred. Use that timestamp to match the report to a specific event or resource spike.",
+    "paragraphs": [
+      "Check firmware, event logs and Reliability Monitor before selecting a repair.",
+      "Compare the user's symptom with boot configuration and recorded failures. Change one relevant setting or component at a time, then repeat the same startup or workload check."
+    ],
+    "example": "A freeze happens every day at noon. Matching event timestamps to a scheduled backup narrows the investigation to disk activity.",
+    "question": "A user reports three freezes this morning. Reliability Monitor shows one application hang each time; no bugcheck or unexpected shutdown appears in System log.",
+    "choices": [
+      "Replace the system board because repeated freezes suggest hardware failure",
+      "Compare the hang timestamps with the application events",
+      "Disable all startup services and leave them disabled",
+      "Reinstall Windows before checking whether other users see the same application failure"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The recorded events point to an application hang, not confirmed board failure.",
+      "The timestamps support a scoped application fix followed by observation.",
+      "Disabling every service changes many variables and can disrupt unrelated software.",
+      "The event evidence identifies a narrower lead that should be checked first."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use logs and tools to isolate system faults",
+      "items": [
+        {
+          "label": "Event Viewer",
+          "detail": "Correlate errors with timestamps"
+        },
+        {
+          "label": "Task Manager",
+          "detail": "Identify the busy process"
+        }
+      ]
+    }
+  }
+]

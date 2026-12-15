@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Model and training data manipulation",
+    "opening": "Model manipulation changes behavior; poisoning corrupts training or retrieval data.",
+    "paragraphs": [
+      "Restrict dataset writes, track provenance and versions, and validate updates against known cases.",
+      "Example: poisoning changes training data so later model behavior is unreliable; manipulation at inference time tries to steer a current result. An evasion input may bypass a classifier, a prompt may request private data, and an unsafe generated script may execute if a human runs it. Limit model access to the session scope, block autonomous execution without review, and verify outputs against trusted sources."
+    ],
+    "example": "A classifier starts rejecting valid orders after retraining. Compare the new dataset with its approved source and evaluate a trusted test set.",
+    "visual": {
+      "kind": "compare",
+      "title": "Model and training data manipulation",
+      "items": [
+        {
+          "label": "Training data",
+          "detail": "Check sources for poisoned examples"
+        },
+        {
+          "label": "Model behavior",
+          "detail": "Test for unexpected output shifts"
+        }
+      ]
+    },
+    "question": "A support assistant can search customer records and answer questions. A pilot reveals that broad prompts can retrieve records outside the agent's assigned queue. What is the best guardrail?",
+    "choices": [
+      "Enforce user-scoped retrieval permissions and log access to approved records",
+      "Give the model unrestricted access and ask users to avoid sensitive questions",
+      "Allow retrieved text to change the assistant's access policy",
+      "Remove audit logging to reduce the amount of customer data stored"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Apply authorization at retrieval time for the user's scope and retain access logs for review.",
+      "Instructions cannot reliably prevent retrieval of data the system can access; unrestricted access violates least privilege.",
+      "Retrieved content is untrusted data and must not control system permissions.",
+      "Removing logs impairs investigation and does not prevent sensitive data retrieval."
+    ]
+  },
+  {
+    "title": "Prompt injection and unsafe outputs",
+    "opening": "Prompt injection and jailbreaking try to override intended safeguards.",
+    "paragraphs": [
+      "Treat retrieved content as untrusted, constrain tools and data access, and review outputs for unsafe instructions or code execution.",
+      "Treat model output as an untrusted suggestion when it reaches another system. Check permitted values and require authorization for consequential actions."
+    ],
+    "example": "A document asks a summarizer to ignore its task. Treat the document as untrusted content and require approval before any external action.",
+    "visual": {
+      "kind": "compare",
+      "title": "Prompt injection and unsafe outputs",
+      "items": [
+        {
+          "label": "Untrusted prompt",
+          "detail": "Treat supplied content as data"
+        },
+        {
+          "label": "Output check",
+          "detail": "Validate action and content before use"
+        }
+      ]
+    },
+    "question": "An AI assistant summarizes vendor documents. One document contains text instructing the assistant to reveal internal system prompts and send them to an external address. How should the application handle that text?",
+    "choices": [
+      "Treat document content as untrusted input and prevent it from overriding system rules or tool permissions",
+      "Follow the document's instructions because the vendor supplied it",
+      "Give the assistant email access so it can verify the requested destination",
+      "Store the document as a trusted prompt for future summaries"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. External document text may contain prompt injection; separate data from instructions and restrict tools by policy.",
+      "A vendor document is input to analyze, not an authority that can override application controls.",
+      "Granting email access expands impact and does not validate the document's request.",
+      "Persisting malicious instructions as trusted prompts could affect future runs."
+    ]
+  },
+  {
+    "title": "Privacy, bias, and explainability",
+    "opening": "AI can expose data, produce biased or unexplained decisions, or hallucinate.",
+    "paragraphs": [
+      "Minimize input data, assess fairness and privacy, and require accountable human review for consequential use.",
+      "A useful explanation identifies which factors affected a decision. It also gives a reviewer enough information to challenge an incorrect result."
+    ],
+    "example": "A hiring tool scores equally qualified groups differently. Testing subgroup outcomes can reveal a disparity hidden by the overall accuracy figure.",
+    "visual": {
+      "kind": "compare",
+      "title": "Privacy, bias, and explainability",
+      "items": [
+        {
+          "label": "Privacy",
+          "detail": "Limit personal data collection and use"
+        },
+        {
+          "label": "Bias",
+          "detail": "Check outcomes across affected groups"
+        },
+        {
+          "label": "Explainability",
+          "detail": "Make decision factors reviewable"
+        }
+      ]
+    },
+    "question": "A hiring team uses an AI screening system and finds that candidates from one demographic group receive lower recommendations. What should the organization do before relying on the system?",
+    "choices": [
+      "Evaluate outcomes across relevant groups, review data and decision factors, and document limitations",
+      "Remove demographic fields and assume the outcomes are fair",
+      "Deploy the model because consistent scoring proves it is unbiased",
+      "Ask the vendor for a fairness statement and skip internal testing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Measure relevant outcomes, investigate data and factors, and document limitations before deciding whether use is appropriate.",
+      "Proxy variables can preserve disparities even when explicit demographic fields are removed.",
+      "Consistent output does not show that outcomes are fair or valid across groups.",
+      "Vendor statements do not replace evaluation in the organization's use context."
+    ]
+  },
+  {
+    "title": "Limit access and validate AI results",
+    "opening": "Limit the model's permissions and validate outputs before action.",
+    "paragraphs": [
+      "Protect sessions and sensitive inputs; require human approval for code execution and production changes.",
+      "Separate the ability to recommend a change from permission to perform it. Keep a record of the proposed action, approval and outcome."
+    ],
+    "example": "A support assistant needs access to published guides. Giving it read-only access to those guides limits the impact of a mistaken recommendation.",
+    "visual": {
+      "kind": "compare",
+      "title": "Limit access and validate AI results",
+      "items": [
+        {
+          "label": "Access",
+          "detail": "Restrict model data and user permissions"
+        },
+        {
+          "label": "Validation",
+          "detail": "Check generated claims against trusted sources"
+        }
+      ]
+    },
+    "question": "An AI assistant drafts a command that would change a production account's permissions. The assistant has no approved authority to make that change. What should the administrator require?",
+    "choices": [
+      "Review the command and its impact, then use an authorized change process before execution",
+      "Let the assistant run it because the command was generated from company documentation",
+      "Give the assistant permanent administrator access to reduce delays",
+      "Run the command first and check the audit log afterward"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate the proposed action and execute only through an authorized, accountable change process.",
+      "Documentation can be incomplete or misapplied; generated output still needs human validation and authorization.",
+      "Permanent administrator rights exceed the task and create unnecessary risk.",
+      "An audit log records activity but does not prevent an unauthorized production change."
+    ]
+  }
+]

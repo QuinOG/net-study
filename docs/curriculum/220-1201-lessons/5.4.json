@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Diagnose power, charging, and touch faults",
+    "opening": "A phone heats while charging, drains quickly, and sometimes misses touchscreen taps.",
+    "paragraphs": [
+      "Poor battery health causes short runtime, unexpected shutdown, or charging problems. A swollen battery is hazardous: stop charging and use, do not press or puncture it, and follow approved service/disposal procedures.",
+      "Charging problems can involve damaged cable, adapter, port, or incompatible power. Inspect for visible damage or liquid exposure; do not force a connector. Heat while charging is a reason to stop and assess before further testing.",
+      "Touch faults may arise from screen/digitizer damage, liquid, a protector, or calibration. Cursor drift, failed calibration, and stylus faults are distinct. Test settings only after ruling out physical damage.",
+      "For connectivity or app symptoms, separate radio settings from malware or app trouble. Review recent installs and approved diagnostics while protecting user data.",
+      "For charging faults, compare a known-good adapter and cable, inspect the device port, and check battery health. Swelling or liquid exposure requires safe stop-use handling. If touch works but a stylus drifts, verify stylus compatibility, tip condition, and calibration. Recent app installs can explain heat, battery drain, or malware symptoms; isolate the change and follow management policy before resetting.",
+      "After liquid exposure, disconnect power and do not charge the device until it has been assessed under the service guidance. For app or malware symptoms, use approved security tools, isolate suspicious software, and preserve user data before reset. Check touch calibration only when the symptom is limited to pointer or touch accuracy."
+    ],
+    "example": "A hot phone has a visibly raised screen and drains quickly. The technician disconnects power, powers it down if safe, avoids pressing the case, and arranges approved battery service. They do not run a battery benchmark.",
+    "visual": {
+      "kind": "flow",
+      "title": "Charging fault checks",
+      "items": [
+        {
+          "label": "Compare",
+          "detail": "Try known-good cable"
+        },
+        {
+          "label": "Inspect",
+          "detail": "Check port safely"
+        },
+        {
+          "label": "Service",
+          "detail": "Use approved method"
+        }
+      ]
+    },
+    "question": "The screen lifts from the frame while the phone heats during charging. What should happen next?",
+    "choices": [
+      "Press it flat and continue charging",
+      "Stop charging/use, avoid pressure, and arrange approved swollen-battery service",
+      "Factory reset to fix battery calibration",
+      "Run a full discharge test with a monitoring app"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Press it flat and continue charging is incorrect. Pressure may damage a swollen battery, and continued charging adds risk.",
+      "Correct. A lifting screen can indicate swelling; stop and follow approved service and disposal procedures.",
+      "Factory reset to fix battery calibration is incorrect. A reset does not address a physical hazard.",
+      "Run a full discharge test with a monitoring app is incorrect. A full discharge test is inappropriate with swelling and heat."
+    ]
+  },
+  {
+    "title": "Check connectivity, apps, and physical damage",
+    "opening": "A managed phone loses Wi-Fi, cannot install an approved app, and has a damaged charging port after liquid exposure.",
+    "paragraphs": [
+      "Poor connectivity can involve disabled radios, credentials, coverage, damaged antennas, or liquid. Determine whether one network or all networks fail and whether peers work. Avoid repeated attempts when physical damage is suspected.",
+      "App installation failure may involve storage, OS compatibility, store access, management policy, or an unapproved app. Check MDM policy and catalog rather than bypassing controls or sideloading.",
+      "Liquid exposure and damaged ports can affect charging and other components. Power down and follow service procedure; do not probe or charge through a damaged connector. Record exposure and symptoms.",
+      "Malware, poor performance, stylus trouble, and touch calibration have separate checks. Use approved security tools and protect user data before reset or repair."
+    ],
+    "example": "The phone joins office Wi-Fi but not guest Wi-Fi; colleagues join guest Wi-Fi. The managed profile disables guest networks. The technician identifies a policy issue and requests its authorized update rather than replacing the radio.",
+    "visual": {
+      "kind": "compare",
+      "title": "Scope the mobile issue",
+      "items": [
+        {
+          "label": "One app",
+          "detail": "Check app and account"
+        },
+        {
+          "label": "All apps",
+          "detail": "Check network and device"
+        },
+        {
+          "label": "Physical signs",
+          "detail": "Follow safety process"
+        }
+      ]
+    },
+    "question": "A managed phone cannot install an app outside the approved catalog. What should be checked?",
+    "choices": [
+      "Disable MDM to enable sideloading",
+      "Review approval status and MDM installation policy",
+      "Replace Wi-Fi antenna because app errors are radio faults",
+      "Factory reset before checking policy or storage"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Disable MDM to enable sideloading is incorrect. Disabling management bypasses organizational controls.",
+      "Correct. A policy or approval decision may block installation; check catalog and assigned policy first.",
+      "Replace Wi-Fi antenna because app errors are radio faults is incorrect. Working Wi-Fi does not suggest antenna failure; radios do not determine app approval.",
+      "Factory reset before checking policy or storage is incorrect. A reset risks data and is premature without checking policy, storage, and compatibility."
+    ]
+  }
+]

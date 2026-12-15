@@ -198,6 +198,17 @@
 .is-now .nq-dash__stop-t { color: var(--nqd-ink); font-weight: 800; font-size: 16px; }
 .nq-dash__stop:hover .nq-dash__stop-t { color: var(--nqd-green); }
 
+/* Course progress, below the route */
+.nq-dash__course { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 26px; font-size: 14px; color: var(--nqd-muted); }
+.nq-dash__course-label, .nq-dash__course b { color: var(--nqd-ink); font-weight: 700; }
+.nq-dash__course .nq-dash__bar { flex: 1 1 160px; background: var(--nqd-line); }
+.nq-dash__course .nq-dash__quiet { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: 8px; }
+
+/* Course switcher, above the lesson hero */
+.nq-dash__tabs.nq-dash__tabs--course { flex-wrap: wrap; gap: 4px; margin: 10px 0 0 -12px; }
+.nq-dash__tabs--course button { min-height: 44px; }
+.nq-dash__tabs--course button[aria-pressed="true"] { background: var(--nqd-surface); }
+
 /* Section heads */
 .nq-dash__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
 .nq-dash__head h2 { font-size: 24px; letter-spacing: -.045em; }
@@ -347,9 +358,14 @@
   .nq-dash__check { width: 22px; height: 22px; right: -5px; top: -5px; }
   .nq-dash__stop-n { margin: 0; align-self: end; }
   .nq-dash__stop-t { align-self: start; max-width: none; font-size: 15.5px; }
+  .nq-dash__course { margin-top: 16px; }
+  .nq-dash__course .nq-dash__bar { order: 1; flex-basis: 100%; }
+  .nq-dash__course .nq-dash__quiet { margin-left: auto; }
   .nq-dash__practice { margin-top: 36px; }
   .nq-dash__tabs { margin: 4px calc(-1 * var(--nqd-gutter)) 0; padding: 0 var(--nqd-gutter); width: calc(100% + 2 * var(--nqd-gutter)); overflow-x: auto; scrollbar-width: none; }
   .nq-dash__tabs button, .nq-dash__pills button { min-height: 44px; }
+  .nq-dash__tabs.nq-dash__tabs--course { display: grid; grid-template-columns: 1fr 1fr; margin: 10px 0 0; padding: 0; width: auto; }
+  .nq-dash__tabs--course button { text-align: center; }
   .nq-dash__shelf { grid-auto-columns: 148px; gap: 16px; margin: 8px calc(-1 * var(--nqd-gutter)) 0; padding: 4px var(--nqd-gutter) 14px; scroll-padding: 0 var(--nqd-gutter); }
   .nq-dash__art { height: 104px; }
   .nq-dash__art .nq-dash__device { width: 92px; }

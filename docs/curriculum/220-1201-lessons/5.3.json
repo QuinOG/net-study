@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Check signal path and input selection",
+    "opening": "A projector powers on, but shows no image. The laptop reports an external display.",
+    "paragraphs": [
+      "Trace the signal: source output, selected input, cable/adapters, then display settings. Confirm a supported resolution and refresh rate. A wrong input or loose cable is a more direct first check than replacing a lamp.",
+      "Damaged cables or incompatible adapters cause no signal, flicker, or intermittent image. Secure both ends and test with a known-good cable or source, changing one item at a time. Audio routing is a separate path.",
+      "Incorrect resolution can cause sizing, distortion, or unsupported mode. Fuzzy images can need focus or native resolution; dim output or shutdown can involve lamp, heat, or power. Follow safe cooling and lamp procedures.",
+      "Burn-in, dead pixels, flashing, and color faults suggest display or signal quality issues. Check whether the symptom follows the source, cable, or display before replacing parts.",
+      "If the picture is stable but sound is absent, trace the separate audio path: source mute and output selection, display or receiver audio settings, then speakers and cable capability. If the source menu also has no audio, the issue may be upstream of the display.",
+      "Isolate the display signal path from the image symptom. Check source selection and cable before replacing a lamp or panel. Fuzzy focus, distortion, dead pixels, burn-in, color shift, and dimness point to different causes. For a projector that shuts down, allow cooling and inspect airflow or filter warnings before another test. Check the audio source and output path separately from video.",
+      "When the image is present but poor, check focus, lens condition, native resolution, throw distance, and geometry. Diagnose sound separately by checking the selected source output, HDMI or audio routing, and speaker volume. Allow a projector to cool before service and follow its lamp handling instructions.",
+      "If HDMI carries a picture but the room is silent, check whether the computer still sends audio to its internal speakers. Select the projector output, verify that the projector has speakers and check mute. A VGA connection needs a separate audio path."
+    ],
+    "example": "The laptop sends video over HDMI 1, but the projector listens on HDMI 2. Selecting HDMI 1 restores the image at the supported 1920×1080 mode. The source and cable work, so a lamp replacement is unnecessary.",
+    "visual": {
+      "kind": "flow",
+      "title": "Display signal path",
+      "items": [
+        {
+          "label": "Source",
+          "detail": "Laptop outputs video"
+        },
+        {
+          "label": "Cable",
+          "detail": "HDMI carries signal"
+        },
+        {
+          "label": "Input",
+          "detail": "Projector selects HDMI"
+        }
+      ]
+    },
+    "question": "The projector says ?No signal,? while the laptop detects an external display. What is the best first check?",
+    "choices": [
+      "Replace the lamp before checking connections",
+      "Match the selected input to the connected cable, then verify cable and supported mode",
+      "Change laptop audio output",
+      "Replace the panel because blank image proves dead pixels"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Replace the lamp before checking connections is incorrect. Lamp faults can dim or prevent projection, but first isolate the signal path.",
+      "Correct. Input, cable seating, and source mode test common causes with little disruption.",
+      "Change laptop audio output is incorrect. Audio output does not restore video signal.",
+      "Replace the panel because blank image proves dead pixels is incorrect. No-signal does not establish dead pixels or panel failure."
+    ]
+  },
+  {
+    "title": "Diagnose image, color, and lamp symptoms",
+    "opening": "A projector image is dim and shuts off after several minutes, despite correct focus and input.",
+    "paragraphs": [
+      "Dim output can result from a worn lamp, obstructed airflow, or settings. Shutdown after warm-up suggests overheating or lamp/power fault. Check vents, fan, filter, and status indicators before replacing parts.",
+      "Fuzzy, distorted, or wrongly sized images can involve focus, keystone, zoom, resolution, or aspect ratio. Compare source output with supported modes and use a known-good cable to rule out signal artifacts.",
+      "Incorrect color, flashing, dead pixels, and burn-in have different causes. Test another source and cable; a defect that remains on the projector's own menu points more toward display hardware.",
+      "Allow equipment to cool before service. Follow the manual for lamp handling and replacement because hot, fragile lamps can injure. Retest brightness and temperature after maintenance."
+    ],
+    "example": "A high-temperature indicator appears and the intake filter is clogged. The technician powers off, lets the projector cool, services the filter as specified, checks fan airflow, and retests. If it remains dim, they then check lamp status and hours.",
+    "visual": {
+      "kind": "compare",
+      "title": "Image symptom clues",
+      "items": [
+        {
+          "label": "No signal",
+          "detail": "Check source and input"
+        },
+        {
+          "label": "Dim image",
+          "detail": "Check lamp and airflow"
+        },
+        {
+          "label": "Wrong color",
+          "detail": "Check cable and settings"
+        }
+      ]
+    },
+    "question": "The projector dims and shuts down; temperature is high and intake is blocked. What fits best?",
+    "choices": [
+      "Let it cool, restore airflow per manual, then retest before assessing the lamp",
+      "Raise source resolution to maximum to brighten the lamp",
+      "Keep restarting until shutdown stops",
+      "Replace HDMI cable because a blocked vent causes signal loss"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. High temperature and blocked airflow support a cooling fault; service airflow before replacing a lamp.",
+      "Raise source resolution to maximum to brighten the lamp is incorrect. Resolution does not increase lamp brightness and may cause another issue.",
+      "Keep restarting until shutdown stops is incorrect. Repeated starts can worsen overheating.",
+      "Replace HDMI cable because a blocked vent causes signal loss is incorrect. A cable does not explain a high-temperature status."
+    ]
+  }
+]

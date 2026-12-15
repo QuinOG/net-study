@@ -1,0 +1,3332 @@
+[
+  {
+    "id": "1.1",
+    "title": "Troubleshoot a laptop touch failure",
+    "question": "A technician finds a laptop with an intact image but no touch response. The USB mouse works, and the service guide identifies a separate digitizer assembly. What should be checked before ordering a display panel?",
+    "choices": [
+      "Run the touch diagnostic and inspect the digitizer connection using the model service procedure",
+      "Replace the LCD because all touch faults mean panel failure",
+      "Replace the Wi-Fi card because touch uses wireless input",
+      "Reseat RAM while the laptop is running"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A working image and mouse isolate the symptom to touch input. Confirm the digitizer fault and serviceable part before replacing the panel.",
+      "Not correct. A normal image does not establish LCD failure; the service guide identifies a separate digitizer.",
+      "Not correct. The Wi-Fi card provides network access and does not process touch input.",
+      "Not correct. Reseating RAM while powered risks damage and does not address an isolated touch fault."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Handle a swollen laptop battery safely",
+    "question": "A laptop has a swollen internal battery beneath the trackpad. What is the safest response?",
+    "choices": [
+      "Stop using and charging it, isolate power if safe, and follow the manufacturer battery handling procedure",
+      "Press the trackpad down to flatten the battery",
+      "Puncture the pack outdoors to release pressure",
+      "Continue diagnosis with a stress test"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Swelling indicates a damaged lithium-ion cell. Do not compress, puncture, or continue operating it.",
+      "Not correct. Pressure can damage the cell and trigger fire.",
+      "Not correct. Puncturing a lithium-ion pack can cause fire or toxic release, even outdoors.",
+      "Not correct. A stress test keeps a damaged battery in use and can increase heat."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Diagnose a failed mobile component",
+    "question": "A convertible laptop shows a normal image, and its keyboard works, but touch input fails across the entire display. The digitizer cable is seated and diagnostics report a digitizer fault. What is the most appropriate next step?",
+    "choices": [
+      "Replace the display assembly specified by the service manual after isolating power",
+      "Replace the keyboard because it shares the display hinge",
+      "Replace the wireless card because touch uses radio signals",
+      "Reinstall the operating system before checking the model's repair procedure"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A confirmed digitizer fault points to the touch/display assembly, and the model service manual determines whether it is separately replaceable.",
+      "The keyboard works, so it does not explain the failed touch function.",
+      "The digitizer is a local input component. A wireless card does not control touch sensing.",
+      "The hardware diagnostic already identifies a component fault, so software reinstallation is not the next repair step."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Handle a swollen battery safely",
+    "question": "While removing a tablet back cover, a technician sees that the battery is swollen and pressing against the screen. What should the technician do?",
+    "choices": [
+      "Stop work, avoid puncturing or compressing it, and follow the site's battery handling procedure",
+      "Pierce the pouch to release gas before continuing",
+      "Press the battery flat and finish removing the screen",
+      "Apply heat directly to the battery to soften the adhesive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A swollen lithium-ion battery is a fire and injury hazard. Stop, avoid further pressure or puncture, and follow safe handling and disposal procedures.",
+      "Puncturing a lithium-ion pouch can cause fire, toxic smoke, or injury.",
+      "Compressing a swollen cell increases the chance of damage or thermal runaway.",
+      "Heating a damaged battery increases the risk of fire. Use the approved procedure and tools instead."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Reconnect a webcam after lid service",
+    "question": "A laptop webcam stopped working after its lid was replaced. The camera is detected intermittently when the lid moves. What should the technician inspect first?",
+    "choices": [
+      "The webcam cable routing and connector at the camera and system board",
+      "The wireless antenna leads at the Wi-Fi card",
+      "The display brightness settings",
+      "The laptop battery calibration"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A pinched or partly seated webcam cable can cause an intermittent camera fault after lid service.",
+      "Antenna leads serve wireless networking and do not carry the webcam signal.",
+      "Brightness affects the display image, not camera detection.",
+      "Battery calibration does not address an intermittent webcam connection."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Identify wireless antenna leads",
+    "question": "After replacing a laptop Wi-Fi card, wireless reception is very weak. Which connection should be checked?",
+    "choices": [
+      "The small antenna leads snapped onto the Wi-Fi card",
+      "The webcam ribbon cable at the display bezel",
+      "The touchpad ribbon at the palm rest",
+      "The speaker wire at the hinge"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Wi-Fi antenna leads attach to the wireless card and must be firmly connected to restore normal reception.",
+      "The webcam ribbon carries camera data, not Wi-Fi signals.",
+      "The touchpad ribbon connects the pointing device and does not affect radio reception.",
+      "Speaker wiring carries audio and is unrelated to Wi-Fi reception."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a USB-C dock for a tablet",
+    "question": "A tablet needs a desk setup with an external monitor, Ethernet, and USB keyboard through one cable. The tablet supports USB-C video. Which accessory fits?",
+    "choices": [
+      "A compatible USB-C docking station with video, Ethernet, and USB ports",
+      "A port replicator designed for a different proprietary connector",
+      "A Bluetooth headset",
+      "A passive USB-C charging adapter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A dock combines the required interfaces; confirm the tablet supports the dock features.",
+      "Not correct. That replicator will not connect to the tablet?s USB-C port.",
+      "Not correct. A headset supplies audio, not video, Ethernet, or keyboard connections.",
+      "Not correct. A charging adapter does not provide the required dock interfaces."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Use NFC for a close-range exchange",
+    "question": "A user needs to tap a phone to exchange a small contact record at close range without pairing. Which technology is appropriate?",
+    "choices": [
+      "NFC",
+      "Bluetooth headset pairing",
+      "USB tethering",
+      "Wi-Fi hotspot"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. NFC supports brief, close-proximity exchanges without the ongoing pairing and range of Bluetooth.",
+      "Not correct. Bluetooth pairing requires a connection setup and is not the requested tap-based exchange.",
+      "Not correct. USB tethering requires a cable and serves a different purpose.",
+      "Not correct. A hotspot shares network access over Wi-Fi; it is not a tap-based contact exchange."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a wired accessory connection",
+    "question": "A field technician must copy several gigabytes from a phone to a laptop in an area with no Wi-Fi. Both devices support USB 3 data transfer, and the phone's USB-C port supports data. Which connection best fits?",
+    "choices": [
+      "A USB data cable rated for the supported connection",
+      "An NFC tap, because it is designed for large file transfers",
+      "Bluetooth pairing, because it always transfers faster than USB",
+      "A passive USB-C charging cable with no data conductors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A data-capable USB cable provides a direct wired transfer, and the supported USB version determines the negotiated rate.",
+      "NFC is intended for very short-range actions and small exchanges, not multi-gigabyte transfers.",
+      "Bluetooth is useful for nearby peripherals and small transfers, but it is not the best choice for this large copy.",
+      "A charging-only cable may provide power but cannot carry the requested data."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Select an input accessory",
+    "question": "An artist wants to draw on a desktop computer that has no touch screen. The artist needs a pressure-sensitive pen surface rather than a pointer device. Which accessory should be selected?",
+    "choices": [
+      "A drawing pad connected to the computer",
+      "A track point mounted between keyboard keys",
+      "A passive stylus used on the non-touch monitor",
+      "A port replicator connected to the monitor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A drawing pad provides a pen-sensitive input surface for a computer without requiring a touch display.",
+      "A track point controls the pointer but does not provide a pen drawing surface.",
+      "A passive stylus requires a compatible touch surface and cannot make a standard monitor touch-sensitive.",
+      "A port replicator expands connectivity and does not provide pen input."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Connect a legacy Lightning accessory",
+    "question": "A user has a Lightning wired headset and a new phone with USB-C. The headset must work without replacing it. What should the user obtain?",
+    "choices": [
+      "A compatible USB-C to Lightning adapter that supports the headset's audio functions",
+      "A passive Lightning-to-USB-A cable plugged into the USB-C port",
+      "A USB-C to HDMI adapter",
+      "A Lightning charger with a higher wattage rating"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compatible adapter bridges the different connectors and supports the accessory's audio functions.",
+      "A USB-A cable does not connect directly to a USB-C port, and charging cables may not carry headset audio.",
+      "HDMI adapters connect displays and do not adapt a Lightning headset.",
+      "Charger wattage does not change connector compatibility or provide audio support."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Use USB OTG with a phone",
+    "question": "A technician needs to copy photos from a USB flash drive to an Android phone that supports USB OTG. Which item enables the connection?",
+    "choices": [
+      "A compatible USB OTG adapter with the phone-side connector and a USB host port",
+      "A passive audio splitter",
+      "A USB-C to Ethernet adapter with no USB port",
+      "A Lightning-to-HDMI adapter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. USB OTG lets the phone act as a host when connected through a compatible adapter.",
+      "An audio splitter carries analog audio and cannot connect a storage device.",
+      "An Ethernet-only adapter does not provide the USB connection needed for the flash drive.",
+      "A Lightning display adapter is for compatible Apple devices and video output, not USB OTG storage."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Activate a carrier eSIM",
+    "question": "A company phone has an active data plan but reports â€œNo SIM.â€ The user has a carrier-issued eSIM activation code. What should support do?",
+    "choices": [
+      "Use the approved cellular settings to add the eSIM profile, then verify carrier registration",
+      "Enable GPS because it provisions cellular service",
+      "Pair a Bluetooth device to register the phone",
+      "Factory reset without checking the carrier profile"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An eSIM profile must be installed and activated with the carrier; GPS and Bluetooth do not provision cellular access.",
+      "Not correct. GPS determines location and cannot install a carrier subscription.",
+      "Not correct. Bluetooth pairing does not register a phone on a cellular network.",
+      "Not correct. A reset risks data and does not replace checking the provided eSIM activation profile."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Apply mobile sync and location policy",
+    "question": "A managed phone should sync mail and calendar only on Wi-Fi and retain location for a delivery app. Which policy is appropriate?",
+    "choices": [
+      "Allow Wi-Fi sync, restrict background cellular data, and permit location only for the approved app",
+      "Disable all location and all networking",
+      "Enable unrestricted cellular sync and remove MDM",
+      "Turn on hotspot and disable Wi-Fi"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. This keeps synchronization on Wi-Fi and preserves only the needed app permission under policy.",
+      "Not correct. This blocks the required networking and delivery-app location access.",
+      "Not correct. Unrestricted cellular sync violates the Wi-Fi-only policy, and removing MDM bypasses management.",
+      "Not correct. A hotspot does not enforce Wi-Fi-only sync and disabling Wi-Fi prevents the intended connection."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Pair a managed Bluetooth accessory",
+    "question": "A managed company phone must pair with an approved headset. The headset displays a six-digit code, but the phone shows a different code. What should the user do?",
+    "choices": [
+      "Cancel pairing and verify the intended headset before trying again",
+      "Accept both codes because Bluetooth ignores mismatches",
+      "Disable the phone's MDM profile to bypass the prompt",
+      "Enter the phone's SIM PIN on the headset"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A mismatched pairing code means the devices have not verified the same pairing request. Cancel and confirm the intended accessory.",
+      "Accepting a mismatch defeats the pairing confirmation and may connect the wrong device.",
+      "MDM policy should remain in force. It does not correct a mismatched Bluetooth code.",
+      "A SIM PIN protects carrier access and is unrelated to Bluetooth pairing."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Choose an appropriate location source",
+    "question": "A delivery phone needs to record its position while cellular data is disabled to avoid roaming charges. Which capability can still provide satellite-based positioning, assuming a clear sky view?",
+    "choices": [
+      "GPS location services",
+      "A cellular hotspot",
+      "An active SIM profile",
+      "Bluetooth tethering"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. GPS receives satellite signals and can determine position without an active cellular data connection.",
+      "A hotspot shares a phone's network connection and does not itself determine location.",
+      "A SIM profile enables carrier service but is not required for GPS reception.",
+      "Bluetooth tethering shares a network connection between devices; it is not satellite positioning."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Separate personal and managed data",
+    "question": "An employee enrolls a personal phone in company MDM. The employee asks whether IT can enforce a screen lock while keeping personal photos separate. Which setup best meets the request?",
+    "choices": [
+      "Use the platform's managed work profile or container and apply the required lock policy",
+      "Enroll the phone without a passcode so personal content stays private",
+      "Copy all personal photos into the company account",
+      "Disable MDM and share the company password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A supported work profile separates managed apps and data while allowing policy enforcement such as a screen lock.",
+      "A no-passcode device violates the security requirement and does not provide managed data separation.",
+      "Moving personal photos into a company account mixes personal and corporate data.",
+      "Disabling management removes the controls the company requires and sharing credentials is unsafe."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Control mobile data use",
+    "question": "A field worker's phone plan has a strict monthly cellular data cap. A large OS update is pending while the phone is on cellular service. What should the technician recommend?",
+    "choices": [
+      "Defer the update until the phone is on trusted Wi-Fi, or use an approved managed update window",
+      "Disable the data cap warning and install immediately",
+      "Turn off Wi-Fi so the update uses less data",
+      "Remove MDM to prevent update notifications"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Scheduling the download on trusted Wi-Fi avoids using the limited cellular allowance, subject to company policy.",
+      "Hiding a warning does not reduce the update's data use.",
+      "Turning off Wi-Fi forces the download over cellular and can consume the cap.",
+      "Removing MDM does not conserve data and may violate device policy."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Share a cellular connection",
+    "question": "A technician has carrier approval for tethering. Two laptops need temporary internet access from a phone without cables. Which setting should the technician enable?",
+    "choices": [
+      "Password-protected Wi-Fi hotspot",
+      "Wi-Fi calling",
+      "Bluetooth discovery",
+      "Background synchronization"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The phone shares cellular data with both wireless clients.",
+      "This carries phone calls over an existing wireless network.",
+      "Visibility alone does not share a data connection.",
+      "Sync updates application data on the phone."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Identify the service on TCP port 3389",
+    "question": "A firewall log shows repeated TCP SYNs to port 3389. Which service is the likely target?",
+    "choices": [
+      "Remote Desktop Protocol",
+      "DNS",
+      "SMTP",
+      "DHCP"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RDP commonly listens on TCP 3389.",
+      "Not correct. DNS normally uses ports 53, not TCP 3389.",
+      "Not correct. SMTP handles email transfer, not remote desktop sessions.",
+      "Not correct. DHCP assigns network configuration and is not the service on port 3389."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Choose transport for real-time voice",
+    "question": "A VoIP call has low latency but occasional lost audio packets. Which transport behavior is generally preferred for the real-time media stream?",
+    "choices": [
+      "UDP, because the application can favor timely delivery over retransmission delays",
+      "TCP, because it always delivers each packet within a fixed time",
+      "SMTP, because it confirms mail delivery",
+      "ICMP, because it encrypts voice"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Real-time media commonly uses UDP to avoid retransmission delays; the application handles loss.",
+      "Not correct. TCP retransmission can delay media and cannot guarantee fixed delivery times.",
+      "Not correct. SMTP is an email protocol and is not used for live voice transport.",
+      "Not correct. ICMP supports network diagnostics; it neither carries nor encrypts voice media."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Identify a file transfer service",
+    "question": "A firewall rule review finds a server accepting unencrypted file transfers on TCP ports 20 and 21. Which service is most likely using these ports?",
+    "choices": [
+      "FTP",
+      "SSH",
+      "DNS",
+      "IMAP"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Traditional FTP uses TCP 21 for control and TCP 20 for active-mode data; the protocol does not encrypt credentials by default.",
+      "SSH commonly uses TCP 22 and provides encrypted remote access, not the ports shown.",
+      "DNS commonly uses port 53 over UDP or TCP.",
+      "IMAP commonly uses TCP 143, or TCP 993 when protected with TLS."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Recognize name service traffic",
+    "question": "A client cannot resolve a hostname. A capture shows repeated requests from the client to a resolver on UDP port 53 with no replies. Which service path should be investigated first?",
+    "choices": [
+      "DNS reachability and resolver response",
+      "SMTP delivery on TCP port 25",
+      "RDP access on TCP port 3389",
+      "LDAP directory queries on TCP port 389"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. UDP port 53 is commonly used for DNS queries, so check resolver availability, filtering, and the return path.",
+      "SMTP on TCP 25 handles mail transfer and does not resolve the requested hostname.",
+      "RDP on TCP 3389 provides remote desktop sessions, not name resolution.",
+      "LDAP on TCP 389 queries directory services and does not replace DNS resolution."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Reduce congestion on a 2.4 GHz Wi-Fi network",
+    "question": "A 2.4 GHz network is congested in an apartment building. The router and clients support 5 GHz, and the clients are nearby. Which change is best?",
+    "choices": [
+      "Move clients to a less congested permitted 5 GHz channel with a suitable channel width",
+      "Use the widest possible 2.4 GHz channel regardless of neighboring networks",
+      "Switch network traffic to NFC",
+      "Disable channel selection and use a prohibited frequency"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 5 GHz can offer more available channels and less congestion nearby; select allowed channels and widths.",
+      "Not correct. A wider 2.4 GHz channel overlaps more neighboring traffic and worsens congestion.",
+      "Not correct. NFC is a short-range exchange technology, not a Wi-Fi networking band.",
+      "Not correct. Using a prohibited frequency is noncompliant and may cause interference."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Troubleshoot a missing 6 GHz SSID",
+    "question": "An access point serves legacy 2.4 GHz devices and new 6 GHz clients. A new 6 GHz client cannot see the SSID. What should be verified?",
+    "choices": [
+      "That the client supports 6 GHz and the AP advertises a permitted 6 GHz network with compatible security",
+      "That the client has an RFID reader",
+      "That Bluetooth pairing is enabled",
+      "That the AP uses a 2.4 GHz only radio"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 6 GHz use depends on client radio support, AP configuration, local channel rules, and compatible security.",
+      "Not correct. RFID is unrelated to 6 GHz Wi-Fi capability or SSID visibility.",
+      "Not correct. Bluetooth pairing does not enable a Wi-Fi band.",
+      "Not correct. A 2.4 GHz-only AP cannot advertise a 6 GHz network for the client to discover."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Choose a Wi-Fi band for coverage",
+    "question": "A warehouse needs Wi-Fi coverage through several interior walls. Maximum throughput is less important than reach, and the site has a clear 2.4 GHz channel available. Which band is the best initial choice for the distant handheld scanners?",
+    "choices": [
+      "2.4 GHz",
+      "6 GHz",
+      "60 GHz",
+      "Infrared"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 2.4 GHz generally reaches farther and penetrates obstacles better than higher Wi-Fi bands, though it offers fewer non-overlapping channels.",
+      "6 GHz offers additional capacity but typically has shorter range and weaker wall penetration than 2.4 GHz.",
+      "60 GHz is not a standard Wi-Fi band for this use and has very limited obstacle penetration.",
+      "Infrared is not a Wi-Fi band and does not provide warehouse WLAN coverage."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Match a short-range technology",
+    "question": "A museum wants a visitor's phone to read a small tag by bringing the phone within a few centimeters. The tag does not need a battery. Which technology is designed for this use?",
+    "choices": [
+      "Passive RFID",
+      "Bluetooth",
+      "5 GHz Wi-Fi",
+      "Cellular LTE"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A passive RFID tag can be energized by a nearby reader, and its short deliberate read range suits tap-style identification.",
+      "Bluetooth pairs nearby active devices and is not the best fit for an unpowered identification tag.",
+      "5 GHz Wi-Fi provides network access over a much greater distance and requires network equipment.",
+      "LTE provides wide-area carrier connectivity and is unrelated to reading a nearby passive tag."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Track inventory with RFID",
+    "question": "A warehouse wants to count tagged equipment by scanning many items without aiming a barcode reader at each label. Which technology best fits?",
+    "choices": [
+      "RFID reader and tags",
+      "NFC payment terminal",
+      "Laser printer status monitor",
+      "Optical character recognition"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RFID can read multiple tagged items by radio when tags are within the reader's range.",
+      "NFC is very short range and typically handles deliberate one-at-a-time interactions.",
+      "A printer status monitor reports printer state and does not identify inventory tags.",
+      "OCR reads text from images and does not provide radio-based inventory scanning."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Select a channel plan",
+    "question": "An imported access point offers a channel missing from every locally supplied unit. What should the installer verify before using that channel?",
+    "choices": [
+      "Installation country and permitted channels",
+      "WPA version and passphrase length",
+      "Client DHCP lease duration",
+      "SSID visibility settings"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The regulatory domain determines allowed frequencies and power limits.",
+      "These control access security rather than spectrum use.",
+      "Leases determine how long clients retain addresses.",
+      "Beacons do not decide which frequencies are permitted."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Provide centralized authentication and accounting",
+    "question": "Employees authenticate centrally, and administrators need accounting records of user access. Which host service provides the relevant functions?",
+    "choices": [
+      "AAA service",
+      "NTP server",
+      "Print server",
+      "Load balancer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. AAA centralizes authentication, authorization, and accounting.",
+      "Not correct. NTP synchronizes clocks; it does not authenticate users or record access.",
+      "Not correct. Print servers manage print jobs, not identity and access accounting.",
+      "Not correct. A load balancer distributes traffic and does not provide AAA functions."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Identify an industrial control system",
+    "question": "A small facility monitors industrial sensors through a legacy control network. Which system category best describes the control environment?",
+    "choices": [
+      "SCADA/embedded systems",
+      "Public web hosting",
+      "Mail gateway",
+      "File synchronization service"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SCADA systems monitor and control industrial processes and often include specialized legacy devices.",
+      "Not correct. Public web hosting serves websites rather than monitoring and controlling industrial processes.",
+      "Not correct. A mail gateway filters or routes email, not sensor control traffic.",
+      "Not correct. File synchronization stores and reconciles files; it is not an industrial control system."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Select a network service",
+    "question": "A server team needs a shared clock source so network devices can timestamp logs consistently. Which service should it provide?",
+    "choices": [
+      "NTP",
+      "DHCP",
+      "SMTP",
+      "SMB"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Network Time Protocol synchronizes device clocks, which supports consistent event timestamps.",
+      "DHCP assigns network configuration such as addresses and gateways; it is not the time service requested.",
+      "SMTP transfers email between clients and mail servers or between mail servers.",
+      "SMB provides file and printer sharing rather than clock synchronization."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Choose an appliance for web access",
+    "question": "A company wants outbound web requests to pass through a device that can apply URL filtering and cache frequently used content. Which appliance best fits?",
+    "choices": [
+      "A forward proxy",
+      "A load balancer",
+      "A patch panel",
+      "A network tap"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A forward proxy handles client requests to external services and can enforce web policies or cache responses.",
+      "A load balancer distributes requests among servers hosting a service; it does not typically mediate user web access.",
+      "A patch panel organizes physical cable connections and does not inspect web requests.",
+      "A network tap copies traffic for monitoring and does not filter or cache user requests."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Select a UTM security appliance",
+    "question": "A small office wants one gateway appliance to provide firewalling, intrusion prevention, web filtering, and VPN services. What category should it consider?",
+    "choices": [
+      "Unified threat management appliance",
+      "Unmanaged Ethernet switch",
+      "Wireless range extender",
+      "Network tap"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A UTM appliance combines multiple security functions at the network gateway.",
+      "An unmanaged switch forwards local Ethernet traffic but does not provide those security services.",
+      "A range extender improves wireless coverage and is not a consolidated security gateway.",
+      "A network tap copies traffic for monitoring and does not filter or secure it."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Collect appliance events",
+    "question": "A branch wants routers, printers and switches to send timestamped event messages to one searchable destination. Which service should receive them?",
+    "choices": [
+      "Syslog collector",
+      "Database server",
+      "Spam gateway",
+      "NTP server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A collector centralizes messages from multiple devices.",
+      "It can store records but is not the device log receiver by itself.",
+      "It filters incoming mail rather than device events.",
+      "It aligns timestamps but does not collect the events."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Review a domain SPF policy",
+    "question": "A company wants mail receivers to verify which servers may send mail for its domain. Which DNS record should be reviewed?",
+    "choices": [
+      "TXT record containing the domain SPF policy",
+      "A record for the mail server address",
+      "PTR record for the workstation",
+      "DHCP exclusion"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SPF is published in DNS TXT data and lists authorized sending hosts.",
+      "Not correct. An A record maps a hostname to an IPv4 address; it does not publish authorized senders.",
+      "Not correct. A PTR record provides reverse lookup and does not define a domain?s sending policy.",
+      "Not correct. A DHCP exclusion controls address leasing and has no role in email sender validation."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Reserve a DHCP address",
+    "question": "A new device should always receive the same address from DHCP, while remaining in the dynamic scope. What should an admin create?",
+    "choices": [
+      "A DHCP reservation tied to the device MAC address",
+      "A DNS MX record",
+      "A DHCP exclusion for the desired address",
+      "A VPN tunnel"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A reservation associates a client identifier, commonly MAC, with a consistent lease.",
+      "Not correct. An MX record identifies mail exchangers, not a client-to-address DHCP mapping.",
+      "Not correct. An exclusion prevents leasing the address instead of assigning it consistently to this device.",
+      "Not correct. A VPN provides a secure tunnel and does not reserve a local DHCP lease."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Read a DNS mail record",
+    "question": "A domain administrator needs to publish which mail server receives email for the domain. Which DNS record type should be created?",
+    "choices": [
+      "MX",
+      "AAAA",
+      "CNAME",
+      "TXT"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An MX record identifies the mail exchanger for a domain.",
+      "An AAAA record maps a hostname to an IPv6 address.",
+      "A CNAME record aliases one DNS name to another name; it does not designate the mail exchanger.",
+      "TXT records hold text data and may support email policies, but they do not route incoming mail to a server."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Apply a DHCP exclusion",
+    "question": "A DHCP scope covers 10.20.4.1 through 10.20.4.200. A printer is configured statically at 10.20.4.25, and the administrator wants to prevent DHCP from leasing that address. What should be configured?",
+    "choices": [
+      "An exclusion containing 10.20.4.25",
+      "A reservation for an unknown MAC address",
+      "A new MX record for the printer",
+      "A second default gateway in the scope"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Excluding the statically assigned address keeps the DHCP server from offering it to another client.",
+      "A reservation ties a lease to a known client identifier; it does not protect an unrelated static address unless designed for that client.",
+      "An MX record identifies mail exchangers and has no role in address leasing.",
+      "A second default gateway does not stop the DHCP server from leasing the printer's address."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Distinguish DKIM from DMARC",
+    "question": "A domain already signs outgoing mail with DKIM. The administrator wants receiving servers to check alignment with the visible From domain and apply a reject policy to failures. What should be configured?",
+    "choices": [
+      "A DMARC policy",
+      "A second DKIM selector only",
+      "An SPF include for the recipient's domain",
+      "A reverse DNS record for every recipient"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. DMARC defines alignment checks and a policy for messages that fail authentication.",
+      "A second DKIM selector can support key rotation but does not publish a failure-handling policy.",
+      "An SPF include authorizes sending hosts; it does not set DMARC alignment policy by itself.",
+      "Recipient reverse DNS does not define how the sender's domain handles authentication failures."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Read an IPv6 zone entry",
+    "question": "A service needs a new name that directly returns a specific IPv6 address without looking up a second hostname. Which record should the administrator add?",
+    "choices": [
+      "AAAA",
+      "CNAME",
+      "A",
+      "PTR"
+    ],
+    "answer": 0,
+    "feedback": [
+      "An AAAA record maps a name directly to an IPv6 address.",
+      "An alias points to another hostname and needs further resolution.",
+      "An A record stores an IPv4 address.",
+      "A pointer maps an address back to a hostname."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Separate local traffic from remote access",
+    "question": "A diagram shows two teams on one managed switch and a home worker across the internet. The teams need separate broadcast domains. The worker needs an encrypted connection to the office. Which design meets both requirements?",
+    "choices": [
+      "Local VLANs and a remote access VPN",
+      "Local VLANs and a public DNS alias",
+      "One flat LAN and a remote access VPN",
+      "Two DHCP pools and a DNS alias"
+    ],
+    "answer": 0,
+    "feedback": [
+      "VLANs separate broadcast domains. The VPN protects the remote connection.",
+      "An alias provides a name but no encrypted connection.",
+      "The tunnel protects the worker while both teams still share broadcasts.",
+      "Separate address pools alone do not create isolated broadcast domains."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Select a managed PoE switch",
+    "question": "A small office needs separate VLANs and PoE for access points. Which switch is appropriate?",
+    "choices": [
+      "A managed PoE switch supporting the required VLAN and PoE standards",
+      "An unmanaged switch with no PoE",
+      "A patch panel",
+      "A cable modem"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Managed switching enables VLAN configuration, and PoE supplies compatible APs over Ethernet.",
+      "Not correct. An unmanaged switch cannot configure VLANs, and this one supplies no PoE.",
+      "Not correct. A patch panel connects and organizes cabling but does not switch traffic or deliver PoE.",
+      "Not correct. A cable modem terminates provider access; it does not provide managed VLAN switching or PoE."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Identify a fiber ONT",
+    "question": "A fiber ISP handoff terminates in an optical device that converts the provider fiber for the customer router. What is that device?",
+    "choices": [
+      "ONT",
+      "PoE injector",
+      "NIC",
+      "Load balancer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An optical network terminal converts the fiber service handoff to an Ethernet interface.",
+      "Not correct. A PoE injector adds power to Ethernet and does not terminate a fiber service handoff.",
+      "Not correct. A NIC connects a host to a network; it does not convert provider fiber for the router.",
+      "Not correct. A load balancer distributes application traffic and is not a fiber termination device."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Choose an edge device",
+    "question": "A small office needs to connect its private LAN to an ISP handoff and translate private IPv4 addresses for internet access. Which device should perform this role?",
+    "choices": [
+      "A router",
+      "An unmanaged switch",
+      "A patch panel",
+      "A wireless NIC"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A router connects separate networks and commonly provides NAT for private clients accessing the internet.",
+      "An unmanaged switch forwards local Ethernet frames but does not route between the LAN and ISP network.",
+      "A patch panel organizes cable terminations and does not forward traffic.",
+      "A wireless NIC connects one endpoint to Wi-Fi; it does not serve as the office network edge."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Select PoE power equipment",
+    "question": "An access point requires 802.3at PoE+, but the access switch supports only 802.3af and cannot be replaced. What should the technician add to power the access point over its Ethernet run?",
+    "choices": [
+      "An 802.3at-compatible PoE injector",
+      "An unmanaged non-PoE switch",
+      "A patch panel with shorter cables",
+      "A USB-to-serial adapter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A PoE+ injector can provide the required 802.3at power while passing Ethernet data to the access point.",
+      "A non-PoE switch supplies no power over Ethernet and does not meet the access point requirement.",
+      "A patch panel organizes cables and cannot raise the power standard supplied to the device.",
+      "A USB-to-serial adapter is for console communication, not Ethernet power delivery."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Manage a PoE power budget",
+    "question": "A managed switch separates staff and guest VLANs and has a 120 W PoE budget. Attached devices draw 95 W, and a new access point needs up to 30 W. What should the technician do before connecting it?",
+    "choices": [
+      "Verify the switch has enough remaining PoE budget or plan a higher-budget switch or injector",
+      "Check only that a free Ethernet port exists",
+      "Disable VLANs to free 30 W",
+      "Replace the patch cable with a longer one"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The managed switch provides VLAN control, but only 25 W remains in its PoE budget, less than the access point may need.",
+      "A free port does not guarantee sufficient power capacity.",
+      "VLAN configuration does not change the switch's PoE power budget.",
+      "A longer cable will not increase available power and may add voltage drop."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Identify a replacement interface",
+    "question": "After a wired adapter is replaced, an inventory tool reports a new hardware address for the laptop on the same switch port. Which value changed?",
+    "choices": [
+      "Ethernet NIC MAC address",
+      "Default gateway address",
+      "Firewall policy identifier",
+      "Switch management address"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The new network interface has its own link-layer identifier.",
+      "This identifies the local router shared by clients.",
+      "A policy describes permitted traffic rather than identifying an adapter.",
+      "The switch kept its own address when the laptop adapter changed."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Troubleshoot an APIPA address",
+    "question": "A workstation has address 169.254.22.9 and no gateway. Other hosts work. Which correction should be attempted first?",
+    "choices": [
+      "Restore link and DHCP communication, then renew the lease",
+      "Set DNS to a public resolver",
+      "Assign the router address as the workstation IP",
+      "Disable the switch port security without checking link"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The APIPA address indicates the client did not obtain a DHCP lease. Check link and DHCP reachability first.",
+      "Not correct. DNS cannot fix the missing DHCP lease indicated by the APIPA address.",
+      "Not correct. Using the router?s address duplicates the gateway and does not give the host a valid lease.",
+      "Not correct. Disabling port security without evidence is unsafe; first verify physical link and DHCP reachability."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Identify a valid IPv4 host address",
+    "question": "A SOHO network has IPv4 subnet 192.168.8.0/24. Which address is a valid host address in this subnet?",
+    "choices": [
+      "192.168.8.45",
+      "192.168.9.45",
+      "192.168.8.255",
+      "192.168.8.0"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. With /24, usable hosts are within 192.168.8.1 through 192.168.8.254.",
+      "Not correct. 192.168.9.45 is outside the 192.168.8.0/24 subnet.",
+      "Not correct. 192.168.8.255 is the subnet broadcast address, not a host address.",
+      "Not correct. 192.168.8.0 identifies the subnet itself and cannot be assigned to a host."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Identify an IPv6 link-local address",
+    "question": "A workstation has IPv6 address fe80::a12:44ff:fe20:9876 on its Ethernet interface. What does this address indicate?",
+    "choices": [
+      "It is a link-local address usable on the local network segment",
+      "It is a globally routable public IPv6 address",
+      "It is an IPv4 private address written in hexadecimal",
+      "It is the workstation's DNS server address"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. IPv6 addresses beginning fe80:: are link-local and support communication on the local link, including neighbor discovery.",
+      "Global unicast IPv6 addresses are not from the fe80:: link-local range.",
+      "IPv4 private ranges use dotted decimal notation and are different address space.",
+      "An address format alone does not make it a DNS server; this prefix identifies link-local scope."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Isolate guest wireless clients",
+    "question": "A café offers guest Wi-Fi. Guests should reach the internet but must not connect to the office printer or file server. Which configuration best meets this requirement?",
+    "choices": [
+      "Place guests on an isolated guest network with rules blocking access to the private LAN",
+      "Use the same trusted SSID and password as employees",
+      "Hide the guest SSID while keeping all clients on the office VLAN",
+      "Assign guests static addresses in the office subnet"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Guest isolation plus firewall or VLAN rules can allow internet access while blocking private network resources.",
+      "Sharing trusted credentials places guests in the same access environment and does not isolate private devices.",
+      "Hiding an SSID does not create network separation; same-VLAN clients may still reach internal resources.",
+      "Static addresses in the office subnet do not provide isolation and can create address conflicts."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Choose IPv6 address assignment",
+    "question": "A network should let clients form IPv6 addresses from router advertisements, without a stateful address pool. Which method is appropriate?",
+    "choices": [
+      "SLAAC",
+      "DHCPv6 stateful addressing",
+      "APIPA for IPv4",
+      "Static IPv4 assignment"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SLAAC lets hosts form IPv6 addresses using information in router advertisements.",
+      "Stateful DHCPv6 assigns addresses from a server-managed pool, contrary to the requirement.",
+      "APIPA is IPv4 link-local addressing and does not configure IPv6.",
+      "Static IPv4 assignment does not provide IPv6 address configuration."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Place a public address",
+    "question": "A home router receives 198.51.100.9 on its WAN for a simulated lab. Which address can it assign to a LAN host from an RFC 1918 private range?",
+    "choices": [
+      "172.20.6.12",
+      "172.32.6.12",
+      "169.254.6.12",
+      "127.0.6.12"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The private block spans 172.16.0.0 through 172.31.255.255.",
+      "The second octet is outside the private block.",
+      "This is a link-local address used when configuration is unavailable.",
+      "Loopback addresses refer to the local host."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Choose rural fixed wireless service",
+    "question": "A rural branch has no wired broadband. A local provider offers fixed wireless line of sight, while satellite has higher latency. Which service matches the fixed wireless offer?",
+    "choices": [
+      "WISP",
+      "DSL",
+      "Cable",
+      "ONT fiber"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A WISP delivers internet over a wireless link from a provider site.",
+      "Not correct. DSL requires a telephone-line service, which the described provider offer does not use.",
+      "Not correct. Cable Internet depends on a coaxial cable network, absent from this offer.",
+      "Not correct. An ONT terminates fiber service; the provider offers fixed wireless instead."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Identify a storage area network",
+    "question": "A company connects storage arrays to servers over a dedicated high-speed storage fabric. What network type is this?",
+    "choices": [
+      "SAN",
+      "PAN",
+      "WLAN",
+      "MAN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A storage area network provides block-level storage connectivity to servers.",
+      "Not correct. A PAN connects personal devices over a short range, not servers to shared storage.",
+      "Not correct. A WLAN is a wireless local network, not a dedicated storage fabric.",
+      "Not correct. A MAN spans a metropolitan area and does not describe a dedicated storage network."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Select an access technology",
+    "question": "A home office has DSL available, but the phone line is long and measured DSL rates are too low for daily cloud backups. Fiber is unavailable. A cable provider offers higher measured upload capacity with no restrictive data cap. Which option should be evaluated next?",
+    "choices": [
+      "Cable broadband",
+      "NFC",
+      "A local SAN",
+      "Dial-up over the same DSL line"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Cable broadband is a practical alternative when fiber is unavailable and the measured capacity and data terms meet the workload.",
+      "NFC is a short-range device communication method, not internet access.",
+      "A SAN provides storage connectivity within an organization and does not supply internet service.",
+      "Dial-up would provide far less capacity and would not solve the backup performance need."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Classify a metropolitan network",
+    "question": "A city government links libraries and offices across one metropolitan area using provider circuits. Which network scope best describes this design?",
+    "choices": [
+      "MAN",
+      "PAN",
+      "SAN",
+      "WLAN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A metropolitan area network connects sites across a city or metro region.",
+      "A PAN connects an individual's nearby devices over a small personal area.",
+      "A SAN connects servers to shared storage, regardless of geographic scope.",
+      "A WLAN is a local wireless network, typically within a building or site."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Classify a personal area network",
+    "question": "A user pairs a phone with a smartwatch and wireless earbuds over short-range Bluetooth. What network scope describes these devices?",
+    "choices": [
+      "PAN",
+      "WLAN",
+      "MAN",
+      "SAN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A PAN connects an individual's nearby devices, often using Bluetooth.",
+      "A WLAN provides local wireless network access across a home, office, or campus.",
+      "A MAN links networks across a metropolitan area.",
+      "A SAN connects servers to shared storage."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Identify connected offices",
+    "question": "Each office has its own wireless LAN. A provider connects offices in different countries. What type of network is the provider link part of?",
+    "choices": [
+      "WAN",
+      "WLAN",
+      "PAN",
+      "SAN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A wide area network joins sites across large geographic distances.",
+      "The wireless LAN provides access inside an office.",
+      "A personal area network connects nearby personal devices.",
+      "A storage area network connects servers to shared storage."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Trace an unlabeled Ethernet cable",
+    "question": "A technician needs to identify which wall jack corresponds to an unlabeled cable in a wiring closet. Which tool pair is best?",
+    "choices": [
+      "Toner probe",
+      "Crimper and punchdown tool",
+      "Loopback plug and multimeter",
+      "Wi-Fi analyzer and cable stripper"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A tone generator and probe trace an unknown cable between locations.",
+      "Not correct. Crimpers and punchdown tools terminate cables; they do not identify the far end.",
+      "Not correct. A loopback plug and multimeter test interfaces or circuits, not cable route identity.",
+      "Not correct. A Wi-Fi analyzer checks radio conditions, while a stripper prepares cable; neither traces the run."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Interpret a cable wire-map fault",
+    "question": "A cable tester reports pins 1 and 2 swapped at one end. What fault does this indicate?",
+    "choices": [
+      "Miswire that should be corrected at the termination",
+      "Open pair in the middle of the cable",
+      "Wi-Fi channel interference",
+      "A valid straight-through wire map"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A wire-map tester identifies incorrect conductor order as a miswire.",
+      "Not correct. An open pair means continuity is broken; swapped pins indicate a miswire.",
+      "Not correct. Wi-Fi interference cannot cause a wired tester to report swapped pins.",
+      "Not correct. A straight-through cable maps matching pins end to end, so swapped pins are a wiring fault."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Choose a cable preparation tool",
+    "question": "A technician is making a new Ethernet patch cable and must attach an RJ-45 modular plug to the prepared cable. Which tool performs the final attachment?",
+    "choices": [
+      "Crimper",
+      "Toner and probe",
+      "Cable certifier",
+      "Loopback plug"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A crimper compresses the modular plug contacts onto the conductors of the prepared cable.",
+      "A toner and probe locates and traces a cable run; it does not attach a plug.",
+      "A certifier measures cable performance against a standard, not terminate a connector.",
+      "A loopback plug tests an interface by returning signals to the same port."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Distinguish wiremap from certification",
+    "question": "A cable passes a basic wiremap test with every pin connected in order, but a certifier reports that it fails the required Category 6 performance limit. What does this mean?",
+    "choices": [
+      "The conductors map correctly, but the cable's measured transmission performance is inadequate",
+      "The cable is certified because wiremap passed",
+      "The DNS records for the cable are invalid",
+      "The result proves the switch has a routing loop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Wiremap checks continuity and pin mapping, while certification measures performance such as insertion loss and crosstalk against category limits.",
+      "A correct wiremap alone does not prove that the cable meets category performance specifications.",
+      "DNS records do not affect physical cable certification results.",
+      "A cable certification failure is a physical-layer measurement and does not establish a routing loop."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Capture traffic with a network tap",
+    "question": "A security analyst needs a copy of traffic flowing over a critical link without making the monitoring computer part of the forwarding path. What should be installed?",
+    "choices": [
+      "A network tap",
+      "A loopback plug",
+      "A punchdown block",
+      "A cable crimper"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A network tap copies link traffic to a monitoring port while the production link continues forwarding.",
+      "A loopback plug returns signals to the same interface for testing and does not copy a live link.",
+      "A punchdown block terminates cable pairs and does not capture traffic.",
+      "A crimper attaches modular connectors and does not monitor network packets."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Terminate a wall jack",
+    "question": "A technician has stripped the jacket from a copper run and arranged the pairs on the labeled IDC slots of a 110-style jack. What seats the conductors and trims the excess?",
+    "choices": [
+      "Punchdown tool",
+      "Cable stripper",
+      "Modular crimper",
+      "Loopback plug"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Its blade seats each conductor into the insulation-displacement contact and cuts the excess.",
+      "This removes the jacket before termination.",
+      "This attaches a plug rather than seating wires in a jack.",
+      "This returns a signal to test an interface."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Investigate a busy channel",
+    "question": "Wireless clients slow down only when neighboring offices open. Which tool shows nearby SSIDs and overlapping channels before an AP change?",
+    "choices": [
+      "Wi-Fi analyzer",
+      "Loopback adapter",
+      "Tone probe",
+      "Wiremap tester"
+    ],
+    "answer": 0,
+    "feedback": [
+      "This displays neighboring network channels and signal strengths.",
+      "This checks a local interface by returning its signal.",
+      "This traces a cable through a wiring closet.",
+      "This identifies conductor faults in a cable."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Interpret a local loopback pass",
+    "question": "A desktop passes its Ethernet adapter loopback diagnostic. The same desktop links on a known-good patch cord at the switch but fails at its wall jack. What should be tested next?",
+    "choices": [
+      "Permanent cable run and jack termination",
+      "Adapter transmit circuit",
+      "DNS suffix configuration",
+      "DHCP lease duration"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The direct test bypassed the building cable and wall jack, making that path the next suspect.",
+      "Both the loopback and direct link already provide evidence that it works.",
+      "Name resolution only matters after the link comes up.",
+      "Lease timers cannot prevent the physical link from forming."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Recognize display image retention",
+    "question": "A signage display shows faint persistent outlines after static content has been displayed for months. Which technology-related issue is most likely?",
+    "choices": [
+      "OLED uneven pixel wear or burn-in",
+      "A failed DHCP lease",
+      "A loose SATA connector",
+      "Low pixel density only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Static elements can wear OLED pixels unevenly; pixel density does not cause retained image patterns.",
+      "Not correct. A DHCP lease does not create persistent outlines on a display.",
+      "Not correct. A SATA connector issue affects storage connectivity, not image retention.",
+      "Not correct. Low pixel density changes sharpness, not persistent images left by static content."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Isolate a laptop touchscreen fault",
+    "question": "A laptop picture is normal on an external monitor, but its internal touchscreen image works and touch does not. Which component path is most likely?",
+    "choices": [
+      "Touch digitizer or its connection",
+      "Backlight inverter",
+      "GPU output cable to the external monitor",
+      "Display refresh setting"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Working display output with failed touch points to the digitizer input path.",
+      "Not correct. A backlight inverter affects illumination, but the internal image is already visible and touch is the failing function.",
+      "Not correct. The external monitor path is working and does not explain failed touch on the laptop panel.",
+      "Not correct. Refresh rate changes image timing, not whether the digitizer detects touch."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Choose a display for color-critical work",
+    "question": "A photographer must review images whose colors closely match a print workflow. Which display characteristic should be prioritized after confirming calibration support?",
+    "choices": [
+      "Wide color gamut covering the required color space",
+      "High refresh rate with a narrow gamut",
+      "Low pixel density on a large panel",
+      "A CCFL inverter with higher output"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A wide gamut lets the display reproduce a broader range of colors, which matters for color-critical work.",
+      "Refresh rate affects motion smoothness, while a narrow gamut limits reproducible colors.",
+      "Low pixel density reduces detail and does not improve color accuracy.",
+      "An inverter supplies a backlight on older displays and does not determine color gamut."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Trace a refresh-rate limitation",
+    "question": "A 165 Hz monitor is connected to a GPU that supports 165 Hz, but the operating system offers only 60 Hz. A lower-bandwidth adapter is in the path. What should the technician check first?",
+    "choices": [
+      "Replace or bypass the adapter with a port and cable path rated for the target resolution and refresh rate",
+      "Increase the monitor's color gamut setting",
+      "Install a larger SSD",
+      "Change the panel from IPS to TN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Every part of the signal path must support the selected resolution and refresh rate; an adapter can impose a lower limit.",
+      "Gamut settings change color reproduction, not signal bandwidth.",
+      "Storage capacity does not affect display-link bandwidth.",
+      "Panel technology does not remove a bandwidth limit in the adapter path."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Compare pixel density",
+    "question": "Two 27-inch monitors have the same physical dimensions, but one has a higher native resolution. What does the higher pixel density generally provide?",
+    "choices": [
+      "Sharper fine detail at the same viewing distance",
+      "A higher maximum refresh rate in every application",
+      "A wider color gamut without calibration",
+      "Lower backlight power in every panel"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. More pixels per inch can make text and image details appear sharper at the same viewing distance.",
+      "Pixel density does not determine a monitor's refresh-rate capability.",
+      "Pixel density and color gamut describe different display characteristics.",
+      "Power use depends on panel design and settings, not pixel density alone."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Identify an LCD inverter symptom",
+    "question": "An older CCFL-backlit laptop screen is barely visible under a flashlight, while an external monitor shows a normal image. Which component is a likely cause?",
+    "choices": [
+      "The LCD inverter that powers the CCFL backlight",
+      "The system RAM module",
+      "The touchpad controller",
+      "The SATA interface"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A failing inverter can prevent a CCFL backlight from illuminating even when the LCD still forms an image.",
+      "A RAM fault would more likely affect system operation or image generation, not just CCFL illumination.",
+      "The touchpad controller handles pointing input, not display backlighting.",
+      "The SATA interface connects storage and does not power the backlight."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Select cable for an air-handling space",
+    "question": "An installer must run Ethernet through an air-handling space above a suspended ceiling. Which cable jacket rating is required by building code?",
+    "choices": [
+      "Plenum-rated cable",
+      "Direct-burial cable only",
+      "Unshielded patch cord with no rating",
+      "Coaxial TV cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Plenum spaces require cable with an appropriate plenum rating under applicable code.",
+      "Not correct. Direct-burial rating is for soil exposure and does not establish suitability for a plenum air space.",
+      "Not correct. An unrated patch cord may release unsafe smoke in an air-handling space.",
+      "Not correct. TV coax is the wrong cable type and does not meet the Ethernet jacket requirement."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Terminate straight-through Ethernet",
+    "question": "A technician is terminating twisted-pair Ethernet and both ends must follow the same standard. Which action is correct?",
+    "choices": [
+      "Use T568A on both ends or T568B on both ends and verify with a wire-map tester",
+      "Use T568A at one end and T568B at the other for a straight-through cable",
+      "Terminate all pairs in random order",
+      "Use an F-type connector"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Matching T568A or T568B at both ends produces a standard straight-through pinout.",
+      "Not correct. Using different standards creates a crossover pinout, not the requested straight-through termination.",
+      "Not correct. Random pair order causes a failed wire map and may disrupt pair performance.",
+      "Not correct. An F-type connector is for coaxial cable, not twisted-pair Ethernet."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Select a coax connector",
+    "question": "A technician is replacing the coax lead between a cable modem and the wall outlet. The outlet has a threaded coaxial jack. Which connector should the replacement cable use?",
+    "choices": [
+      "F-type",
+      "LC",
+      "RJ11",
+      "DB9"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. F-type connectors are threaded coax connectors commonly used for cable internet.",
+      "LC is a fiber-optic connector.",
+      "RJ11 is used for telephone wiring.",
+      "DB9 is a serial connector."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Choose a console cable",
+    "question": "A technician needs direct command-line access to a network switch that exposes a DB9 serial console port. Which connection is appropriate?",
+    "choices": [
+      "A compatible serial cable and, if needed, a USB-to-serial adapter",
+      "A SATA data cable",
+      "An HDMI cable",
+      "An F-type coax cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use a serial connection with compatible pinout and settings; a USB adapter can bridge a computer without a serial port.",
+      "SATA carries storage data and does not provide console access.",
+      "HDMI carries audio and video, not serial console commands.",
+      "F-type coax is not a serial interface."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Connect an eSATA drive",
+    "question": "A technician must attach an external SATA drive to a computer that has an eSATA port. Which cable should be used?",
+    "choices": [
+      "An eSATA data cable",
+      "A SATA power splitter only",
+      "An RJ45 patch cable",
+      "A DisplayPort cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An eSATA cable connects an external SATA device to the computer's eSATA data port.",
+      "A power splitter supplies power but does not carry the data connection to the computer.",
+      "An RJ45 cable is used for Ethernet and does not connect a SATA drive directly.",
+      "DisplayPort carries video and does not provide SATA storage connectivity."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Adapt a video output",
+    "question": "A laptop has only USB-C video output, while a projector accepts HDMI. What should be checked when selecting an adapter?",
+    "choices": [
+      "That the USB-C port supports video output and the adapter supports the required HDMI mode",
+      "That the adapter is marked USB-A 2.0",
+      "That it has an eSATA connector",
+      "That the projector is on the same Wi-Fi network"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. USB-C connector shape alone does not guarantee video support; confirm the port and adapter support the needed video mode.",
+      "USB-A 2.0 is not the laptop's USB-C video path and does not establish display compatibility.",
+      "eSATA is for external storage, not video output.",
+      "A direct wired video adapter does not require the projector to join the laptop's Wi-Fi network."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Choose a fiber transceiver",
+    "question": "A switch has an empty SFP slot. The fiber link uses single-mode cable and must reach a site 8 km away. What should the technician select?",
+    "choices": [
+      "A switch-compatible single-mode transceiver rated for at least 8 km",
+      "A multimode transceiver rated for 300 m",
+      "A copper RJ-45 SFP with an LC fiber patch cord",
+      "Any SFP module regardless of switch compatibility"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Match the transceiver to the switch, single-mode fiber, connector, wavelength, and required distance.",
+      "A short-reach multimode optic does not match the single-mode medium or distance.",
+      "An RJ-45 transceiver uses copper Ethernet and cannot terminate an LC fiber link.",
+      "Transceiver coding and supported standards can vary by switch vendor and model."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Match fiber connector polish",
+    "question": "A fiber patch panel is labeled APC. Which connector polish should the replacement patch cable use at that panel?",
+    "choices": [
+      "APC",
+      "UPC",
+      "Flat-cut copper",
+      "RJ-11"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use an APC connector to match the panel's angled physical contact interface.",
+      "UPC and APC have different end-face geometries and should not be mated together.",
+      "A flat-cut copper end is not a fiber connector.",
+      "RJ-11 is a telephone connector, not a fiber connector."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Check Thunderbolt compatibility",
+    "question": "A user wants to connect a Thunderbolt 3 dock to a laptop's USB-C port. What should be verified first?",
+    "choices": [
+      "That the port supports Thunderbolt, since USB-C shape alone does not guarantee it",
+      "That the laptop has a USB-A port as well",
+      "That the dock uses an LC fiber uplink",
+      "That the screen has a higher pixel density than the laptop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Thunderbolt uses the USB-C connector on many systems, but not every USB-C port supports Thunderbolt.",
+      "A USB-A port does not establish Thunderbolt support on the USB-C port.",
+      "The dock's host connection does not depend on an LC fiber uplink.",
+      "Display pixel density does not establish host-interface compatibility."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Select an active adapter",
+    "question": "A laptop's DisplayPort output must connect to a monitor that accepts HDMI. The chosen adapter is labeled active. What does that indicate?",
+    "choices": [
+      "It converts the signal format electronically",
+      "It needs no source-side compatibility check",
+      "It converts digital video to analog VGA",
+      "It provides extra power to the laptop CPU"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An active adapter performs electronic signal conversion between the source and destination interfaces.",
+      "Active conversion still requires checking the adapter's supported source, output, resolution, and refresh rate.",
+      "DisplayPort-to-HDMI is digital-to-digital conversion, not analog VGA conversion.",
+      "A display adapter does not power the laptop processor."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Install dual-channel memory",
+    "question": "A desktop board supports dual-channel memory and its manual recommends slots A2 and B2 for two modules. How should two matching DIMMs be installed?",
+    "choices": [
+      "Use A2 and B2 to enable the documented dual-channel arrangement",
+      "Install both modules in A1 and A2",
+      "Use one DIMM and leave the second slot empty",
+      "Mix ECC and non-ECC modules"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Follow board slot population guidance to operate paired memory channels.",
+      "Not correct. A1 and A2 place both modules on one channel rather than the manual?s A2/B2 pair.",
+      "Not correct. One module cannot provide the intended two-DIMM dual-channel configuration.",
+      "Not correct. Mixing ECC and non-ECC memory can prevent reliable operation and is not the specified matching kit."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Select ECC memory",
+    "question": "A workstation needs memory error detection and its platform supports ECC UDIMMs. Which memory type should be selected?",
+    "choices": [
+      "ECC memory compatible with the board and CPU",
+      "Any SODIMM regardless of platform",
+      "Non-ECC memory because it corrects errors",
+      "Registered memory even if the board rejects it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. ECC can detect and correct certain memory errors, but module type must match platform support.",
+      "Not correct. SODIMMs are laptop modules and may not fit or be supported by this workstation platform.",
+      "Not correct. Non-ECC memory cannot detect and report the memory errors required here.",
+      "Not correct. Registered DIMMs are incompatible when the board only supports ECC UDIMMs."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Match memory form factor and generation",
+    "question": "A laptop manual specifies DDR4 SODIMM modules and a maximum of 32 GB. Which upgrade meets those requirements?",
+    "choices": [
+      "One 16 GB DDR4 SODIMM",
+      "One 32 GB DDR4 DIMM",
+      "One 16 GB DDR5 SODIMM",
+      "Two 32 GB DDR4 SODIMMs"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The module matches the required SODIMM form factor and DDR4 generation, and its capacity stays within the system maximum.",
+      "A desktop DIMM is the wrong physical form factor for this laptop.",
+      "DDR5 is a different generation and is not interchangeable with DDR4.",
+      "The combined 64 GB exceeds the stated 32 GB maximum."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Check ECC platform support",
+    "question": "An administrator wants ECC memory for a file server. The proposed ECC DIMMs fit the slots, but the processor specification says it does not support ECC. What is the correct next step?",
+    "choices": [
+      "Select a processor and motherboard combination that supports the required ECC memory type",
+      "Install the modules anyway because physical fit guarantees ECC operation",
+      "Enable dual channel to make non-ECC memory behave as ECC",
+      "Use a higher memory clock to add error correction"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. ECC requires support from the processor and motherboard as well as compatible modules.",
+      "Physical fit does not establish platform support or enable error correction.",
+      "Dual channel affects bandwidth and does not add ECC.",
+      "Memory speed does not provide error correction."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Distinguish registered and unbuffered memory",
+    "question": "A server board specification requires registered ECC DIMMs. Which module meets that requirement?",
+    "choices": [
+      "A registered ECC DIMM supported by the board and CPU",
+      "An unbuffered ECC DIMM with the same capacity",
+      "A registered non-ECC DIMM",
+      "Any DIMM that fits the socket"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The memory must match the required registered type and ECC support, as well as platform compatibility.",
+      "Unbuffered and registered DIMMs are different types and are not interchangeable in a platform requiring registered memory.",
+      "Registered operation does not replace the required ECC capability.",
+      "Physical fit does not prove electrical or platform compatibility."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Place a single memory module",
+    "question": "A motherboard has four DIMM slots arranged as two memory channels. The manual says to use slot A2 first for one module. Where should the technician install it?",
+    "choices": [
+      "A2, as specified in the manual",
+      "A1, because it is closest to the CPU",
+      "Any open slot because channel placement never matters",
+      "One module in each channel, even though only one is available"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Follow the board manual's population order to use the intended slot and channel configuration.",
+      "Physical proximity to the CPU does not override the documented slot order.",
+      "Slot placement can affect channel operation and whether the system detects memory correctly.",
+      "A single available module cannot be installed in two slots."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Choose an NVMe replacement drive",
+    "question": "A laptop has an M.2 slot documented for PCIe NVMe only. Which replacement drive should be chosen?",
+    "choices": [
+      "An M.2 NVMe PCIe drive with supported length and keying",
+      "Any M.2 SATA drive because M.2 always means NVMe",
+      "A 3.5-inch SAS drive",
+      "An mSATA card"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. M.2 is a form factor; the slot protocol must match the NVMe PCIe drive.",
+      "Not correct. M.2 describes a form factor; a SATA drive will not work in a PCIe-NVMe-only slot.",
+      "Not correct. A 3.5-inch SAS drive cannot fit the laptop M.2 slot or its interface.",
+      "Not correct. mSATA uses a different connector and interface from M.2 NVMe."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Choose parity RAID for disk fault tolerance",
+    "question": "An office requires usable capacity and continued operation after one disk fails, using four disks. Which RAID level meets this with parity?",
+    "choices": [
+      "RAID 5",
+      "RAID 0",
+      "RAID 1 with one disk",
+      "RAID 10 with two disks"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 5 stripes parity and tolerates one member failure; it is not a backup.",
+      "Not correct. RAID 0 stripes data without redundancy, so one disk failure loses array availability.",
+      "Not correct. A single-disk RAID 1 has no mirror partner and cannot tolerate a disk failure.",
+      "Not correct. Two-disk RAID 10 is not the four-disk parity configuration requested and lacks the specified parity layout."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Select a high-capacity hard drive",
+    "question": "A surveillance system needs an economical 3.5-inch magnetic drive for continuous recording and has a workload specification requiring a 7200 RPM model. Which replacement best matches?",
+    "choices": [
+      "A 3.5-inch 7200 RPM HDD with sufficient capacity and workload rating",
+      "A 2.5-inch 5400 RPM HDD regardless of workload rating",
+      "An M.2 SATA SSD that does not fit the drive bay",
+      "A DVD-RW drive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Match the required form factor, spindle speed, capacity, and workload rating.",
+      "This misses the specified spindle speed and may not meet the workload requirement.",
+      "M.2 is a different form factor and the drive does not fit the bay.",
+      "Optical media cannot serve as the specified continuous recording drive."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Compare RAID fault tolerance",
+    "question": "A four-drive array must remain available after any two member drives fail. Which RAID level listed meets that requirement?",
+    "choices": [
+      "RAID 0",
+      "RAID 1 with two drives",
+      "RAID 5",
+      "RAID 6"
+    ],
+    "answer": 3,
+    "feedback": [
+      "RAID 0 has no fault tolerance; one drive failure can lose the array.",
+      "A two-drive mirror tolerates one member failure, not any two failures in a four-drive set.",
+      "RAID 5 tolerates one drive failure.",
+      "Correct. RAID 6 uses dual parity and can tolerate two member-drive failures. Maintain a separate backup."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Choose RAID 10 for performance and redundancy",
+    "question": "A database needs fast reads and writes plus redundancy. It has four equal-size drives, and usable capacity near half the raw total is acceptable. Which array is the best fit?",
+    "choices": [
+      "RAID 10",
+      "RAID 0",
+      "RAID 5 with three drives",
+      "A single-disk volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 10 stripes mirrored pairs, providing performance and redundancy with about half the raw capacity usable.",
+      "RAID 0 can be fast but has no redundancy; one drive failure loses the array.",
+      "RAID 5 with three drives is a different layout and does not match the specified four-drive mirrored-pair design.",
+      "A single-disk volume offers neither the requested redundancy nor a multi-drive performance benefit."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Check SAS and SATA drive compatibility",
+    "question": "A server has a SAS controller and an empty SAS drive bay. Which replacement drive is compatible with that controller in general?",
+    "choices": [
+      "A SAS drive with the supported form factor and interface",
+      "A SATA-only drive, because SAS controllers always accept SATA drives",
+      "An NVMe M.2 drive connected to the SAS backplane",
+      "A USB external drive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A SAS drive is designed for the SAS interface; confirm the drive form factor and backplane support.",
+      "SAS controllers can often operate SATA drives, but support depends on the controller and backplane. The statement that they always do is too broad.",
+      "NVMe uses PCIe and is not a SAS device.",
+      "A USB drive does not connect through the SAS controller and bay."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Choose removable media",
+    "question": "A field technician needs to transfer a small diagnostic file between computers that have USB ports and no network access. Which removable media is the simplest fit?",
+    "choices": [
+      "A USB flash drive",
+      "An internal SATA hard drive without an enclosure",
+      "A system board ROM chip",
+      "A fiber transceiver"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A USB flash drive is portable, removable storage that can connect directly to available USB ports.",
+      "An internal SATA drive needs an enclosure or compatible internal connection to be used externally.",
+      "ROM on a system board is not general-purpose removable file storage.",
+      "A transceiver carries network signals and does not store files."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Select a recordable optical format",
+    "question": "A user needs a disc that can be erased and rewritten many times in a drive that supports DVD-RW. Which media type should be supplied?",
+    "choices": [
+      "DVD-RW",
+      "DVD-ROM",
+      "CD-R",
+      "Blu-ray ROM"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. DVD-RW is a rewritable DVD format when the drive supports it.",
+      "DVD-ROM is read-only media.",
+      "CD-R is recordable once and is not a rewritable DVD.",
+      "Blu-ray ROM is read-only and requires a compatible Blu-ray drive."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Compare RAID 1 and RAID 5",
+    "question": "A two-drive file volume must continue working after either one of its drives fails. Which choice meets the requirement?",
+    "choices": [
+      "RAID 1 mirror",
+      "RAID 5 with two drives",
+      "RAID 0 stripe",
+      "A spanned volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 1 stores mirrored copies and can tolerate the failure of either member drive.",
+      "RAID 5 generally requires at least three drives and uses distributed parity.",
+      "RAID 0 has no redundancy and a single drive failure can lose the volume.",
+      "A spanned volume combines capacity but does not provide mirroring or parity protection."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Check Mini-ITX board compatibility",
+    "question": "A small case accepts Mini-ITX only, and the technician needs onboard Wi-Fi plus one PCIe graphics card. What should be checked before buying the board?",
+    "choices": [
+      "Case fit, board expansion slot layout, CPU socket, and required headers",
+      "Only the board color",
+      "Whether the board supports a different CPU socket",
+      "Whether the PSU has SATA data cables"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Form factor, socket, slots, and headers determine whether the board fits and supports the parts.",
+      "Not correct. Board color says nothing about fit, onboard Wi-Fi, or expansion support.",
+      "Not correct. A different CPU socket would make the board incompatible with the selected processor.",
+      "Not correct. SATA data cables connect drives; they do not provide PSU power or establish board compatibility."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Protect encryption keys with TPM",
+    "question": "A technician wants full-disk encryption keys protected by platform hardware. Which firmware feature should be enabled and verified?",
+    "choices": [
+      "TPM support with the operating system encryption configuration",
+      "Disable Secure Boot and remove the TPM",
+      "Use a sound card",
+      "Change SATA to eSATA"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The TPM can protect cryptographic material used by platform security features; configure it with the OS.",
+      "Not correct. Removing the TPM eliminates the platform hardware protecting keys; disabling Secure Boot also weakens boot integrity.",
+      "Not correct. A sound card has no role in protecting disk-encryption keys.",
+      "Not correct. Changing storage connector terminology does not enable hardware key protection."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Verify processor and board compatibility",
+    "question": "A processor matches the motherboard socket, but the board's support list requires a newer firmware version than the board currently has. What should the builder verify before installing the processor?",
+    "choices": [
+      "A supported firmware update path, such as an older supported CPU or BIOS flashback",
+      "Only that the socket latch closes",
+      "That the case supports a larger optical drive",
+      "That the monitor supports USB-C"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Socket fit alone is not enough; the firmware must support the CPU, and the update method must work with the current configuration.",
+      "A closed latch cannot establish chipset or firmware support.",
+      "Optical drive clearance is unrelated to CPU support.",
+      "Monitor connectivity does not affect motherboard CPU compatibility."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Match architecture and expansion",
+    "question": "A workstation runs x86-64 operating-system software and needs a second wired network interface. Which upgrade plan is compatible in principle?",
+    "choices": [
+      "Choose an x86-64-compatible NIC that fits an available supported PCIe slot",
+      "Install an ARM-only operating system image on the existing x86-64 CPU",
+      "Use a SATA power connector as a network interface",
+      "Install a PCIe card without checking slot clearance or driver support"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Match the card to an available supported expansion slot and verify architecture-appropriate drivers.",
+      "An ARM-only image is not compatible with an x86-64 processor without an appropriate emulation layer.",
+      "SATA power supplies electricity and cannot provide network connectivity.",
+      "Physical fit, lane support, and drivers must be checked before selecting an expansion card."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Identify motherboard front-panel headers",
+    "question": "A PC's case power button does nothing. The motherboard manual labels a front-panel header with PWR_SW pins. Where should the case power-switch lead connect?",
+    "choices": [
+      "Across the specified PWR_SW pins",
+      "To the CPU fan header",
+      "To a SATA data port",
+      "Across the USB 3 header pins"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The case power-switch lead connects to the motherboard's labeled PWR_SW pins, following the manual's pin map.",
+      "The CPU fan header powers and monitors the processor cooler, not the case switch.",
+      "A SATA data port connects storage devices and cannot receive the case switch signal.",
+      "The USB 3 header connects front USB ports; incorrect pin placement can damage equipment."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Distinguish HSM and TPM",
+    "question": "A workstation needs a hardware component that can securely store cryptographic keys and provide measured boot functions. Which component is designed for this role?",
+    "choices": [
+      "TPM",
+      "HSM appliance",
+      "CPU heat sink",
+      "UEFI setup utility"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A TPM is a platform security component that can protect keys and support measured boot.",
+      "An HSM is a dedicated cryptographic device commonly used to protect keys for services or organizations, but it is not the workstation's platform TPM.",
+      "A heat sink removes heat and does not perform cryptographic functions.",
+      "UEFI firmware initializes the platform; its setup utility is not a key-protecting hardware module."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Improve processor cooling",
+    "question": "A desktop shuts down under sustained CPU load, and inspection finds the CPU cooler fan is spinning slowly because of packed dust. What should be done first?",
+    "choices": [
+      "Clean the cooler and airflow path, then confirm the fan operates normally",
+      "Disable thermal protection in firmware",
+      "Increase CPU voltage to stabilize the system",
+      "Remove the case fans to reduce noise"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Restore airflow and cooling performance, then check temperatures under normal operation.",
+      "Thermal protection helps prevent hardware damage and should not be disabled to mask overheating.",
+      "More voltage can increase heat and worsen the symptom.",
+      "Removing case fans can reduce airflow and make cooling worse."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "Use UEFI boot settings",
+    "question": "A newly installed operating system uses a GPT system disk, but the computer is configured for legacy-only boot. Which firmware setting should the technician review?",
+    "choices": [
+      "Enable the appropriate UEFI boot mode",
+      "Set the CPU fan curve to silent",
+      "Change the memory timing profile",
+      "Enable a second display output"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. GPT system disks are typically booted in UEFI mode, so confirm the firmware boot mode and operating system requirements.",
+      "Fan control does not select the system boot mode.",
+      "Memory timings do not change how firmware boots the system disk.",
+      "Display output selection is unrelated to UEFI versus legacy boot."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Select a PSU for component load",
+    "question": "A replacement PSU is rated 500 W, but the component estimate is 430 W before transient GPU demand. What is the best selection principle?",
+    "choices": [
+      "Choose adequate headroom and the required connectors based on the full component load",
+      "Choose the lowest wattage because the label gives peak output",
+      "Ignore GPU connectors if the PSU is modular",
+      "Use SATA power for the 20+4-pin motherboard socket"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Allow headroom for load variation and verify all required connectors and rail capacity.",
+      "Not correct. A 500 W rating leaves little margin over the 430 W estimate and may not cover transient GPU demand.",
+      "Not correct. A modular PSU still needs the correct GPU power connectors; modularity does not make them optional.",
+      "Not correct. SATA power is not the motherboard?s 20+4-pin supply and must never be substituted for it."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Provide redundant server power",
+    "question": "A server must remain powered if one PSU fails. Which design meets that requirement?",
+    "choices": [
+      "Two compatible redundant supplies sized for the load and connected to separate supported power paths",
+      "One modular PSU with spare cables",
+      "Two under-sized desktop PSUs connected with a splitter",
+      "A higher efficiency rating on a single PSU"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Redundant units provide failover only when the platform supports them and remaining capacity can carry the load.",
+      "Not correct. One PSU cannot keep the server powered after that PSU fails.",
+      "Not correct. A splitter does not create redundant power supplies and undersized units may overload.",
+      "Not correct. Efficiency affects energy use, not the ability to survive a PSU failure."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Calculate PSU capacity and headroom",
+    "question": "A build lists 180 W for the CPU, 300 W for the GPU, and 120 W for the board, drives, and fans. Which statement correctly evaluates a 750 W PSU?",
+    "choices": [
+      "The estimated load is 600 W, leaving 150 W nominal headroom; confirm transient allowance and required connectors",
+      "The load is 750 W because the three component figures must be multiplied",
+      "The PSU has only 30 W of headroom because efficiency is subtracted from the load",
+      "A 600 W PSU is always sufficient because the estimate equals its rating"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Add the component estimates: 180 + 300 + 120 = 600 W. A 750 W unit leaves 150 W nominal headroom, subject to transient loads and connector needs.",
+      "The component loads are added, not multiplied.",
+      "Efficiency affects AC input versus DC output and is not subtracted from the component DC load this way.",
+      "A PSU exactly at estimated peak load leaves no headroom for transients or future needs."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Match PSU input and output connections",
+    "question": "A desktop is being installed in a region with 230 V AC mains. The PSU label lists 100–240 V AC input, and the board has a 24-pin main power socket. Which check is still essential before powering on?",
+    "choices": [
+      "Confirm the PSU's main lead is the 20+4-pin connector assembled to fit the board and that all other required CPU/GPU outputs are present",
+      "Replace the PSU because it only accepts 120 V AC",
+      "Connect the 12 V rail directly to the board socket with bare wires",
+      "Use any modular cable that fits the PSU-side socket"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The input range supports 230 V, but output connector fit and all component power requirements must also be verified.",
+      "The stated 100–240 V input range includes 230 V AC.",
+      "Use the manufacturer's intended connectors; never connect bare conductors to a board.",
+      "Modular cable pinouts vary by PSU model, so use only cables approved for that exact unit."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Interpret PSU efficiency",
+    "question": "A system draws 400 W of DC power from a PSU that is 80% efficient at that load. Approximately how much AC power does the PSU draw from the outlet?",
+    "choices": [
+      "500 W",
+      "400 W",
+      "320 W",
+      "80 W"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Input power is output power divided by efficiency: 400 W / 0.80 = 500 W.",
+      "This ignores the power lost during conversion.",
+      "Multiplying by efficiency gives the wrong direction for calculating AC input from DC output.",
+      "This is the approximate loss, not the total input power."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Use modular PSU cables safely",
+    "question": "A replacement modular PSU has sockets that physically accept a cable from the old PSU. What should the technician do before reusing that cable?",
+    "choices": [
+      "Verify the cable pinout is approved for the exact replacement PSU model",
+      "Reuse it because modular PSU-side connectors are standardized",
+      "Check only that the cable has enough SATA plugs",
+      "Cut and splice any wires with different colors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Modular cable pinouts can differ between PSU models, so use cables approved for the exact unit.",
+      "A matching socket shape does not guarantee matching pin assignments.",
+      "Connector count does not establish electrical compatibility.",
+      "Wire colors and improvised splices do not ensure a safe pinout and can damage hardware."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": "Size redundant PSU capacity",
+    "question": "A server has two redundant 600 W power supplies operating in a 1+1 configuration. The server's maximum load is 500 W. What is the key capacity check?",
+    "choices": [
+      "Confirm one supply alone can support the full 500 W load after the other fails",
+      "Assume the supplies always provide 1,200 W together",
+      "Limit the server to 300 W because capacity is split evenly",
+      "Add the supply ratings and ignore single-supply operation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. In 1+1 redundancy, each supply should be able to carry the full system load if its partner fails.",
+      "The combined rating is not the available capacity during a supply failure.",
+      "The load is not automatically split evenly in a way that limits usable capacity to half.",
+      "Redundant operation requires checking that the surviving unit can support the entire load."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Choose a PostScript printer driver",
+    "question": "A graphic-heavy document prints incorrectly using a generic driver, but the printer supports PostScript. Which driver choice is most appropriate?",
+    "choices": [
+      "Install the supported PostScript driver for the workstation OS and verify a test page",
+      "Install a PCL driver for an unsupported OS",
+      "Disable firmware updates permanently",
+      "Connect a second USB cable"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compatible PostScript driver can correctly interpret the document; match it to the OS and printer.",
+      "Not correct. An unsupported-OS PCL driver may not provide the required rendering compatibility.",
+      "Not correct. Disabling firmware updates does not correct driver rendering and can block needed fixes.",
+      "Not correct. A second USB cable does not change how the printer interprets the document."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Secure scan-to-folder access",
+    "question": "A multifunction printer scans to a protected department folder. Which configuration best protects access and records use?",
+    "choices": [
+      "Configure authenticated SMB scan access with least-privilege folder permissions and audit logging",
+      "Use an open guest share with write access for everyone",
+      "Send scans to a public email address",
+      "Disable authentication and logs"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Authenticated SMB access, limited permissions, and logs protect scanned documents and provide traceability.",
+      "Not correct. An open share grants broad access and provides poor accountability for protected scans.",
+      "Not correct. A public email destination exposes confidential department documents.",
+      "Not correct. Without authentication and logs, access cannot be restricted or audited."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Choose a secure print-release method",
+    "question": "A clinic prints appointment lists at a shared office printer. Staff must prevent another person from collecting a job left in the output tray. Which feature best meets this need?",
+    "choices": [
+      "Require badge or PIN release at the device",
+      "Enable duplex printing",
+      "Set the printer to use a larger paper tray",
+      "Install a generic printer driver"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Secure release holds the job until the authorized user authenticates at the printer.",
+      "Duplex saves paper but does not control who can collect pages.",
+      "Tray capacity does not protect printed information.",
+      "A generic driver does not provide user authentication or secure release."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Select an appropriate scanning destination",
+    "question": "A team needs scanned invoices delivered to a shared folder with access limited to its members. Which configuration is the best starting point?",
+    "choices": [
+      "Use a dedicated scan account with only the required folder permissions and test access",
+      "Save scans to a public share using an administrator account",
+      "Send every scan to an employee's personal email",
+      "Disable folder authentication to simplify setup"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A dedicated least-privilege account limits the printer's access to the intended destination.",
+      "A public share and administrator credentials expose data and grant excessive access.",
+      "Personal email bypasses the team's controlled shared workflow.",
+      "Disabling authentication removes the intended access control."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Set a print job's paper options",
+    "question": "A user prints a two-page letter onto preprinted letterhead. The printer has letterhead loaded in tray 2, but the job prints on plain paper from tray 1. What setting should be checked?",
+    "choices": [
+      "The print driver's paper source and media type",
+      "The scanner's optical resolution",
+      "The printer's IP address",
+      "The document's screen brightness"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Set the job's paper source to tray 2 and select the matching media type if the driver offers it.",
+      "Optical resolution affects scanning and does not select a print tray.",
+      "A working printer connection is already established; its IP address does not choose the paper source.",
+      "Screen brightness has no effect on paper selection at the printer."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Scan to a cloud repository",
+    "question": "An office scanner offers Scan to Cloud. Staff need scans saved in the company's shared repository with access controls and audit history. What should the administrator configure?",
+    "choices": [
+      "Authenticate the scanner to the approved cloud service and select the authorized destination",
+      "Send all scans to a public anonymous file-sharing link",
+      "Disable authentication so scanning is faster",
+      "Set the printer's paper size to legal"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Configure the approved service account and controlled destination so stored files follow company access policies.",
+      "A public link can expose sensitive scans and bypass access controls.",
+      "Disabling authentication weakens access control and does not configure the destination.",
+      "Paper size affects physical scanning or printing dimensions, not cloud storage permissions."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": "Troubleshoot scan to email",
+    "question": "A multifunction printer scans successfully, but Scan to Email fails after the mail provider disabled basic authentication. What should the technician investigate?",
+    "choices": [
+      "Update the device's mail configuration to use a supported authenticated relay or service",
+      "Replace the scanner glass",
+      "Change the printer paper tray",
+      "Increase the scan resolution"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The printer needs a supported mail relay or authentication method after basic authentication is disabled.",
+      "Clean or replace glass only for image defects; the scan itself succeeds.",
+      "Paper tray selection affects printing and does not repair email authentication.",
+      "Higher resolution increases file size and will not restore mail authentication."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Service a laser printer maintenance kit",
+    "question": "A laser printer has repeating marks at the drum circumference, and its maintenance counter reports kit life exceeded. What is the best service action?",
+    "choices": [
+      "Replace the specified maintenance kit and run the required calibration",
+      "Replace the inkjet printhead",
+      "Change thermal paper orientation",
+      "Replace the impact ribbon"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Repeated defects and a spent counter support the laser maintenance kit procedure.",
+      "Not correct. An inkjet printhead is for a different printing technology and cannot correct laser drum defects.",
+      "Not correct. Thermal paper orientation applies to thermal printers, not a laser drum maintenance fault.",
+      "Not correct. An impact ribbon is used in impact printers and is unrelated to laser image formation."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Restore faint impact-printer output",
+    "question": "An impact printer produces faint output on multipart forms. The ribbon is old, while paper feeds correctly. What should be replaced first?",
+    "choices": [
+      "Impact ribbon",
+      "Laser fuser",
+      "Thermal heating element",
+      "Inkjet feeder roller"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An exhausted ribbon causes faint impact output; the other parts belong to different printer types.",
+      "Not correct. A laser fuser belongs to a different printer type and does not restore an old impact ribbon.",
+      "Not correct. A thermal heating element is for thermal printing, not impact printing.",
+      "Not correct. An inkjet feeder roller moves paper but does not renew the impact ribbon that creates the faint image."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Identify an inkjet feed fault",
+    "question": "An inkjet printer has ink and its test page shows normal color, but paper repeatedly stops before reaching the print area. Which component should be inspected first?",
+    "choices": [
+      "Paper pickup roller and feed path",
+      "Laser fuser assembly",
+      "Thermal printhead heating element",
+      "Impact printer ribbon"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A pickup roller or obstruction in the feed path can prevent paper from reaching the print area.",
+      "An inkjet printer does not use a laser fuser.",
+      "A thermal printhead belongs to a different printing process.",
+      "A ribbon is used by impact printers, not inkjets."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Address repeating laser marks",
+    "question": "A laser printer produces a repeating smudge at evenly spaced intervals on each page. What is the most useful maintenance approach?",
+    "choices": [
+      "Compare the spacing with the imaging components, inspect and clean the drum area, and follow the service procedure",
+      "Replace the inkjet cartridge and align its printhead",
+      "Remove debris from a thermal printer's heating element",
+      "Change the impact printer ribbon"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Repeating marks often correspond to a rotating imaging component; inspect the drum path and use the model's cleaning or replacement guidance.",
+      "Laser printers use toner and imaging components, not inkjet cartridges or printhead alignment.",
+      "This describes thermal-printer maintenance, not a laser image defect.",
+      "A ribbon fault applies to impact printing and does not fit this laser symptom."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Remove thermal printer debris",
+    "question": "A thermal receipt printer produces faint gaps and specks after label stock was used. What maintenance step should be performed first?",
+    "choices": [
+      "Power down as specified and clean the thermal printhead and paper path with the approved method",
+      "Run an inkjet head alignment utility",
+      "Replace the laser printer fuser",
+      "Increase the Wi-Fi transmit power"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Debris on a thermal printhead or paper path can cause missing or inconsistent marks; clean it using the manufacturer's procedure.",
+      "Inkjet alignment applies to inkjet nozzles, not a thermal printhead.",
+      "A fuser is a laser printer component and is not used to print thermal receipts.",
+      "Wireless signal strength does not affect physical print defects."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Clean an inkjet printhead",
+    "question": "An inkjet printer shows missing lines in its nozzle check after a long idle period. What is the appropriate first maintenance action?",
+    "choices": [
+      "Run the printer's printhead cleaning utility, then recheck the nozzle pattern",
+      "Wipe the laser printer's transfer belt",
+      "Replace the thermal paper roll",
+      "Adjust the printer's network gateway"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A nozzle check followed by the built-in cleaning cycle can clear dried ink from the printhead.",
+      "A transfer belt is a laser printing component and does not clear inkjet nozzles.",
+      "Thermal paper is used in a different printer technology.",
+      "The network gateway cannot correct missing inkjet lines."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Isolate a paper jam",
+    "question": "A printer reports a jam, but no paper is visible at the output tray. What should the technician do next?",
+    "choices": [
+      "Follow the jam path in the service guide and inspect accessible trays and rollers with power handled safely",
+      "Pull hard on the output paper until it tears free",
+      "Open the power supply while the printer is plugged in",
+      "Increase print resolution and retry"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Check the model's documented paper path, remove accessible media carefully, and follow power safety instructions.",
+      "Pulling forcefully can tear paper and damage rollers, leaving debris inside.",
+      "A plugged-in power supply presents an electrical hazard and does not safely clear a jam.",
+      "Resolution changes print quality and does not remove an obstruction."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": "Correct impact printer alignment",
+    "question": "A multipart form from a dot-matrix printer has characters that look doubled, and the printhead gap is set for thin paper. What adjustment should be made?",
+    "choices": [
+      "Set the printhead gap or paper-thickness control for the multipart form, then verify alignment",
+      "Run an inkjet nozzle-cleaning cycle",
+      "Replace the printer's Wi-Fi antenna",
+      "Select a different scan-to-email recipient"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Impact printers need an appropriate gap for media thickness; verify alignment after adjusting it.",
+      "Inkjet cleaning applies to ink nozzles, not an impact printhead.",
+      "A Wi-Fi antenna has no effect on printhead impact or alignment.",
+      "Scan-to-email settings do not affect printed characters."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Run a legacy app without a guest OS",
+    "question": "A developer must run a Windows-only legacy application on a different desktop OS without installing a full guest OS. Which approach is most relevant?",
+    "choices": [
+      "Application virtualization or a compatible cross-platform application environment",
+      "A bare-metal Type 1 hypervisor on the employee laptop",
+      "A RAID rebuild",
+      "A printer queue"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Application virtualization can provide an application environment; confirm compatibility and isolation needs.",
+      "Not correct. A Type 1 hypervisor runs virtual machines and requires a guest OS, contrary to the requirement.",
+      "Not correct. A RAID rebuild repairs storage redundancy and cannot provide an application runtime.",
+      "Not correct. A printer queue manages print jobs and cannot run a Windows application."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Choose a centrally hosted desktop model",
+    "question": "A user needs a centrally managed desktop that can be accessed from thin clients. Which model fits?",
+    "choices": [
+      "VDI",
+      "A local container",
+      "A USB loopback",
+      "A Type 2 hypervisor installed on every thin client"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. VDI hosts desktop sessions centrally and presents them to endpoints.",
+      "Not correct. A local container runs on the endpoint and is not a centrally hosted desktop session.",
+      "Not correct. A USB loopback is a hardware diagnostic accessory, not a desktop delivery model.",
+      "Not correct. Installing a local Type 2 hypervisor on every thin client defeats centralized hosting and requires local resources."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Choose a hypervisor type",
+    "question": "A company wants to consolidate several server operating systems on one physical host, with the virtual machine layer running directly on the hardware. Which hypervisor type fits?",
+    "choices": [
+      "Type 1",
+      "Type 2",
+      "A container runtime only",
+      "A sandbox browser"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A Type 1 hypervisor runs directly on the host hardware and is common for server virtualization.",
+      "A Type 2 hypervisor runs as an application on a host operating system.",
+      "Containers share the host kernel and do not provide the requested VM hypervisor layer.",
+      "A sandbox browser isolates browser activity rather than hosting server VMs."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Size and isolate a VM",
+    "question": "A VM containing sensitive payroll data will run on a shared host. Which planning choice best addresses both performance and protection?",
+    "choices": [
+      "Reserve appropriate CPU, memory, and storage, restrict its virtual network, and apply host access controls",
+      "Assign every host resource to the VM and connect it to an unrestricted network",
+      "Take frequent snapshots as a substitute for backups and access control",
+      "Disable host patches to preserve the VM's current state"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Size resources to the workload and limit network and administrative access to reduce contention and exposure.",
+      "Overcommitting the host can harm performance, and unrestricted networking increases risk.",
+      "Snapshots are short-term state aids and do not replace backups or access controls.",
+      "Host patching remains important for security; use change planning to manage updates."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Distinguish containers from virtual machines",
+    "question": "A developer needs isolated app environments that share the host operating system kernel. Which technology fits?",
+    "choices": [
+      "Containers",
+      "Virtual machines",
+      "RAID arrays",
+      "Thin clients"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Containers isolate applications while sharing the host kernel.",
+      "A virtual machine runs a guest operating system with its own kernel.",
+      "RAID combines disks for performance or redundancy, not app isolation.",
+      "A thin client relies on a remote system and does not provide this kind of app isolation."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Size storage for a virtual machine",
+    "question": "A VM needs 80 GB for its operating system and apps, plus 40 GB for expected data growth. What is the minimum virtual disk size before allowing for extra headroom?",
+    "choices": [
+      "80 GB",
+      "100 GB",
+      "120 GB",
+      "160 GB"
+    ],
+    "answer": 2,
+    "feedback": [
+      "80 GB leaves no room for the stated data growth.",
+      "100 GB is less than the OS, apps, and expected growth combined.",
+      "Correct. Add the 80 GB baseline and 40 GB of expected growth.",
+      "160 GB exceeds the stated minimum; it could be chosen for additional headroom, but is not the minimum. "
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Support a Windows application on Linux",
+    "question": "A Linux user needs a Windows-only accounting tool with a Windows kernel driver. The workstation supports hardware virtualization and has enough memory. Which option supplies the required kernel locally?",
+    "choices": [
+      "Windows guest VM",
+      "Linux container",
+      "Application shortcut",
+      "Separate Linux user account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A full guest boots its own Windows kernel.",
+      "It shares the Linux host kernel.",
+      "A shortcut changes how a program starts, without providing a new OS.",
+      "Account isolation does not change kernel compatibility."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Understand cloud egress charges",
+    "question": "A cloud service bills separately for data transferred out to users. Which characteristic describes this cost?",
+    "choices": [
+      "Metered egress utilization",
+      "Multitenancy",
+      "Elasticity",
+      "File synchronization"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Egress is outbound data transfer and may be metered by the provider.",
+      "Not correct. Multitenancy describes shared infrastructure, not outbound data transfer billing.",
+      "Not correct. Elasticity describes scaling resources with demand, not the amount of data sent out.",
+      "Not correct. File synchronization is an application function and does not describe egress metering."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Resolve cloud file-sync conflicts",
+    "question": "Two employees edit the same cloud document offline, then reconnect with conflicting versions. What operational feature should be checked?",
+    "choices": [
+      "File synchronization conflict handling and version history",
+      "The cloud deployment model only",
+      "A hypervisor type",
+      "The workstation subnet mask"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Sync tools need conflict resolution and version recovery to reconcile simultaneous offline edits.",
+      "Not correct. Deployment model alone does not resolve competing edits; conflict handling and version recovery do.",
+      "Not correct. Hypervisor type concerns virtual machines, not synchronizing offline document changes.",
+      "Not correct. A subnet mask affects IP network boundaries and cannot reconcile document versions."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Select a cloud service model",
+    "question": "A startup wants to deploy its own application code while the provider manages the operating system runtime and development platform. Which service model best fits?",
+    "choices": [
+      "PaaS",
+      "IaaS",
+      "SaaS",
+      "Community cloud"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. PaaS provides a managed application platform while the customer deploys and manages its application.",
+      "IaaS provides infrastructure such as VMs and networks, leaving more OS management to the customer.",
+      "SaaS delivers a finished application for users rather than a platform for deploying custom code.",
+      "Community cloud describes a deployment model, not this service responsibility boundary."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Plan for cloud availability",
+    "question": "A business requires its cloud service to recover within four hours and lose no more than fifteen minutes of data. Which metrics express those targets?",
+    "choices": [
+      "RTO of four hours and RPO of fifteen minutes",
+      "RPO of four hours and RTO of fifteen minutes",
+      "Four-hour latency and fifteen-minute lease time",
+      "Four-hour MTU and fifteen-minute TTL"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RTO is the target time to restore service; RPO is the maximum acceptable data loss measured in time.",
+      "This reverses the recovery-time and recovery-point objectives.",
+      "Latency and lease time do not define disaster recovery targets.",
+      "MTU and TTL are networking values, not recovery objectives."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Identify a community cloud",
+    "question": "Several hospitals with shared compliance needs jointly use a cloud environment reserved for their organizations. Which deployment model is this?",
+    "choices": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Community cloud"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A public cloud is offered broadly to many customers.",
+      "A private cloud serves one organization.",
+      "A hybrid cloud combines distinct cloud or on-premises environments.",
+      "Correct. A community cloud is shared by organizations with common requirements."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Recognize multitenancy",
+    "question": "A cloud provider runs many customers' applications on shared infrastructure while keeping each customer's data and access isolated. What is this design called?",
+    "choices": [
+      "Multitenancy",
+      "Clustering",
+      "Air gapping",
+      "Load balancing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Multitenancy lets multiple customers share a service while maintaining logical separation.",
+      "Clustering links systems to provide availability or shared processing.",
+      "Air gapping physically or logically isolates a system from other networks.",
+      "Load balancing distributes work across resources; it does not describe customer sharing and isolation."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Diagnose lost firmware settings",
+    "question": "A desktop clock resets and firmware settings return to defaults after unplugging AC. Which component should be checked first?",
+    "choices": [
+      "CMOS battery and its connection",
+      "Monitor refresh rate",
+      "DHCP reservation",
+      "CPU heatsink paste only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A weak CMOS battery can prevent firmware settings and clock from persisting without power.",
+      "Not correct. Monitor refresh rate does not preserve system clock or firmware settings without AC.",
+      "Not correct. A DHCP reservation affects network addressing, not motherboard firmware state.",
+      "Not correct. Thermal paste affects CPU cooling and cannot retain firmware settings when unplugged."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Troubleshoot a single-app crash",
+    "question": "Only one application crashes after an update; the OS and other applications remain stable. What is the best first diagnostic step?",
+    "choices": [
+      "Record the error and recent change, then check application compatibility and repair options",
+      "Replace the motherboard immediately",
+      "Run a CPU stress test while ignoring the error",
+      "Replace all RAM without testing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A single-app failure suggests app-specific data, update, or compatibility; isolate before replacing hardware.",
+      "Not correct. A motherboard replacement is premature when the OS and other applications remain stable.",
+      "Not correct. A CPU stress test ignores the application-specific failure and may not reproduce it.",
+      "Not correct. Replacing RAM without evidence is disruptive; stable operation elsewhere points first to the updated application."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Isolate a no-power symptom",
+    "question": "A desktop shows no lights or fans. The wall outlet works, and the power cable is firmly connected. What is the safest next check?",
+    "choices": [
+      "Verify the PSU rear switch and external power path, then test with a known-good compatible cable or outlet",
+      "Open the PSU enclosure and probe its capacitors while energized",
+      "Replace the SSD because it prevents fans from starting",
+      "Clear TPM keys before checking power"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Check external power and the PSU switch first; avoid opening the PSU because hazardous voltages may remain.",
+      "Opening and probing a PSU can cause serious electric shock and is not an appropriate first step.",
+      "A failed SSD does not normally prevent all power indicators and fans from operating.",
+      "TPM settings do not explain a system with no power indicators."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Diagnose overheating shutdowns",
+    "question": "A workstation shuts down during sustained rendering. Monitoring shows CPU temperature rises sharply, and the cooler fan is not spinning. What should the technician investigate first?",
+    "choices": [
+      "The CPU cooler fan connection and fan operation, then heatsink mounting and airflow",
+      "The printer's paper tray",
+      "The display color profile",
+      "The network DNS server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A stopped cooler fan and rising CPU temperature point to a cooling fault; inspect its connection, operation, mount, and airflow.",
+      "Paper handling cannot cause CPU thermal shutdown.",
+      "A color profile does not affect processor temperature.",
+      "DNS does not cause a thermal shutdown during rendering."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Interpret a POST code",
+    "question": "A desktop displays a repeating beep pattern before any video appears. Where should the technician find the meaning of the pattern?",
+    "choices": [
+      "The motherboard or system manufacturer's POST code documentation",
+      "The operating system event log",
+      "The monitor's color profile",
+      "The printer driver notes"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. POST beep patterns are hardware diagnostic codes; their meanings vary by system or firmware.",
+      "The OS has not loaded yet, so its event log is not the source for this startup code.",
+      "A color profile affects image rendering and does not decode POST beeps.",
+      "Printer drivers do not document motherboard startup codes."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Troubleshoot a blank display",
+    "question": "A computer powers on and its fans spin, but the monitor says 'No signal.' What should be checked first?",
+    "choices": [
+      "Confirm the monitor input and reseat the video cable at both ends",
+      "Reinstall the operating system",
+      "Replace the keyboard",
+      "Clear the print queue"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Verify the selected input and the physical video connection before deeper troubleshooting.",
+      "The computer has not shown a picture; an OS reinstall is premature and may be impossible.",
+      "A keyboard fault does not explain the monitor's no-signal message.",
+      "A print queue cannot interrupt the monitor's video signal."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Assess a degraded RAID 6 array",
+    "question": "A four-disk RAID 6 array loses two members. What is the correct expectation?",
+    "choices": [
+      "RAID 6 can tolerate two member failures, but the array is degraded and needs prompt recovery",
+      "RAID 6 has no redundancy",
+      "RAID 6 can tolerate any number of failures",
+      "The data is backed up automatically"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 6 uses dual parity and tolerates up to two disk failures, but it is not a backup.",
+      "Not correct. RAID 6 has dual parity and can withstand two member failures.",
+      "Not correct. RAID 6 tolerates up to two failed members, not an unlimited number.",
+      "Not correct. Parity maintains availability after disk failures but does not create a separate recoverable backup."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Protect data on a failing drive",
+    "question": "A drive clicks and reports SMART failure while data is still readable. What should happen before extended testing?",
+    "choices": [
+      "Protect or verify backup data and plan a controlled replacement",
+      "Run repeated destructive benchmarks",
+      "Ignore it if the activity LED flashes",
+      "Initialize the disk to clear SMART"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Clicking and SMART warnings indicate possible failure; preserve data before further diagnostics.",
+      "Not correct. Destructive benchmarks add load and risk data loss on a drive already showing failure signs.",
+      "Not correct. An activity light only shows I/O; it does not negate SMART warnings or clicking.",
+      "Not correct. Initializing can erase access to data and cannot repair a mechanical fault or clear its underlying risk."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Interpret a boot-device error",
+    "question": "A computer reports that no boot device is available after a drive replacement. Firmware lists the new drive, but it has no operating system installed. What is the likely next action?",
+    "choices": [
+      "Install or restore a bootable operating system and confirm the intended boot order",
+      "Initialize the old drive over the user's data",
+      "Replace the monitor cable",
+      "Disable all storage controllers"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Firmware detects the drive, but a blank replacement has no boot files; install or restore the OS and verify boot order.",
+      "Overwriting the old drive risks data and does not make the replacement bootable.",
+      "A display cable cannot resolve a missing boot environment.",
+      "Disabling storage controllers prevents the system from accessing its drives."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Compare RAID failure tolerance",
+    "question": "A server uses four drives and must keep data available after one drive fails. Which statement is accurate?",
+    "choices": [
+      "RAID 5 can tolerate one member failure, but the array still needs a separate backup",
+      "RAID 0 can tolerate one failure because it stripes data",
+      "RAID 5 is a substitute for an off-site backup",
+      "RAID 1 always provides four-drive capacity with no redundancy"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RAID 5 tolerates one member drive failure, but it does not protect against deletion, corruption, or other disasters; maintain backups.",
+      "RAID 0 has no redundancy and a member failure can destroy the array.",
+      "RAID is not a substitute for independent backups.",
+      "RAID 1 mirrors data and does not provide the full raw capacity as usable space."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Use SMART warnings",
+    "question": "A drive's SMART utility reports a rising reallocated-sector count, though the computer still boots. What should the technician do first?",
+    "choices": [
+      "Back up important data and plan to replace the drive",
+      "Defragment the drive repeatedly",
+      "Disable SMART alerts",
+      "Increase screen resolution"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A worsening SMART indicator can signal drive failure; protect data and replace the drive as appropriate.",
+      "Defragmenting does not repair failing media and can add unnecessary disk activity.",
+      "Disabling alerts hides useful warning information without fixing the drive.",
+      "Display resolution has no effect on drive health."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Diagnose a slow disk",
+    "question": "An HDD is slow to open files, and the system reports repeated read errors. Which action best addresses both the performance and data risk?",
+    "choices": [
+      "Back up files, check drive health, and replace the drive if failing",
+      "Run repeated benchmark tests before backing up",
+      "Delete the browser history",
+      "Increase the monitor refresh rate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Read errors can indicate a failing disk; protect data, assess drive health, and replace it if needed.",
+      "Repeated tests may stress the drive and delay protecting data.",
+      "Browser history does not explain disk read errors.",
+      "Refresh rate affects display motion, not disk performance."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Respond to file corruption",
+    "question": "Several files become unreadable after a system crash, but the drive is still detected. What is the safest next step?",
+    "choices": [
+      "Preserve or back up accessible data, then investigate file-system and drive health",
+      "Format the drive immediately",
+      "Keep writing new files to test it",
+      "Change the desktop wallpaper"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Protect recoverable data before running repairs or replacing hardware, then investigate the file system and drive.",
+      "Formatting can erase data that may still be recoverable.",
+      "New writes can overwrite recoverable information and do not establish drive health.",
+      "Wallpaper settings do not address file corruption."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Correct a trapezoidal projector image",
+    "question": "A projector image is trapezoidal even though the projector is centered. Which setting should be checked before moving equipment?",
+    "choices": [
+      "Keystone correction and image geometry settings",
+      "Printer duplex setting",
+      "DNS MX record",
+      "Laptop RAM channel mode"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Keystone and geometry controls correct projected shape when placement creates distortion.",
+      "Not correct. Duplex controls two-sided printing and has no effect on projected image geometry.",
+      "Not correct. An MX record routes email and cannot correct projector keystone distortion.",
+      "Not correct. Memory channel mode affects computer performance, not projector image shape."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Respond to projector overheating",
+    "question": "A projector shuts down after several minutes and the filter warning is active. What is the safest next step?",
+    "choices": [
+      "Power down, allow cooling, inspect airflow/filter per manual, then retest",
+      "Repeatedly restart immediately",
+      "Replace the HDMI cable only",
+      "Disable the temperature protection"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Overheating protection and a filter warning point to airflow; service after cooling and follow the manual.",
+      "Not correct. Immediate repeated restarts can worsen overheating; allow cooling and address airflow first.",
+      "Not correct. A video cable does not explain a thermal shutdown with an active filter warning.",
+      "Not correct. Disabling thermal protection risks damage and does not clear the airflow problem."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Troubleshoot a fuzzy projector image",
+    "question": "A projector displays a stable image from the correct input, but the image remains fuzzy after focus adjustment. What should the technician check next?",
+    "choices": [
+      "Clean the lens and confirm the projector is at its native resolution and correct throw distance",
+      "Replace the network switch",
+      "Change the printer driver",
+      "Increase the computer's storage capacity"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A clean lens, supported native resolution, and proper throw distance are basic checks for persistent softness.",
+      "The network switch is unrelated to the projected image quality.",
+      "Printer drivers do not control projector focus or resolution.",
+      "Storage capacity does not sharpen an image."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Separate projector audio from video",
+    "question": "A presentation image displays correctly, but no sound comes from the room speakers. The source and projector both support audio over HDMI. What should be checked first?",
+    "choices": [
+      "Confirm the selected playback device and HDMI audio output, then check the projector or room audio path and volume",
+      "Refocus the projection lens",
+      "Replace the projector lamp immediately",
+      "Change the screen aspect ratio"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Video success does not prove audio routing; verify the computer's output device and the connected audio path and volume.",
+      "Focus affects image sharpness, not audio routing.",
+      "A lamp fault affects image brightness, not audio output.",
+      "Aspect ratio changes image geometry, not sound."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Troubleshoot a display with no signal",
+    "question": "A monitor shows 'No signal' after a PC was moved. The monitor works with another computer. What should be checked next?",
+    "choices": [
+      "Reconnect the cable to the PC's active video output and select the matching monitor input",
+      "Replace the monitor backlight",
+      "Run a printer calibration",
+      "Change the display's color temperature"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Since the monitor works elsewhere and the PC was moved, check the cable, active output, and input selection.",
+      "A backlight fault would not typically produce a clear no-signal message.",
+      "Printer calibration is unrelated to display connectivity.",
+      "Color temperature adjusts the image, not whether a video signal arrives."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Identify dead pixels",
+    "question": "A display has one tiny black dot that remains in the same location on every screen. What is the most likely cause?",
+    "choices": [
+      "A dead pixel",
+      "A loose video cable",
+      "A failed printer fuser",
+      "Incorrect paper orientation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A fixed black point can indicate a pixel that is not illuminating.",
+      "A loose cable more often causes a missing, unstable, or distorted image across a larger area.",
+      "A fuser affects printed pages, not a display pixel.",
+      "Paper orientation changes print layout, not the monitor image."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Recognize lamp failure symptoms",
+    "question": "A projector's picture has become very dim, and its lamp-hours warning is on. Which component is the likely cause?",
+    "choices": [
+      "The projector lamp",
+      "The wireless access point",
+      "The printer pickup roller",
+      "The keyboard battery"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A dim image combined with a lamp-hours warning points to a worn projector lamp.",
+      "An access point provides network connectivity and does not illuminate the projection.",
+      "A pickup roller feeds paper into a printer.",
+      "A keyboard battery cannot dim a projector image."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Choose an image size for a display",
+    "question": "A presentation will fill a projector's native 1920 × 1080 display. Which image size best preserves sharpness without scaling?",
+    "choices": [
+      "640 × 480",
+      "1280 × 720",
+      "1920 × 1080",
+      "3840 × 2160"
+    ],
+    "answer": 2,
+    "feedback": [
+      "This image has fewer pixels, so the projector must enlarge it and may soften detail.",
+      "This image is smaller than the native resolution and requires scaling.",
+      "Correct. Matching the source image to the native resolution avoids display scaling.",
+      "This image is larger than the native resolution and must be reduced to fit."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Restore conference room audio",
+    "question": "A laptop sends a clear picture over HDMI to a projector with working speakers. Sound still comes from the laptop. What should the presenter check first?",
+    "choices": [
+      "Selected audio output",
+      "Projector input source",
+      "Desktop resolution",
+      "Keystone adjustment"
+    ],
+    "answer": 0,
+    "feedback": [
+      "HDMI video can work while the internal speakers remain the selected output.",
+      "The correct picture already reaches the projector.",
+      "Resolution controls the image dimensions.",
+      "Keystone controls image geometry."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Inspect an intermittent phone charging port",
+    "question": "A phone charges only when the cable is held at an angle. A known-good charger and cable work with another phone. What should be inspected?",
+    "choices": [
+      "The phone charging port for debris or mechanical damage",
+      "The Wi-Fi access point",
+      "The cloud mail license",
+      "The display refresh rate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The evidence isolates the fault to the phone port; inspect it safely before replacement.",
+      "Not correct. The access point cannot explain a charging fault isolated to this phone and port.",
+      "Not correct. A mail license has no connection to physical charging behavior.",
+      "Not correct. Display refresh settings cannot make a cable-dependent charging connection reliable."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Troubleshoot stylus cursor drift",
+    "question": "A managed tablet shows a cursor that jumps while a stylus is used, but finger touch is accurate. What should support check?",
+    "choices": [
+      "Stylus compatibility, tip condition, and calibration settings",
+      "Replace the wireless router",
+      "Disable all touch input",
+      "Replace the battery first"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Stylus-specific compatibility, tip, and calibration can cause pointer drift while finger touch works.",
+      "Not correct. A router does not explain stylus-only drift when finger touch works.",
+      "Not correct. Disabling all touch removes working finger input and does not diagnose the stylus path.",
+      "Not correct. Battery replacement is unsupported by the symptom; check stylus compatibility, tip, and calibration."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Respond to liquid exposure",
+    "question": "A phone was splashed with water and now will not charge. What should the technician advise before further diagnosis?",
+    "choices": [
+      "Disconnect power, stop charging, and follow the manufacturer's liquid-damage service guidance",
+      "Keep repeatedly plugging it in to see whether charging resumes",
+      "Apply heat from a high-temperature dryer",
+      "Factory-reset the phone while it is connected to power"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Remove external power and avoid charging a liquid-damaged device; follow approved inspection and service steps.",
+      "Repeated charging can worsen electrical damage or create a safety hazard.",
+      "High heat can damage components and does not remove internal moisture safely.",
+      "A reset does not repair liquid damage, and charging should stop until the device is assessed."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Isolate app performance or malware",
+    "question": "A phone became slow after one newly installed app appeared. Other functions work, and the device's security tool flags that app. What is the best next step?",
+    "choices": [
+      "Follow organizational policy to isolate or remove the app, run an approved security scan, and protect user data",
+      "Disable the security tool and install more apps",
+      "Replace the screen digitizer",
+      "Reset network settings without reviewing the alert"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Treat the alert seriously, use approved tools and policy, and preserve user data before remediation.",
+      "Disabling protection and adding software can increase exposure.",
+      "A digitizer affects touch input and does not explain the security alert or general slowdown.",
+      "Network reset does not address the flagged app and could remove useful evidence."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Respond to a broken screen",
+    "question": "A laptop's screen is cracked, but the laptop works with an external monitor. What is the best repair direction?",
+    "choices": [
+      "Replace the damaged display assembly using the model's service procedure",
+      "Replace the SSD because the screen is cracked",
+      "Reset the wireless router",
+      "Reinstall the printer driver"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A working external display points to a fault in the laptop's internal display assembly or connection.",
+      "A cracked screen does not indicate an SSD fault.",
+      "The router does not repair physical display damage.",
+      "A printer driver is unrelated to the laptop panel."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Troubleshoot wireless connectivity",
+    "question": "A laptop connects to Wi-Fi near the access point but drops the connection in a distant room. What should be investigated first?",
+    "choices": [
+      "Signal strength, obstacles, and access point coverage",
+      "The laptop's print queue",
+      "The monitor's dead-pixel policy",
+      "The SSD partition style"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A location-dependent drop suggests weak signal or interference; check coverage and obstacles.",
+      "A print queue does not control wireless association.",
+      "Pixel policies concern display defects, not network range.",
+      "Partition style does not explain a connection that changes with location."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Investigate choppy Wi-Fi VoIP",
+    "question": "VoIP users report choppy audio during busy periods. Ping latency is low but jitter and packet loss rise on Wi-Fi. What should be investigated?",
+    "choices": [
+      "Wireless interference, channel utilization, and AP/client signal quality",
+      "DNS A records only",
+      "The printer fuser",
+      "The workstation wallpaper"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. VoIP quality is sensitive to jitter and loss; inspect the wireless path and channel conditions.",
+      "Not correct. DNS records do not address Wi-Fi jitter and packet loss affecting real-time media.",
+      "Not correct. A printer fuser is unrelated to wireless voice quality.",
+      "Not correct. Wallpaper has no effect on radio interference, channel utilization, or packet loss."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Troubleshoot a flapping switch port",
+    "question": "A switch interface repeatedly goes up and down, and the connected workstation loses network access. Which fault should be checked first?",
+    "choices": [
+      "Cable, connector, and NIC link condition, then switch port counters",
+      "Cloud file sync conflicts",
+      "The DNS MX record",
+      "Monitor pixel density"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Port flapping points first to physical link instability or interface errors; counters help isolate the cause.",
+      "Not correct. File-sync conflicts do not cause a physical switch link to flap.",
+      "Not correct. An MX record routes email and cannot stabilize the Ethernet link.",
+      "Not correct. Monitor pixel density is unrelated to link state or network access."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Separate DNS from connectivity",
+    "question": "A workstation receives a valid IP address and can ping its default gateway and a public IP, but cannot open sites by name. Which service should be checked?",
+    "choices": [
+      "DNS resolution and the configured DNS server",
+      "The monitor refresh rate",
+      "The DHCP scope only, despite valid addressing",
+      "The printer fuser"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. IP connectivity works while name access fails, so test DNS resolution and confirm the assigned DNS server is reachable and correct.",
+      "Refresh rate does not affect name resolution.",
+      "The host already has valid addressing and can reach external IPs, so DNS is the more direct check.",
+      "A printer fuser cannot cause a workstation name-resolution failure."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Diagnose wireless interference",
+    "question": "Wireless users in one conference room see high latency during meetings, while wired users nearby are unaffected. The access point channel is crowded. What should the technician evaluate?",
+    "choices": [
+      "A site survey and a less congested supported channel, while checking client signal and interference",
+      "A larger DHCP lease time as the only remedy",
+      "Replacing every wired switch immediately",
+      "Changing the DNS suffix on unrelated wired clients"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Localized wireless impact and a crowded channel point to RF interference; assess coverage and channel use before changing the design.",
+      "Lease duration does not reduce radio interference or latency from channel contention.",
+      "Wired users are unaffected, so replacing all switches is not supported by the evidence.",
+      "DNS suffix changes do not resolve wireless channel congestion."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Use traceroute",
+    "question": "A user can reach the local gateway but not a remote server. Which command can help show where packets stop along the route?",
+    "choices": [
+      "traceroute or tracert",
+      "format",
+      "chkdsk",
+      "gpupdate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Traceroute tools show intermediate hops and can help locate a routing problem.",
+      "Format prepares storage and can erase data.",
+      "Chkdsk checks a Windows file system or disk, not the network path.",
+      "Gpupdate refreshes Group Policy and does not trace packets."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Diagnose authentication failure",
+    "question": "A user reaches a file server, but the server rejects the user's login. What should support verify first?",
+    "choices": [
+      "The username, password, account status, and required access",
+      "The monitor's cable type",
+      "The printer's paper size",
+      "The route's hop count only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A reachable server that rejects login points to credentials, account status, or authorization.",
+      "A monitor cable does not affect file-server authentication.",
+      "Paper size is unrelated to a login rejection.",
+      "The server is reachable, so hop count alone does not explain rejected credentials."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Interpret switch events",
+    "question": "A wired phone loses service every few minutes. The switch logs repeated link down and link up events for that port. What best describes the evidence?",
+    "choices": [
+      "Port flapping",
+      "Excess jitter",
+      "DNS failure",
+      "Address conflict"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The physical connection repeatedly changes state.",
+      "Variation in arrival time can distort voice without dropping link state.",
+      "A lookup failure leaves the physical connection up.",
+      "Duplicate addresses disrupt IP delivery without toggling the physical link."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Resolve repeated printer paper jams",
+    "question": "A network printer produces a paper jam at the same location on every job. What should the technician do?",
+    "choices": [
+      "Follow the model jam procedure, inspect the indicated feed path and rollers, then test with approved paper",
+      "Pull paper backward forcefully while the printer is hot",
+      "Replace the network switch",
+      "Clear all user accounts"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Repeated same-location jams suggest a feed-path obstruction or worn roller; use the model procedure.",
+      "Not correct. Pulling forcefully while hot can damage the printer or cause burns; follow the jam procedure.",
+      "Not correct. A network switch does not cause a repeatable paper jam inside the printer.",
+      "Not correct. User accounts do not affect the printer?s paper feed path."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Fix network printing after an IP change",
+    "question": "A printer prints correctly from USB but fails for all users over Ethernet after its address changed. What should be checked?",
+    "choices": [
+      "Update the print queue port or server mapping to the printer current address",
+      "Replace every client printer driver without checking the port",
+      "Change paper orientation",
+      "Replace the fuser"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. USB success isolates basic print hardware; a stale network port mapping can affect all network users.",
+      "Not correct. USB success and the address change point to a network port mapping; changing every driver skips that evidence.",
+      "Not correct. Paper orientation cannot explain network-only failure after the printer address changed.",
+      "Not correct. A fuser affects print output, not network connectivity or a stale queue address."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Isolate garbled print output",
+    "question": "A printer produces garbled characters from every workstation, but its internal configuration page prints normally. What should the technician investigate first?",
+    "choices": [
+      "The client print driver, printer language compatibility, and queued job settings",
+      "The paper tray orientation only",
+      "The printer's network cable as the sole cause",
+      "The toner cartridge despite a clean internal page"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A normal internal page suggests the print engine works; investigate the driver, page description language, and submitted jobs.",
+      "Tray orientation can misplace a page but does not usually turn all text into garbled characters.",
+      "The printer receives jobs, and the internal page works; link failure does not fit the symptom.",
+      "A clean internal page makes a toner fault less likely than a job or language mismatch."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Trace a shared print queue fault",
+    "question": "One employee's jobs remain pending, while other users can print successfully to the same shared printer. Which isolation step is most useful first?",
+    "choices": [
+      "Check that user's local queue, selected printer, and driver, then send a test page",
+      "Replace the shared printer's fuser immediately",
+      "Change the printer's IP address for all users",
+      "Remove paper from every tray"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Since other users print successfully, isolate the affected workstation's queue, selection, and driver first.",
+      "A fuser fault would generally affect output from other users too.",
+      "Changing the shared IP can disrupt working clients and does not target one user's queue.",
+      "Other users print successfully, so a global paper-supply fault is unlikely."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Check printer finishing options",
+    "question": "A report prints correctly but each set must be stapled automatically. Which printer feature should be configured?",
+    "choices": [
+      "Finisher or stapling option",
+      "Duplex setting",
+      "Print resolution",
+      "Wireless channel"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A supported finisher can staple completed print sets.",
+      "Duplex prints on both sides and does not staple pages.",
+      "Resolution changes image detail, not post-print finishing.",
+      "A wireless channel affects connectivity, not stapling."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Clear an output tray issue",
+    "question": "A printer reports that its output tray is full, though the tray has space. What should the technician check?",
+    "choices": [
+      "The output tray sensor and any obstruction near it",
+      "The monitor's HDMI input",
+      "The computer's screen saver",
+      "The Wi-Fi password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A blocked or faulty tray sensor can report full when the tray has room.",
+      "The HDMI input does not affect printer tray status.",
+      "A screen saver cannot trigger a printer tray sensor.",
+      "A Wi-Fi password is unrelated to the tray-full message."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Correct print orientation",
+    "question": "A landscape spreadsheet prints in portrait and cuts off columns. Which setting should be checked?",
+    "choices": [
+      "Page orientation in the application or print dialog",
+      "The printer's lamp hours",
+      "The monitor refresh rate",
+      "The Wi-Fi encryption mode"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Set the job to landscape and confirm the paper size and preview before printing.",
+      "Lamp hours apply to projectors and do not affect page layout.",
+      "Refresh rate does not change printed page orientation.",
+      "Wi-Fi encryption affects network security, not document layout."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Improve poor print quality",
+    "question": "A laser printer produces pages with pale text across the whole sheet. What should be checked first?",
+    "choices": [
+      "Toner level and the cartridge's installation",
+      "The paper tray's landscape orientation only",
+      "The monitor's brightness",
+      "The router's DHCP lease"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Low toner or a poorly seated cartridge can cause faint output; check supplies and the model's maintenance guidance.",
+      "Orientation affects layout, not uniform print density.",
+      "Monitor brightness changes the screen image, not printed darkness.",
+      "A DHCP lease does not explain pale output from a functioning printer."
+    ]
+  }
+]

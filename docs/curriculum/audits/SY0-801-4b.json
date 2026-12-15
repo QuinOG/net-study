@@ -1,0 +1,107 @@
+[
+  {
+    "id": "4.5",
+    "taught": [
+      "Provisioning/deprovisioning, identity proofing, permission implications, federation and SSO protocols, account types, MFA, access models, reviews, credential practices, and auditing."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Provision and verify identities",
+      "Compare access models and account types",
+      "Use federation, SSO, and MFA",
+      "Review permissions and credential policy"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Practice should distinguish SAML, LDAP, and OAuth roles and evaluate access-model tradeoffs."
+      ],
+      "practice": [
+        "Practice should distinguish SAML, LDAP, and OAuth roles and evaluate access-model tradeoffs.."
+      ]
+    },
+    "practiceEvidence": [
+      "Select a federation protocol",
+      "Separate authorization from authentication",
+      "Separate directory queries from delegation"
+    ]
+  },
+  {
+    "id": "4.6",
+    "taught": [
+      "Automation use cases, desired state, triggers, integrations, guardrails, workflow logic, process and deployment risks, cost/complexity, AI capabilities, outcomes, and CI/CD."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Automate repeatable account and resource tasks",
+      "Set desired state and workflow triggers",
+      "Add guardrails and human review",
+      "Assess deployment risk and AI use"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Practice should compare safe automation thresholds and AI capability limits."
+      ],
+      "practice": [
+        "Practice should compare safe automation thresholds and AI capability limits.."
+      ]
+    },
+    "practiceEvidence": [
+      "Put a human gate on a risky automation",
+      "Limit AI access to operational data"
+    ]
+  },
+  {
+    "id": "4.7",
+    "taught": [
+      "Preparation, roles, training, exercises, identification, advisories, threat hunting, investigation, forensics, custody, e-discovery, preservation, containment, negotiation, eradication, recovery, notification, and post-incident review."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Prepare roles, playbooks, and exercises",
+      "Identify and investigate incidents",
+      "Contain, eradicate, and restore",
+      "Notify stakeholders and record lessons"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Practice should explicitly test legal/e-discovery considerations and incident phase sequencing."
+      ],
+      "practice": [
+        "Practice should explicitly test legal/e-discovery considerations and incident phase sequencing.."
+      ]
+    },
+    "practiceEvidence": [
+      "Preserve evidence under legal hold",
+      "Sequence incident response phases"
+    ]
+  },
+  {
+    "id": "4.8",
+    "taught": [
+      "Log and trace types, access/accounting, endpoint and network sources, NetFlow/IPFIX, packet captures, surveillance, dashboards, automated reports, file/log integrity, parsing, and stakeholder input."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose logs and telemetry by question",
+      "Preserve files and system images",
+      "Check evidence integrity and custody",
+      "Parse records and involve stakeholders"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Practice should compare evidentiary value and limitations of telemetry sources."
+      ],
+      "practice": [
+        "Practice should compare evidentiary value and limitations of telemetry sources.."
+      ]
+    },
+    "practiceEvidence": [
+      "Preserve a volatile process image",
+      "Correlate clocks across evidence sources"
+    ]
+  }
+]

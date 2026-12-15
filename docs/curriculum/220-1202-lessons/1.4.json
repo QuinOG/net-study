@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Find processes, services, and devices",
+    "opening": "Use Task Manager for live processes, startup impact, performance, services, and signed-in users.",
+    "paragraphs": [
+      "Use Event Viewer to correlate a failure with system or application events.",
+      "Device Manager exposes device status and drivers; Disk Management shows volumes; Task Scheduler shows scheduled jobs. MMC snap-ins can inspect certificates, local users/groups, performance, and policy. System Information and Resource Monitor provide hardware and live resource details. Start with the tool whose view matches the symptom, then collect evidence before changing state. For example, use Certificate Manager to inspect a user certificate and expiry, Local Users and Groups to review a local account, Task Scheduler to inspect a missed job, and Performance Monitor to compare a sustained counter trend. Use System Configuration to isolate startup behavior, Disk Cleanup for temporary files, and avoid editing the Registry without a documented change and backup."
+    ],
+    "example": "A laptop fan runs constantly. Task Manager shows one video encoder consuming most CPU time, so the technician checks the render queue.",
+    "visual": {
+      "kind": "compare",
+      "title": "Find processes, services, and devices",
+      "items": [
+        {
+          "label": "Task Manager",
+          "detail": "Find a busy process"
+        },
+        {
+          "label": "Services",
+          "detail": "Inspect background startup"
+        },
+        {
+          "label": "Device Manager",
+          "detail": "Check hardware drivers"
+        }
+      ]
+    },
+    "question": "A user reports that a service stopped at 09:14. You need the failure event and its details. Which tool should you open?",
+    "choices": [
+      "Task Manager Performance tab",
+      "Event Viewer",
+      "Disk Management",
+      "File Explorer Options"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. The Performance tab shows current resource use, not the service's historical failure event.",
+      "Correct. Event Viewer records timestamped service and system events; inspect the relevant log and event details.",
+      "Not the best choice. Disk Management describes disks and volumes, not service events.",
+      "Not the best choice. File Explorer Options changes file display behavior and does not diagnose service failures."
+    ]
+  },
+  {
+    "title": "Use management consoles to inspect system state",
+    "opening": "Choose management consoles by the evidence needed.",
+    "paragraphs": [
+      "Device Manager checks status codes, drivers, and hardware; Task Manager can end a hung process or inspect startup and resource use; Event Viewer supplies timestamped records.",
+      "Disk Management inspects partitions and drive letters, while Task Scheduler reveals triggers and task results. Before altering configuration, record the current state and confirm whether the user impact is local or systemic. A console can reveal a symptom without proving its root cause."
+    ],
+    "example": "A drive has a healthy partition but no letter. Assigning an unused letter in Disk Management brings it back into File Explorer.",
+    "visual": {
+      "kind": "compare",
+      "title": "Use management consoles to inspect system state",
+      "items": [
+        {
+          "label": "Event Viewer",
+          "detail": "Read timestamped errors"
+        },
+        {
+          "label": "Disk Management",
+          "detail": "Inspect partitions and volumes"
+        }
+      ]
+    },
+    "question": "A newly attached printer appears with a warning icon after a driver update. Which console gives the most direct evidence?",
+    "choices": [
+      "Device Manager, inspect the printer status and driver",
+      "Task Scheduler, inspect recurring jobs",
+      "Certificate Manager, inspect personal certificates",
+      "Disk Management, inspect the system volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Device Manager shows device status and lets support inspect the installed driver.",
+      "Not the best choice. Task Scheduler can expose scheduled tasks but does not directly report the printer's device state.",
+      "Not the best choice. Certificate Manager does not diagnose a printer driver warning.",
+      "Not the best choice. Disk Management concerns storage devices and volumes, not printer status."
+    ]
+  }
+]

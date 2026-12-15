@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Identify replaceable mobile parts",
+    "opening": "A replacement can fit the slot and still fail if the laptop does not support its radio or connectors.",
+    "paragraphs": [
+      "Identify the device model before ordering. The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components. Some models solder memory or storage to the board.",
+      "For a wireless card, check size, keying, radio approval, and antenna connectors. A card that fits can still be unsupported.",
+      "For example, a cracked camera cover does not prove the camera module failed; check whether the camera is detected and whether the lens is obstructed. A failed key may point to the keyboard assembly, while missing memory may be soldered and not separately replaceable. Identify the affected part and model support before selecting a repair.",
+      "For a damaged privacy or biometric component, confirm whether the feature is a separate replaceable module or paired to the board. Treat NFC reader location and Wi-Fi antenna lead placement as model-specific; record routing before removal and verify the feature after reassembly.",
+      "A failed touch digitizer can coexist with a normal image and working keyboard; replace only the assembly identified by diagnostics and supported by the model service guide. A swollen lithium-ion cell must not be pressed, punctured, or heated; stop work and follow the site's handling procedure."
+    ],
+    "example": "Inspect antenna placement and record the part number. If replacing storage, confirm the user has a backup.",
+    "visual": {
+      "kind": "parts",
+      "title": "Mobile card fit",
+      "items": [
+        {
+          "label": "Card size",
+          "detail": "Match the laptop slot"
+        },
+        {
+          "label": "Radio support",
+          "detail": "Check approved model"
+        },
+        {
+          "label": "Antenna leads",
+          "detail": "Confirm connector fit"
+        },
+        {
+          "label": "Safe access",
+          "detail": "Disconnect power first"
+        }
+      ]
+    },
+    "question": "A laptop's Wi-Fi card failed. The service manual lists two card sizes, but only one has the approved radio ID and antenna connectors. What should the technician do?",
+    "choices": [
+      "Install the listed compatible card after disconnecting power and the battery",
+      "Install the physically smaller card and force the antenna leads onto it",
+      "Replace the entire motherboard without checking the service manual",
+      "Leave the battery connected so firmware can detect the replacement"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. This card matches the approved size, radio ID, and antenna connectors; isolate power before fitting it.",
+      "A smaller card with incompatible connectors or radio approval may not work, and forcing leads can damage them.",
+      "The fault is isolated to the Wi-Fi card, so a motherboard replacement is unnecessary and skips the manual's compatible part.",
+      "The battery must be disconnected before replacement to reduce short-circuit and component damage risk."
+    ]
+  },
+  {
+    "title": "Inspect and replace a failed component",
+    "opening": "Confirm the fault before ordering a part. A loose connector can look like a failed component.",
+    "paragraphs": [
+      "Confirm the fault with settings, diagnostics, and a known-good accessory before opening the device. Follow the model service manual. Shut down, unplug, isolate the battery when directed, and use ESD protection.",
+      "Use plastic tools near lithium-ion cells. Stop if a battery is swollen."
+    ],
+    "example": "Keep screws organized because the wrong screw length can damage a board or screen. After repair, test the replaced function and document the result.",
+    "visual": {
+      "kind": "flow",
+      "title": "Safe replacement",
+      "items": [
+        {
+          "label": "Find procedure",
+          "detail": "Use the model service guide"
+        },
+        {
+          "label": "Isolate power",
+          "detail": "Unplug and disconnect battery"
+        },
+        {
+          "label": "Swap component",
+          "detail": "Handle connectors gently"
+        },
+        {
+          "label": "Verify",
+          "detail": "Test wireless and antennas"
+        }
+      ]
+    },
+    "question": "A technician replaces a laptop battery. Which step best reduces damage risk before opening the case?",
+    "choices": [
+      "Pry the case open while the laptop is asleep",
+      "Follow the model service guide, shut down, unplug, and disconnect the internal battery",
+      "Use a metal tool across the battery contacts to check charge",
+      "Remove every sealed component, including the display panel"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Opening a sleeping laptop leaves power present and can damage components during service.",
+      "Correct. The model guide gives the safe procedure, and shutdown plus power isolation reduces electrical and battery hazards.",
+      "A metal tool across battery contacts can short the battery and cause injury or device damage.",
+      "Removing unrelated sealed components adds risk and does not help replace the battery."
+    ]
+  }
+]

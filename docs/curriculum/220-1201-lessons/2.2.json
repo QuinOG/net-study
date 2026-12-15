@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Compare Wi-Fi bands, channels and standards",
+    "opening": "A wider channel can carry more data but leaves less space for neighboring networks.",
+    "paragraphs": [
+      "2.4 GHz usually reaches farther but has fewer clear channels and more interference. 5 GHz offers more capacity with less range.",
+      "6 GHz adds spectrum for compatible Wi-Fi 6E/7 equipment. 802.11n supports 2.4/5 GHz, 802.11ac uses 5 GHz, and 802.11ax supports 2.4/5 GHz, with 6E adding 6 GHz.",
+      "Wi-Fi 7 adds features such as multi-link operation, which can use more than one band or channel link when both client and access point support it. A Wi-Fi 7 label does not guarantee that every client can use 6 GHz or every feature. For example, an older 5 GHz client cannot gain 6 GHz access from a Wi-Fi 7 access point.",
+      "Channel choice must respect regional rules and neighboring traffic. Wider channels can increase peak throughput but consume more spectrum and may worsen interference. 2.4 GHz generally reaches farther and penetrates obstacles better; 5 and 6 GHz offer more capacity at shorter practical range. Use Bluetooth for paired peripherals, NFC for close taps, and RFID for identification or tracking.",
+      "Lower Wi-Fi bands such as 2.4 GHz generally cover greater distances and penetrate walls better, while 5 and 6 GHz offer more capacity with shorter reach. Passive RFID tags can be read at close range without their own battery; Bluetooth is suited to paired active peripherals.",
+      "Wi-Fi 6E adds access to the 6 GHz band. Wi-Fi 7 can use multiple links together and supports channels up to 320 MHz in 6 GHz where permitted. Check the local regulatory domain, client support and nearby networks before selecting a width. A wider channel leaves fewer independent channels for nearby access points."
+    ],
+    "example": "Wider channels can raise peak throughput but consume more spectrum. Choose a permitted channel after checking local congestion and regulatory limits.",
+    "visual": {
+      "kind": "compare",
+      "title": "Compare Wi-Fi bands, channels and standards",
+      "items": [
+        {
+          "label": "2.4 GHz",
+          "detail": "Longer reach, fewer clear channels"
+        },
+        {
+          "label": "5 GHz",
+          "detail": "More channels for busy rooms"
+        },
+        {
+          "label": "6 GHz",
+          "detail": "Requires compatible newer devices"
+        }
+      ]
+    },
+    "question": "A crowded office needs faster Wi-Fi for nearby laptops, while some distant devices still need coverage. What is a sound plan?",
+    "choices": [
+      "Use 5 GHz or 6 GHz where supported for capacity and retain 2.4 GHz for longer reach",
+      "Force every device onto 2.4 GHz with the widest channel",
+      "Replace Wi-Fi with NFC",
+      "Use Bluetooth for all building-wide traffic"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. 5 GHz or 6 GHz can add capacity for nearby supported devices, while 2.4 GHz can extend reach.",
+      "A wide 2.4 GHz channel in a crowded office increases interference and does not use the higher-band capacity.",
+      "NFC has only very short range and cannot provide office Wi-Fi service.",
+      "Bluetooth is intended for nearby peripherals, not building-wide network traffic."
+    ]
+  },
+  {
+    "title": "Choose Bluetooth, NFC or RFID for a short link",
+    "opening": "A headset needs a sustained link. A tap-to-pay terminal needs only a brief exchange.",
+    "paragraphs": [
+      "Bluetooth pairs nearby devices such as phones and headsets and can require a PIN. NFC works at very close range for tap-to-pair or tag reading.",
+      "RFID readers identify tagged items, often without a powered tag. Choose Bluetooth for peripheral data, NFC for deliberate close-proximity actions, and RFID for inventory."
+    ],
+    "example": "These technologies are not interchangeable: an NFC tag cannot act as a Bluetooth headset.",
+    "visual": {
+      "kind": "compare",
+      "title": "Choose Bluetooth, NFC or RFID for a short link",
+      "items": [
+        {
+          "label": "Bluetooth",
+          "detail": "Pair a headset"
+        },
+        {
+          "label": "NFC",
+          "detail": "Tap a payment reader"
+        },
+        {
+          "label": "RFID",
+          "detail": "Read an inventory tag"
+        }
+      ]
+    },
+    "question": "A badge reader must identify a tag from a short distance without a battery in the tag. Which technology best fits?",
+    "choices": [
+      "Bluetooth headset pairing",
+      "RFID",
+      "5 GHz Wi-Fi",
+      "USB-C"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Bluetooth pairing requires powered devices and is not the best fit for a battery-free tag read at short distance.",
+      "Correct. RFID readers can identify passive tags at short range using energy from the reader field.",
+      "5 GHz Wi-Fi requires a powered network client and is not a passive-tag identification method.",
+      "USB-C is a physical wired connector, not a contactless tag-reading technology."
+    ]
+  }
+]

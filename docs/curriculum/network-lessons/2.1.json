@@ -1,0 +1,167 @@
+[
+  {
+    "title": "Compare static and dynamic routes",
+    "opening": "A small clinic has one internet connection and one internal subnet. Its router can use a manually entered route, while a larger hospital learns routes from neighboring routers. The difference affects how each network handles growth and link failures.",
+    "paragraphs": [
+      "A route tells a router which next hop or exit interface to use for traffic to a destination network. A router can divide one physical interface into subinterfaces, each assigned to a different VLAN, to route between VLANs over a tagged trunk. A static route is entered by an administrator. It stays in the routing table until someone changes or removes it, or an interface condition makes it unusable.",
+      "Static routes suit small, stable networks and specific paths such as a default route. They use little routing traffic and are predictable. They do not automatically find a new path when the chosen path fails unless tracking or another route is configured.",
+      "Dynamic routing protocols let routers exchange reachability information and update routes as the network changes. They can adapt to a failed link, but require configuration and exchange control traffic. Their choices follow protocol rules and configured metrics.",
+      "A router can use both kinds. An administrator might configure a static default route toward an internet provider while using a dynamic protocol to learn internal networks. The route table, not the route's source alone, determines the forwarding decision."
+    ],
+    "example": "A branch router has an OSPF-learned route to 10.20.0.0/16 through the WAN and a static default route, 0.0.0.0/0, toward the provider. Traffic for 10.20.4.8 matches the /16 route. Traffic for a public address matches the default route.",
+    "question": "A router connects two fixed office subnets and a single provider. The provider next hop rarely changes, and the administrator wants minimal routing protocol configuration. Which approach fits the provider path?",
+    "choices": [
+      "Configure a static default route to the provider next hop.",
+      "Run a dynamic routing protocol with every internet router.",
+      "Use a host route for every public destination address."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A static default route sends destinations without a more specific match to the known provider next hop.",
+      "A branch generally does not form routing adjacencies with every internet router. A default route can direct unknown destinations to its provider.",
+      "Public destinations are too numerous and change too often for individual host routes. The default route covers destinations without a more specific route."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare static and dynamic routes",
+      "items": [
+        {
+          "label": "Static",
+          "detail": "Administrator enters a fixed route"
+        },
+        {
+          "label": "Dynamic",
+          "detail": "Routing protocol learns changing paths"
+        },
+        {
+          "label": "Default",
+          "detail": "Provides a route when none is specific"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare BGP, EIGRP, and OSPF roles",
+    "opening": "A company uses OSPF inside its campus and connects to an internet provider. The network team must distinguish the internal routing job from the job of exchanging routes between large networks.",
+    "paragraphs": [
+      "OSPF, Open Shortest Path First, is a link-state interior gateway protocol. Routers in an OSPF area share link-state information and calculate paths using cost. Organizations commonly use it to route within an autonomous system, meaning a network under one administrative authority.",
+      "EIGRP, Enhanced Interior Gateway Routing Protocol, is an interior gateway protocol developed by Cisco and supported by some other implementations. It uses neighbor information and a composite metric to select paths within an organization. Its use depends on the equipment and interoperability requirements.",
+      "BGP, Border Gateway Protocol, exchanges reachability information between autonomous systems and can also be used within one. Internet providers and large organizations use policy to control which routes they advertise and prefer. BGP selection is not simply the shortest physical path.",
+      "These protocols have different roles and selection rules. A network can run one protocol internally and use BGP at an external connection. Do not assume that a protocol name alone determines whether a route is preferred; route source, policy, attributes, and the device's selection process matter."
+    ],
+    "example": "A campus uses OSPF to share subnets among its routers. At the edge, the organization uses BGP to exchange selected prefixes with two providers and apply routing policy. BGP handles the external relationships; OSPF handles campus reachability.",
+    "question": "Two providers connect to an enterprise edge, and the enterprise must exchange public prefixes and apply policy to prefer one provider. Which protocol is designed for this interdomain routing role?",
+    "choices": [
+      "OSPF, because it calculates link costs within an area.",
+      "BGP, because it exchanges routes between autonomous systems and supports policy.",
+      "EIGRP, because it is a link aggregation protocol."
+    ],
+    "answer": 1,
+    "feedback": [
+      "OSPF is commonly used inside an autonomous system. It is not the standard protocol for exchanging routes between providers and customers.",
+      "Correct. BGP supports interdomain route exchange and policy decisions for provider connections.",
+      "EIGRP is an interior routing protocol, not a link aggregation protocol. Link aggregation combines physical links."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare BGP, EIGRP, and OSPF roles",
+      "items": [
+        {
+          "label": "OSPF",
+          "detail": "Finds paths within an organization"
+        },
+        {
+          "label": "EIGRP",
+          "detail": "Uses neighbor and metric information internally"
+        },
+        {
+          "label": "BGP",
+          "detail": "Exchanges routes between autonomous systems"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select routes by prefix, distance, and metric",
+    "opening": "A router has two routes that could carry a packet toward a server. Reading the destination prefix first prevents a less specific route from winning just because its metric looks lower.",
+    "paragraphs": [
+      "Routers first use longest prefix match. The prefix with the greatest number of matching network bits is the most specific route, so a /24 match wins over a /16 or a default route for the same destination.",
+      "If multiple routes have the same prefix, a router may compare administrative distance, also called route preference on some vendors. It indicates how trustworthy the device considers the source of the route. Lower values are preferred on many platforms, but values and terminology vary by vendor.",
+      "When comparable routes come from the same routing protocol, the protocol's metric can rank them. A metric is a protocol-specific path cost. OSPF uses cost, while other protocols calculate metrics differently. Metric values from different protocols are not directly comparable.",
+      "The exact selection process is platform dependent, especially when sources differ or equal-cost paths are available. For exam scenarios, apply the stated rules in order: most specific prefix, then route preference among equivalent prefixes, then the relevant metric."
+    ],
+    "example": "For destination 192.0.2.77, a router has 192.0.2.0/24 with metric 50 and 192.0.0.0/16 with metric 5. The /24 route wins because it matches more prefix bits. The smaller metric on the /16 does not override longest prefix match.",
+    "question": "A destination matches both 172.18.32.0/20 and 172.18.32.0/24. The /20 route has a lower metric. Which route is selected under longest prefix match?",
+    "choices": [
+      "The /24 route, because it is more specific.",
+      "The /20 route, because its metric is lower.",
+      "Neither route; a router must select a default route first."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Longest prefix match selects /24 because it matches more destination bits.",
+      "Metric comparison does not let a less specific prefix beat a more specific match.",
+      "A matching specific route takes precedence over a default route. The router does not have to select a default first."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select routes by prefix, distance, and metric",
+      "items": [
+        {
+          "label": "Longest prefix",
+          "detail": "Most specific matching route wins"
+        },
+        {
+          "label": "Administrative distance",
+          "detail": "Prefers one route source over another"
+        },
+        {
+          "label": "Metric",
+          "detail": "Ranks paths learned from same protocol"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply NAT, PAT, and first-hop redundancy",
+    "opening": "A small office has private IPv4 addresses, one public address from its provider, and two gateway routers for availability. Address translation and gateway redundancy solve different problems in this design.",
+    "paragraphs": [
+      "Network address translation, or NAT, changes IP address information as packets cross a device. Basic one-to-one NAT maps an inside address to an outside address. Static mappings can make an internal service reachable through a known external address when firewall policy also permits it.",
+      "Port address translation, or PAT, lets many inside hosts share one or a small pool of public IPv4 addresses. The device tracks transport-layer port numbers along with addresses so it can distinguish concurrent sessions. PAT is often called NAT overload.",
+      "A first-hop redundancy protocol, or FHRP, lets multiple routers present a shared virtual IP address as the default gateway for hosts. One router forwards traffic while another can take over if the active router fails. Examples include HSRP and VRRP. The hosts keep using the virtual gateway address.",
+      "FHRP does not itself translate addresses or guarantee that the upstream internet path works. NAT or PAT must be configured where translation is needed. Redundancy design should also account for state synchronization and failure detection when translated sessions must survive a failover.",
+      "Routers in an FHRP group exchange hello messages to detect a failure and agree which member is active. The standby router takes over the virtual gateway address, and often its virtual MAC address, so hosts do not need a gateway change. Failover can still interrupt existing sessions briefly. For example, a failed active router may restore new outbound traffic after the standby takes over, while a NAT session can be lost if translation state was not synchronized."
+    ],
+    "example": "Office clients use 192.168.40.0/24 and share public address 203.0.113.10 through PAT. Their configured gateway is virtual address 192.168.40.1, which is provided by an FHRP pair. PAT shares the public address; FHRP provides a resilient gateway address.",
+    "question": "A set of private-addressed clients needs outbound internet access through one public IPv4 address, and their gateway must remain reachable if one router fails. Which pairing addresses both needs?",
+    "choices": [
+      "Static routes for clients and a DNS alias for the gateway.",
+      "PAT for address sharing and an FHRP virtual IP for the gateway.",
+      "A VLAN trunk for address sharing and OSPF for the virtual IP."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Static routes do not let many hosts share one public address, and a DNS alias does not provide gateway failover.",
+      "Correct. PAT shares the public address, while FHRP gives clients a virtual gateway that can move to a surviving router.",
+      "A trunk carries VLAN traffic and OSPF exchanges routes. Neither provides PAT translation or an FHRP gateway address."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply NAT, PAT, and first-hop redundancy",
+      "items": [
+        {
+          "label": "NAT",
+          "detail": "Maps addresses between network boundaries"
+        },
+        {
+          "label": "PAT",
+          "detail": "Shares one address using port numbers"
+        },
+        {
+          "label": "Redundancy",
+          "detail": "Standby gateway takes over on failure"
+        }
+      ]
+    }
+  }
+]

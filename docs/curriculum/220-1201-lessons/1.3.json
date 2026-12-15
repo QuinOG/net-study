@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Set up cellular, Wi-Fi, and Bluetooth",
+    "opening": "A phone can have a working cellular connection while its local Wi-Fi or Bluetooth link fails.",
+    "paragraphs": [
+      "A SIM or eSIM associates a phone with carrier service. Check coverage and plan before enabling 3G, 4G, or 5G mobile data.",
+      "Wi-Fi joins a local network; confirm its SSID, credentials, and assigned settings. For Bluetooth, enable it on both devices, make the accessory discoverable, select it, enter a requested PIN, and test the function.",
+      "For cellular setup, confirm the plan and carrier provisioning before changing device settings. A physical SIM or eSIM profile must be active with the carrier. Pair Bluetooth by enabling discovery, selecting the intended device, matching its PIN when prompted, and testing a connection. GPS uses satellite signals; cellular location estimates use network data. MDM profiles can enforce corporate or BYOD policy and app access.",
+      "Bluetooth pairing codes must match on both devices; cancel a mismatch and verify the intended accessory. GPS can determine location from satellite signals without cellular data, though reception needs suitable sky visibility."
+    ],
+    "example": "GPS can provide location without cellular data, though live maps may need a connection. Disable mobile data if policy requires Wi-Fi-only mail sync.",
+    "visual": {
+      "kind": "flow",
+      "title": "Pair a headset",
+      "items": [
+        {
+          "label": "Enable Bluetooth",
+          "detail": "Turn on device radio"
+        },
+        {
+          "label": "Pair",
+          "detail": "Select device and confirm PIN"
+        },
+        {
+          "label": "Test",
+          "detail": "Check audio in target app"
+        }
+      ]
+    },
+    "question": "A managed phone must sync work mail over office Wi-Fi without using its cellular allowance. What should support configure?",
+    "choices": [
+      "Join the approved Wi-Fi, enable mail sync, and review the work profile data policy",
+      "Turn off Wi-Fi and enable a personal hotspot",
+      "Remove the SIM and disable all synchronization",
+      "Pair a Bluetooth headset and expect it to carry mail"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Approved Wi-Fi carries the mail traffic, and the work profile policy governs work data sync.",
+      "Disabling Wi-Fi and using a hotspot routes data over cellular, contrary to the allowance requirement.",
+      "Removing the SIM is unnecessary and disabling sync prevents the requested mail access.",
+      "Bluetooth headset pairing does not carry the phone's mail synchronization traffic."
+    ]
+  },
+  {
+    "title": "Manage synchronization and device policies",
+    "opening": "Sync settings decide which data follows the user. Management policies decide where that data may go.",
+    "paragraphs": [
+      "MDM applies settings to corporate devices and enrolled BYOD phones. A policy can require a lock, encryption, updates, approved apps, or a managed mail profile.",
+      "Sync can cover mail, calendar, contacts, business apps, and cloud storage. Large transfers can exceed cellular data caps, so set Wi-Fi-only sync where appropriate."
+    ],
+    "example": "Report a lost managed phone promptly; MDM may lock or erase it when reachable. Follow policy before wiping personal devices and verify app access after changes.",
+    "visual": {
+      "kind": "flow",
+      "title": "Control sync data",
+      "items": [
+        {
+          "label": "Join Wi-Fi",
+          "detail": "Choose approved office network"
+        },
+        {
+          "label": "Limit cellular",
+          "detail": "Apply data policy"
+        },
+        {
+          "label": "Sync work",
+          "detail": "Check mail and profile"
+        }
+      ]
+    },
+    "question": "A user's headset appears in Bluetooth settings but will not connect. What is the best next action?",
+    "choices": [
+      "Reset the phone to factory defaults immediately",
+      "Put the headset in pairing mode, select it, complete any PIN prompt, then test audio",
+      "Enable GPS and retry the headset",
+      "Turn on airplane mode and leave Bluetooth disabled"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A factory reset is disproportionate before checking pairing mode and the connection flow; it can erase user data.",
+      "Correct. Pairing mode makes the headset discoverable; selecting it and completing prompts establishes the link for an audio test.",
+      "GPS does not establish a Bluetooth headset connection or fix its pairing state.",
+      "Airplane mode with Bluetooth disabled prevents the wireless connection being troubleshot."
+    ]
+  }
+]

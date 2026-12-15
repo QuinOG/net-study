@@ -1,0 +1,160 @@
+[
+  {
+    "title": "Classify structured and unstructured data",
+    "opening": "Structured data follows a defined format, such as database fields.",
+    "paragraphs": [
+      "Unstructured data includes free text, images, and documents. Notes can contain identifiers even after a table's identifier column is removed. Example: filtering removes records that do not meet a query, while transposition rearranges values or positions and obfuscation makes values harder to interpret; none should be mistaken for access control or strong encryption. A controller decides why and how personal data is processed, while a processor acts on its instructions and a subprocessor is engaged by that processor. A geofence can block storage in an unapproved region, but teams must verify backups, support access, and subprocessors follow the same location constraints.",
+      "Mask direct identifiers, inspect notes for identifying details, and consider deidentification before sharing. Removing one column does not ensure anonymity when details can be linked externally."
+    ],
+    "example": "The data owner approves the purpose and minimum fields. A steward maintains quality rules; a custodian applies storage controls. Release only a reviewed, labeled extract.",
+    "question": "Researchers need trends from patient numbers, notes, and billing totals, but not identities. What should the owner require?",
+    "choices": [
+      "Delete the patient number and share notes because free text cannot identify people.",
+      "Classify fields, transform identifiers, review free text, and release the approved minimum extract.",
+      "Encrypt the source database and give researchers full access.",
+      "Replace names with initials and assume anonymity."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Delete the patient number and share notes because free text cannot identify people. This does not satisfy the scenario because it ignores a required security or business constraint. Structured data follows a defined format, such as database fields. Unstructured data includes free text, images, and documents. Notes can contain identifiers even after a table's identifier column is removed.",
+      "Correct. The data owner approves the purpose and minimum fields. A steward maintains quality rules; a custodian applies storage controls. Release only a reviewed, labeled extract.",
+      "Not the best choice. Encrypt the source database and give researchers full access. This does not satisfy the scenario because it ignores a required security or business constraint. Structured data follows a defined format, such as database fields. Unstructured data includes free text, images, and documents. Notes can contain identifiers even after a table's identifier column is removed.",
+      "Not the best choice. Replace names with initials and assume anonymity. This does not satisfy the scenario because it ignores a required security or business constraint. Structured data follows a defined format, such as database fields. Unstructured data includes free text, images, and documents. Notes can contain identifiers even after a table's identifier column is removed."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Classify structured and unstructured data",
+      "items": [
+        {
+          "label": "Structured",
+          "detail": "Organize fields in defined schemas"
+        },
+        {
+          "label": "Unstructured",
+          "detail": "Classify documents messages and media"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Protect data at rest, in use, and in transit",
+    "opening": "Data at rest is stored on media or in a database.",
+    "paragraphs": [
+      "Full-disk encryption helps protect a lost powered-off laptop when keys are protected. Access control still determines who can read data after decryption.",
+      "Data in transit moves across networks. Use authenticated encryption such as current TLS, verify recipients, and avoid unapproved channels. A secure channel does not control what a recipient does with a file."
+    ],
+    "example": "Encrypt the laptop, grant access only to the analyst, and send the export through an approved encrypted service to a verified recipient. Set an expiry and confirm retention needs.",
+    "question": "An analyst stores, opens, and sends a payroll export. Which plan covers each state?",
+    "choices": [
+      "Use TLS and assume it protects a lost laptop and local access.",
+      "Email the file and its decryption key together.",
+      "Encrypt the laptop, limit access during use, and use authenticated encryption with a verified transfer recipient.",
+      "Mask the spreadsheet and leave the laptop unencrypted because it has a password."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Not the best choice. Use TLS and assume it protects a lost laptop and local access. This does not satisfy the scenario because it ignores a required security or business constraint. Data at rest is stored on media or in a database. Full-disk encryption helps protect a lost powered-off laptop when keys are protected. Access control still determines who can read data after decryption.",
+      "Not the best choice. Email the file and its decryption key together. This does not satisfy the scenario because it ignores a required security or business constraint. Data at rest is stored on media or in a database. Full-disk encryption helps protect a lost powered-off laptop when keys are protected. Access control still determines who can read data after decryption.",
+      "Correct. Encrypt the laptop, grant access only to the analyst, and send the export through an approved encrypted service to a verified recipient. Set an expiry and confirm retention needs.",
+      "Not the best choice. Mask the spreadsheet and leave the laptop unencrypted because it has a password. This does not satisfy the scenario because it ignores a required security or business constraint. Data at rest is stored on media or in a database. Full-disk encryption helps protect a lost powered-off laptop when keys are protected. Access control still determines who can read data after decryption."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect data at rest, in use, and in transit",
+      "items": [
+        {
+          "label": "At rest",
+          "detail": "Protect stored files and database records"
+        },
+        {
+          "label": "In use",
+          "detail": "Restrict access during processing"
+        },
+        {
+          "label": "In transit",
+          "detail": "Secure data moving across networks"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select masking, tokens, hashes, or encryption",
+    "opening": "Masking obscures values, such as showing only the last four digits.",
+    "paragraphs": [
+      "It helps recognize a record but may not replace the original in storage.",
+      "Hashing produces a one-way digest for integrity checks or matching. It is not reversible encryption. Low-entropy values can be guessed, so password storage needs salts and a suitable password-hashing function.",
+      "A research export can filter out phone numbers entirely. Swapping values between rows is transposition. It may hide an association but can distort analysis. Obfuscating names still leaves dates and locations that could identify a person. Check the released fields together."
+    ],
+    "example": "Encryption is reversible for authorized key holders. Use it when systems must recover originals; use tokens when users need correlation but not the sensitive value. Filtering, deidentification, transposition, and obfuscation also reduce exposure but can change analytic utility.",
+    "question": "Analysts must link repeat card transactions but must not read card numbers. Which method fits?",
+    "choices": [
+      "Use a fast unsalted hash and let analysts reverse it.",
+      "Encrypt numbers with one key shared by support staff.",
+      "Mask displays but include full values in every report.",
+      "Tokenize numbers and restrict the mapping service to an approved payment workflow."
+    ],
+    "answer": 3,
+    "feedback": [
+      "Not the best choice. Use a fast unsalted hash and let analysts reverse it. This does not satisfy the scenario because it ignores a required security or business constraint. Masking obscures values, such as showing only the last four digits. It helps recognize a record but may not replace the original in storage.",
+      "Not the best choice. Encrypt numbers with one key shared by support staff. This does not satisfy the scenario because it ignores a required security or business constraint. Masking obscures values, such as showing only the last four digits. It helps recognize a record but may not replace the original in storage.",
+      "Not the best choice. Mask displays but include full values in every report. This does not satisfy the scenario because it ignores a required security or business constraint. Masking obscures values, such as showing only the last four digits. It helps recognize a record but may not replace the original in storage.",
+      "Correct. Encryption is reversible for authorized key holders. Use it when systems must recover originals; use tokens when users need correlation but not the sensitive value. Filtering, deidentification, transposition, and obfuscation also reduce exposure but can change analytic utility."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select masking, tokens, hashes, or encryption",
+      "items": [
+        {
+          "label": "Masking",
+          "detail": "Hide selected values from routine viewers"
+        },
+        {
+          "label": "Token",
+          "detail": "Replace data with mapped surrogate value"
+        },
+        {
+          "label": "Encryption",
+          "detail": "Recover data with an authorized key"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Assign data roles and handling rules",
+    "opening": "The data owner decides purpose, classification, and acceptable access.",
+    "paragraphs": [
+      "A steward maintains definitions and quality rules. A custodian operates storage and safeguards. An operator performs approved processing.",
+      "Handling covers creation, management, distribution, retention, and disposal. Mark data, restrict endpoints, set approved locations or geofencing where appropriate, and check legal holds before deletion.",
+      "Consider a school app that holds student contact details, clinic notes, payment records and proprietary source code. Separate child and health records from billing exports. Restrict source access to authorized developers. Flag records under legal hold before deletion. Check where vendors store and back up each category against the approved jurisdictions."
+    ],
+    "example": "The owner should approve a vendor location change with privacy, legal, and security review. Set retention tied to business and legal need, require secure deletion at expiry, and document roles.",
+    "question": "A payroll vendor proposes a new region and indefinite retention. What should the company do first?",
+    "choices": [
+      "Review purpose, location, contract, subprocessors, access, and retention with the owner and legal stakeholders.",
+      "Let the custodian approve because operating storage makes them the owner.",
+      "Approve if data is encrypted, since encryption resolves location and retention.",
+      "Delete every existing export immediately, including records under legal hold."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The owner should approve a vendor location change with privacy, legal, and security review. Set retention tied to business and legal need, require secure deletion at expiry, and document roles.",
+      "Not the best choice. Let the custodian approve because operating storage makes them the owner. This does not satisfy the scenario because it ignores a required security or business constraint. The data owner decides purpose, classification, and acceptable access. A steward maintains definitions and quality rules. A custodian operates storage and safeguards. An operator performs approved processing.",
+      "Not the best choice. Approve if data is encrypted, since encryption resolves location and retention. This does not satisfy the scenario because it ignores a required security or business constraint. The data owner decides purpose, classification, and acceptable access. A steward maintains definitions and quality rules. A custodian operates storage and safeguards. An operator performs approved processing.",
+      "Not the best choice. Delete every existing export immediately, including records under legal hold. This does not satisfy the scenario because it ignores a required security or business constraint. The data owner decides purpose, classification, and acceptable access. A steward maintains definitions and quality rules. A custodian operates storage and safeguards. An operator performs approved processing."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Assign data roles and handling rules",
+      "items": [
+        {
+          "label": "Ownership",
+          "detail": "Name accountable data decision maker"
+        },
+        {
+          "label": "Custody",
+          "detail": "Set handling duties for operators"
+        }
+      ]
+    }
+  }
+]

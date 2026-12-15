@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Isolate the device and plan a safe recovery",
+    "opening": "Follow an ordered removal process: investigate and verify, quarantine, disable System Restore on Windows Home during cleanup, remediate, update anti-malware, scan and remove, then reimage if needed.",
+    "paragraphs": [
+      "Afterward update protection, schedule scans, re-enable System Restore, create a clean point, and educate the user.",
+      "For a confirmed infection on Windows Home, disconnect the PC, document indicators, disable System Restore, update trusted definitions, scan in Safe Mode, then re-enable protection and create a clean restore point."
+    ],
+    "example": "A computer with suspicious activity is disconnected from the network. Support checks which backups predate the incident before restoring files.",
+    "question": "Which sequence is appropriate for confirmed malware on Windows Home?",
+    "choices": [
+      "Verify, quarantine, disable System Restore, remediate and scan",
+      "Create a restore point first, reconnect, and scan with old definitions",
+      "Delete restore points before confirming infection",
+      "Reinstall without checking backups or recording symptoms"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Verify the infection, quarantine the host, disable System Restore to prevent infected restore points from returning, then remediate and scan before reconnecting.",
+      "Creating a restore point may preserve infected files, reconnecting risks spread, and old definitions may miss the current malware.",
+      "Deleting restore points before confirming infection is premature and skips verification and containment needed for a safe response.",
+      "Reinstalling without checking backups or recording symptoms can lose needed data and evidence, and may restore infected files later."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Isolate the device and plan a safe recovery",
+      "items": [
+        {
+          "label": "Isolation",
+          "detail": "Limit further exposure"
+        },
+        {
+          "label": "Recovery plan",
+          "detail": "Identify a trusted backup"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Verify recovery and explain prevention to the user",
+    "opening": "Clean with trusted tools only when integrity can be restored.",
+    "paragraphs": [
+      "Reimage or reinstall when infection persists or trust cannot be re-established.",
+      "Back up only approved clean data, patch the rebuilt system, scan restored files, verify behavior, and reconnect after checks pass. An offline scan finds a persistent rootkit. Back up approved documents to controlled media, reimage from trusted media, patch, restore scanned files, and verify before network access."
+    ],
+    "example": "After cleanup, a technician verifies that protection updates work and explains how the unwanted extension arrived.",
+    "question": "A threat remains after trusted offline scans. Which recovery is safest?",
+    "choices": [
+      "Reimage from trusted media, restore only scanned data, patch, verify",
+      "Restore the newest full snapshot without scanning it",
+      "Keep retrying cleanup while connected to shared drives",
+      "Install an antivirus utility from a search advertisement"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Trusted reimaging removes the persistent threat; scanning restored data, applying patches, and verifying the system reduce the chance of reinfection.",
+      "A snapshot may contain the same unresolved threat, so restoring it without scanning can put the malware back on the device.",
+      "Keeping a suspected host connected to shared drives risks infecting or altering shared data while repeated cleanup attempts continue.",
+      "A search advertisement is not a trusted software source and may lead to another malicious or unwanted utility."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Verify recovery and explain prevention to the user",
+      "items": [
+        {
+          "label": "Validate",
+          "detail": "Confirm symptoms are gone"
+        },
+        {
+          "label": "Prevent",
+          "detail": "Update software and explain warning signs"
+        }
+      ]
+    }
+  }
+]

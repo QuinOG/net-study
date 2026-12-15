@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Manage apps, files, and system settings",
+    "opening": "macOS settings are managed through System Settings, Finder, and utilities.",
+    "paragraphs": [
+      "Finder handles files, tags, and network locations; Activity Monitor inspects processes and resource use.",
+      "Disk Utility verifies, partitions, and erases disks, so confirm the selected device and backup before destructive actions. Time Machine provides versioned local or network backup. FileVault encrypts the startup disk; Gatekeeper and privacy permissions constrain app execution and data access. Use Console and Apple Diagnostics for relevant logs and hardware checks. For example, before enabling FileVault on a managed Mac, confirm the recovery key is escrowed to the approved management service and test the recovery process. Gatekeeper should remain configured to allow signed, identified applications under organizational policy; review a blocked app through approved support instead of bypassing the control."
+    ],
+    "example": "A Mac user needs to find a large download. Finder can sort the Downloads folder by size without changing system settings.",
+    "visual": {
+      "kind": "compare",
+      "title": "Manage apps, files, and system settings",
+      "items": [
+        {
+          "label": "Finder",
+          "detail": "Browse files"
+        },
+        {
+          "label": "Applications",
+          "detail": "Locate installed apps"
+        },
+        {
+          "label": "System Settings",
+          "detail": "Change device preferences"
+        }
+      ]
+    },
+    "question": "A managed Mac is being reassigned. The user's files must be preserved before the device is erased. Which built-in tool is the best first step for backup history?",
+    "choices": [
+      "Disk Utility erase",
+      "Time Machine",
+      "Gatekeeper",
+      "Activity Monitor"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Erase destroys data and belongs only after backup is verified.",
+      "Correct. Time Machine is macOS's backup tool; confirm a recent successful backup before erasing.",
+      "Not the best choice. Gatekeeper controls app execution, not user-data backups.",
+      "Not the best choice. Activity Monitor inspects running processes and resource use."
+    ]
+  },
+  {
+    "title": "Use backup, security, and diagnostic tools",
+    "opening": "Use macOS utilities for the job and verify the target before changes.",
+    "paragraphs": [
+      "Disk Utility shows physical devices, containers, and volumes; First Aid checks filesystem issues, while erase or partition actions destroy or restructure data.",
+      "Time Machine supports recovery of user files; FileVault protects data at rest but is not a backup. Activity Monitor can identify a process consuming CPU or memory. System Settings controls users, network, sharing, and privacy permissions. Escalate managed-device actions that affect enrollment or organizational data."
+    ],
+    "example": "A Mac slows down during video calls. Activity Monitor shows high memory pressure when a second video editor is open.",
+    "visual": {
+      "kind": "compare",
+      "title": "Use backup, security, and diagnostic tools",
+      "items": [
+        {
+          "label": "Time Machine",
+          "detail": "Recover an earlier file"
+        },
+        {
+          "label": "FileVault",
+          "detail": "Encrypt the startup disk"
+        },
+        {
+          "label": "Activity Monitor",
+          "detail": "Inspect resource use"
+        }
+      ]
+    },
+    "question": "A Mac reports a volume error. The technician must inspect and attempt a non-destructive check before considering reformatting. Which step fits?",
+    "choices": [
+      "Open Disk Utility, select the correct volume, and run First Aid",
+      "Erase the physical disk immediately",
+      "Disable FileVault and delete the user",
+      "Use Activity Monitor to repartition the volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. First Aid is the diagnostic repair check; verify the selected volume and backup state first.",
+      "Not the best choice. Erasing is destructive and skips diagnosis and data preservation.",
+      "Not the best choice. FileVault affects encryption and deleting the account risks data loss; neither repairs the volume.",
+      "Not the best choice. Activity Monitor cannot repartition storage."
+    ]
+  }
+]

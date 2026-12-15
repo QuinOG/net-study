@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from '../../router';
 import { FiArrowLeft, FiArrowRight, FiAward, FiCheck, FiCheckCircle, FiChevronDown, FiClock, FiCopy, FiList, FiPlay, FiXCircle } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
@@ -9,10 +9,13 @@ import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javasc
 import json from 'react-syntax-highlighter/dist/esm/languages/prism/json';
 import python from 'react-syntax-highlighter/dist/esm/languages/prism/python';
 import { atomDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { UserContext } from '../../context/UserContext';
-import { findLesson, getCompletedLessonKeys, getNextLesson, markLessonCompleted } from '../../data/lessonCatalog';
+import { findLesson, getNextLesson } from '../../data/lessonCatalog';
+import { loadNetworkLesson } from '../../data/networkCourse';
+import useLessonCompletion from '../../hooks/useLessonCompletion';
+import { saveActiveTrack } from '../../utils/activeTrack';
 import { EmptyState, LoadingState } from '../foundations/Primitives';
 import LessonLab from './learning/LessonLab';
+import NetworkLessonReader from './learning/NetworkLessonReader';
 import '../../styles/ui/LessonDetail.css';
 
 SyntaxHighlighter.registerLanguage('bash', bash);
@@ -170,13 +173,24 @@ const markdownComponents = {
 
 export default function LessonDetail() {
   const { moduleId, lessonId } = useParams();
-  const { user, addXP } = useContext(UserContext);
+  const catalogLesson = useMemo(() => findLesson(moduleId, lessonId), [moduleId, lessonId]);
+  const nextLesson = useMemo(() => getNextLesson(moduleId, lessonId), [moduleId, lessonId]);
+
+  // Opening a lesson makes its course the one the dashboard and Paths show next.
+  useEffect(() => saveActiveTrack(catalogLesson?.trackId), [catalogLesson]);
+
+  if (catalogLesson?.networkObjective) {
+    return <NetworkLessonReader key={catalogLesson.key} lesson={catalogLesson} nextLesson={nextLesson} loadLesson={loadNetworkLesson} />;
+  }
+  return <MarkdownLesson moduleId={moduleId} lessonId={lessonId} catalogLesson={catalogLesson} nextLesson={nextLesson} />;
+}
+
+function MarkdownLesson({ moduleId, lessonId, catalogLesson, nextLesson }) {
+  const xpReward = catalogLesson?.xpReward || 100;
+  const [lessonCompleted, completeLesson] = useLessonCompletion(catalogLesson?.key || `module${moduleId}_lesson${lessonId}`, xpReward);
   const baseId = useId();
   const panelId = `${baseId}-panel`;
   const contentsId = `${baseId}-contents`;
-
-  const catalogLesson = useMemo(() => findLesson(moduleId, lessonId), [moduleId, lessonId]);
-  const nextLesson = useMemo(() => getNextLesson(moduleId, lessonId), [moduleId, lessonId]);
 
   const [markdown, setMarkdown] = useState('');
   const [loading, setLoading] = useState(true);
@@ -185,7 +199,6 @@ export default function LessonDetail() {
   const [contentsOpen, setContentsOpen] = useState(false);
   const [answers, setAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
-  const [lessonCompleted, setLessonCompleted] = useState(false);
 
   const readerRef = useRef(null);
   const panelRef = useRef(null);
@@ -218,9 +231,6 @@ export default function LessonDetail() {
         if (!cancelled) {
           const normalized = normalizeLineEndings(text);
           setMarkdown(normalized);
-          const completed = getCompletedLessonKeys(user?.id);
-          const key = catalogLesson?.key || `module${moduleId}_lesson${lessonId}`;
-          setLessonCompleted(completed.includes(key));
           setLoading(false);
         }
       } catch (err) {
@@ -234,7 +244,7 @@ export default function LessonDetail() {
 
     load();
     return () => { cancelled = true; };
-  }, [moduleId, lessonId, catalogLesson, user?.id]);
+  }, [moduleId, lessonId, catalogLesson]);
 
   // After footer navigation, bring the new section into view and move focus to it.
   useEffect(() => {
@@ -244,16 +254,6 @@ export default function LessonDetail() {
     if (reader && reader.getBoundingClientRect().top < 0) reader.scrollIntoView?.({ block: 'start' });
     panelRef.current?.focus({ preventScroll: true });
   }, [activeTab]);
-
-  const completeLesson = () => {
-    const key = catalogLesson?.key || `module${moduleId}_lesson${lessonId}`;
-    const alreadyDone = lessonCompleted;
-    markLessonCompleted(user?.id, key);
-    setLessonCompleted(true);
-    if (!alreadyDone && typeof addXP === 'function') {
-      addXP(catalogLesson?.xpReward || 100);
-    }
-  };
 
   const mcQuestions = quizQuestions.filter((q) => q.type === 'multiple-choice');
   const mcCorrectCount = mcQuestions.filter((q) => answers[q.id] === q.correctAnswer).length;
@@ -294,7 +294,6 @@ export default function LessonDetail() {
   const prevSection = activeIndex > 0 ? sections[activeIndex - 1] : null;
   const nextSection = activeIndex < sections.length - 1 ? sections[activeIndex + 1] : null;
   const labSectionId = sections[0]?.id;
-  const xpReward = catalogLesson?.xpReward || 100;
   const title = catalogLesson?.title || `Module ${moduleId} Lesson ${lessonId}`;
   const hasIndex = sections.length > 1;
 
@@ -330,8 +329,8 @@ export default function LessonDetail() {
   return (
     <div className="nq-reader" ref={readerRef}>
       <header className="nq-reader__top">
-        <Link to="/dashboard/learning-paths" className="nq-reader__back">
-          <FiArrowLeft aria-hidden="true" /> <span>Learning paths</span>
+        <Link to="/dashboard/learning-paths?track=labs" className="nq-reader__back">
+          <FiArrowLeft aria-hidden="true" /> <span>Extra labs</span>
         </Link>
         <div className="nq-reader__meta">
           <span className="nq-reader__duration"><FiClock aria-hidden="true" /> {catalogLesson?.duration || '25 min'}</span>

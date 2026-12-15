@@ -1,0 +1,290 @@
+[
+  {
+    "id": "1.1",
+    "title": "Shared field drive",
+    "question": "A field team moves a 12 GB video file between current Windows and macOS laptops. Which filesystem should the technician select for a new portable drive?",
+    "choices": ["FAT32, because both operating systems can read it", "exFAT, because both systems support it and it handles large files", "NTFS, because macOS writes to it by default", "APFS, because Windows natively uses it"],
+    "answer": 1,
+    "feedback": ["FAT32 has a 4 GB per-file limit, so the video will not fit.", "exFAT supports large files and is compatible with current Windows and macOS systems.", "Windows uses NTFS, but macOS does not provide full native NTFS write support by default.", "APFS is Apple's filesystem and is not natively supported for routine Windows use."]
+  },
+  {
+    "id": "1.2",
+    "title": "Preserve a profile",
+    "question": "A user's laptop must move to a newer operating system. The user has local files and settings, and the hardware and installed applications meet the new version's requirements. Which approach best preserves the existing environment?",
+    "choices": ["Run an in-place upgrade after backing up user data", "Format the system partition and perform a clean install", "Create a second boot partition and leave the old system active", "Replace the boot drive before checking application compatibility"],
+    "answer": 0,
+    "feedback": ["An in-place upgrade retains supported files, settings, and applications. A backup protects against upgrade failure.", "A clean install removes the existing environment and requires data and settings restoration.", "A multiboot setup creates a separate installation and does not upgrade the current environment.", "Replacing the drive alone does not perform an upgrade and adds unnecessary work."]
+  },
+  {
+    "id": "1.3",
+    "title": "Domain laptop edition",
+    "question": "A company is ordering a Windows 11 laptop that must join an on-premises Active Directory domain and use BitLocker. Which edition meets both requirements?",
+    "choices": ["Windows 11 Home", "Windows 11 Pro", "Windows 11 Home in S mode", "Windows 11 N"],
+    "answer": 1,
+    "feedback": ["Home does not support joining a traditional Active Directory domain and lacks the Pro BitLocker feature set.", "Pro supports domain joining and BitLocker.", "S mode restricts app installation and does not provide the required domain-join features.", "N omits certain media components; it does not add domain joining to Home features."]
+  },
+  {
+    "id": "1.4",
+    "title": "Service failure review",
+    "question": "A Windows service stopped overnight. The technician needs to read the system event recorded at the same time and then inspect the service's current state. Which pair of tools is most appropriate?",
+    "choices": ["Event Viewer, then Task Manager's Services view", "Disk Management, then Device Manager", "System Information, then Disk Cleanup", "File Explorer, then Performance Monitor"],
+    "answer": 0,
+    "feedback": ["Event Viewer shows logged service events, and Task Manager's Services view shows current service state.", "Disk Management handles volumes, while Device Manager handles hardware and drivers.", "System Information summarizes configuration, and Disk Cleanup removes selected files.", "File Explorer handles files, and Performance Monitor tracks system counters rather than managing service state."]
+  },
+  {
+    "id": "1.5",
+    "title": "Name lookup check",
+    "question": "A Windows client can reach a server by IP address but not by its hostname. Which command should the technician run first to check the DNS response for that hostname?",
+    "choices": ["chkdsk", "nslookup", "net user", "diskpart"],
+    "answer": 1,
+    "feedback": ["chkdsk checks a filesystem for errors, not name resolution.", "nslookup queries DNS and displays the response for a hostname.", "net user views or manages local user accounts.", "diskpart manages disks and partitions and does not test DNS."]
+  },
+  {
+    "id": "1.6",
+    "title": "Large text preference",
+    "question": "A new Windows user has low vision and asks for larger interface text without changing the screen resolution. Which setting should the technician adjust?",
+    "choices": ["Ease of Access or Accessibility text size", "Disk Management display settings", "Windows Defender Firewall rules", "Device Manager monitor driver properties"],
+    "answer": 0,
+    "feedback": ["Accessibility settings can increase text size while retaining the current display resolution.", "Disk Management configures storage volumes, not text display.", "Firewall rules control network traffic and do not change interface scaling.", "A monitor driver does not provide the user-facing text-size control needed here."]
+  },
+  {
+    "id": "1.7",
+    "title": "VPN name resolution",
+    "question": "A Windows laptop connects to the company VPN and can ping an internal file server by IP address. The server's short name does not resolve. What should the technician check first?",
+    "choices": ["Whether the VPN connection supplies the company DNS server and search suffix", "Whether the laptop's local firewall allows unsolicited inbound SMB traffic", "Whether the file server has a public DNS record", "Whether the laptop has a static public IP address"],
+    "answer": 0,
+    "feedback": ["The working IP path with failed name lookup points to VPN DNS settings or the search suffix.", "A client does not need to accept unsolicited inbound SMB traffic to resolve a server name.", "An internal host should resolve through the company's DNS service, not require a public record.", "A static public address is unrelated to resolving an internal hostname over VPN."]
+  },
+  {
+    "id": "1.8",
+    "title": "Prepare a managed Mac",
+    "question": "A managed Mac is being reassigned. The technician must verify the disk layout and erase the internal volume under the organization's approved redeployment process. Which built-in tool is designed for this disk task?",
+    "choices": ["Disk Utility", "Keychain Access", "Activity Monitor", "Time Machine"],
+    "answer": 0,
+    "feedback": ["Disk Utility displays and manages disks, containers, and volumes, including erase operations.", "Keychain Access manages credentials and certificates.", "Activity Monitor shows running processes and resource use.", "Time Machine manages backups and restore points, not disk layout or erase operations."]
+  },
+  {
+    "id": "1.9",
+    "title": "Inspect a Linux file",
+    "question": "On a Linux workstation, a technician needs to see the permissions on /srv/reports/q1.csv before copying it to the current user's home directory. Which command displays the file's permissions in a readable listing?",
+    "choices": ["ls -l /srv/reports/q1.csv", "pwd /srv/reports/q1.csv", "chmod /srv/reports/q1.csv", "mount /srv/reports/q1.csv"],
+    "answer": 0,
+    "feedback": ["ls -l displays the file mode, owner, group, size, and name.", "pwd prints the current working directory and does not inspect a file's mode.", "chmod changes permissions and should not be used merely to inspect them.", "mount attaches a filesystem and is not a file-permission inspection command."]
+  },
+  {
+    "id": "1.10",
+    "title": "Remote application rollout",
+    "question": "A company must install a large application on 80 remote laptops. Many users have slow links, and every laptop is managed. Which deployment plan best limits repeated downloads while maintaining consistent installation?",
+    "choices": ["Use the management platform's staged deployment with local or peer cache support", "Email each user the installer and ask them to run it at the same time", "Have each user download a separate copy from an unverified mirror", "Push the installation during business hours without checking network impact"],
+    "answer": 0,
+    "feedback": ["Managed staged deployment with caching reduces duplicate WAN transfers and provides consistent control.", "Emailing a large installer creates uncontrolled copies and offers no reliable deployment tracking.", "An unverified mirror creates integrity and security risks.", "An uncoordinated push can saturate limited links and disrupt users."]
+  },
+  {
+    "id": "1.11",
+    "title": "Mailbox access setup",
+    "question": "A new employee can sign in to the company's cloud portal but cannot open the desktop mail app or the shared project drive. Their account has no assigned productivity license. What should the administrator do?",
+    "choices": ["Assign a license that includes the required mail and storage services, then verify service provisioning", "Reset the user's password and remove multifactor authentication", "Create a second personal account outside the company tenant", "Disable identity synchronization for the entire organization"],
+    "answer": 0,
+    "feedback": ["The required cloud services must be included in an assigned license and provisioned for the user's account.", "The user can already authenticate, and weakening authentication does not grant service entitlement.", "A personal account will not provide the organization's managed mailbox or shared drive.", "Disabling tenant-wide synchronization is unrelated and could disrupt many users."]
+  },
+  {
+    "id": "2.1",
+    "title": "Temporary folder access",
+    "question": "A contractor needs read access to one project folder for five days. Which control best limits the access to the stated need?",
+    "choices": ["Grant the contractor a temporary account with read-only permission to that folder and an expiration date", "Add the contractor to the domain administrators group for the week", "Share the entire department drive with anyone who has the link", "Give the contractor a coworker's password"],
+    "answer": 0,
+    "feedback": ["A scoped, read-only, expiring grant follows least privilege and limits the access period.", "Domain administrator rights grant far more access than the task requires.", "A broad link exposes unrelated department data and may be difficult to control.", "Sharing credentials removes accountability and bypasses individual access controls."]
+  },
+  {
+    "id": "2.2",
+    "title": "Single application exception",
+    "question": "A standard Windows user needs to use an approved inventory client. The local firewall blocks its outbound connection. What is the safest configuration change?",
+    "choices": ["Create a narrowly scoped outbound firewall rule for the approved executable and required destination", "Turn off the firewall for every network profile", "Make the user a local administrator and leave the firewall unchanged", "Allow all inbound and outbound traffic for the user's account"],
+    "answer": 0,
+    "feedback": ["A rule limited to the application and required destination permits the business traffic with minimal exposure.", "Disabling the firewall removes protection for all applications and connections.", "Administrator membership does not address the firewall rule and grants excess privileges.", "A broad allow rule exposes the system beyond the application's stated need."]
+  },
+  {
+    "id": "2.3",
+    "title": "Individual Wi-Fi accounts",
+    "question": "A clinic wants staff to authenticate to Wi-Fi with individual credentials so it can revoke one person's access without changing everyone's password. Which setup best meets this requirement?",
+    "choices": ["WPA2 or WPA3 Enterprise with 802.1X authentication backed by an authentication server", "WPA2 Personal with one shared passphrase posted at reception", "An open network with a captive portal that accepts any name", "WEP with a separate SSID for each department"],
+    "answer": 0,
+    "feedback": ["Enterprise mode supports individual 802.1X credentials and per-user access control.", "Personal mode uses a shared passphrase, so revocation affects everyone who knows it.", "An open network with arbitrary names does not authenticate users reliably.", "WEP is obsolete and separate SSIDs do not provide individual authentication."]
+  },
+  {
+    "id": "2.4",
+    "title": "Fake security alerts",
+    "question": "A workstation displays repeated fake antivirus alerts and files have unexpected extensions. What should the technician do first?",
+    "choices": ["Disconnect the workstation from networks and follow the organization's malware incident process", "Pay the displayed fee to stop the alerts", "Delete the affected files and reconnect the workstation", "Disable endpoint protection so the alerts stop"],
+    "answer": 0,
+    "feedback": ["Network isolation limits further spread or data transfer while the incident is handled through approved procedures.", "Paying a fake alert does not restore trust and can expose payment information.", "Deleting files may destroy evidence or data, and reconnecting could spread the infection.", "Disabling endpoint protection weakens defenses during a suspected infection."]
+  },
+  {
+    "id": "2.5",
+    "title": "Urgent password request",
+    "question": "An employee receives a text from someone claiming to be the help desk, asking for the employee's password to prevent account suspension. What should the employee do?",
+    "choices": ["Do not share the password, and contact the help desk through a known company channel to verify and report the request", "Reply with the password after asking the sender to confirm the employee's name", "Open the link in the message and enter the current password to check whether it is genuine", "Forward the message to coworkers and ask them to test the link"],
+    "answer": 0,
+    "feedback": ["Using a known contact method verifies the request without exposing credentials and allows reporting.", "A sender who knows a name could still be impersonating support, and passwords should not be shared.", "A link in the unsolicited message could lead to credential theft.", "Coworkers should not be asked to interact with a suspicious link."]
+  },
+  {
+    "id": "2.6",
+    "title": "Contain a compromised PC",
+    "question": "A staff PC is confirmed to have ransomware. The organization has clean backups and an incident response procedure. Which sequence is the best next course of action?",
+    "choices": ["Isolate the PC, notify the incident response contact, preserve required evidence, rebuild from trusted media, restore validated data, then verify before reconnecting", "Reconnect the PC to the file server, copy all files, then run a scan", "Delete the ransom note, reboot normally, and ask the user to resume work", "Pay the demand, reconnect the PC, and determine the scope later"],
+    "answer": 0,
+    "feedback": ["Isolation and escalation limit harm. A trusted rebuild and validated restore reduce the chance of reinfection before reconnection.", "Connecting to shared storage can spread the malware, and copied files may be unsafe.", "A reboot does not remove ransomware and can destroy useful evidence.", "Payment does not guarantee recovery, and reconnecting before containment risks further damage."]
+  },
+  {
+    "id": "2.7",
+    "title": "Shared workstation roles",
+    "question": "Several staff members use one reception PC. Each person must have an individual audit trail, and only supervisors may install software. Which setup is best?",
+    "choices": ["Create separate standard user accounts and reserve an administrator account for authorized maintenance", "Use one shared administrator account for every shift", "Set one shared standard account and store its password beside the PC", "Give every staff member the administrator password for urgent work"],
+    "answer": 0,
+    "feedback": ["Separate accounts support accountability, and standard privileges restrict software installation to authorized administrators.", "A shared administrator identity prevents reliable attribution and grants excessive access.", "A shared account weakens accountability, and posting its password exposes the account.", "Broad administrator access violates least privilege and makes actions hard to attribute."]
+  },
+  {
+    "id": "2.8",
+    "title": "Lost managed phone",
+    "question": "An employee reports that a managed phone containing company mail is missing. The device is enrolled in mobile device management and may be offline. What should the administrator do first?",
+    "choices": ["Mark it lost in the management console, revoke its sessions or tokens, and queue a remote lock or wipe per policy", "Wait for the employee to find it before changing account access", "Remove the phone's screen lock from the management policy", "Send the employee's password to the phone by text message"],
+    "answer": 0,
+    "feedback": ["The lost-device process can revoke access and queue protective actions even if the phone reconnects later.", "Waiting leaves company mail and sessions at risk.", "Removing the lock weakens protection for data on the missing phone.", "Sending a password to the missing device could expose the account."]
+  },
+  {
+    "id": "2.9",
+    "title": "Failed drive disposal",
+    "question": "A failed HDD contains regulated customer records. The retention policy requires documented physical destruction because the drive cannot be sanitized reliably. What should the technician do?",
+    "choices": ["Maintain chain-of-custody records and send the drive to an approved destruction service", "Put the drive in general recycling after removing its label", "Run a format command repeatedly and discard it without recording the action", "Keep the drive in an unlocked desk drawer indefinitely"],
+    "answer": 0,
+    "feedback": ["Documented custody and approved physical destruction meet the stated policy when sanitization cannot be verified.", "Removing a label does not protect the data, and general recycling is not controlled destruction.", "Formatting cannot reliably sanitize a failed HDD and does not satisfy the required evidence.", "Unsecured indefinite storage leaves sensitive data at risk and does not complete disposal."]
+  },
+  {
+    "id": "2.10",
+    "title": "Guest network isolation",
+    "question": "A small office router provides staff Wi-Fi and a guest SSID. Guests need Internet access but must not reach office PCs or the router's management page. Which configuration is best?",
+    "choices": ["Enable guest isolation with a separate guest network, deny access to the LAN and management interface, and allow only required Internet traffic", "Use the same password and LAN for guests and staff", "Disable the router firewall so guest browsing works", "Expose the router management page to the Internet for easier support"],
+    "answer": 0,
+    "feedback": ["A separated guest network with restricted routes gives visitors Internet access without exposing internal devices or administration.", "A shared LAN removes the intended separation and exposes office devices.", "Disabling the firewall increases exposure and is unnecessary for guest access.", "Internet-facing management creates an avoidable attack path."]
+  },
+  {
+    "id": "2.11",
+    "title": "Unexpected extension warning",
+    "question": "A browser warns that a site certificate is invalid, and an unfamiliar extension recently appeared. The user needs to access payroll. What is the safest response?",
+    "choices": ["Do not enter credentials, close the site, disable or remove the unapproved extension through approved controls, and report the warning", "Bypass the certificate warning and enter credentials because the site name looks familiar", "Turn off browser security checks and keep the extension enabled", "Install another extension recommended by a pop-up on the page"],
+    "answer": 0,
+    "feedback": ["An invalid certificate and unexpected extension require stopping credential entry and reporting for investigation.", "A familiar name does not prove the connection is secure when certificate validation fails.", "Disabling checks removes safeguards and leaves the unapproved extension active.", "A page pop-up is not a trusted source for additional browser software."]
+  },
+  {
+    "id": "3.1",
+    "title": "System file corruption",
+    "question": "Windows starts, but built-in components crash after a power loss. The disk is healthy and recent updates are not involved. Which command should the technician use to check and repair protected Windows system files?",
+    "choices": ["sfc /scannow", "format C:", "net use", "diskpart"],
+    "answer": 0,
+    "feedback": ["System File Checker scans protected operating system files and repairs supported corruption.", "Formatting the system volume would erase the installation and is not an initial repair step.", "net use connects to shared resources and does not repair system files.", "diskpart manages disks and partitions, not protected file integrity."]
+  },
+  {
+    "id": "3.2",
+    "title": "App update blocked",
+    "question": "A managed Android phone cannot update one approved app. The user has little free storage, and Bluetooth pairing to a headset also fails. What is the best first troubleshooting step?",
+    "choices": ["Check available storage and the app store's update status, then separately verify Bluetooth is enabled and remove stale pairing before pairing again", "Factory reset the phone immediately", "Install the app from an unofficial website and replace the headset", "Disable all management policies and retry both tasks"],
+    "answer": 0,
+    "feedback": ["Low storage can block updates. Bluetooth should be diagnosed through its own settings and pairing state.", "A factory reset is disruptive and premature before checking common causes.", "Unofficial app sources create security risk, and the headset has not been shown to be faulty.", "Removing management controls is not justified and does not isolate either issue."]
+  },
+  {
+    "id": "3.3",
+    "title": "Sideloaded app traffic",
+    "question": "A managed phone's cellular data use spikes after the user sideloads an unknown app. What should support do first?",
+    "choices": ["Contain the device by disabling network access, notify the security team, and follow the approved inspection and removal process", "Delete the usage report and leave the app installed", "Grant the app unrestricted background data so it can finish its task", "Install a second unverified app that claims to clean phones"],
+    "answer": 0,
+    "feedback": ["Unexpected traffic from an unknown app warrants containment and security review before cleanup.", "Removing the report destroys useful evidence and does not stop the traffic.", "Unrestricted data access could increase exposure or data loss.", "A second unverified app adds risk and does not establish a trusted cleanup process."]
+  },
+  {
+    "id": "3.4",
+    "title": "Browser redirect incident",
+    "question": "A workstation redirects searches to unfamiliar sites, antivirus reports a threat, and files are missing. What should the technician do first?",
+    "choices": ["Disconnect it from the network and follow the organization's endpoint security incident process", "Clear browser history and return it to the user", "Disable antivirus and repeat the search", "Copy all user files to a shared drive before notifying anyone"],
+    "answer": 0,
+    "feedback": ["The combination of redirects, a threat alert, and missing files suggests compromise that needs containment and escalation.", "Clearing history does not address malware or missing files.", "Disabling antivirus removes a protective control and does not resolve the incident.", "Copying files may spread malware and risks losing evidence before the incident is assessed."]
+  },
+  {
+    "id": "4.1",
+    "title": "Useful ticket update",
+    "question": "A user's accounting application fails after sign-in. The technician confirmed other users can open it, captured the exact error, and found the user's profile service stopped. The service restart did not help. What is the best ticket update?",
+    "choices": ["Record the user impact, exact error, comparison with other users, service state, restart result, and next escalation to the application team", "Write 'app broken, tried things' and close the ticket", "Record the user's password so the next technician can reproduce the failure", "Change the ticket to low priority without noting the business impact"],
+    "answer": 0,
+    "feedback": ["This update preserves reproducible facts, completed steps, impact, and a clear next action.", "The note omits evidence and prematurely closes an unresolved issue.", "Passwords must not be stored in ticket notes.", "Priority should reflect impact, and the change does not document troubleshooting."]
+  },
+  {
+    "id": "4.2",
+    "title": "Firmware change proposal",
+    "question": "A technician proposes a firmware update for 40 point-of-sale terminals after hours. The proposal lists the change window and test plan but no recovery path if terminals fail to boot. What must be added before approval?",
+    "choices": ["A documented rollback or recovery plan with required media, steps, and decision criteria", "A promise that the update will not fail", "A list of every employee's personal phone number", "A step to update all terminals simultaneously before testing one"],
+    "answer": 0,
+    "feedback": ["A change needs a defined recovery path and criteria for reverting if the update causes failure.", "A guarantee does not describe how to recover from a real failure.", "Personal phone numbers are not a rollback plan and may expose private information.", "Updating the entire fleet before a pilot increases impact and does not enable recovery."]
+  },
+  {
+    "id": "4.3",
+    "title": "Tuesday folder restore",
+    "question": "A file server runs daily full backups on Sundays and daily incremental backups Monday through Friday. A folder must be restored to its state at the end of Tuesday. Which backup set is needed?",
+    "choices": ["Sunday's full backup and Monday's and Tuesday's incremental backups", "Only Tuesday's incremental backup", "Sunday's full backup and Friday's incremental backup", "Monday's incremental backup and Wednesday's incremental backup"],
+    "answer": 0,
+    "feedback": ["An incremental restore starts with the last full backup and applies each incremental through Tuesday.", "An incremental backup contains changes since the prior backup, not a complete folder copy.", "Friday's incremental would apply changes after the requested restore point.", "This set lacks the full baseline and includes a backup after the target time."]
+  },
+  {
+    "id": "4.4",
+    "title": "Open a desktop safely",
+    "question": "A desktop must be opened to replace a fan. Which preparation best reduces electrical and electrostatic risk?",
+    "choices": ["Shut down, unplug power, follow the service guidance for stored energy, and use ESD controls while handling components", "Leave the PC connected to power so the chassis remains grounded, then touch the board directly", "Open the power supply to inspect its fan before unplugging the PC", "Work on carpet and place removed memory on the case"],
+    "answer": 0,
+    "feedback": ["Disconnecting power, respecting stored energy, and using ESD precautions protect the technician and parts.", "The device should be unplugged before service, and direct contact with components risks ESD damage.", "Power supplies can retain hazardous voltage and should not be opened for routine service.", "Carpet increases static risk, and memory should be placed in suitable ESD-safe packaging."]
+  },
+  {
+    "id": "4.5",
+    "title": "Dusty server closet",
+    "question": "A server closet has visible dust buildup, temperatures above the equipment's recommended range, and brief voltage drops. What should the technician recommend first?",
+    "choices": ["Escalate cooling and power conditions, arrange safe cleaning with equipment guidance, and use appropriately rated UPS protection", "Open the server covers while equipment runs and blow dust into the room", "Disable temperature alerts so staff are not interrupted", "Plug every server into an inexpensive consumer power strip and ignore the voltage drops"],
+    "answer": 0,
+    "feedback": ["The reported heat and power conditions need correction, and cleaning should follow safe equipment procedures.", "Cleaning running equipment can expose components to damage and spread dust.", "Disabling alerts hides the symptoms without fixing the environment.", "An ordinary power strip does not correct voltage drops or provide UPS battery protection."]
+  },
+  {
+    "id": "4.6",
+    "title": "Private record in a ticket",
+    "question": "A support ticket attachment contains another customer's medical record by mistake. What should the technician do?",
+    "choices": ["Restrict further access, preserve the incident details, and notify the organization's privacy or security contact through the approved process", "Forward the attachment to the affected customer's manager for identification", "Delete the ticket and all logs without telling anyone", "Copy the record into a personal account so it is available for review"],
+    "answer": 0,
+    "feedback": ["Limiting access and reporting through the approved process supports containment and required review while retaining incident records.", "Forwarding the record can expand exposure and may disclose it to an unauthorized person.", "Deleting records can destroy evidence and conceals a possible privacy incident.", "Copying sensitive data to a personal account creates another unauthorized disclosure."]
+  },
+  {
+    "id": "4.7",
+    "title": "Explain a repair delay",
+    "question": "A laptop repair is delayed because a replacement board has not arrived. The user asks when the laptop will be ready. What should the technician say?",
+    "choices": ["Explain that the part is delayed, give the current estimated update time, and offer an approved loaner if available", "Say another named customer caused the delay and share that customer's ticket details", "Promise completion today despite having no delivery estimate", "Use unexplained technical abbreviations and end the conversation"],
+    "answer": 0,
+    "feedback": ["This gives a clear status, a realistic next update, and a practical option without exposing another customer's information.", "Another customer's ticket details are private and do not help explain the user's own repair.", "An unsupported promise creates a false expectation.", "Clear language helps the user understand the status and next step."]
+  },
+  {
+    "id": "4.8",
+    "title": "Review a drive mapping script",
+    "question": "A PowerShell script maps a network drive at sign-in. Before deployment, what should the technician verify?",
+    "choices": ["Review the script's commands, target share, credential handling, required privileges, and effect on existing mappings", "Run it as domain administrator on every computer without reading it", "Disable script execution controls for all users", "Ask users to paste their passwords into the script file"],
+    "answer": 0,
+    "feedback": ["Reviewing behavior, access needs, and credential handling helps detect unintended changes and security risks.", "Unreviewed execution with high privileges can cause broad damage.", "Removing execution controls across the organization is excessive and unrelated to safe review.", "Passwords in scripts can be exposed and should not be collected that way."]
+  },
+  {
+    "id": "4.9",
+    "title": "Remote support session",
+    "question": "A remote employee needs help with a desktop setting. Company policy requires user consent and an auditable session. Which approach is appropriate?",
+    "choices": ["Use the company's approved remote support tool, verify the employee, obtain consent, and keep the session within policy", "Ask the employee to install an unknown remote access application from a search result", "Use a public computer's remote desktop service without telling the employee", "Request the employee's account password and sign in as them"],
+    "answer": 0,
+    "feedback": ["An approved tool with identity verification, consent, and an audit trail meets the stated support requirements.", "Unknown software may be malicious and lacks the required controls.", "An unapproved public device creates security and privacy risks and bypasses consent.", "Technicians should not request a user's password or impersonate the user."]
+  },
+  {
+    "id": "4.10",
+    "title": "Check an AI repair suggestion",
+    "question": "An AI assistant says a Windows error can be fixed by deleting a registry key and restarting a service. The answer gives no source, and the PC is used for payroll. What should the technician do before sharing or applying the advice?",
+    "choices": ["Verify the claim against trusted vendor documentation and the organization's procedures, assess impact, and protect any sensitive details", "Run the registry change immediately because the explanation sounds confident", "Paste the full payroll logs into a public AI tool to get a more detailed answer", "Tell the user the fix is confirmed without checking it"],
+    "answer": 0,
+    "feedback": ["Independent verification, impact review, and data protection are required before using unverified advice on a business system.", "Confident wording is not evidence, and registry changes can disrupt the system.", "Payroll logs may contain sensitive information and should not be exposed to an unapproved service.", "The technician must confirm the fix before presenting it as fact."]
+  }
+]

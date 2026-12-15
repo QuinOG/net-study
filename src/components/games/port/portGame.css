@@ -1,0 +1,5 @@
+/* Service names run longer than port numbers, so keep whole words on one line. */
+.port-game .pp-tiles.is-compact .pp-tile__value {
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.1;
+}

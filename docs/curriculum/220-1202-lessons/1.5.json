@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Navigate files and inspect network settings",
+    "opening": "Match Windows commands to the question.",
+    "paragraphs": [
+      "ipconfig displays addressing and can renew DHCP leases; ping tests reachability; nslookup queries DNS; tracert and pathping examine the route; netstat lists connections and listeners; net use maps network resources.",
+      "For storage, chkdsk checks a volume, diskpart manages disks and partitions, and format creates a filesystem. For files, dir lists, cd changes directory, md creates, rmdir removes directories, and robocopy copies trees. Use /? to check syntax and avoid destructive switches. For example, use robocopy to copy a project folder and review its summary before removing the source; use chkdsk to inspect a volume before considering repair, gpresult to see applied policy, and sfc to check protected system files. Treat format and diskpart as potentially destructive, verify the target disk twice, and never run them as exploratory commands."
+    ],
+    "example": "A workstation can reach local printers but no remote sites. The technician runs ipconfig to check whether a default gateway was assigned.",
+    "visual": {
+      "kind": "compare",
+      "title": "Navigate files and inspect network settings",
+      "items": [
+        {
+          "label": "cd",
+          "detail": "Change directories"
+        },
+        {
+          "label": "dir",
+          "detail": "List files"
+        },
+        {
+          "label": "ipconfig",
+          "detail": "Inspect network settings"
+        }
+      ]
+    },
+    "question": "A Windows client has a valid IP address but cannot resolve intranet.example. Which command best isolates DNS lookup behavior?",
+    "choices": [
+      "ping 127.0.0.1",
+      "nslookup intranet.example",
+      "chkdsk C:",
+      "netstat -an"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Loopback ping checks the local TCP/IP stack, not DNS resolution for the requested name.",
+      "Correct. nslookup queries DNS and reports whether the name resolves and which server answered.",
+      "Not the best choice. chkdsk checks a filesystem for errors and is unrelated to name resolution.",
+      "Not the best choice. netstat displays connections and listening ports, not DNS lookup results."
+    ]
+  },
+  {
+    "title": "Select commands for repair and diagnostics",
+    "opening": "Use a diagnostic sequence that separates local configuration, reachability, and name resolution.",
+    "paragraphs": [
+      "ipconfig /all reveals address, mask, gateway, DHCP, and DNS servers.",
+      "Ping the loopback or gateway to test local stack and link reachability; ping a known IP to check upstream connectivity; nslookup checks DNS independently. tracert locates where a route stops, and net use checks mapped resource connections. For OS integrity, sfc repairs protected system files; gpupdate refreshes policy. Do not run disk or repair commands without a clear need.",
+      "To copy a directory tree and keep file metadata, compare robocopy with a basic copy. Use gpupdate to refresh policy and gpresult to see which policies applied. SFC checks protected Windows files. DISM can repair the Windows image that supplies replacements."
+    ],
+    "example": "A PC starts normally but reports damaged protected files. The technician runs sfc /scannow and reviews its repair report.",
+    "visual": {
+      "kind": "compare",
+      "title": "Select commands for repair and diagnostics",
+      "items": [
+        {
+          "label": "sfc",
+          "detail": "Check protected system files"
+        },
+        {
+          "label": "chkdsk",
+          "detail": "Check filesystem consistency"
+        },
+        {
+          "label": "DISM",
+          "detail": "Service the Windows image"
+        }
+      ]
+    },
+    "question": "A client can ping 8.8.8.8, but nslookup portal.example fails. Which next check is most useful?",
+    "choices": [
+      "Inspect the configured DNS server with ipconfig /all",
+      "Run format on the system volume",
+      "Use netstat to clear DNS cache",
+      "Run chkdsk because DNS uses disk space"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The successful IP ping shows some network reachability. Verify the DNS server setting and test the query path directly.",
+      "Not the best choice. Formatting the system volume is destructive and unrelated to a DNS lookup failure.",
+      "Not the best choice. netstat reports socket state; it does not clear cache or verify the configured resolver.",
+      "Not the best choice. chkdsk checks filesystem integrity, not DNS settings."
+    ]
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "title": "Protect data in transit and at rest",
+    "opening": "A clinic sends appointment details to a hosted service and stores patient records on a server. Staff need protection while records move and while they remain stored.",
+    "paragraphs": [
+      "Data in transit moves across a network or between processes. Encryption in transit protects its contents from people who can observe the connection. Transport Layer Security (TLS) is commonly used to protect web connections.",
+      "Data at rest is stored on a disk, backup, or other storage. Disk or file encryption protects it if someone obtains the storage. Encryption does not replace access controls, backups, or secure key management.",
+      "Encryption changes readable data into ciphertext using a key. The right key is needed to recover the original data. Protect keys separately and limit who can use them.",
+      "Choose protections based on where data travels and where it is stored. Check that applications validate certificates and that storage encryption covers backups and removable copies where required. Organizations also map data handling to applicable rules, such as PCI DSS for payment card data or GDPR for covered personal data, including relevant data locality requirements."
+    ],
+    "example": "The clinic enables TLS for its web portal and database connections, encrypts server disks and backups, and restricts encryption key access to designated administrators.",
+    "question": "A lost encrypted backup drive contains customer records. Which control most directly reduces the chance that someone can read the records from the drive?",
+    "choices": [
+      "Encryption at rest with protected keys",
+      "A firewall rule that blocks inbound web traffic",
+      "A network monitor that records connection volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The drive contents remain ciphertext without the key.",
+      "This controls network traffic and does not protect data already on the drive.",
+      "Monitoring can help detect activity, but it does not make stored data unreadable."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect data in transit and at rest",
+      "items": [
+        {
+          "label": "In transit",
+          "detail": "Protect data while moving between systems"
+        },
+        {
+          "label": "At rest",
+          "detail": "Encrypt stored files and volumes"
+        },
+        {
+          "label": "Key access",
+          "detail": "Restrict who can decrypt protected data"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use certificates, PKI, and identity controls",
+    "opening": "An employee sees a browser warning when opening the company payroll site. The site normally uses a certificate to prove its identity and protect the connection.",
+    "paragraphs": [
+      "A digital certificate binds an identity, such as a website name, to a public key. A certificate authority (CA) verifies the request under its rules and signs the certificate.",
+      "Public key infrastructure (PKI) is the system of authorities, certificates, policies, and processes used to establish trust in public keys. A client checks the certificate name, validity period, issuer chain, and revocation status when supported.",
+      "A warning can mean the certificate expired, names the wrong site, or cannot be traced to a trusted authority. A self-signed certificate is signed by its own key rather than a trusted CA, so clients may warn even when it is used on a legitimate internal service. Verify its identity and fingerprint through an approved channel before an administrator adds trust; never ask users to bypass an unexpected warning.",
+      "Identity controls connect a person or device to an account. Stronger controls can include multifactor authentication, which asks for evidence from separate categories such as something known and something possessed."
+    ],
+    "example": "The help desk checks the payroll address and reports an expired certificate to the service owner. The owner renews it through the approved CA, then verifies the browser warning is gone.",
+    "question": "A user receives a certificate name mismatch for the payroll portal. What is the safest next action?",
+    "choices": [
+      "Ask the user to bypass the warning and continue",
+      "Verify the address and report the mismatch to the service owner",
+      "Install the displayed certificate as trusted on every workstation"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Bypassing the warning can expose credentials or data to an impostor site.",
+      "Correct. A name mismatch needs investigation before the user sends sensitive data.",
+      "Trusting an unverified certificate can make future impersonation easier."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use certificates, PKI, and identity controls",
+      "items": [
+        {
+          "label": "Certificate",
+          "detail": "Binds an identity to a public key"
+        },
+        {
+          "label": "CA",
+          "detail": "Signs certificates after validating requests"
+        },
+        {
+          "label": "PKI",
+          "detail": "Manages trust, issuance, and revocation"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Separate authentication from authorization",
+    "opening": "A contractor signs in successfully to the company portal but cannot open the finance application. The two checks answer different questions.",
+    "paragraphs": [
+      "Authentication verifies who or what is requesting access. A password, security key, or approved device certificate can provide evidence of identity. Single sign-on (SSO) lets a user authenticate once to access multiple approved services; it does not grant permission to every service.",
+      "Authorization decides what an authenticated identity may do. An account can be valid but lack permission to view a particular application or record.",
+      "Use separate steps to investigate access problems. Confirm that sign-in succeeded, then check the account's assigned role, resource policy, and current approval.",
+      "Keep identity proof and permissions current. Remove access when a contract ends, and review temporary grants before they expire. Geofencing can use a device's location to allow or restrict access under policy, but location alone does not prove identity. Some policies also require access only during approved hours; time-based rules should use reliable clocks and provide a process for legitimate exceptions.\n                           A central identity service can authenticate users for network access. RADIUS commonly supports network access such as Wi-Fi or VPN, while TACACS+ is often used for administrator access to network devices. LDAP provides directory lookups, and SAML can carry an authentication assertion between an identity provider and a service for SSO. These protocols have different roles, so check which system authenticates the user and which assigns permissions."
+    ],
+    "example": "The portal confirms the contractor's identity, but the application denies access because the account has no approved project role. The manager approves the needed role for the contract period, and the administrator records the change.",
+    "question": "An employee signs in with multifactor authentication but receives an access denied message for payroll. Which check should the administrator review first?",
+    "choices": [
+      "Whether the employee's account has the required payroll authorization",
+      "Whether the payroll server has a public IP address",
+      "Whether the employee can authenticate to a guest Wi-Fi network"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Successful authentication does not grant permission to every resource.",
+      "Public addressing does not determine this user's authorization.",
+      "Guest Wi-Fi access is separate from the payroll application's access decision."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Separate authentication from authorization",
+      "items": [
+        {
+          "label": "Authentication",
+          "detail": "Verifies the identity making a request"
+        },
+        {
+          "label": "Authorization",
+          "detail": "Decides what that identity may access"
+        },
+        {
+          "label": "SSO",
+          "detail": "Reuses login across approved services"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply least privilege and role-based access",
+    "opening": "A new support technician needs to reset user passwords but does not need to read payroll files or change firewall policy.",
+    "paragraphs": [
+      "Least privilege gives each person or service only the permissions needed for its assigned work, for only as long as needed. Fewer permissions limit the impact of mistakes or account compromise.",
+      "Role-based access control (RBAC) assigns permissions to job roles. Administrators then assign people to the roles that match their duties, rather than granting each person a broad collection of direct permissions.",
+      "Separate routine accounts from privileged accounts. Use an approved elevated account only for tasks that need it, and protect it with strong authentication and logging.",
+      "Review role membership when duties change and on a schedule. Remove unused access and make temporary permissions expire automatically when possible."
+    ],
+    "example": "The technician receives a help-desk role that permits password resets for standard accounts. A separate approval is required for privileged accounts, and the role is reviewed at the end of the assignment.",
+    "question": "A contractor needs read access to one project folder for two weeks. Which approach best applies least privilege?",
+    "choices": [
+      "Add the contractor to the broad employee administrator group",
+      "Grant read access to that folder and set an end date",
+      "Share a manager's account until the project ends"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The administrator group grants far more access than the task requires.",
+      "Correct. The permission is limited to the needed resource and time period.",
+      "Shared accounts obscure accountability and expose unrelated permissions."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply least privilege and role-based access",
+      "items": [
+        {
+          "label": "Least privilege",
+          "detail": "Grant only task-required permissions"
+        },
+        {
+          "label": "RBAC",
+          "detail": "Assign access through defined job roles"
+        },
+        {
+          "label": "Review",
+          "detail": "Remove permissions no longer needed"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Segment regulated, guest, and operational devices",
+    "opening": "A small office adds guest Wi-Fi, building sensors, and a system that stores regulated customer records. The devices should not all share the same network access.",
+    "paragraphs": [
+      "Network segmentation divides a network into separate areas and controls traffic between them. Virtual local area networks (VLANs), firewall zones, and separate physical networks can provide boundaries.",
+      "Place guest devices in a segment that can reach the internet but not internal systems. Keep regulated data systems in a restricted segment with only approved users and services allowed across the boundary.",
+      "Operational devices such as cameras or building controllers often need to contact a small set of management or update services. Limit their permitted destinations and block unnecessary paths to user workstations and sensitive systems.",
+      "Segmentation reduces exposure, but it does not replace secure device settings or identity checks. Protect equipment rooms and network cabinets with physical controls such as locks and cameras. A honeypot or honeynet is a monitored decoy used to detect or study unauthorized activity, not a production service. Document which connections each business service requires, then test the allowed and denied paths.\n                           Risk combines the likelihood of a harmful event with its potential impact. A vulnerability is a weakness, a threat is a possible cause of harm, and an exploit is a way to take advantage of a vulnerability. Security controls help protect confidentiality, integrity, and availability: for example, guest isolation limits disclosure, configuration controls prevent unauthorized changes, and redundant links support availability. Review these effects when deciding how to segment IoT, operational technology (OT), or supervisory control and data acquisition (SCADA) devices. A bring-your-own-device (BYOD) segment should also limit access to only the services personal devices require."
+    ],
+    "example": "The office puts visitors on a guest VLAN with internet access only, sensors on an operational VLAN that can reach a management server, and customer records behind a firewall rule limited to the application servers.",
+    "question": "A guest needs internet access during a visit. Which design best limits access to office resources?",
+    "choices": [
+      "Place the guest on the employee VLAN and rely on a sign-in notice",
+      "Use an isolated guest segment that permits internet access only",
+      "Give the guest the operational device network because it has few users"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A notice does not restrict network paths to internal resources.",
+      "Correct. A separate segment with an internet-only policy limits reach.",
+      "Low user count does not make the operational network appropriate for guests."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Segment regulated, guest, and operational devices",
+      "items": [
+        {
+          "label": "Guest",
+          "detail": "Allow internet while blocking internal systems"
+        },
+        {
+          "label": "Operational",
+          "detail": "Isolate devices from general user traffic"
+        },
+        {
+          "label": "Regulated",
+          "detail": "Limit access to approved data paths"
+        }
+      ]
+    }
+  }
+]

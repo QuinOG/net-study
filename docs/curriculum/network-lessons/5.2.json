@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Match cable type and category to the link",
+    "opening": "A contractor replaces a cable between an office switch and a desk. The new link negotiates at 100 Mbps, although the switch and computer support 1 Gbps. The technician checks the cable and link requirements before changing equipment.",
+    "paragraphs": [
+      "Match the medium and rating to the equipment, distance, and environment. Ethernet over twisted-pair copper uses cable categories such as Cat 5e and Cat 6. The cable category alone does not guarantee a particular negotiated speed if connectors, endpoints, or installation are faulty.",
+      "Fiber links require compatible fiber type and transceivers at both ends. Single-mode and multimode fiber use different optical characteristics. Transceivers must also support the same data rate and compatible wavelength or standard.",
+      "Shielded twisted-pair cable can help in environments with electromagnetic interference when the shielding is installed and grounded correctly. Unshielded twisted pair is common in offices. A shield does not fix poor termination or incompatible equipment.",
+      "Check the link speed reported at both endpoints and compare it with the design. Then inspect labels, cable length, patch leads, and transceiver specifications. A link can come up at a lower rate when both ends support different rates or when negotiation fails. On a duplex fiber pair, verify that each end's transmitter connects to the other end's receiver.",
+      "Use a cable or fiber type approved for the route and local installation rules. Do not infer compatibility from connector shape alone. Similar connectors can carry different media or support different standards."
+    ],
+    "example": "A desktop and switch both support 1 Gbps over copper. The permanent cable is labeled Cat 5e, but a damaged patch lead in the desk is Cat 5 and has a bent clip. The technician replaces the patch lead with a known-good cable rated for the link, then checks that both endpoints report 1 Gbps.",
+    "question": "Two fiber switches connect through multimode fiber. The link stays down after one transceiver is replaced. What compatibility check should come first?",
+    "choices": [
+      "Set the switches to a different VLAN",
+      "Confirm both transceivers support the same Ethernet rate and multimode fiber specification",
+      "Change the default gateway on the servers"
+    ],
+    "answer": 1,
+    "feedback": [
+      "VLAN settings affect frame forwarding after a physical link is established. They do not explain a physical link that stays down.",
+      "Correct. The optical transceivers must match the supported link rate and fiber type at both ends.",
+      "A host gateway affects routed traffic, not whether the switch ports establish a fiber link."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Match cable type and category to the link",
+      "items": [
+        {
+          "label": "Category",
+          "detail": "Rates cable performance under test conditions"
+        },
+        {
+          "label": "Distance",
+          "detail": "Run length affects supported Ethernet speed"
+        },
+        {
+          "label": "Environment",
+          "detail": "Match shielding and jacket to installation"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Find signal loss, interference, and termination faults",
+    "opening": "A workstation loses its wired connection several times each day. The cable runs beside a group of power cables, and moving the patch lead briefly restores service.",
+    "paragraphs": [
+      "Signal degradation means a signal weakens or becomes less reliable before it reaches the receiver. Attenuation is signal loss over distance or through components. A cable run that exceeds its rating can produce errors or link failure.",
+      "Electromagnetic interference can disturb copper signals. Crosstalk occurs when a signal on one wire pair affects another pair. Cable routing, damaged pairs, poor shielding, and nearby electrical equipment can contribute to these problems.",
+      "Improper termination can leave conductors in the wrong order or with poor contact. A connector may look intact while one pair fails under movement. A cable tester can identify opens, shorts, miswires, or split pairs, depending on the tester.",
+      "Check the physical path and connectors, then compare results with a known-good cable or port when the service impact is acceptable. Change one component at a time so the result points to the fault.",
+      "If a fiber link reports low receive power, inspect for a dirty connector, excessive bends, damaged fiber, or mismatched optics. Follow site safety procedures and never look into a fiber end."
+    ],
+    "example": "A technician sees increasing errors while a workstation link drops when its cable moves. A cable tester reports an intermittent open on one pair. Replacing the patch cable with a tested cable stops the link drops, and the technician records the faulty cable for disposal.",
+    "question": "A cable test passes when a lead lies flat but fails when the connector is moved. Which cause best fits the evidence?",
+    "choices": [
+      "An incorrect default route",
+      "A full DHCP address pool",
+      "An intermittent termination or damaged connector"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A default route affects traffic forwarding, not whether moving a cable changes a physical test result.",
+      "DHCP exhaustion can prevent new address leases, but it cannot cause the cable test to fail when the connector moves.",
+      "Correct. A result that changes with connector movement points to a loose termination or physical damage."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Find signal loss, interference, and termination faults",
+      "items": [
+        {
+          "label": "Attenuation",
+          "detail": "Signal strength falls over distance"
+        },
+        {
+          "label": "Interference",
+          "detail": "External noise disrupts electrical signals"
+        },
+        {
+          "label": "Termination",
+          "detail": "Poor connectors create errors or outages"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Read interface errors and port states",
+    "opening": "A user reports brief disconnects during video calls. The switch port remains connected, but its error counters increase during each call. The technician reviews both port status and counter changes.",
+    "paragraphs": [
+      "An interface is a physical or logical connection on a network device. Interface counters record events such as received errors, discards, and packets. Compare the counters over time because a large old total may not describe a current fault.",
+      "Cyclic redundancy check (CRC) errors indicate that received frames failed an integrity check. They can point to a damaged cable, interference, or a duplex or hardware problem. CRC errors alone do not identify which component failed.",
+      "Runts are frames smaller than the minimum expected Ethernet frame size, while giants exceed the configured maximum. Drops or discards mean a device did not forward some traffic. Congestion, buffer limits, or policy can cause drops, so use surrounding evidence.",
+      "Port status narrows the problem. Administratively down means a configuration disabled the port. Error-disabled means the device shut it down after a detected condition or protection rule. Suspended can indicate an expected link or configuration condition is not met.",
+      "Record status and counter values, then compare them after a controlled test. Check both ends of the link and inspect the cable before clearing counters. Clearing counters removes history and should follow local procedure."
+    ],
+    "example": "A switch port shows an increasing CRC count and the connected workstation reports drops. The technician records the counters, replaces the patch lead with a tested one, and watches the counters during a repeat call. The CRC count no longer increases, which supports the cable as the cause.",
+    "question": "A switch port shows administratively down. What should the technician check first?",
+    "choices": [
+      "Whether the port is disabled in the approved configuration or change record",
+      "The remote DNS server's zone transfer status",
+      "The wireless channel width"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Administratively down means a configuration action disabled the interface. Verify intent and authorization before enabling it.",
+      "DNS zone transfers do not explain a locally disabled physical switch port.",
+      "Wireless channel width affects radio networks, not the administrative state of a wired switch port."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read interface errors and port states",
+      "items": [
+        {
+          "label": "Counters",
+          "detail": "Track errors discards and packet activity"
+        },
+        {
+          "label": "Port state",
+          "detail": "Shows link status and negotiation"
+        },
+        {
+          "label": "Trend",
+          "detail": "Compare changes over time for active faults"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check PoE budgets and transceiver compatibility",
+    "opening": "A new wireless access point powers on, then restarts when several other devices connect to the same switch. The technician checks available switch power and the access point's requirements.",
+    "paragraphs": [
+      "Power over Ethernet (PoE) sends electrical power and data over an Ethernet cable. A switch has a total power budget and may also limit power per port. Connected devices draw power from that budget.",
+      "Compare the powered device's required PoE standard and wattage with what the switch port can supply. IEEE 802.3af supplies up to 15.4 W at the port, 802.3at up to 30 W, and 802.3bt supports higher power levels, depending on the type and equipment. Check the usable power at the device and the switch's remaining total budget. If the budget is exceeded, a switch may deny power to a device or reduce availability according to its design.",
+      "Transceivers convert electrical signals to optical signals or the reverse. Check the vendor compatibility list, supported data rate, fiber type, wavelength, and connector. A module that physically fits may still be unsupported or incompatible.",
+      "For fiber troubleshooting, compare transmit and receive power readings with the transceiver's operating range. Low signal can indicate dirty connectors, bends, a damaged strand, or an optical mismatch. A fault at either end can affect the link.",
+      "Use known-good compatible components only when the change is authorized. Record the original module or power setting and verify the link or powered device after the correction."
+    ],
+    "example": "The switch reports that its PoE budget is exhausted after a set of new phones was installed. The access point requires a standard the switch supports, but the total available power is below the connected devices' combined demand. The network team moves approved loads to another switch with sufficient budget and confirms that the access point stays online.",
+    "question": "A fiber port remains down, and both ends use the same speed. Which additional check is most useful before replacing a switch?",
+    "choices": [
+      "Change the access point's SSID",
+      "Confirm that the transceivers match the fiber type and wavelength, then inspect received signal levels",
+      "Increase the DHCP lease duration"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The service set identifier is a wireless network name and cannot restore a down fiber link.",
+      "Correct. Matching fiber and optical specifications, along with signal readings, can identify a transceiver or fiber mismatch.",
+      "DHCP lease timing does not determine whether optical interfaces establish a physical link."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check PoE budgets and transceiver compatibility",
+      "items": [
+        {
+          "label": "PoE budget",
+          "detail": "Limits total power across switch ports"
+        },
+        {
+          "label": "Device class",
+          "detail": "Determines powered-device demand"
+        },
+        {
+          "label": "Transceiver",
+          "detail": "Match optic type wavelength and fiber"
+        }
+      ]
+    }
+  }
+]

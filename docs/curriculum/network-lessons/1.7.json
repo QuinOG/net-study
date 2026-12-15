@@ -1,0 +1,179 @@
+[
+  {
+    "title": "Separate public, private, loopback, and APIPA addresses",
+    "opening": "A laptop shows an address beginning with 169.254 after it fails to contact the office DHCP server. The user asks whether this is the same kind of address as the laptop's internet address.",
+    "paragraphs": [
+      "An IPv4 address identifies an interface on an IP network. Public addresses are globally routable on the internet, subject to routing and filtering. A public address does not by itself guarantee that a device is reachable.",
+      "Private addresses are reserved for internal networks by RFC 1918. The ranges are 10.0.0.0 through 10.255.255.255, 172.16.0.0 through 172.31.255.255, and 192.168.0.0 through 192.168.255.255. Routers on the public internet do not route these ranges as public destinations.",
+      "Loopback addresses let a device test its own IP stack. The IPv4 loopback block is 127.0.0.0/8, and 127.0.0.1 is commonly called localhost. Packets sent to loopback stay on the local device.",
+      "Automatic Private IP Addressing, or APIPA, uses 169.254.0.0/16. A host can self-assign an address in this range when it cannot obtain an IPv4 address through DHCP. APIPA supports limited local-link communication, but it usually signals that DHCP or connectivity needs investigation.",
+      "The address category tells you how an address is intended to be used. It does not prove that a route, gateway, or service works. Check the prefix, interface configuration, and network path when diagnosing connectivity."
+    ],
+    "example": "A desktop has address 169.254.18.7 with mask 255.255.0.0 and no default gateway. This falls in the APIPA block. The technician checks the cable, switch port, and DHCP service because the host likely did not receive its configured lease.",
+    "question": "A workstation has address 172.20.8.15. Which category does this IPv4 address belong to?",
+    "choices": [
+      "Loopback",
+      "Private",
+      "APIPA"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Loopback uses 127.0.0.0/8. The address 172.20.8.15 is outside that block.",
+      "Correct. The private 172.16.0.0 through 172.31.255.255 range includes 172.20.8.15.",
+      "APIPA uses 169.254.0.0/16. The address 172.20.8.15 is not in that range."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Separate public, private, loopback, and APIPA addresses",
+      "items": [
+        {
+          "label": "Public",
+          "detail": "Globally routable when policies permit"
+        },
+        {
+          "label": "Private",
+          "detail": "Reserved for internal IPv4 networks"
+        },
+        {
+          "label": "Loopback",
+          "detail": "Tests the local protocol stack"
+        },
+        {
+          "label": "APIPA",
+          "detail": "Self-assigns when DHCP is unavailable"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Read CIDR prefixes and subnet masks",
+    "opening": "A network ticket lists the server address as 192.0.2.34/27. The technician needs to know which nearby addresses are on the same subnet before checking the gateway.",
+    "paragraphs": [
+      "Classless Inter-Domain Routing, or CIDR, writes a network prefix as a slash followed by a number. The number counts how many leading bits belong to the network portion of the address.",
+      "An IPv4 address has 32 bits. A /24 prefix leaves 8 bits for host addresses. A /27 prefix leaves 5 host bits. The subnet mask shows the same boundary in dotted decimal form.",
+      "For /27, the mask is 255.255.255.224. The final octet has three network bits and five host bits. Subnets in that octet advance by 32 addresses because 256 minus 224 equals 32.",
+      "A prefix describes a block, not only one device. Within a conventional IPv4 subnet, the first address identifies the network and the last is the directed broadcast address. The addresses between them are usually assignable to hosts. Special-purpose blocks can have different rules, so follow the stated subnet context.",
+      "Before CIDR, IPv4 used classful addressing. Class A, B, and C networks had default prefixes of /8, /16, and /24, based on the address range. This fixed sizing often wasted addresses. CIDR replaced those defaults with prefixes sized for each network. Use the written prefix and mask rather than guessing from the first number.",
+      "The old classful ranges also label 224.0.0.0 through 239.255.255.255 as Class D for multicast, and 240.0.0.0 through 255.255.255.255 as Class E, reserved for experimental or future use. These labels are historical context, not a way to size modern subnets. For example, a 230.x.x.x destination is multicast; ordinary host unicast assignments should use a valid subnet prefix instead of a class letter."
+    ],
+    "example": "For 192.0.2.34/27, the /27 subnets in the final octet start at 0, 32, 64, 96, and so on. Address 34 is in the 192.0.2.32/27 block. Its network address is 192.0.2.32, broadcast is 192.0.2.63, and usable host addresses are 192.0.2.33 through 192.0.2.62.",
+    "question": "What dotted decimal subnet mask corresponds to the prefix /26?",
+    "choices": [
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.255.255.128"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A /26 has 26 network bits. The last octet mask is 192, leaving six host bits.",
+      "255.255.255.224 is /27. Its last octet has three leading network bits.",
+      "255.255.255.128 is /25. Its last octet has one leading network bit."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read CIDR prefixes and subnet masks",
+      "items": [
+        {
+          "label": "CIDR /24",
+          "detail": "Uses 24 leading network bits"
+        },
+        {
+          "label": "Host bits",
+          "detail": "Remaining bits identify subnet addresses"
+        },
+        {
+          "label": "Subnet mask",
+          "detail": "Marks network bits with binary ones"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Calculate subnet ranges and usable hosts",
+    "opening": "A lab needs a subnet that supports 50 workstations. An administrator has a larger IPv4 block and must choose a subnet size that provides enough host addresses without assigning the network or broadcast address to a workstation.",
+    "paragraphs": [
+      "For an ordinary IPv4 subnet, the number of host bits is 32 minus the prefix length. The total addresses in the block are 2 raised to the number of host bits. In most conventional subnets, subtract two for the network and broadcast addresses to find usable host addresses.",
+      "A /26 leaves six host bits, so it has 64 total addresses and 62 usable host addresses. A /27 leaves five host bits, so it has 32 total addresses and 30 usable host addresses.",
+      "To find the range, determine the increment in the changing octet. Subtract the mask value in that octet from 256. The subnet network address is a multiple of that increment, and the broadcast is one less than the next subnet's network address.",
+      "A default gateway is normally an assignable host address in the subnet. The exact gateway address is a local design choice, often the first or last usable address. Do not infer it from the subnet calculation alone.",
+      "These formulas describe common IPv4 LAN subnetting. Very small special prefixes, such as /31 point-to-point links, have different address-use conventions. Follow the requirements of the link and routing equipment."
+    ],
+    "example": "To support 50 workstations, select /26 because it provides 62 usable addresses. In 198.51.100.64/26, the mask is 255.255.255.192 and the block size is 64. The network is 198.51.100.64, broadcast is 198.51.100.127, and usable addresses are 198.51.100.65 through 198.51.100.126.",
+    "question": "An ordinary IPv4 LAN uses prefix /27. How many usable host addresses does it provide?",
+    "choices": [
+      "32",
+      "30",
+      "62"
+    ],
+    "answer": 1,
+    "feedback": [
+      "32 is the total number of addresses in a /27 block. In a conventional subnet, the network and broadcast addresses are not host addresses.",
+      "Correct. A /27 has five host bits, so it has 32 total addresses and 30 usable host addresses.",
+      "62 usable hosts is the capacity of a conventional /26 subnet, which has six host bits."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Calculate subnet ranges and usable hosts",
+      "items": [
+        {
+          "label": "Block size",
+          "detail": "Calculate addresses from host-bit count"
+        },
+        {
+          "label": "Network address",
+          "detail": "Identifies the subnet itself"
+        },
+        {
+          "label": "Broadcast address",
+          "detail": "Targets all IPv4 subnet hosts"
+        },
+        {
+          "label": "Usable hosts",
+          "detail": "Exclude network and broadcast addresses"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply VLSM to unequal network sizes",
+    "opening": "A company has the private block 192.168.40.0/24. It needs one subnet for 90 users, another for 40 users, and a small management subnet for 10 devices.",
+    "paragraphs": [
+      "Variable Length Subnet Masking, or VLSM, lets an address block be divided into subnets of different sizes. Each subnet uses a prefix that provides enough addresses for its own hosts.",
+      "Start with the largest host requirement. For each subnet, choose the smallest block that has enough usable addresses. A block of 128 addresses is /25 and usually provides 126 usable hosts. A block of 64 is /26 and provides 62. A block of 16 is /28 and provides 14.",
+      "Allocate each subnet on a boundary that matches its block size. In the final octet of a /24, a /25 starts at 0 or 128, a /26 starts at a multiple of 64, and a /28 starts at a multiple of 16.",
+      "Record each network address, prefix, usable range, broadcast address, and gateway assignment. Check that the blocks do not overlap and remain inside the original allocation.",
+      "VLSM avoids wasting a /25 on a small group while preserving sufficient room for larger groups. Leave unused space available for growth rather than assigning overlapping ranges."
+    ],
+    "example": "For 192.168.40.0/24, allocate 192.168.40.0/25 to 90 users, which has 126 usable addresses. Allocate 192.168.40.128/26 to 40 users, which has 62. Allocate 192.168.40.192/28 to management, which has 14. The ranges do not overlap, and 192.168.40.208 through 192.168.40.255 remains available.",
+    "question": "A department needs 40 host addresses from an unused part of a larger block. Which is the smallest conventional subnet prefix that provides enough usable IPv4 addresses?",
+    "choices": [
+      "/27",
+      "/26",
+      "/28"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A /27 provides 30 usable addresses, which is fewer than the required 40.",
+      "Correct. A /26 provides 62 usable addresses, enough for 40 hosts. A /27 is too small.",
+      "A /28 provides 14 usable addresses, which is fewer than the required 40."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply VLSM to unequal network sizes",
+      "items": [
+        {
+          "label": "Largest first",
+          "detail": "Allocate the biggest host need first"
+        },
+        {
+          "label": "Choose prefix",
+          "detail": "Reserve enough addresses for each subnet"
+        },
+        {
+          "label": "Continue",
+          "detail": "Place smaller blocks in remaining space"
+        }
+      ]
+    }
+  }
+]

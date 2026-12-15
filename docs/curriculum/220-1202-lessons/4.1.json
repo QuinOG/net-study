@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Write clear ticket notes and severity",
+    "opening": "A useful ticket records the user and asset, impact, exact symptom, checks performed, changes made and next owner.",
+    "paragraphs": [
+      "Set severity from the affected service and user impact.",
+      "Keep asset records tied to the correct device and serial. Link related changes and report outdated knowledge through its review process."
+    ],
+    "example": "One broken printer has a working alternative. A second ticket reports that every register is offline. The second issue stops sales and takes priority.",
+    "question": "A VPN ticket affects one employee who cannot reach the finance share. They can still use email. The client log shows 'certificate expired' at 09:12.",
+    "choices": [
+      "Set severity to site-wide outage",
+      "Record the user, affected resource, working email, error text and time",
+      "Write 'VPN broken' and close because email works",
+      "Add the employee's password to the ticket so the next technician can test"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The impact is limited to one user and one resource, so site-wide severity is inaccurate.",
+      "These details preserve scope and provide the responsible team with a useful diagnostic lead.",
+      "The ticket remains unresolved and omits the observed error.",
+      "Passwords do not belong in ticket notes."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Write clear ticket notes and severity",
+      "items": [
+        {
+          "label": "Impact",
+          "detail": "Count affected users"
+        },
+        {
+          "label": "Urgency",
+          "detail": "Identify time constraints"
+        },
+        {
+          "label": "Ticket",
+          "detail": "Record exact symptoms"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Track assets, changes, and knowledge records",
+    "opening": "An inventory record follows a device. A change record follows a decision. A knowledge article helps the next technician solve the same problem.",
+    "paragraphs": [
+      "Set severity from the affected service and user impact.",
+      "Keep asset records tied to the correct device and serial. Link related changes and report outdated knowledge through its review process."
+    ],
+    "example": "A loaner changes hands. The technician records its asset tag, new custodian and return date in the inventory system.",
+    "question": "A technician swaps a laptop dock under asset tag IT-4482. The new dock works, but the asset record still lists the old serial and the knowledge article for this model is outdated.",
+    "choices": [
+      "Update the asset record with the replacement serial and link the ticket",
+      "Change the laptop owner field to the dock serial and leave the article unchanged",
+      "Create a second asset for the same dock and mark the ticket resolved",
+      "Edit the knowledge article directly without checking its owner or review process"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Update the dock's record and raise the documentation issue through its ownership process.",
+      "The dock serial belongs in the dock record, not the laptop owner field.",
+      "Duplicate records make inventory unreliable.",
+      "Unreviewed edits can publish incorrect instructions."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Track assets, changes, and knowledge records",
+      "items": [
+        {
+          "label": "Inventory",
+          "detail": "Track asset ownership"
+        },
+        {
+          "label": "Change log",
+          "detail": "Record what changed"
+        },
+        {
+          "label": "Knowledge base",
+          "detail": "Save reusable fixes"
+        }
+      ]
+    }
+  }
+]

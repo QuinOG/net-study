@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
-import { FiLock, FiUnlock, FiKey, FiCheck, FiX, FiArrowRight } from 'react-icons/fi';
+import { FiCheck, FiKey, FiX } from 'react-icons/fi';
 import '../../styles/games/EncryptionChallengeGame.css';
 import { UserContext } from '../../context/UserContext';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
@@ -7,162 +7,89 @@ import DifficultySelectScreen from '../ui/DifficultySelectScreen';
 import GameEndScreen from '../ui/GameEndScreen';
 import SoundManager from '../../utils/SoundManager';
 import {
-  PracticePlay, PracticeStatus, PracticeChip, PracticeQuestion, PracticeFeedback,
+  PracticePlay, PracticeStatus, PracticeChip, PracticeQuestion, PracticeChoices, PracticeFeedback,
 } from '../ui/practice/PracticePlay';
-import { useNavigate } from '../../router';
+import { createRoundDeck } from './roundDeck';
+import { formatObjectives } from './objectives';
+import { getEncryptionPool, prepareEncryptionCase } from './encryption/scenarios';
+
+const DIFFICULTIES = [
+  { id: 'easy', label: 'Easy', timeLimit: 180, cases: 4 },
+  { id: 'medium', label: 'Medium', timeLimit: 240, cases: 5 },
+  { id: 'hard', label: 'Hard', timeLimit: 300, cases: 6 },
+];
+
+const DIFFICULTY_LEVELS = Object.fromEntries(
+  DIFFICULTIES.map(level => [level.id.toUpperCase(), { ...level, scenarios: level.cases }]),
+);
 
 function EncryptionChallengeGame() {
   const { addXP, recordGameResult } = useContext(UserContext);
   const hasRecordedResultRef = useRef(false);
+  const deckRef = useRef(createRoundDeck());
+  const promptRef = useRef(null);
+
   const [startTime, setStartTime] = useState(null);
   const [lastEarnedXP, setLastEarnedXP] = useState(0);
-  const [hintText, setHintText] = useState('');
-  const navigate = useNavigate();
+  const [isNewRecord, setIsNewRecord] = useState(false);
   const [gameState, setGameState] = useState('setup'); // 'setup', 'playing', 'results'
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
-  const [selectedMode, setSelectedMode] = useState(null);
-  const [currentChallenge, setCurrentChallenge] = useState(null);
-  const [userAnswer, setUserAnswer] = useState('');
+  const [selectedMode, setSelectedMode] = useState(null); // 'practice' | 'time-attack'
+  const [cases, setCases] = useState([]);
+  const [caseIndex, setCaseIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [hintRevealed, setHintRevealed] = useState(false);
   const [score, setScore] = useState(0);
-  const [challengeIndex, setChallengeIndex] = useState(0);
-  const [challenges, setChallenges] = useState([]);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   const [results, setResults] = useState([]);
   const [timeLeft, setTimeLeft] = useState(0);
   const [timerActive, setTimerActive] = useState(false);
-  
-  // Game statistics
+
   const [gameStats, setGameStats] = useState({
     bestScore: 0,
     gamesPlayed: 0,
     challengesCompleted: 0,
-    decryptRate: '0%'
+    decryptRate: '0%',
   });
 
-  // Game modes for encryption challenge
-  const gameModes = [
-    {
-      id: 'decrypt',
-      title: 'Decrypt Messages',
-      description: 'Decrypt messages using various cryptographic methods',
-      icon: <FiUnlock />,
-    },
-    {
-      id: 'identify',
-      title: 'Identify Algorithms',
-      description: 'Identify which encryption algorithm was used',
-      icon: <FiKey />,
-    }
-  ];
+  const currentCase = cases[caseIndex] || null;
+  const isTimedMode = selectedMode === 'time-attack';
 
-  // Difficulty levels
-  const difficulties = [
-    { id: 'easy', label: 'Easy', timeLimit: 180, scenarios: 3 },
-    { id: 'medium', label: 'Medium', timeLimit: 240, scenarios: 4 },
-    { id: 'hard', label: 'Hard', timeLimit: 300, scenarios: 5 }
-  ];
-
-  const difficultyLevels = Object.fromEntries(
-    difficulties.map(level => [level.id.toUpperCase(), level])
-  );
-
-  // Select game mode
   const handleModeSelect = (modeId) => {
     SoundManager.play('click');
-    if (modeId === 'time-attack') {
-      // Time attack mode
-      setSelectedMode('decrypt');
-    } else if (modeId === 'practice') {
-      // Practice mode
-      setSelectedMode('identify');
-    } else {
-      setSelectedMode(modeId);
-    }
+    setSelectedMode(modeId === 'time-attack' ? 'time-attack' : 'practice');
   };
 
-  // Select difficulty
-  const handleDifficultySelect = (difficulty) => {
-    SoundManager.play('click');
-    setSelectedDifficulty(difficulty);
-    
-    // Generate challenges based on mode and difficulty
-    const generatedChallenges = generateChallenges(selectedMode, difficulty);
-    setChallenges(generatedChallenges);
-    
-    // Start the game
+  const startRound = (mode, difficulty) => {
+    const level = DIFFICULTIES.find(d => d.id === difficulty) || DIFFICULTIES[0];
+    const pool = getEncryptionPool(level.id);
+    const drawn = deckRef.current.draw(pool, level.cases).map(item => prepareEncryptionCase(item));
+
     hasRecordedResultRef.current = false;
+    setSelectedDifficulty(level.id);
+    setCases(drawn);
+    setCaseIndex(0);
+    setSelectedAnswer(null);
+    setHintRevealed(false);
+    setScore(0);
+    setStreak(0);
+    setBestStreak(0);
+    setResults([]);
     setLastEarnedXP(0);
-    setHintText('');
+    setIsNewRecord(false);
     setStartTime(Date.now());
     setGameState('playing');
-    setChallengeIndex(0);
-    setCurrentChallenge(generatedChallenges[0]);
-    setScore(0);
-    setResults([]);
-    setUserAnswer('');
-    
-    // Set timer based on difficulty
-    const difficultySettings = difficulties.find(d => d.id === difficulty);
-    setTimeLeft(difficultySettings.timeLimit);
-    setTimerActive(true);
+    setTimeLeft(level.timeLimit);
+    setTimerActive(mode === 'time-attack');
   };
 
-  // Generate dummy challenges (in a real app, these would come from a database)
-  const generateChallenges = (mode, difficulty) => {
-    // This is a placeholder for demo purposes
-    const basicChallenges = [
-      {
-        id: 1,
-        type: 'caesar',
-        difficulty: 'easy',
-        encryptedText: 'Xlmw mw e wmqtpi Geiwev gmtliv.',
-        key: '4',
-        originalText: 'This is a simple Caesar cipher.',
-        algorithm: 'Caesar Cipher',
-        hint: 'Each letter is shifted by a fixed number in the alphabet.'
-      },
-      {
-        id: 2,
-        type: 'substitution',
-        difficulty: 'medium',
-        encryptedText: 'Xqku ku z ukwors ulduxkxlxkgf ykorqj.',
-        key: 'A=Z,B=Y,C=X,...',
-        originalText: 'This is a simple substitution cipher.',
-        algorithm: 'Substitution Cipher',
-        hint: 'Each letter is replaced by a different letter consistently.'
-      },
-      {
-        id: 3,
-        type: 'vigenere',
-        difficulty: 'hard',
-        encryptedText: 'Xaos mj e jmsgnv Zmxvrvrv tmtyvv.',
-        key: 'KEY',
-        originalText: 'This is a simple Vigenere cipher.',
-        algorithm: 'Vigenère Cipher',
-        hint: 'Uses a keyword to determine shift values that vary by position.'
-      }
-    ];
-    
-    // Filter and multiply challenges based on difficulty
-    const filteredChallenges = basicChallenges.filter(c => {
-      if (difficulty === 'easy') return c.difficulty === 'easy';
-      if (difficulty === 'medium') return c.difficulty === 'easy' || c.difficulty === 'medium';
-      return true; // Hard includes all
-    });
-    
-    const diffConfig = difficulties.find(d => d.id === difficulty);
-    const count = diffConfig?.challenges ?? diffConfig?.scenarios ?? 3;
-    let result = [];
-    
-    // Create enough challenges to match the count
-    while (result.length < count) {
-      result = [...result, ...filteredChallenges];
-    }
-    
-    // Trim to exact count and randomize
-    return result.slice(0, count).sort(() => Math.random() - 0.5);
+  const handleDifficultySelect = (difficulty) => {
+    SoundManager.play('click');
+    startRound(selectedMode || 'practice', difficulty);
   };
 
-  const finishGame = useCallback((finalScore) => {
+  const finishGame = useCallback((finalScore, finalResults) => {
     if (hasRecordedResultRef.current) return;
     hasRecordedResultRef.current = true;
     setGameState('results');
@@ -174,13 +101,26 @@ function EncryptionChallengeGame() {
     const earnedXP = finalScore * difficultyMultiplier;
     setLastEarnedXP(earnedXP);
     const durationMs = startTime ? Date.now() - startTime : 0;
+    const totalCount = cases.length || 1;
+    const accuracy = Math.round((finalScore / totalCount) * 100);
+
+    setGameStats((prev) => {
+      const nextBest = Math.max(prev.bestScore, finalScore);
+      setIsNewRecord(finalScore > prev.bestScore && finalScore > 0);
+      return {
+        bestScore: nextBest,
+        gamesPlayed: prev.gamesPlayed + 1,
+        challengesCompleted: prev.challengesCompleted + finalResults.length,
+        decryptRate: `${accuracy}%`,
+      };
+    });
 
     if (recordGameResult) {
       recordGameResult({
         gameSlug: 'encryption-challenge',
         score: finalScore,
         correct: finalScore,
-        total: challenges.length,
+        total: cases.length,
         durationMs,
         difficulty: (selectedDifficulty || 'easy').toLowerCase(),
         xpEarned: earnedXP,
@@ -188,55 +128,78 @@ function EncryptionChallengeGame() {
     } else if (earnedXP > 0 && addXP) {
       addXP(earnedXP);
     }
-  }, [selectedDifficulty, startTime, challenges.length, recordGameResult, addXP]);
+  }, [selectedDifficulty, startTime, cases.length, recordGameResult, addXP]);
 
-  // Handle answer submission
-  const handleSubmit = () => {
-    SoundManager.play('click');
+  const handleSelectOption = useCallback((optionText) => {
+    if (!currentCase || selectedAnswer !== null) return;
+    const isCorrect = optionText === currentCase.answer;
+    SoundManager.play(isCorrect ? 'correct' : 'incorrect');
 
-    const isCorrect = userAnswer.toLowerCase().trim() ===
-      (selectedMode === 'decrypt'
-        ? currentChallenge.originalText.toLowerCase().trim()
-        : currentChallenge.algorithm.toLowerCase().trim());
     const nextScore = isCorrect ? score + 1 : score;
+    const nextStreak = isCorrect ? streak + 1 : 0;
 
-    // Add to results
+    setSelectedAnswer(optionText);
+    setScore(nextScore);
+    setStreak(nextStreak);
+    setBestStreak(prev => Math.max(prev, nextStreak));
     setResults(prev => [...prev, {
-      challenge: currentChallenge,
-      userAnswer,
-      correctAnswer: selectedMode === 'decrypt'
-        ? currentChallenge.originalText
-        : currentChallenge.algorithm,
-      isCorrect
+      caseId: currentCase.id,
+      title: currentCase.title,
+      userAnswer: optionText,
+      correctAnswer: currentCase.answer,
+      isCorrect,
     }]);
+  }, [currentCase, selectedAnswer, score, streak]);
 
-    // Update score
-    if (isCorrect) {
-      setScore(nextScore);
-    }
-
-    // Move to next challenge or show results
-    if (challengeIndex < challenges.length - 1) {
-      setChallengeIndex(prev => prev + 1);
-      setCurrentChallenge(challenges[challengeIndex + 1]);
-      setUserAnswer('');
-      setHintText('');
-    } else {
-      finishGame(nextScore);
-    }
-  };
-
-  // Get hint (costs time without revealing exact key/answer)
-  const getHint = () => {
+  const handleNext = useCallback(() => {
+    if (selectedAnswer === null) return;
     SoundManager.play('click');
-    setTimeLeft(prev => Math.max(0, prev - 15));
-    const extraClue = selectedMode === 'decrypt'
-      ? ` The decrypted text is ${currentChallenge.originalText.length} characters long.`
-      : ' Pay attention to letter frequency and repeating patterns.';
-    setHintText(`${currentChallenge.hint}${extraClue}`);
+
+    if (caseIndex < cases.length - 1) {
+      setCaseIndex(prev => prev + 1);
+      setSelectedAnswer(null);
+      setHintRevealed(false);
+      requestAnimationFrame(() => {
+        if (promptRef.current) {
+          promptRef.current.tabIndex = -1;
+          promptRef.current.focus({ preventScroll: true });
+        }
+      });
+    } else {
+      finishGame(score, results);
+    }
+  }, [selectedAnswer, caseIndex, cases.length, score, results, finishGame]);
+
+  const handleRevealHint = () => {
+    if (hintRevealed || selectedAnswer !== null) return;
+    SoundManager.play('click');
+    setHintRevealed(true);
+    if (isTimedMode) {
+      setTimeLeft(prev => Math.max(0, prev - 15));
+    }
   };
 
-  // Timer effect
+  useEffect(() => {
+    if (gameState !== 'playing' || !currentCase) return undefined;
+    const onKeyDown = (event) => {
+      const tag = event.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target?.isContentEditable) return;
+
+      if (selectedAnswer === null && event.key >= '1' && event.key <= '4') {
+        const option = currentCase.optionTexts[Number(event.key) - 1];
+        if (option) {
+          event.preventDefault();
+          handleSelectOption(option);
+        }
+      } else if (selectedAnswer !== null && event.key === 'Enter' && tag !== 'button' && tag !== 'a') {
+        event.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [gameState, currentCase, selectedAnswer, handleSelectOption, handleNext]);
+
   useEffect(() => {
     let timer;
     if (timerActive && timeLeft > 0) {
@@ -244,23 +207,24 @@ function EncryptionChallengeGame() {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (timerActive && timeLeft === 0) {
-      finishGame(score);
+      finishGame(score, results);
     }
 
     return () => clearTimeout(timer);
-  }, [timerActive, timeLeft, score, finishGame]);
+  }, [timerActive, timeLeft, score, results, finishGame]);
 
-  // Reset game
   const resetGame = () => {
     SoundManager.play('click');
     setGameState('setup');
     setSelectedMode(null);
     setSelectedDifficulty(null);
-    setCurrentChallenge(null);
-    setUserAnswer('');
+    setCases([]);
+    setCaseIndex(0);
+    setSelectedAnswer(null);
+    setHintRevealed(false);
     setScore(0);
-    setChallengeIndex(0);
-    setChallenges([]);
+    setStreak(0);
+    setBestStreak(0);
     setResults([]);
     setTimeLeft(0);
     setTimerActive(false);
@@ -269,16 +233,16 @@ function EncryptionChallengeGame() {
   if (gameState === 'setup') {
     return selectedMode ? (
       <DifficultySelectScreen
-        topic="Encryption"
+        topic="Applied cryptography"
         gameStats={gameStats}
-        difficultyLevels={difficultyLevels}
+        difficultyLevels={DIFFICULTY_LEVELS}
         onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
         onBackClick={() => setSelectedMode(null)}
       />
     ) : (
       <GameModeSelectScreen
-        practiceDescription="Identify encryption methods against the clock."
-        topic="Encryption"
+        practiceDescription="Make applied cryptography decisions with full rationales and no timer."
+        topic="Applied cryptography"
         gameStats={gameStats}
         onTimeAttackSelect={() => handleModeSelect('time-attack')}
         onPracticeModeSelect={() => handleModeSelect('practice')}
@@ -291,115 +255,117 @@ function EncryptionChallengeGame() {
       <GameEndScreen
         gameTitle="Encryption Challenge"
         score={score}
-        bestScore={challenges.length} // Using challenge length as the best score for now
+        bestScore={Math.max(gameStats.bestScore, score)}
         xpEarned={lastEarnedXP}
         correctAnswers={score}
-        totalAttempts={challenges.length}
-        bestStreak={1} // This game doesn't track streaks, set to 1
-        isNewHighScore={score === challenges.length} // Perfect score is new high score
-        onPlayAgain={() => handleDifficultySelect(selectedDifficulty)}
+        totalAttempts={cases.length}
+        bestStreak={Math.max(1, bestStreak)}
+        isNewHighScore={isNewRecord}
+        onPlayAgain={() => startRound(selectedMode, selectedDifficulty)}
         onBackToMenu={resetGame}
       />
     );
   }
 
-  const level = difficulties.find(d => d.id === selectedDifficulty) || difficulties[0];
-  const isDecrypt = selectedMode === 'decrypt';
-  const lastResult = results[results.length - 1];
-  const isLast = challengeIndex >= challenges.length - 1;
-  const inputId = 'encryption-answer';
+  const level = DIFFICULTIES.find(d => d.id === selectedDifficulty) || DIFFICULTIES[0];
+  const isLast = caseIndex >= cases.length - 1;
+  const isAnswered = selectedAnswer !== null;
+  const isCorrect = isAnswered && selectedAnswer === currentCase?.answer;
+  const selectedRationale = isAnswered ? currentCase?.rationalesByText?.[selectedAnswer] : '';
+  const correctRationale = isAnswered ? currentCase?.rationalesByText?.[currentCase.answer] : '';
 
   return (
     <PracticePlay
       className="crypt-play"
-      label="Encryption challenge"
+      label="Applied cryptography challenge"
       status={(
         <PracticeStatus
-          isTimeAttack
-          modeLabel={`${isDecrypt ? 'Time attack' : 'Practice'} · ${level.label}`}
-          timeRemaining={timeLeft}
+          isTimeAttack={isTimedMode}
+          modeLabel={`${isTimedMode ? 'Time attack' : 'Practice'} · ${level.label}`}
+          timeRemaining={isTimedMode ? timeLeft : undefined}
           timeLimit={level.timeLimit}
           correct={score}
+          streak={streak}
         >
-          <PracticeChip tone="muted">Challenge {challengeIndex + 1} of {challenges.length}</PracticeChip>
+          <PracticeChip tone="muted">Case {caseIndex + 1} of {cases.length}</PracticeChip>
         </PracticeStatus>
       )}
       footer={(
         <PracticeFeedback
-          state={lastResult ? (lastResult.isCorrect ? 'correct' : 'incorrect') : 'idle'}
-          idleText={isDecrypt ? 'Type the decrypted message, then press Enter.' : 'Type the algorithm name, then press Enter.'}
-          icon={lastResult && (
-            <span className="pp-feedback__badge">{lastResult.isCorrect ? <FiCheck /> : <FiX />}</span>
+          state={isAnswered ? (isCorrect ? 'correct' : 'incorrect') : 'idle'}
+          idleText="Choose the defensive cryptography option that fits the case (keys 1-4)."
+          icon={isAnswered && (
+            <span className="pp-feedback__badge">{isCorrect ? <FiCheck /> : <FiX />}</span>
           )}
-          meta={lastResult && `Challenge ${results.length} · ${lastResult.challenge.algorithm}`}
+          meta={isAnswered && `${currentCase?.category} · ${formatObjectives(currentCase?.objectives || [])}`}
+          onNext={isAnswered ? handleNext : undefined}
+          nextLabel={isLast ? 'See results' : 'Next case'}
         >
-          {lastResult && (lastResult.isCorrect
-            ? <>Right. The answer was <strong>{lastResult.correctAnswer}</strong></>
-            : <>Not quite. You wrote <em>{lastResult.userAnswer}</em>. The answer was <strong>{lastResult.correctAnswer}</strong></>)}
+          {isAnswered && (isCorrect ? (
+            <>
+              <strong>Correct.</strong> {selectedRationale} <span>{currentCase.takeaway}</span>
+            </>
+          ) : (
+            <>
+              <strong>Not quite.</strong> {selectedRationale}
+              {' '}<strong>Best choice:</strong> {currentCase.answer}. {correctRationale}
+            </>
+          ))}
         </PracticeFeedback>
       )}
     >
-      {currentChallenge && (
+      {currentCase && (
         <PracticeQuestion
-          label={isDecrypt ? 'Decrypt the message' : 'Name the algorithm'}
-          prompt={isDecrypt ? 'What does this message say?' : 'Which cipher made this text?'}
-          size="lg"
-          hint={hintText ? <span role="status"><b>Hint, minus 15 seconds:</b> {hintText}</span> : null}
+          label={`${currentCase.category} · ${currentCase.title}`}
+          prompt={currentCase.prompt}
+          promptRef={promptRef}
+          size="md"
+          hint={hintRevealed ? (
+            <span role="status">
+              <b>{isTimedMode ? 'Hint (-15s):' : 'Hint:'}</b> {currentCase.hint}
+            </span>
+          ) : null}
         >
-          <div className="crypt-play__sample">
-            {!isDecrypt && (
-              <div className="crypt-play__line">
-                <span className="crypt-play__tag">Original</span>
-                <code>This is a test message.</code>
-              </div>
-            )}
-            <div className="crypt-play__line">
-              <span className="crypt-play__tag crypt-play__tag--lock">
-                <FiLock aria-hidden="true" /> Encrypted
-              </span>
-              <code>{currentChallenge.encryptedText}</code>
-            </div>
-          </div>
+          <section className="crypt-play__case" aria-label="Scenario details">
+            <p className="crypt-play__situation">{currentCase.situation}</p>
+            <dl className="crypt-play__facts">
+              {currentCase.facts.map(([label, value]) => (
+                <div key={label} className="crypt-play__fact">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-          <form
-            className="crypt-play__form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (userAnswer.trim()) handleSubmit();
-            }}
-          >
-            <label className="crypt-play__label" htmlFor={inputId}>
-              {isDecrypt ? 'Decrypted message' : 'Algorithm name'}
-            </label>
-            <input
-              id={inputId}
-              className="crypt-play__input"
-              type="text"
-              autoComplete="off"
-              spellCheck={false}
-              value={userAnswer}
-              onChange={(e) => setUserAnswer(e.target.value)}
-              placeholder={isDecrypt ? 'Enter decrypted message...' : 'Enter encryption algorithm name...'}
-            />
+          <PracticeChoices
+            options={currentCase.optionTexts}
+            onSelect={handleSelectOption}
+            disabled={isAnswered}
+            selected={selectedAnswer}
+            correct={isAnswered ? currentCase.answer : null}
+            label="Answers"
+          />
+
+          {!isAnswered && (
             <div className="crypt-play__actions">
               <button
                 type="button"
                 className="crypt-play__hint"
-                onClick={getHint}
-                title="Get a hint (costs 15 seconds)"
+                onClick={handleRevealHint}
+                disabled={hintRevealed}
+                title={isTimedMode ? 'Show a hint (costs 15 seconds)' : 'Show a hint'}
               >
-                <FiKey aria-hidden="true" /> Get hint <span className="crypt-play__cost">-15s</span>
-              </button>
-              <button type="submit" className="crypt-play__submit" disabled={!userAnswer.trim()}>
-                {isLast ? 'Submit and finish' : 'Submit and next'}
-                <FiArrowRight aria-hidden="true" />
+                <FiKey aria-hidden="true" />
+                {hintRevealed ? 'Hint shown' : 'Show hint'}
+                {isTimedMode && !hintRevealed && <span className="crypt-play__cost">-15s</span>}
               </button>
             </div>
-          </form>
+          )}
         </PracticeQuestion>
       )}
     </PracticePlay>
   );
 }
 
-export default EncryptionChallengeGame; 
+export default EncryptionChallengeGame;

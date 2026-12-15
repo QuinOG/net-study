@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Compare WPA2 and WPA3 protections",
+    "opening": "WPA2 and WPA3 are protocol generations; Personal uses a shared passphrase, while Enterprise uses 802.1X/EAP with an authentication backend such as RADIUS.",
+    "paragraphs": [
+      "WPA3-Personal uses SAE to resist offline guessing.",
+      "Enterprise mode supports individual credentials and centralized revocation. With RADIUS available, configure WPA3-Enterprise for supported staff devices, validate server certificates, and test compatibility before rollout."
+    ],
+    "example": "A new home network supports WPA3-Personal on every device. SAE authenticates clients without requiring an enterprise identity server.",
+    "question": "Staff need individual revocable Wi-Fi credentials and RADIUS is available. Which mode fits?",
+    "choices": [
+      "WPA3-Enterprise using 802.1X and the organizationâ€™s RADIUS service",
+      "WPA3-Personal with one shared staff passphrase",
+      "Open Wi-Fi with an email collection portal",
+      "WPA2-Personal with a posted shared password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. WPA3-Enterprise with 802.1X and RADIUS authenticates users individually, so staff credentials can be revoked without changing one shared passphrase.",
+      "WPA3-Personal encrypts the network with a shared passphrase, but it cannot provide the individual revocable credentials requested.",
+      "An open portal collects a sign-in detail but does not provide Wi-Fi encryption or individual network authentication through RADIUS.",
+      "WPA2-Personal uses a shared password rather than individual 802.1X identities, so revoking one staff member?s access is difficult."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare WPA2 and WPA3 protections",
+      "items": [
+        {
+          "label": "WPA2-Personal",
+          "detail": "Uses a shared passphrase"
+        },
+        {
+          "label": "WPA3-Personal",
+          "detail": "Uses SAE for authentication"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose personal or enterprise authentication",
+    "opening": "Select authentication by network scale and client support.",
+    "paragraphs": [
+      "Enterprise mode depends on 802.1X infrastructure; Personal mode suits a small network using a shared secret.",
+      "Prefer WPA3 where clients support it; hiding an SSID does not encrypt traffic or stop discovery. A small office without RADIUS can use WPA3-Personal and a unique passphrase, after confirming every required device supports the mode."
+    ],
+    "example": "An employee leaves a company with hundreds of wireless devices. Enterprise authentication lets IT revoke one identity without changing a shared password.",
+    "question": "A small office has no RADIUS service but needs encrypted Wi-Fi. Choose what?",
+    "choices": [
+      "WPA3-Personal with a unique passphrase, subject to client compatibility",
+      "WPA3-Enterprise without an 802.1X service",
+      "Open Wi-Fi with a hidden SSID",
+      "WEP for older-device compatibility"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. WPA3-Personal provides encrypted Wi-Fi using a unique passphrase without requiring RADIUS; client compatibility should be checked before deployment.",
+      "WPA3-Enterprise depends on 802.1X authentication infrastructure, which this office does not have.",
+      "A hidden SSID is still discoverable and open Wi-Fi does not encrypt the wireless connection.",
+      "WEP is obsolete and weak, so it is not an acceptable way to provide encrypted Wi-Fi to older devices."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose personal or enterprise authentication",
+      "items": [
+        {
+          "label": "Personal",
+          "detail": "Shared network secret"
+        },
+        {
+          "label": "Enterprise",
+          "detail": "Individual credentials through 802.1X"
+        }
+      ]
+    }
+  }
+]

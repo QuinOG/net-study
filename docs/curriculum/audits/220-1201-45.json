@@ -1,0 +1,257 @@
+[
+  {
+    "id": "4.1",
+    "taught": [
+      "VM host/guest roles; Type 1 and Type 2 hypervisors; resource sizing; snapshots and limits; isolation risks; security, network, and storage requirements; desktop virtualization, VDI, containers, sandboxing, legacy OS, and application virtualization.",
+      "After choosing a mode, check guest address, gateway, DNS, and firewall. A virtual NIC alone does not ensure connectivity."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Explain virtual machines and hypervisors",
+      "Set resource and network options for a VM"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Cross-platform and application virtualization use cases receive less depth than guest OS VMs."
+      ],
+      "practice": [
+        "Cross-platform compatibility, storage sizing, and the distinction between containers and VMs need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Run a legacy app without a guest OS",
+      "Choose a centrally hosted desktop model",
+      "Choose a hypervisor type",
+      "Size and isolate a VM",
+      "Distinguish containers from virtual machines",
+      "Size storage for a virtual machine",
+      "Support a Windows application on Linux"
+    ]
+  },
+  {
+    "id": "4.2",
+    "taught": [
+      "IaaS, PaaS, SaaS responsibility boundaries; public, private, hybrid, and community models; shared/dedicated resources; metered ingress/egress; elasticity, availability, file synchronization, and multitenancy.",
+      "If two users edit the same synchronized file offline, the service may create a conflict copy rather than safely merge every change. Availability planning also considers recovery time and recovery point: a service can be reachable while recent data is still being restored. Define access, backup, and conflict handling for the workload."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Distinguish cloud service models",
+      "Compare public, private, hybrid, and community clouds"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Availability planning and file synchronization conflict handling are introduced but not developed into operating procedures."
+      ],
+      "practice": [
+        "Public, private, hybrid, and community deployment choices, multitenancy, and file-sync conflict recovery need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Understand cloud egress charges",
+      "Resolve cloud file-sync conflicts",
+      "Select a cloud service model",
+      "Plan for cloud availability",
+      "Identify a community cloud",
+      "Recognize multitenancy"
+    ]
+  },
+  {
+    "id": "5.1",
+    "taught": [
+      "POST beeps and vendor code lookup; blank screen, no power, crash screens, sluggish performance, overheating, burning smell, random shutdown, application crashes, unusual noise, swollen capacitors, and inaccurate date/time.",
+      "If the clock is wrong, check whether firmware settings reset after power removal; a CMOS battery may be weak. Keep this separate from heat symptoms unless evidence connects them."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Read POST and power symptoms",
+      "Isolate heat, memory, and board faults"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Vendor-specific POST code tables and detailed PSU electrical testing are not taught."
+      ],
+      "practice": [
+        "POST code interpretation and safe diagnosis of blank-screen or power symptoms need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Diagnose lost firmware settings",
+      "Troubleshoot a single-app crash",
+      "Isolate a no-power symptom",
+      "Diagnose overheating shutdowns",
+      "Interpret a POST code",
+      "Troubleshoot a blank display"
+    ],
+    "scopeNotes": [
+      "Use the model documentation for POST codes."
+    ]
+  },
+  {
+    "id": "5.2",
+    "taught": [
+      "LED indicators, grinding/clicking, boot-device errors, corruption, RAID failure, S.M.A.R.T. warnings, slow reads/writes, low IOPS, missing drives/arrays; RAID 0/1/5/6/10 tolerance; backup-first diagnosis and rebuild risk.",
+      "If a degraded array has another warned disk, escalate before rebuilding unless the approved procedure directs it. Preserve logs and configuration; never initialize over data that needs recovery."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Read drive health and performance symptoms",
+      "Protect data while diagnosing an array"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Controller-specific recovery commands and rebuild procedure depend on hardware and are deferred to system documentation."
+      ],
+      "practice": [
+        "LED and S.M.A.R.T. evidence, corruption, and read/write performance symptoms need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Assess a degraded RAID 6 array",
+      "Protect data on a failing drive",
+      "Interpret a boot-device error",
+      "Compare RAID failure tolerance",
+      "Use SMART warnings",
+      "Diagnose a slow disk",
+      "Respond to file corruption"
+    ],
+    "scopeNotes": [
+      "Array rebuild procedures depend on the storage controller."
+    ]
+  },
+  {
+    "id": "5.3",
+    "taught": [
+      "Incorrect input, cabling, bulb, fuzzy image, burn-in, dead pixels, flashing, color, audio, dim image, shutdown, sizing, and distortion symptoms; signal-path and thermal checks.",
+      "Allow equipment to cool before service. Follow the manual for lamp handling and replacement because hot, fragile lamps can injure. Retest brightness and temperature after maintenance."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Check signal path and input selection",
+      "Diagnose image, color, and lamp symptoms"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Audio path diagnosis and detailed bulb-life/display service procedures receive limited depth."
+      ],
+      "practice": [
+        "No-signal checks, dead pixels, lamp symptoms, and image sizing or distortion need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Correct a trapezoidal projector image",
+      "Respond to projector overheating",
+      "Troubleshoot a fuzzy projector image",
+      "Separate projector audio from video",
+      "Troubleshoot a display with no signal",
+      "Identify dead pixels",
+      "Recognize lamp failure symptoms",
+      "Choose an image size for a display",
+      "Restore conference room audio"
+    ],
+    "scopeNotes": [
+      "Lamp replacement and service procedures depend on the projector."
+    ]
+  },
+  {
+    "id": "5.4",
+    "taught": [
+      "Battery health/swelling, broken screen, charging, connectivity, liquid, overheating, digitizer, damaged ports, malware, cursor drift/calibration, app installation, performance, and stylus symptoms.",
+      "Malware, poor performance, stylus trouble, and touch calibration have separate checks. Use approved security tools and protect user data before reset or repair."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Diagnose power, charging, and touch faults",
+      "Check connectivity, apps, and physical damage"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Broken-screen service and stylus-specific procedures receive limited detail."
+      ],
+      "practice": [
+        "Charging faults, screen damage, connectivity, and calibration symptoms need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Inspect an intermittent phone charging port",
+      "Troubleshoot stylus cursor drift",
+      "Respond to liquid exposure",
+      "Isolate app performance or malware",
+      "Respond to a broken screen",
+      "Troubleshoot wireless connectivity"
+    ],
+    "scopeNotes": [
+      "Screen replacement and stylus service require model-specific steps."
+    ]
+  },
+  {
+    "id": "5.5",
+    "taught": [
+      "Intermittent wireless, slow speed, limited connectivity, jitter, VoIP quality, port flapping, latency, interference, authentication failure, and internet interruptions; APIPA/DHCP, IP settings, staged ping/DNS tests, scope, and traceroute.",
+      "For example, one switch port repeatedly loses link while neighboring ports remain stable; interface error counters and a known-good endpoint help distinguish a local cable or negotiation fault from a site outage. Choppy VoIP with low throughput can indicate jitter or packet loss, so compare call quality metrics and wired versus wireless users."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Separate wireless, addressing, and name failures",
+      "Use network tools to isolate a fault"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Detailed interface counter interpretation, channel selection, and authentication log procedure are not developed."
+      ],
+      "practice": [
+        "Traceroute, authentication failures, port flapping, and VoIP jitter or packet-loss diagnosis need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Investigate choppy Wi-Fi VoIP",
+      "Troubleshoot a flapping switch port",
+      "Separate DNS from connectivity",
+      "Diagnose wireless interference",
+      "Use traceroute",
+      "Diagnose authentication failure",
+      "Interpret switch events"
+    ]
+  },
+  {
+    "id": "5.6",
+    "taught": [
+      "Faded, garbled, jammed, nonfeeding, multipage feed, pending queue, speckling, echo, grinding, finishing, orientation, tray, connectivity, and frozen queue symptoms; user-versus-shared queue isolation and test-page confirmation.",
+      "If print quality is normal but every user cannot reach a network printer, check address, link, and network reachability before changing toner or the print driver. If only stapled jobs fail while ordinary pages print, isolate the finishing option and job settings from the print path."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Trace print jobs through queue and driver",
+      "Diagnose jams, quality, and connectivity"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Model-specific staple, hole-punch, jam removal, and component replacement steps are deferred to printer documentation."
+      ],
+      "practice": [
+        "Feed, jam, finishing, tray, orientation, and print-quality symptom isolation need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Resolve repeated printer paper jams",
+      "Fix network printing after an IP change",
+      "Isolate garbled print output",
+      "Trace a shared print queue fault",
+      "Check printer finishing options",
+      "Clear an output tray issue",
+      "Correct print orientation",
+      "Improve poor print quality"
+    ],
+    "scopeNotes": [
+      "Finisher repair procedures vary by printer model."
+    ]
+  }
+]

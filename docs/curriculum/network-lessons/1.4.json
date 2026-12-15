@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Match common services to port numbers",
+    "opening": "A technician sees a workstation connect to a server's TCP port 443. Knowing common ports helps identify likely services, but a port number alone does not prove what application is running.",
+    "paragraphs": [
+      "A port number identifies an application endpoint within a host's transport-layer traffic. Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) each have their own port spaces. A number can be used with either transport protocol.",
+      "Common TCP associations include Secure Shell (SSH) and Secure File Transfer Protocol (SFTP) on port 22, Hypertext Transfer Protocol (HTTP) on 80, and Hypertext Transfer Protocol Secure (HTTPS) on 443. Domain Name System (DNS) commonly uses port 53, with both UDP and TCP use cases.",
+      "Dynamic Host Configuration Protocol (DHCP) uses UDP ports 67 and 68 for servers and clients. Simple Network Management Protocol (SNMP) commonly uses UDP 161 for queries and 162 for traps. A packet's source and destination ports help show which endpoint is acting as client or server.",
+      "Port conventions are clues, not guarantees. Administrators can configure services on nonstandard ports, and several services can use one port number with different transports. Use the application data and connection context when available.",
+      "Other exam-listed defaults include FTP on TCP 20/21, Telnet on TCP 23, SMTP on TCP 25, TFTP on UDP 69, NTP on UDP 123, LDAP on TCP/UDP 389, SMB on TCP 445, syslog commonly on UDP 514, SMTPS on TCP 587, LDAPS on TCP 636, SQL Server on TCP 1433, RDP on TCP/UDP 3389, and SIP on UDP/TCP 5060/5061. Check the transport as well as the number. For example, a packet to 514/UDP is consistent with syslog, but port use alone does not prove the payload or service."
+    ],
+    "example": "A packet summary shows a client sending TCP traffic to a server's destination port 22. SSH is a likely service because it commonly listens on TCP 22. Confirm the application protocol before treating the port as proof.",
+    "question": "A capture shows a manager sending a UDP query to destination port 161 on a managed device. Which service is the strongest match?",
+    "choices": [
+      "SNMP query traffic",
+      "HTTPS",
+      "DHCP server traffic"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SNMP commonly uses UDP port 161 for queries sent to an agent on a managed device.",
+      "HTTPS commonly uses TCP port 443, not UDP port 161.",
+      "DHCP commonly uses UDP ports 67 and 68. Port 161 is the common SNMP query port."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Match common services to port numbers",
+      "items": [
+        {
+          "label": "DNS",
+          "detail": "Resolves names to addresses"
+        },
+        {
+          "label": "DHCP",
+          "detail": "Leases network settings to clients"
+        },
+        {
+          "label": "HTTP or HTTPS",
+          "detail": "Serves web requests over TCP"
+        },
+        {
+          "label": "SSH",
+          "detail": "Provides encrypted remote shell access"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare TCP, UDP, ICMP, GRE, and IPsec",
+    "opening": "A packet capture contains a web session, a name lookup, a reachability test, and traffic inside a tunnel. The protocols reveal what each flow is doing and what service it provides.",
+    "paragraphs": [
+      "Transmission Control Protocol (TCP) establishes a connection and tracks delivery, ordering, and retransmission. Web browsing with HTTPS commonly uses TCP, although newer HTTP versions can use other transports.",
+      "User Datagram Protocol (UDP) sends datagrams without TCP's connection setup or delivery guarantees. Domain lookups and many real-time audio or video flows use UDP. Applications can add their own reliability or timing behavior when needed.",
+      "Internet Control Message Protocol (ICMP) carries network control and diagnostic messages, such as echo requests and unreachable reports. It does not use TCP or UDP ports. A ping test commonly uses ICMP, though networks can filter it.",
+      "Generic Routing Encapsulation (GRE) wraps one network-layer packet inside another. GRE can carry routed traffic across an IP network, but GRE by itself does not encrypt the payload.",
+      "Internet Protocol Security (IPsec) protects IP traffic. Its Authentication Header (AH) provides integrity and source authentication without encryption. Encapsulating Security Payload (ESP) can provide encryption and integrity. Internet Key Exchange (IKE) negotiates security associations and keys.",
+      "GRE provides a tunnel for carrying protocols across an IP network but does not secure the payload. IPsec provides security for IP traffic, and can protect GRE traffic when both are configured together. For example, a site-to-site design that needs both routing protocol multicast support through a tunnel and confidentiality can encapsulate traffic with GRE, then protect that tunnel with IPsec. GRE alone would leave the traffic unencrypted."
+    ],
+    "example": "A site-to-site tunnel uses GRE to carry routing protocol packets between routers, then protects the GRE packets with IPsec ESP. GRE provides encapsulation; ESP provides the security protection.",
+    "question": "A technician wants to test whether an IP host responds to an echo request. Which protocol does the test use?",
+    "choices": [
+      "TCP",
+      "GRE",
+      "ICMP"
+    ],
+    "answer": 2,
+    "feedback": [
+      "TCP establishes transport connections and is not the protocol used by a standard ping echo request.",
+      "GRE encapsulates packets for tunneling. It does not provide the echo diagnostic message.",
+      "Correct. Ping commonly sends an ICMP echo request and checks for an echo reply."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare TCP, UDP, ICMP, GRE, and IPsec",
+      "items": [
+        {
+          "label": "TCP",
+          "detail": "Tracks order and retransmits missing data"
+        },
+        {
+          "label": "UDP",
+          "detail": "Sends datagrams without delivery guarantees"
+        },
+        {
+          "label": "ICMP",
+          "detail": "Reports network errors and reachability"
+        },
+        {
+          "label": "GRE or IPsec",
+          "detail": "Tunnels traffic with or without encryption"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Distinguish unicast, multicast, anycast, and broadcast",
+    "opening": "A network engineer checks four flows: a laptop contacting one server, a live stream sent to subscribers, a request routed to a nearby service instance, and a discovery message sent to every device on a local segment.",
+    "paragraphs": [
+      "Unicast sends traffic from one source to one destination. A laptop retrieving a web page from one server is a common unicast exchange, even though the application may open several connections.",
+      "Multicast sends one stream from a source to a group of receivers that have joined that group. Routers and switches use multicast mechanisms to deliver the stream where members exist, rather than treating it as a separate unicast stream for every possible host.",
+      "Anycast assigns the same destination address to multiple service locations. Routing delivers a packet to one of those locations, commonly the one selected as nearest by the routing system. Anycast does not guarantee geographic distance or a specific server choice.",
+      "Broadcast sends traffic to all hosts in a broadcast domain. Routers generally do not forward ordinary IPv4 broadcasts between networks. Broadcast differs from multicast, which targets group members rather than every host."
+    ],
+    "example": "A DNS resolver address is advertised from several sites using anycast. A client sends a unicast query to that shared address, and routing directs it to one site. The query is not multicast merely because many sites can answer.",
+    "question": "A conferencing system sends one video stream to a subscribed group of receivers on a network. Which traffic type describes delivery to that receiver group?",
+    "choices": [
+      "Broadcast",
+      "Multicast",
+      "Anycast"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Broadcast targets all hosts in a broadcast domain, including devices that did not subscribe to the stream.",
+      "Correct. Multicast targets members of a receiver group rather than every host or one destination only.",
+      "Anycast routes traffic to one of several destinations sharing an address. It does not deliver one stream to a group of receivers."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Distinguish unicast, multicast, anycast, and broadcast",
+      "items": [
+        {
+          "label": "Unicast",
+          "detail": "One sender targets one receiver"
+        },
+        {
+          "label": "Multicast",
+          "detail": "One stream reaches joined group members"
+        },
+        {
+          "label": "Anycast",
+          "detail": "Routes users to a nearby instance"
+        },
+        {
+          "label": "Broadcast",
+          "detail": "Reaches all hosts on a subnet"
+        }
+      ]
+    }
+  }
+]

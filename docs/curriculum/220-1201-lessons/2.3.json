@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Match server roles to requests",
+    "opening": "A computer needs an address before it can ask a name server where a website lives.",
+    "paragraphs": [
+      "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content. AAA combines identity verification, access decisions, and activity records.",
+      "Database servers store structured data. NTP synchronizes clocks and syslog collects event messages.",
+      "Map requests to the actual host role: DNS names, DHCP leases, files and print jobs, mail, web, syslog events, AAA access decisions, database queries, and NTP time. A spam gateway filters mail, a UTM combines security functions, a load balancer distributes requests, and a proxy mediates them. SCADA and IoT devices may be embedded and have limited maintenance windows.",
+      "NTP synchronizes clocks so device and server logs use consistent timestamps. A forward proxy handles client requests to external services and can apply web filtering or caching; a load balancer distributes requests among service hosts."
+    ],
+    "example": "A proxy mediates requests, a spam gateway filters mail, a load balancer distributes requests, and UTM combines security functions. SCADA controls industrial systems; IoT connects sensors and appliances.",
+    "visual": {
+      "kind": "compare",
+      "title": "Match server roles to requests",
+      "items": [
+        {
+          "label": "DNS",
+          "detail": "Find a host by name"
+        },
+        {
+          "label": "DHCP",
+          "detail": "Lease an IP address"
+        },
+        {
+          "label": "NTP",
+          "detail": "Keep clocks aligned"
+        }
+      ]
+    },
+    "question": "New devices need automatic addresses, internal names must resolve, and staff need shared documents. Which services should the office provide?",
+    "choices": [
+      "NTP, a proxy, and a load balancer",
+      "SMTP, syslog, and a print queue only",
+      "DHCP, DNS, and a file share",
+      "A modem, patch panel, and access point only"
+    ],
+    "answer": 2,
+    "feedback": [
+      "NTP, proxy, and load-balancing services do not assign client addresses, resolve internal names, and share documents as requested.",
+      "SMTP, syslog, and print services do not supply the three core network services described.",
+      "Correct. DHCP assigns addresses, DNS resolves names, and a file share provides shared documents.",
+      "These hardware components provide connectivity infrastructure but do not provide the requested server roles."
+    ]
+  },
+  {
+    "title": "Recognize network appliances and embedded systems",
+    "opening": "A device can perform a network service without looking like a general-purpose computer.",
+    "paragraphs": [
+      "A spam gateway filters mail, a proxy forwards client requests, and a load balancer distributes sessions among servers. A UTM appliance may combine firewalling, intrusion prevention, and filtering.",
+      "SCADA systems monitor or control industrial processes, so changes require coordination with operations and careful access control. IoT cameras and sensors should have changed default credentials, supported updates, and suitable network placement."
+    ],
+    "example": "These device roles differ from general-purpose hosts.",
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize network appliances and embedded systems",
+      "items": [
+        {
+          "label": "Proxy",
+          "detail": "Forwards requests for clients"
+        },
+        {
+          "label": "Load balancer",
+          "detail": "Distributes connections across servers"
+        },
+        {
+          "label": "Embedded controller",
+          "detail": "Runs a dedicated device function"
+        }
+      ]
+    },
+    "question": "A network team wants one appliance to distribute incoming requests across several healthy web servers. What should it deploy?",
+    "choices": [
+      "A DHCP reservation",
+      "A patch panel",
+      "A print server",
+      "A load balancer"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A DHCP reservation gives a device a consistent address; it does not distribute requests across web servers.",
+      "A patch panel organizes cable connections and does not route application requests.",
+      "A print server manages printers and cannot balance incoming web traffic.",
+      "Correct. A load balancer distributes requests among healthy web servers."
+    ]
+  }
+]

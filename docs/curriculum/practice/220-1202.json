@@ -1,0 +1,1604 @@
+[
+  {
+    "id": "1.1",
+    "title": "Select mobile management platform",
+    "question": "A field team uses company phones to enforce passcodes, locate lost devices, and install approved apps. Which OS pairing covers the two phone models in the fleet?",
+    "choices": [
+      "iOS and Android",
+      "ReFS and XFS",
+      "Windows and ChromeOS",
+      "macOS and ext4"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. iOS and Android are mobile operating systems whose devices can be managed for app deployment and security policy.",
+      "ReFS and XFS are filesystems, not mobile operating systems.",
+      "Windows and ChromeOS are generally workstation operating systems, not the phone platforms described.",
+      "macOS is a desktop OS and ext4 is a filesystem; neither is the requested mobile OS pairing."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Choose a resilient server filesystem",
+    "question": "A Windows file server will store large virtual-disk files and needs resilience features for demanding workloads. Which filesystem is designed for this Windows workstation/server use case?",
+    "choices": [
+      "FAT32",
+      "ReFS",
+      "XFS",
+      "exFAT"
+    ],
+    "answer": 1,
+    "feedback": [
+      "FAT32 has compatibility value but lacks the large-file and resilience capabilities needed here.",
+      "Correct. ReFS is a Windows filesystem designed for resilience and large data workloads; confirm support in the server edition and configuration.",
+      "XFS is commonly used on Linux and is not the native Windows choice described.",
+      "exFAT is useful for portable media but is not the intended resilient server filesystem."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Match Linux storage to workload",
+    "question": "An administrator is provisioning a Linux host for a large data volume and wants a filesystem commonly used for high-throughput Linux workloads. Which choice fits?",
+    "choices": [
+      "XFS",
+      "APFS",
+      "ReFS",
+      "NTFS"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. XFS is a Linux filesystem commonly selected for large volumes and throughput-oriented workloads.",
+      "APFS is Apple's filesystem and is not the native Linux choice here.",
+      "ReFS is a Microsoft filesystem and is not the typical Linux filesystem requested.",
+      "NTFS is associated with Windows volumes and does not match the stated Linux deployment."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Recover a damaged Windows installation",
+    "question": "Windows still starts, but built-in components keep failing. The technician has compatible installation media and wants to keep installed programs and files. Which installation method fits?",
+    "choices": [
+      "Repair installation",
+      "Clean installation",
+      "Format the recovery partition",
+      "Create a second Windows installation for multiboot"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A repair installation replaces or repairs operating system components while aiming to retain apps and user data; verify backups and compatibility first.",
+      "A clean installation removes the existing environment and conflicts with the preservation requirement.",
+      "Formatting the recovery partition removes recovery resources and does not repair Windows.",
+      "A second installation does not repair the damaged installation and adds boot complexity."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Provision remote laptops without user setup",
+    "question": "A company receives 80 identical laptops for remote staff. IT wants each device to receive its standard image and settings during first startup with little technician or user intervention. Which approach best fits?",
+    "choices": [
+      "Zero-touch deployment through the management service",
+      "Have each employee run a different USB installer",
+      "Perform a repair install on every device",
+      "Create a multiboot menu and ask users to choose an image"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Zero-touch deployment applies a managed configuration remotely during enrollment, reducing manual setup across the fleet.",
+      "Different unmanaged USB installs create inconsistent builds and require hands-on work.",
+      "A repair install assumes an existing Windows installation that needs repair, not new device provisioning.",
+      "A multiboot menu does not automate deployment and shifts technical choices to users."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a firmware compatible disk layout",
+    "question": "A technician is preparing a modern UEFI computer with a 4 TB boot drive. The disk must use a layout that supports UEFI boot and disks larger than 2 TB. What should be selected?",
+    "choices": [
+      "GPT",
+      "MBR",
+      "FAT32 as the partition table",
+      "A recovery partition as the boot mode"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. GPT supports UEFI boot and large disks beyond the MBR 2 TB limit.",
+      "MBR has a roughly 2 TB disk-size limit and is associated with legacy BIOS boot in this context.",
+      "FAT32 is a filesystem, not a disk partition table.",
+      "A recovery partition stores recovery resources; it does not define firmware boot mode or partition layout."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Preserve a second operating system",
+    "question": "A lab needs two operating systems to run directly on the same hardware at different times. Both must retain their own apps and files. What installation plan fits?",
+    "choices": [
+      "Separate partitions with a boot menu",
+      "In-place upgrade on one volume",
+      "Recovery partition with a factory image",
+      "Guest OS on a virtual disk"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Each installation has its own volume and the boot manager selects one at startup.",
+      "An upgrade replaces the installed version.",
+      "The image restores a system instead of providing a second working environment.",
+      "A guest uses virtual hardware supplied by a hypervisor."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Use a factory recovery partition",
+    "question": "A donated computer has a verified backup and an intact manufacturer recovery partition. The owner wants the original factory applications and drivers restored without downloads. What should the technician use?",
+    "choices": [
+      "Local OEM recovery",
+      "Clean install from generic media",
+      "In-place repair",
+      "Restore point"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The manufacturer image includes the factory software and drivers.",
+      "Generic media omits manufacturer applications.",
+      "A repair preserves the current software configuration.",
+      "A restore point reverses selected system changes rather than rebuilding the factory image."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Enable remote desktop hosting",
+    "question": "A user needs coworkers to connect to this PC using Windows Remote Desktop. The PC runs Windows 11 Home. Which change addresses the edition limitation?",
+    "choices": [
+      "Upgrade to Windows Pro for Remote Desktop hosting",
+      "Install Windows 11 N",
+      "Turn on BitLocker in Home",
+      "Join a workgroup instead of a domain"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Windows Home can use the Remote Desktop client but does not provide the standard Remote Desktop host feature; Pro supports hosting.",
+      "N editions omit certain media features and do not add Remote Desktop hosting.",
+      "BitLocker availability does not add Remote Desktop host capability.",
+      "Domain or workgroup membership does not change the edition's host capability."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Meet a workstation memory requirement",
+    "question": "A workstation needs more memory than the installed Windows edition allows. The user also runs heavy compute workloads. Which Windows edition is the most appropriate candidate to evaluate?",
+    "choices": [
+      "Pro for Workstations",
+      "Home",
+      "N edition",
+      "Windows 10 Home in S mode"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Pro for Workstations targets demanding workstation use and supports higher hardware capabilities; verify the exact memory ceiling for the release.",
+      "Home has lower memory limits than workstation-oriented editions.",
+      "N describes omitted media components, not elevated memory capacity.",
+      "S mode restricts app installation and does not provide workstation-class memory limits."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Resolve missing media features",
+    "question": "A video-editing program reports that Windows media components are missing. The computer runs Windows Pro N. What is the likely explanation?",
+    "choices": [
+      "Install the missing Media Feature Pack for N",
+      "N editions cannot join any network",
+      "N editions are limited to 4 GB of RAM",
+      "N editions disable all third-party applications"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. N editions omit specified media technologies; adding the applicable Media Feature Pack may address the missing components.",
+      "N status does not prevent normal network connectivity.",
+      "The N designation is not a 4 GB memory limit.",
+      "N editions do not block all third-party applications."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Choose a high capacity Windows edition",
+    "question": "A workstation needs Windows 11 on four physical processor sockets with 3 TB of RAM. Which listed edition supports this configuration?",
+    "choices": [
+      "Pro for Workstations",
+      "Pro",
+      "Home",
+      "Pro N"
+    ],
+    "answer": 0,
+    "feedback": [
+      "This edition supports four sockets and up to 6 TB of memory on supported hardware.",
+      "Standard Pro supports two sockets and 2 TB of RAM.",
+      "Home has a single socket limit and a 128 GB memory ceiling.",
+      "Removing media components does not raise the Pro hardware limits."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "Inspect a scheduled maintenance task",
+    "question": "A cleanup script runs overnight on a workstation, but staff cannot tell whether it failed or ran twice. Which Windows tool should an administrator use to inspect its trigger, history, and run settings?",
+    "choices": [
+      "Task Scheduler",
+      "Certificate Manager",
+      "Disk Management",
+      "Resource Monitor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Task Scheduler exposes task triggers, conditions, run history, and actions.",
+      "Certificate Manager manages certificates and does not show scheduled task history.",
+      "Disk Management manages volumes and partitions, not task execution.",
+      "Resource Monitor displays live resource use and is not the task configuration console."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "Review a user's certificate store",
+    "question": "A browser reports that a client certificate is missing from one employee's Windows profile. Which console can the technician use to inspect certificates in that user's store?",
+    "choices": [
+      "Certificate Manager",
+      "Performance Monitor",
+      "Disk Cleanup",
+      "System Configuration"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Certificate Manager can inspect certificate stores associated with the user or computer.",
+      "Performance Monitor tracks counters and does not manage certificate stores.",
+      "Disk Cleanup removes selected temporary files and does not inspect certificates.",
+      "System Configuration controls startup and boot options, not user certificate stores."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "Find a sudden memory consumer",
+    "question": "A workstation becomes slow whenever an employee opens a design app. The technician wants to see per-process memory and CPU usage while reproducing the slowdown. Which tool is best?",
+    "choices": [
+      "Resource Monitor",
+      "Local Users and Groups",
+      "Task Scheduler",
+      "Disk Management"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Resource Monitor shows detailed per-process CPU, memory, disk, and network activity for live troubleshooting.",
+      "Local Users and Groups manages accounts and groups, not process performance.",
+      "Task Scheduler manages automated tasks and does not provide live resource analysis.",
+      "Disk Management displays storage layout and does not identify a process using memory."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": "Copy a directory tree with metadata",
+    "question": "A technician must copy a project directory and its subfolders to a file server, preserving timestamps and retrying transient network failures. Which Windows command is designed for robust file copying?",
+    "choices": [
+      "robocopy",
+      "ipconfig",
+      "gpupdate",
+      "hostname"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. robocopy supports recursive copying and options for metadata, retries, and restartable transfers.",
+      "ipconfig displays or renews network configuration; it does not copy files.",
+      "gpupdate refreshes Group Policy and does not transfer a directory tree.",
+      "hostname reports the computer name and does not copy data."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": "Refresh a changed policy",
+    "question": "A Windows PC was moved into an organizational unit with a new Group Policy setting. The user needs to apply policy now without waiting for the next refresh interval. Which command should the technician run?",
+    "choices": [
+      "gpupdate",
+      "chkdsk",
+      "netstat",
+      "format"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. gpupdate requests an immediate Group Policy refresh on the computer.",
+      "chkdsk checks a volume's filesystem and does not refresh policy.",
+      "netstat reports network connections and listening ports, not policy state.",
+      "format prepares a volume and could destroy data; it is unrelated to policy refresh."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": "Inspect protected Windows file integrity",
+    "question": "A Windows workstation has unexplained failures in built-in utilities after an abrupt shutdown. The disk has no reported errors. Which command checks protected Windows system files?",
+    "choices": [
+      "sfc /scannow",
+      "net use",
+      "pathping",
+      "rmdir"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. sfc /scannow verifies protected system files and repairs supported corruption.",
+      "net use connects to or lists network resources and does not verify Windows file integrity.",
+      "pathping diagnoses packet loss along a network route.",
+      "rmdir removes directories and is not a repair diagnostic."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": "Inspect Windows disk layout",
+    "question": "A support ticket asks for a read-only inventory of all physical disks detected by Windows. Which command at the DiskPart prompt supplies that list?",
+    "choices": [
+      "list disk",
+      "list volume",
+      "list partition",
+      "detail volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "This shows detected disks, sizes and status.",
+      "This shows logical volumes, several of which may share a disk.",
+      "This lists partitions on the disk in focus.",
+      "This describes one selected volume."
+    ]
+  },
+  {
+    "id": "1.6",
+    "title": "Configure an accessibility display",
+    "question": "A user with low vision wants larger text and a high-contrast interface in Windows 11. Where should the technician start?",
+    "choices": [
+      "Use Windows accessibility settings",
+      "Disk Management",
+      "Mail in Control Panel",
+      "Task Scheduler"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Accessibility settings include text size, contrast themes, magnification, and related accommodations.",
+      "Disk Management handles storage volumes and cannot configure display accessibility.",
+      "The Mail control panel applet configures mail profiles, not visual accessibility.",
+      "Task Scheduler runs automated jobs and does not manage accessibility settings."
+    ]
+  },
+  {
+    "id": "1.6",
+    "title": "Stop a laptop waking in a bag",
+    "question": "A laptop becomes hot after being carried overnight. It wakes when the lid is closed because a USB mouse is attached. Which power setting is the most direct place to investigate?",
+    "choices": [
+      "Review USB power and device wake settings",
+      "File Explorer hidden-file display",
+      "Indexing Options",
+      "Windows Firewall inbound rules"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. USB selective suspend and device wake permissions can affect USB power and unintended wake events.",
+      "Hidden-file visibility changes what Explorer displays and does not control sleep or wake behavior.",
+      "Indexing Options affects search indexing, not system sleep behavior.",
+      "Firewall rules control network traffic and do not determine USB wake behavior."
+    ]
+  },
+  {
+    "id": "1.6",
+    "title": "Identify an unknown device",
+    "question": "After a printer is connected, Windows shows an unknown device and the printer does not appear among installed printers. Which utility should the technician check first for driver and device status?",
+    "choices": [
+      "Device Manager",
+      "Programs and Features",
+      "Sound settings",
+      "Internet Options"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Device Manager lists detected hardware and reports driver or device status.",
+      "Programs and Features manages installed applications, not device driver state.",
+      "Sound settings configure audio devices and do not diagnose the printer's driver.",
+      "Internet Options configures legacy browser settings and does not identify hardware status."
+    ]
+  },
+  {
+    "id": "1.7",
+    "title": "Share a printer with a workgroup",
+    "question": "Three computers are in a peer workgroup. One desktop is connected to a USB printer, and the other PCs need to print while that desktop is on. What should be configured?",
+    "choices": [
+      "Share the printer and allow its firewall traffic",
+      "Create a domain controller on each PC",
+      "Set all PCs to static public IP addresses",
+      "Disable the firewall on every workstation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The host can share its attached printer, with the appropriate firewall exception and permissions for the workgroup clients.",
+      "A workgroup does not require a domain controller, and one per PC would not provide the intended simple sharing setup.",
+      "Static public addresses are unnecessary and would expose systems; use appropriate private network addressing.",
+      "Disabling every firewall is excessive and weakens host protection; allow only the needed service."
+    ]
+  },
+  {
+    "id": "1.7",
+    "title": "Choose fixed addressing for a device",
+    "question": "A small office has an internal network printer whose address is configured manually in several print queues. The address must remain stable after router restarts. What is the best approach?",
+    "choices": [
+      "Reserve a DHCP address or set a static private IP",
+      "Let the printer choose any address on each boot",
+      "Assign the printer a public address from the ISP",
+      "Change the DNS server to the printer's model number"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A DHCP reservation or carefully planned static private address keeps the printer reachable without creating address conflicts.",
+      "A changing address can break queues that point to a fixed destination.",
+      "An internal printer does not need a public ISP address and should not be exposed directly.",
+      "A model number is not a DNS server address and does not stabilize the printer's IP."
+    ]
+  },
+  {
+    "id": "1.7",
+    "title": "Join a managed workstation to its domain",
+    "question": "A new office PC must receive centrally managed policies and access resources using company directory accounts. What should the technician do after confirming network and DNS reachability to the organization?",
+    "choices": [
+      "Join the company domain with an authorized account",
+      "Create a local workgroup with the same name as the domain",
+      "Map every share using the user's personal credentials",
+      "Disable DNS to avoid resolving external names"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Domain join registers the workstation for centralized identity and policy, assuming edition and network prerequisites are met.",
+      "A workgroup with a matching name is not a domain join and provides no centralized management.",
+      "Personal credentials bypass organizational identity controls and do not establish domain membership.",
+      "Domain discovery depends on DNS; disabling it prevents locating domain services."
+    ]
+  },
+  {
+    "id": "1.8",
+    "title": "Restore access to encrypted Mac files",
+    "question": "A Mac has FileVault enabled, and the assigned user can no longer sign in after forgetting the password. The organization escrowed the recovery key. What should support do?",
+    "choices": [
+      "Use identity checks and the escrowed FileVault key",
+      "Erase the Mac immediately because encrypted data can never be recovered",
+      "Disable Gatekeeper to reset the account",
+      "Use Disk Utility First Aid to reveal the encryption key"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Verify the user's authorization, then use the organization's escrowed recovery process to regain access without bypassing controls.",
+      "An escrowed recovery key exists specifically to support authorized recovery; erasing would cause avoidable data loss.",
+      "Gatekeeper controls app execution and does not recover a FileVault volume or account.",
+      "First Aid checks filesystem structure and cannot reveal an encryption key."
+    ]
+  },
+  {
+    "id": "1.8",
+    "title": "Allow a trusted Mac application",
+    "question": "A Mac blocks an internally developed app from an identified developer. Security has verified and approved its signature. Which control should the administrator review to allow the approved app while retaining protection for other downloads?",
+    "choices": [
+      "Review Gatekeeper for the approved app",
+      "Time Machine backup schedule",
+      "Disk Utility erase options",
+      "Finder tag colors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Gatekeeper evaluates downloaded app sources and signatures; use the approved, narrowly scoped method after verification.",
+      "Time Machine schedules backups and does not authorize app execution.",
+      "Erase options destroy data and do not change app trust decisions.",
+      "Finder tags organize files and do not control application security."
+    ]
+  },
+  {
+    "id": "1.8",
+    "title": "Check a Mac startup failure",
+    "question": "A Mac shows a startup diagnostic message and the user needs evidence before a repair decision. Which built-in tool is intended to run hardware diagnostics?",
+    "choices": [
+      "Apple Diagnostics",
+      "Console",
+      "Finder",
+      "Gatekeeper"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Apple Diagnostics tests Mac hardware and can provide reference information for troubleshooting.",
+      "Console displays system logs, which may help investigation but is not the dedicated hardware diagnostic test.",
+      "Finder manages files and applications, not hardware diagnostics.",
+      "Gatekeeper evaluates app security and does not test hardware."
+    ]
+  },
+  {
+    "id": "1.9",
+    "title": "Find a string across configuration files",
+    "question": "On Linux, an administrator needs to locate every configuration file containing the text `listen_port` under `/etc`. Which command approach is appropriate?",
+    "choices": [
+      "Search /etc recursively with grep",
+      "Use chmod to search file contents",
+      "Use mount to rename matching files",
+      "Use chown to print matching lines"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. grep can search text content recursively, for example with recursive and case-appropriate options.",
+      "chmod changes permission bits and does not search file contents.",
+      "mount attaches filesystems and does not search text or rename files.",
+      "chown changes ownership and does not display matching text."
+    ]
+  },
+  {
+    "id": "1.9",
+    "title": "Assign ownership to a service account",
+    "question": "A Linux service cannot read a log directory because it is owned by root. Policy says the service account should own its own logs. Which command family changes the owner?",
+    "choices": [
+      "chown",
+      "chmod",
+      "grep",
+      "find"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. chown changes file or directory ownership; apply it narrowly to the intended log path.",
+      "chmod changes permission bits, but it does not change the owner identity.",
+      "grep searches text and does not alter ownership.",
+      "find locates files by criteria and does not itself change ownership."
+    ]
+  },
+  {
+    "id": "1.9",
+    "title": "Install a package from the configured repository",
+    "question": "A Linux workstation needs an approved text editor that is available in its distribution's configured software repository. What is the appropriate installation method?",
+    "choices": [
+      "Install it through the distribution package manager",
+      "Download a random binary from an advertisement",
+      "Run fsck on the home directory",
+      "Use chmod to turn a web page into an application"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A package manager retrieves and installs repository packages while tracking dependencies and updates.",
+      "An untrusted download lacks repository verification and can introduce malware.",
+      "fsck checks filesystem consistency and does not install applications.",
+      "chmod adjusts permissions; it cannot transform page content into a valid application."
+    ]
+  },
+  {
+    "id": "1.9",
+    "title": "Check an offline Linux volume",
+    "question": "A technician has a verified backup and an unmounted ext4 data volume flagged for an integrity check after a power loss. Which tool checks filesystem structures?",
+    "choices": [
+      "fsck",
+      "df",
+      "mount",
+      "chmod"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The filesystem checker selects the appropriate helper for ext4.",
+      "This reports free and used space on mounted filesystems.",
+      "This attaches a filesystem to the directory tree.",
+      "This changes permission bits on files and directories."
+    ]
+  },
+  {
+    "id": "1.9",
+    "title": "Access a Linux data volume",
+    "question": "Linux detects a formatted volume as /dev/sdb1. The empty directory /mnt/archive exists. Which command makes the existing files available there?",
+    "choices": [
+      "mount /dev/sdb1 /mnt/archive",
+      "lsblk /dev/sdb1",
+      "df /mnt/archive",
+      "ls /mnt/archive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Mounting connects the filesystem to that directory.",
+      "This lists the device and any existing mount point.",
+      "This reports space on the filesystem already containing the directory.",
+      "This only lists the directory as it stands."
+    ]
+  },
+  {
+    "id": "1.10",
+    "title": "Diagnose an application license failure",
+    "question": "A managed design app installs on a pilot computer, but launch reports that no valid seat is available. The deployment package and runtime checks pass. What should the owner verify before expanding rollout?",
+    "choices": [
+      "Check the license assignment and available seats",
+      "Whether every user has local administrator rights",
+      "Whether the package can be downloaded from a public mirror",
+      "Whether endpoint protection can be disabled"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A seat or assignment problem is a licensing issue; confirm entitlement and allocation before deploying more copies.",
+      "Local administrator rights do not grant a software license and increase risk.",
+      "A public mirror is not a controlled package source and does not resolve entitlement.",
+      "Disabling endpoint protection is unrelated to seat assignment and weakens security."
+    ]
+  },
+  {
+    "id": "1.10",
+    "title": "Roll back a faulty application release",
+    "question": "A pilot of a new accounting client causes corrupted exports, and the previous version worked correctly. What should the deployment owner do next?",
+    "choices": [
+      "Stop rollout and restore the prior version with rollback",
+      "Continue deploying so more users can confirm the problem",
+      "Delete the prior package before investigating",
+      "Tell users to download an older copy from a file-sharing site"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Halt expansion, restore the known-good version through the approved rollback, and retain evidence for follow-up.",
+      "Broader exposure increases business impact without adding useful control.",
+      "Removing the prior package destroys the fastest recovery option.",
+      "Unverified copies can be tampered with and bypass license and integrity checks."
+    ]
+  },
+  {
+    "id": "1.10",
+    "title": "Confirm licensed deployment scope",
+    "question": "A department requests an app for 120 employees. The organization owns 80 seats, and its agreement restricts installations to licensed users. What should happen before deployment?",
+    "choices": [
+      "Obtain enough seats for eligible users before rollout",
+      "Install it for everyone and review licensing next quarter",
+      "Share one user's account across all devices",
+      "Remove the license check from the installer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The target group must fit the entitlement; secure enough licenses or narrow the deployment to licensed users.",
+      "Deploying beyond the purchased entitlement violates the stated agreement.",
+      "Shared accounts obscure identity and do not create additional licensed seats.",
+      "Removing a license check bypasses a control and does not grant entitlement."
+    ]
+  },
+  {
+    "id": "1.11",
+    "title": "Configure a spreadsheet collaboration",
+    "question": "A project team must edit a budget spreadsheet together and see each other's updates. The company uses cloud productivity apps. Which setup best supports this work?",
+    "choices": [
+      "Share it in approved cloud storage with team edit access",
+      "Email separate copies to every member and ask them to merge changes manually",
+      "Place the workbook in a public folder with anonymous edit access",
+      "Save the only copy on the meeting-room PC"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An approved shared location with scoped edit permissions supports coauthoring and keeps access under organizational control.",
+      "Separate copies create conflicting versions and require error-prone manual merging.",
+      "Anonymous public editing exposes the budget to anyone with the link.",
+      "A single local copy is unavailable to remote collaborators and creates a single point of failure."
+    ]
+  },
+  {
+    "id": "1.11",
+    "title": "Set up a recurring video meeting",
+    "question": "A new hire needs to host weekly customer video calls with a waiting room and meeting recording. Their account can sign in, but the meeting controls are absent. What should support check?",
+    "choices": [
+      "Check the plan and account enable the needed features",
+      "Whether the laptop has a larger hard drive",
+      "Whether the team spreadsheet is shared publicly",
+      "Whether the user is in a local Windows administrators group"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Meeting features depend on the assigned service plan, policy, and provisioning state; verify those before changing the endpoint.",
+      "Disk capacity does not enable hosted meeting service features.",
+      "Spreadsheet sharing permissions are unrelated and public access would be unsafe.",
+      "Local administrator membership does not grant cloud meeting entitlements."
+    ]
+  },
+  {
+    "id": "1.11",
+    "title": "Resolve cloud sync conflict safely",
+    "question": "A user edits a shared presentation offline on a laptop while a coworker edits the cloud copy. When the laptop reconnects, the sync client reports a conflict. What should the user do?",
+    "choices": [
+      "Compare both versions and resolve before deleting either",
+      "Delete the cloud copy so the offline version always wins",
+      "Turn off sync and email the file to a personal account",
+      "Rename both versions randomly and assume they will merge"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Compare the conflicting versions and merge or retain the needed content through the managed client before removing copies.",
+      "Deleting the cloud copy can discard the coworker's work and affect the team.",
+      "A personal account bypasses organizational controls and does not resolve the version conflict.",
+      "Random renaming preserves ambiguity and does not combine the edits."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Protect a reception desk",
+    "question": "A clinic's reception PC displays patient schedules all day. Visitors can walk behind the desk while staff step away. Which control most directly reduces the chance that a visitor can view the screen?",
+    "choices": [
+      "Add a privacy filter and lock the screen when away",
+      "Give every visitor a separate standard user account",
+      "Move the PC to a faster switch port",
+      "Require staff to change the wallpaper weekly"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A privacy filter limits viewing angles, and screen locking prevents access when staff leave.",
+      "Visitor accounts do not prevent shoulder surfing or access to the unattended session.",
+      "Network speed does not change who can see the display.",
+      "Wallpaper changes provide no access or viewing protection."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Limit a contractor's access",
+    "question": "A contractor needs to upload invoices to one application for two weeks. Which account setup follows least privilege?",
+    "choices": [
+      "Give a time-limited account access only to required functions",
+      "Use a shared administrator account and change its password after the contract",
+      "Grant access to the finance department's entire file share",
+      "Let the contractor use an employee's account during business hours"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Scope access to the required task and end it when the engagement ends.",
+      "A shared administrator account grants excessive power and weakens accountability.",
+      "The full finance share includes data and functions the contractor does not need.",
+      "Using another person's account hides attribution and violates individual access control."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Permit one application through the firewall",
+    "question": "A Windows workstation must accept connections from an approved inventory scanner on the local subnet. The scanner uses a documented application port. What is the best firewall change?",
+    "choices": [
+      "Allow the app from the local subnet with a scoped rule",
+      "Turn off Windows Firewall on all network profiles",
+      "Allow every inbound connection from the internet",
+      "Disable antivirus so the scanner can connect"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A scoped rule allows the necessary traffic while limiting its source and purpose.",
+      "Disabling the firewall removes protection unrelated to this one required connection.",
+      "An internet-wide rule exposes the workstation far beyond the local scanner.",
+      "Antivirus state does not replace a firewall rule and disabling it increases risk."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Set file permissions for a team",
+    "question": "A shared workstation stores project files for a five-person team. A departing intern should no longer open them, while the team retains access. What should the administrator change?",
+    "choices": [
+      "Remove the intern from the project group and verify access",
+      "Encrypt the entire disk again with the same key",
+      "Make the folder readable by Everyone and hide it",
+      "Delete the team accounts and recreate them"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Removing the user's group membership revokes the permission at its source; verify access after the change.",
+      "Disk encryption protects data at rest but does not revoke an authorized user's file access.",
+      "Hiding a folder is not access control, and Everyone grants overly broad access.",
+      "Deleting team accounts disrupts needed access and does not specifically address the intern."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Authenticate a warehouse device",
+    "question": "A warehouse has barcode scanners that support WPA2-Enterprise but cannot be upgraded to WPA3 this quarter. The organization uses certificate-based device authentication. Which deployment fits?",
+    "choices": [
+      "Use WPA2-Enterprise with the approved authentication service",
+      "Put the scanners on an open network and filter by device name",
+      "Use WPA3-Personal with a password the warehouse shares",
+      "Disable authentication because the scanners are inside the building"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. WPA2-Enterprise supports individual device authentication and matches the stated client capability.",
+      "Device names can be spoofed, and an open network does not authenticate clients.",
+      "The scanners cannot use WPA3, and a shared password provides weaker individual accountability.",
+      "Physical location does not authenticate a wireless client or protect radio traffic."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Handle a legacy wireless client",
+    "question": "A visitor's older laptop supports WPA2 but not WPA3. The guest network must remain encrypted and isolated from staff devices. What should support do?",
+    "choices": [
+      "Use the isolated guest SSID with WPA2-AES support",
+      "Temporarily disable encryption on the staff SSID",
+      "Give the visitor the staff network password",
+      "Enable WEP so the laptop can join"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A guest SSID can provide WPA2-AES compatibility while network isolation protects staff resources.",
+      "An open staff network exposes traffic and internal access to every nearby client.",
+      "Sharing staff credentials defeats separation and can require a disruptive password change later.",
+      "WEP is obsolete and does not provide acceptable wireless security."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Respond to a suspicious browser process",
+    "question": "Several users report that their browsers launch unexpected tabs. One workstation also has an unknown process making repeated outbound connections. What should the technician do first on that workstation?",
+    "choices": [
+      "Disconnect it and follow malware response procedures",
+      "Delete browser history and return it to service",
+      "Install a cleanup utility from a pop-up advertisement",
+      "Disable endpoint protection to stop the alerts"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Unexpected behavior plus an unknown network process warrants containment and incident handling before cleanup.",
+      "History deletion does not stop an unknown process or preserve evidence.",
+      "An advertised utility is untrusted and may add another infection.",
+      "Disabling protection removes a useful detection and containment control."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Preserve evidence during malware triage",
+    "question": "Endpoint protection quarantines a suspected trojan on an employee laptop. The employee asks to continue working before IT has reviewed the alert. What is the appropriate response?",
+    "choices": [
+      "Isolate the device and record alert details for security",
+      "Restore the quarantined file so the employee can finish a task",
+      "Erase the alert logs to reduce confusion",
+      "Copy the file to a shared drive for coworkers to inspect"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Maintain containment and preserve alert details so responders can assess scope and next steps.",
+      "Restoring a suspected trojan may reintroduce the threat before it is understood.",
+      "Logs are useful evidence and should not be removed to make an alert disappear.",
+      "Copying a suspicious file can spread it and expose other systems."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Verify an urgent payment request",
+    "question": "A caller claiming to be the CFO asks the help desk to reset a finance employee's MFA because a wire transfer is waiting. Which action best verifies the request?",
+    "choices": [
+      "Verify identity and call a known number for approval",
+      "Use the caller's displayed number to confirm their identity",
+      "Reset MFA immediately because the request is urgent",
+      "Ask the caller to read the employee's current password"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A known contact channel and required approvals prevent urgency from bypassing identity checks.",
+      "Caller ID can be spoofed and is not an independent identity check.",
+      "Urgency is a common pressure tactic and does not justify skipping verification.",
+      "Support should never ask for or collect a user's password."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Handle a suspicious QR code",
+    "question": "An employee receives a printed QR code labeled 'mandatory payroll update' on an office door. It is not mentioned in company notices. What should the employee do?",
+    "choices": [
+      "Do not scan it; report it through the security channel",
+      "Scan it on a personal phone to see whether it looks legitimate",
+      "Enter work credentials if the linked page displays the company logo",
+      "Forward the QR image to coworkers and ask them to test it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Unexpected credential-related QR codes can conceal phishing links; report it without interacting.",
+      "A personal device does not make an unknown link safe, and opening it can expose credentials or the device.",
+      "Logos can be copied; verify the destination and request through a known channel.",
+      "Forwarding it increases the chance that another person will interact with it."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Restore a cleaned workstation",
+    "question": "A small office PC was infected, then rebuilt from trusted media. Before reconnecting its mapped drives and shared folders, what should the technician do?",
+    "choices": [
+      "Patch, scan restored data, and verify protection before reconnecting",
+      "Restore the full old system image, including applications and startup items",
+      "Reconnect every share first so users can confirm the infection is gone",
+      "Disable the firewall to speed up the first update"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Patch and secure the rebuilt system, inspect restored data, then reconnect it in a controlled way.",
+      "The old image may restore the original malware or persistence mechanism.",
+      "Early reconnection could expose shared resources before the PC is verified.",
+      "The firewall should remain enabled during updates unless an approved specific rule is needed."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Explain post-incident prevention",
+    "question": "After recovery from a fake invoice attachment, the office manager asks how to reduce a repeat incident. Which recommendation is most useful?",
+    "choices": [
+      "Teach staff to verify attachments through a known channel",
+      "Tell employees to open attachments only when the sender's display name is familiar",
+      "Disable email filtering because it missed this message",
+      "Ask staff to forward suspicious attachments to one another for review"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Independent verification and prompt reporting address the social engineering path without relying on display names.",
+      "Display names can be impersonated and do not establish that a message is genuine.",
+      "Removing filtering weakens a control and does not address user verification or reporting.",
+      "Forwarding suspicious attachments spreads exposure instead of routing them safely for review."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Secure a shared work area",
+    "question": "A technician leaves a logged-in workstation in a public training room while retrieving a cable. Which habit best protects the active session?",
+    "choices": [
+      "Lock the workstation before stepping away",
+      "Minimize the application windows",
+      "Turn the monitor off but leave the session unlocked",
+      "Place a note on the keyboard asking others not to touch it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Locking requires authentication to resume the session and protects open work.",
+      "Minimized windows remain accessible to anyone at the workstation.",
+      "A dark display does not lock the session; input may wake it without authentication.",
+      "A note is not a technical access control and can be ignored."
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "Choose a safe document transfer",
+    "question": "A user must send a spreadsheet containing customer contact details to an approved outside auditor. Which method is safest?",
+    "choices": [
+      "Use approved encrypted transfer and verify the recipient",
+      "Attach it to a personal webmail message for convenience",
+      "Upload it to a public file-sharing link with no expiration",
+      "Rename the file so it does not mention customers"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Approved encrypted transfer, recipient verification, and scoped access protect the data in transit and at rest.",
+      "Personal email bypasses organizational controls and may expose customer information.",
+      "A public link can be accessed or forwarded beyond the authorized auditor.",
+      "Renaming a file does not remove its sensitive contents or protect it."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Protect a phone during repair",
+    "question": "A managed phone needs a screen replacement. The repair shop is approved, but the device contains work email and local files. What should the user do before handing it over?",
+    "choices": [
+      "Follow repair policy to protect or remove work access",
+      "Share the unlock PIN with the repair technician by text",
+      "Disable the screen lock so the repair is faster",
+      "Move work files into a personal cloud account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The approved process should protect corporate data and specify backup, access, and service handling.",
+      "Sending the PIN in a message exposes the device and credentials beyond the user's control.",
+      "Removing the lock grants access to anyone handling the phone.",
+      "Moving company data to a personal cloud account creates an unauthorized copy."
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "Respond to a lost BYOD phone",
+    "question": "An employee reports a missing personal phone that has a managed work profile. The device may be at home. What is the best first response?",
+    "choices": [
+      "Revoke work sessions and lock or remove the work profile",
+      "Factory-reset the whole phone without contacting the employee",
+      "Wait for the phone to reappear before revoking work access",
+      "Remove the employee's account from the directory"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Revoke business access promptly and use the scoped BYOD controls defined by policy while recovery is assessed.",
+      "A full reset can destroy personal data and exceeds the scoped response without policy justification.",
+      "Waiting leaves work sessions and data exposed if someone else has the device.",
+      "Disabling the employee's entire identity affects unrelated access and does not directly manage the missing phone."
+    ]
+  },
+  {
+    "id": "2.9",
+    "title": "Choose a method for an encrypted SSD",
+    "question": "A retired SSD contains regulated records. The organization plans to reuse it, and its vendor provides a validated sanitize command. Which disposition is appropriate?",
+    "choices": [
+      "Sanitize the SSD, verify completion, and log its asset ID",
+      "Use a magnetic degausser and assume the flash cells are erased",
+      "Delete the files and empty the recycle bin",
+      "Quick-format it and return it to inventory"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use a validated method suited to flash media, confirm completion, and retain an auditable record.",
+      "Degaussing targets magnetic media and does not reliably sanitize NAND flash.",
+      "Deleting files removes directory references but can leave recoverable data on the SSD.",
+      "Quick formatting is not a verified sanitization method for sensitive data."
+    ]
+  },
+  {
+    "id": "2.9",
+    "title": "Track media sent for destruction",
+    "question": "A failed hard drive cannot be sanitized. It is sealed for pickup by a destruction vendor. What record best supports accountability?",
+    "choices": [
+      "Log the serial, custody transfers, receipt, and destruction proof",
+      "Record only the number of boxes sent",
+      "Remove the asset from inventory before pickup and discard the ticket",
+      "Ask the courier to confirm verbally that the drive was destroyed"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Identifying the specific drive and documenting custody through certified destruction provides traceability.",
+      "A box count cannot show which asset was transferred or confirm its final disposition.",
+      "Removing records before pickup breaks traceability and the ticket may be needed as evidence.",
+      "A verbal statement does not provide auditable proof of destruction."
+    ]
+  },
+  {
+    "id": "2.10",
+    "title": "Restrict router management",
+    "question": "A small business router's administration page is reachable from the internet. The owner only needs to manage it from an office laptop. What change should be made?",
+    "choices": [
+      "Disable WAN management and restrict access to the trusted LAN",
+      "Change the public admin URL to a less obvious path",
+      "Keep remote administration enabled and use the factory password",
+      "Forward the admin port to every employee laptop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Limiting the management plane to a trusted local network reduces exposure to internet attacks.",
+      "Obscuring a URL does not prevent discovery or enforce access control.",
+      "Factory credentials and exposed administration create a high risk of compromise.",
+      "Forwarding management traffic to laptops expands exposure and is unnecessary for local administration."
+    ]
+  },
+  {
+    "id": "2.10",
+    "title": "Expose a single hosted service",
+    "question": "A small office hosts a public HTTPS site on one hardened server behind its router. No other inbound service is needed. What router configuration is appropriate?",
+    "choices": [
+      "Forward TCP 443 only and block other unsolicited inbound traffic",
+      "Place all office computers in the router's DMZ",
+      "Forward the full port range to the server",
+      "Disable the router firewall to avoid blocking web visitors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A single documented port forward exposes only the required service while the firewall continues to filter other traffic.",
+      "A DMZ placement can expose the selected device broadly and is unnecessary for this one service.",
+      "Forwarding every port creates unnecessary attack surface.",
+      "Disabling the firewall allows unrelated inbound traffic and weakens the whole network edge."
+    ]
+  },
+  {
+    "id": "2.11",
+    "title": "Review a browser extension request",
+    "question": "A browser extension used for PDF viewing asks for permission to read and change data on every website. The employee only opens local PDFs. What should support recommend?",
+    "choices": [
+      "Decline access and use an approved, task-limited viewer",
+      "Approve it because the extension has many downloads",
+      "Enable private browsing so the extension cannot see pages",
+      "Share the employee's browser profile with a coworker to test it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The requested access exceeds the stated need; use a trusted tool with narrower permissions.",
+      "Popularity does not establish trust or justify broad access to browsing data.",
+      "Private browsing does not necessarily restrict extension permissions and is not a substitute for least privilege.",
+      "Sharing a profile exposes personal and work data and does not establish the extension's safety."
+    ]
+  },
+  {
+    "id": "2.11",
+    "title": "Handle a browser certificate warning",
+    "question": "A procurement portal normally uses HTTPS, but the browser now reports that its certificate is issued to a different hostname. The page requests payment credentials. What should the buyer do?",
+    "choices": [
+      "Stop and verify the portal through a known company contact",
+      "Continue because the page uses the correct company colors",
+      "Open it in a private window and retry the payment",
+      "Ignore the warning if the site loads quickly"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A hostname mismatch can indicate a wrong destination or interception; verify through a trusted route before sending secrets.",
+      "Visual branding is easy to copy and does not validate the certificate or server identity.",
+      "Private browsing does not fix a certificate mismatch or make credential entry safe.",
+      "Page speed has no bearing on whether the server is authenticated."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Isolate a startup slowdown",
+    "question": "A Windows laptop takes several minutes to reach the sign-in screen. The delay began after a new USB device was connected, and the drive health report is normal. Which test best isolates whether firmware is waiting on that device?",
+    "choices": [
+      "Remove the USB device and observe startup again",
+      "Reinstall Windows before recording another startup",
+      "Disable every startup service at once",
+      "Replace the internal drive because startup is slow"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Removing the recently added device and repeating the same boot provides a focused comparison.",
+      "A reinstall is disruptive and does not test the suspected firmware delay.",
+      "Changing many services at once obscures which factor affects startup.",
+      "Normal drive health and the timing of the USB change do not support replacing the drive first."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Correlate a crash with a driver",
+    "question": "A workstation freezes only during video meetings. Reliability Monitor shows failures began the day a webcam driver was updated. What is the best next step?",
+    "choices": [
+      "Compare crash timing and driver version, then test an approved rollback or update",
+      "Replace the system memory because freezes always indicate bad RAM",
+      "Clear all event logs so the next crash is easier to see",
+      "Disable Windows updates permanently"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The timeline points to a specific change. A controlled driver correction followed by the same workload can confirm the cause.",
+      "A memory replacement is not supported by the evidence and should follow targeted diagnostics.",
+      "Logs are useful evidence and should not be erased during diagnosis.",
+      "Disabling updates broadly does not address the identified driver and removes needed fixes."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Resolve a mobile sync delay",
+    "question": "A field technician's phone receives new work orders over Wi-Fi but not over cellular. Other apps can browse the Internet on cellular, and the work-order app is allowed to use mobile data. Which check is most useful next?",
+    "choices": [
+      "Check whether background or battery limits pause app sync",
+      "Reset all network settings immediately",
+      "Replace the cellular modem",
+      "Remove the working Wi-Fi profile"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The issue is isolated to background sync for one app, so its data and power restrictions are relevant.",
+      "A broad reset is premature when other cellular apps work.",
+      "Working cellular browsing makes a failed modem unlikely.",
+      "Removing Wi-Fi would not help test cellular background sync."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Address rapid battery drain",
+    "question": "A user's tablet loses charge while idle overnight. Battery settings show one navigation app used most of the power in the background, even though the user did not open it. What should support do first?",
+    "choices": [
+      "Review background location and refresh needs, then measure idle drain",
+      "Replace the battery without checking device settings",
+      "Turn off the screen timeout",
+      "Erase the tablet before recording the usage details"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The usage report identifies a likely cause. Restricting unnecessary background activity and retesting checks the result.",
+      "The evidence points to software activity, so battery replacement is not the first step.",
+      "Screen timeout does not explain an app consuming power while the tablet is idle.",
+      "Erasing the device destroys diagnostic context and is disproportionate as an initial action."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Respond to a modified phone",
+    "question": "A managed Android phone no longer passes compliance after an update. The management console reports that the device bootloader is unlocked, and the user says they installed a custom system image. What should the technician do?",
+    "choices": [
+      "Block company access and follow mobile security re-enrollment",
+      "Approve the device manually because the user can still open email",
+      "Install a second custom image to relock the bootloader",
+      "Remove the compliance policy from every phone"
+    ],
+    "answer": 0,
+    "feedback": [
+      "An unlocked bootloader and custom image violate the managed trust state. The device should remain restricted until reviewed and restored under policy.",
+      "Manual approval would bypass the control that detected the modification.",
+      "Unapproved firmware changes can further compromise the device and its data.",
+      "Removing policy fleet-wide would expose other devices and does not resolve this phone's state."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Limit exposure from a lost phone",
+    "question": "A managed phone with corporate authenticator sessions is reported stolen at an airport. It is currently offline. Which action best reduces the risk while preserving the organization's response process?",
+    "choices": [
+      "Revoke sessions, mark it lost, and queue an approved lock or wipe",
+      "Wait until the phone appears online before changing account access",
+      "Send a new sign-in code to the stolen phone",
+      "Remove the device from inventory so alerts stop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Revocation can take effect independently of the device's connection, and a queued action can run if it reconnects.",
+      "Waiting leaves existing sessions usable if they remain valid.",
+      "A code sent to the stolen phone could help an unauthorized holder authenticate.",
+      "Removing inventory records hides the device and does not protect accounts or data."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Investigate suspicious browser changes",
+    "question": "Several employees report that their managed browsers now open an unfamiliar homepage. The endpoint console shows the same newly installed extension on each device. What should the administrator do first?",
+    "choices": [
+      "Identify the extension source and scope, save alerts, and follow containment",
+      "Ask each employee to sign in to personal email to check whether it was affected",
+      "Have users install a browser cleaner from a search result",
+      "Delete browser histories and close the tickets"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A shared extension across devices suggests a broader incident. Establish scope and preserve evidence through managed controls.",
+      "Personal accounts are unrelated to the investigation and could expose more credentials.",
+      "An unverified cleaner may worsen the issue or destroy useful evidence.",
+      "Clearing history does not remove the extension or determine how it was deployed."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Recover files after a security alert",
+    "question": "Endpoint protection quarantines a document that a user needs for a deadline. The user says the file came from an email attachment, and the alert names a trojan. What is the correct next step?",
+    "choices": [
+      "Record the detection and let security assess recovery from a clean backup",
+      "Restore the file from quarantine and let the user decide whether to open it",
+      "Disable endpoint protection temporarily so the user can finish work",
+      "Rename the quarantined file and attach it to a support ticket"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Security must assess the detection before any restoration. A trusted backup may provide a safe copy.",
+      "Restoring a flagged file can execute the threat and bypass protection.",
+      "Disabling protection exposes the device and does not establish that the file is safe.",
+      "Renaming does not neutralize malware and attaching it can spread the file."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Update an asset record",
+    "question": "During a laptop repair, the technician replaces the system board, which changes the device's serial number recorded in inventory. The laptop works again. What should the technician do before closing the work?",
+    "choices": [
+      "Record the new board ID, repair ticket, and completion status",
+      "Create a second unrelated asset record and leave the original unchanged",
+      "Record the employee's password so the replacement board can be tracked",
+      "Close the ticket and let the next inventory audit discover the change"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Accurate asset history connects the repaired device and its new identifier to the service record.",
+      "A duplicate record can split the device's history and create inventory errors.",
+      "Passwords are not asset identifiers and must not be stored in records.",
+      "The change is known now and should be documented while the repair details are available."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Prioritize an outage by impact",
+    "question": "Two tickets arrive together. One employee cannot print, but a nearby printer is available. A second ticket reports that all warehouse scanners have lost access to the inventory system. Which ticket should receive higher priority?",
+    "choices": [
+      "Prioritize the scanner outage affecting a critical workflow",
+      "The printer ticket because it arrived first",
+      "Both should be marked critical without assessing impact",
+      "The printer ticket because it is easier to resolve"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Priority should reflect business impact, scope, and available workarounds. The warehouse workflow is broadly blocked.",
+      "Arrival order alone does not determine severity.",
+      "Marking all issues critical makes prioritization ineffective.",
+      "Ease of resolution does not make the lower-impact incident more urgent."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Stage a high-impact change",
+    "question": "A team plans to change the login policy for 300 staff accounts. The policy has passed a lab test, but no pilot group has tried it and the help desk has not been briefed. What should be added to the change plan?",
+    "choices": [
+      "Pilot first, set success and rollback limits, and brief support",
+      "A simultaneous rollout to all accounts to finish within the window",
+      "A note that the lab test guarantees there will be no user issues",
+      "A procedure for users to share passwords if sign-in fails"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A pilot limits impact and provides a measured decision point, while support communication prepares for user issues.",
+      "A fleet-wide rollout increases impact before production behavior is known.",
+      "Lab results reduce uncertainty but cannot guarantee production outcomes.",
+      "Password sharing creates a security incident and is not an acceptable recovery method."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Schedule an emergency change",
+    "question": "A vendor confirms an actively exploited flaw in an Internet-facing server. The normal change board meets in three days. What should the administrator do?",
+    "choices": [
+      "Use emergency change approval, scope the patch, and validate recovery",
+      "Skip all records because the issue is urgent",
+      "Wait three days without reducing exposure",
+      "Apply unrelated pending updates to the entire server fleet at the same time"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Emergency procedures allow urgent risk reduction while retaining approval, scope control, and validation.",
+      "Urgency does not remove the need for an auditable change record.",
+      "An actively exploited flaw requires timely action or an approved mitigating control.",
+      "Combining unrelated changes makes failures harder to isolate and expands the change's impact."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Restore a file from differential backups",
+    "question": "A workstation uses a full backup on Saturday and differential backups each night. A file must be restored to its Tuesday evening version. Which set should be used?",
+    "choices": [
+      "Saturday's full backup and Tuesday's differential backup",
+      "Saturday's full backup plus every differential from Sunday through Tuesday",
+      "Tuesday's differential backup alone",
+      "Saturday's full backup and Wednesday's differential backup"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A differential contains changes since the last full, so the Saturday base and Tuesday differential reconstruct the Tuesday state.",
+      "Applying every differential is necessary for incrementals, not for differentials.",
+      "A differential is not a full copy and needs the Saturday base.",
+      "Wednesday's set includes changes after the requested recovery point."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Validate a recovered document",
+    "question": "A manager asks for a contract restored from backup after accidental deletion. The restore completes without an error. What should the technician do before returning it?",
+    "choices": [
+      "Verify the restored version and permissions before replacing the current file",
+      "Assume the restore is correct because the job reported success",
+      "Overwrite the current folder immediately without checking its contents",
+      "Email the document to the entire department to confirm it opens"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A successful job does not confirm the right version or access settings. Validate the copy and authorization before replacement.",
+      "Job completion reports process status, not whether the requested content is correct.",
+      "Immediate overwrite could destroy newer data or restore the wrong version.",
+      "Broad distribution exposes a potentially confidential contract and is unnecessary for validation."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "Respond to a damaged power cord",
+    "question": "A desktop's power cord has a split jacket with copper visible near the plug. The user says the computer still works. What should the technician do?",
+    "choices": [
+      "Stop use, disconnect safely, and replace the cord with a rated part",
+      "Wrap the damaged area with ordinary tape and return it to service",
+      "Move the cord under a rug so no one touches it",
+      "Keep using it until the computer shuts down"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Exposed conductors create shock and fire risk. Remove the cord from service and use an appropriately rated replacement.",
+      "Ordinary tape is not a reliable repair for a damaged power cord.",
+      "Covering the damage can hide a hazard and increase heat buildup.",
+      "Waiting for failure exposes users to an immediate electrical hazard."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "Move a heavy laser printer",
+    "question": "A technician must move a large floor-standing printer through a narrow doorway. The equipment label lists its weight, and the team has a rated cart. What is the safest plan?",
+    "choices": [
+      "Plan the route, secure the rated cart, and use enough trained staff",
+      "Tilt it onto one corner and carry it alone to reduce the width",
+      "Remove the warning label and drag it by its power cable",
+      "Ask an untrained user to hold the door while the technician lifts it overhead"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Planning the route, using rated equipment, and coordinating trained help reduces strain and tip hazards.",
+      "A solo awkward lift increases injury and equipment damage risk.",
+      "The label contains safety information, and a power cable is not a handle.",
+      "Lifting overhead with an untrained helper creates an avoidable injury risk."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Handle an overheated equipment room",
+    "question": "A server room temperature alarm activates after an air-conditioning unit fails. Servers remain online, and the room has a documented escalation procedure. What should the technician do first?",
+    "choices": [
+      "Notify operations, follow the response plan, and monitor shutdown limits",
+      "Disable the alarm so it does not recur",
+      "Open server covers and aim a desk fan at the racks without approval",
+      "Power off all servers immediately without checking service impact or procedure"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Escalation and the documented response protect equipment while operations assesses cooling and service impact.",
+      "Disabling the alarm hides a condition that could damage equipment.",
+      "Unplanned airflow changes and open covers may worsen cooling and create other risks.",
+      "An abrupt broad shutdown may cause avoidable outages. Follow the established response thresholds."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Dispose of used toner",
+    "question": "A technician replaces a laser printer toner cartridge. The office has a manufacturer return box and a recycling procedure for consumables. What should the technician do?",
+    "choices": [
+      "Seal it and use the approved cartridge return or recycling route",
+      "Empty the remaining toner into a sink before discarding the cartridge",
+      "Place it in general waste because the printer works again",
+      "Store it unsealed beside the printer until someone asks about it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The approved route keeps toner and its cartridge out of general waste and follows the handling procedure.",
+      "Toner should not be poured into plumbing or released into the environment.",
+      "Consumables may require a designated recycling route even when spent.",
+      "Leaving the cartridge unsealed can cause spills and does not complete disposal."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Verify a software license",
+    "question": "A user asks support to install a paid design application from an installer they found on a file-sharing site. The department has not confirmed that it owns a license. What should the technician do?",
+    "choices": [
+      "Verify source and license, then deploy through the approved method",
+      "Install it and ask the vendor for a license only if an activation prompt appears",
+      "Use a coworker's license key from an old ticket",
+      "Disable endpoint protection because it may block the installer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Verify entitlement and source before installation to meet licensing and security requirements.",
+      "Installing first may introduce untrusted software and violate license terms.",
+      "License keys are sensitive and usually tied to a specific entitlement. A coworker's key is not authorization.",
+      "Disabling protection to run an unverified installer increases risk and does not establish a license."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Limit access to a sensitive ticket",
+    "question": "A support ticket needs a screenshot that contains a customer's tax ID to diagnose an account display problem. Which handling method best limits exposure?",
+    "choices": [
+      "Redact the tax ID, restrict access, and retain originals only if required",
+      "Post the unredacted screenshot in the general help channel",
+      "Copy the image to a personal phone for easier viewing",
+      "Delete every audit record after resolving the display issue"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Redaction and limited access preserve the needed diagnostic evidence while reducing exposure of sensitive data.",
+      "A general channel gives access to people without a business need.",
+      "A personal device is not an approved storage location and creates an uncontrolled copy.",
+      "Audit records may be required for accountability and must follow retention policy."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Adapt instructions for a user",
+    "question": "A user with limited computer experience needs to reconnect a mapped printer. They ask for instructions by phone. Which response is most effective?",
+    "choices": [
+      "Give one plain step at a time and confirm what the user sees",
+      "Read a long sequence of command-line instructions without pausing",
+      "Tell the user the task is basic and they should already know how",
+      "Ask for the user's password so support can avoid explaining the steps"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Short steps and check-ins let the user follow the process and reveal where the result differs.",
+      "A long sequence is hard to follow and makes it difficult to identify the point of failure.",
+      "Blaming the user does not help solve the issue and damages communication.",
+      "Support should not request a user's password; guided steps or approved remote assistance are safer."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Maintain a professional boundary",
+    "question": "While fixing a coworker's laptop, a technician notices personal photos and messages open on the screen. The files are unrelated to the repair. What should the technician do?",
+    "choices": [
+      "Avoid unrelated content and continue only with repair actions",
+      "Copy the photos to a support share in case they are needed later",
+      "Mention the messages in the ticket to make the notes more complete",
+      "Browse the files to check whether they explain the laptop's slow performance"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Respect privacy by limiting access to information that is necessary for the authorized repair.",
+      "Copying unrelated personal files creates an unauthorized disclosure and extra data copy.",
+      "Personal content is irrelevant to the service record and should not be documented.",
+      "Browsing unrelated files exceeds the repair need and invades the user's privacy."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": "Test a deployment script safely",
+    "question": "A script from an internal repository is intended to remove temporary files from shared workstations. Before scheduling it, what is the best way to check its behavior?",
+    "choices": [
+      "Review paths and test with least privilege on a representative machine",
+      "Run it as a domain administrator on all workstations to confirm speed",
+      "Trust it because the repository is internal and skip reviewing the code",
+      "Ask users to run it and report any files they lose"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Source review and a controlled least-privilege test reveal unintended scope before deployment.",
+      "Broad privileged execution can delete data across the fleet before a problem is detected.",
+      "An internal source does not guarantee the script is correct or safe for every target.",
+      "End users should not serve as an uncontrolled test group for a potentially destructive script."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": "Choose an automation method",
+    "question": "A technician needs to rename 200 managed computers using a spreadsheet of approved asset names. Which approach is safest?",
+    "choices": [
+      "Validate names, log results, and pilot an approved script",
+      "Manually paste a mass-rename command into every computer without checking the list",
+      "Download a renaming utility from an unknown forum and run it with administrator rights",
+      "Ask each user to choose a new name and update inventory later"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Validation, logging, and a small pilot reduce errors and provide traceable results for a repetitive task.",
+      "Unvalidated commands can apply incorrect names and produce inconsistent records.",
+      "Unknown software with elevated access adds risk and bypasses approved change controls.",
+      "User-selected names can violate naming standards and leave the asset inventory inaccurate."
+    ]
+  },
+  {
+    "id": "4.9",
+    "title": "Secure a remote session",
+    "question": "A support session begins through the company's approved remote tool. The user needs to enter a banking password while the technician can view the screen. What should the technician do?",
+    "choices": [
+      "Pause sharing while the user enters the password privately",
+      "Ask the user to read the password aloud so the technician can test the application",
+      "Record the session for later review without telling the user",
+      "Take control and type a guessed password to save time"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The technician should avoid seeing or collecting credentials and can pause the session while the user enters them privately.",
+      "Passwords are secrets and must not be requested or spoken during support.",
+      "Recording without notice and authorization violates consent and policy.",
+      "Guessing credentials is unauthorized and creates a security risk."
+    ]
+  },
+  {
+    "id": "4.9",
+    "title": "End remote access after support",
+    "question": "A vendor was granted temporary remote access to diagnose a server. The repair is complete and the vendor's session has ended. What should the administrator verify?",
+    "choices": [
+      "Disable temporary access, check sessions, and record closure",
+      "Leave the account enabled in case the vendor has another idea",
+      "Share the server administrator password in the support notes",
+      "Open a permanent public remote desktop port for faster follow-up"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Temporary access should be removed after its approved purpose, with closure recorded for accountability.",
+      "Unused access remains an avoidable entry point.",
+      "Administrator passwords must not be placed in notes or shared with vendors.",
+      "A public remote access port creates broad exposure and is not a safe follow-up method."
+    ]
+  },
+  {
+    "id": "4.10",
+    "title": "Check an AI diagnosis against evidence",
+    "question": "An AI tool attributes repeated laptop shutdowns to a failing battery. The laptop remains on when connected to AC, and the system log records thermal shutdowns. What should the technician do?",
+    "choices": [
+      "Treat AI as a hypothesis; investigate thermal evidence first",
+      "Replace the battery because the AI gave a confident diagnosis",
+      "Tell the user the battery is defective without checking the logs",
+      "Upload the full system image, including user files, to a public AI service for another answer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The log points to overheating, so verify the device's cooling and temperature conditions before choosing a repair.",
+      "Confidence is not evidence, and the observed shutdown reason does not support a battery replacement first.",
+      "The technician should not report an unverified diagnosis as confirmed.",
+      "A system image can contain private data and should not be uploaded to an unapproved public service."
+    ]
+  },
+  {
+    "id": "4.10",
+    "title": "Protect data when using an AI assistant",
+    "question": "A technician wants an AI assistant to summarize a crash log. The log includes a user's email address, device serial number, and an authentication token. What should the technician do?",
+    "choices": [
+      "Mask secrets and use an organization-approved AI service",
+      "Paste the full log into a public assistant because troubleshooting data is not private",
+      "Send the token alone so the assistant can identify the account",
+      "Ask a coworker to post the log from a personal account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Masking sensitive fields and using an approved service follows data handling requirements while retaining useful diagnostic text.",
+      "Logs can contain personal information and credentials, so a public service may be an unauthorized disclosure.",
+      "An authentication token is a secret and should never be shared for analysis.",
+      "A personal account does not provide approved controls for company support data."
+    ]
+  }
+]

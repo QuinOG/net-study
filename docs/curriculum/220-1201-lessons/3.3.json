@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Match DIMM and SODIMM to a system",
+    "opening": "DIMMs are the longer memory modules common in desktops and servers. SODIMMs are shorter and common in laptops and compact computers. The module notch and slot key differ by generation, so never force a module that does not seat. Check the system or motherboard manual for slot count, maximum capacity, and supported module type.",
+    "paragraphs": [
+      "DDR generations use different electrical signaling and physical pin layouts. DDR4 does not fit a DDR5 slot, even if capacity and advertised transfer rate look similar. A processor and board also limit supported speeds. A DDR module rated faster than the system limit normally runs at a supported speed, subject to firmware settings and module compatibility.",
+      "Turn off the computer and disconnect power before changing RAM. Align the keyed notch, press evenly until the retaining clips lock, then confirm the capacity and channel mode in firmware or the operating system. If the system fails POST, reseat the modules and check the manual's supported configuration.",
+      "Memory must match form factor, DDR generation, platform capacity, and supported speed. DIMMs suit desktops; SODIMMs suit compact systems. Install matched modules in the board-specified slots for dual-channel operation. ECC detects and can correct certain memory errors; use it only when CPU and board support the selected ECC type.",
+      "Before buying an upgrade, add the proposed module capacities and compare the total with the system maximum. Confirm the board accepts the module density and speed, and check whether ECC, registered, or unbuffered memory is required. Physical fit alone does not prove that a module will work or provide error correction."
+    ],
+    "example": "Install matched modules in the recommended slots to enable dual-channel operation. Two modules in the correct channel positions can increase memory bandwidth compared with one module, though application gains vary. ECC detects and may correct certain memory errors; non-ECC memory lacks that correction. Registered and unbuffered memory are separate compatibility factors, especially in servers.",
+    "visual": {
+      "kind": "parts",
+      "title": "Memory compatibility",
+      "items": [
+        {
+          "label": "Form factor",
+          "detail": "SODIMM fits most laptops"
+        },
+        {
+          "label": "Generation",
+          "detail": "DDR type must match"
+        },
+        {
+          "label": "Capacity",
+          "detail": "Stay within platform limit"
+        }
+      ]
+    },
+    "question": "A desktop motherboard has DDR5 DIMM slots. Which memory module should be selected?",
+    "choices": [
+      "DDR5 SODIMM because it has the same generation",
+      "DDR5 DIMM supported by the motherboard capacity and speed limits",
+      "DDR4 DIMM with a higher speed rating",
+      "DDR5 registered server memory regardless of board support"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A SODIMM is a shorter module for compact systems and does not fit a desktop DIMM slot.",
+      "Correct. Match the DDR generation and module form factor, then check board limits.",
+      "DDR4 has a different keying and electrical design.",
+      "Registered memory requires compatible platform support; generation alone is not enough."
+    ]
+  },
+  {
+    "title": "Compare DDR, channels, and error correction",
+    "opening": "When selecting memory, match form factor, DDR generation, capacity, speed, and the board's supported voltage and module configuration. A laptop that accepts DDR4 SODIMMs cannot use DDR5 SODIMMs. A workstation manual may specify whether mixed capacities work and which slots to populate first. Use matched pairs when practical and follow the board's channel diagram.",
+    "paragraphs": [
+      "A memory channel is a data path between the memory controller and RAM. With two compatible modules in the right slots, dual-channel mode can increase the available data bandwidth. It does not double every program's speed. If modules occupy the wrong slots, the system may boot in single-channel mode. Firmware or a diagnostic utility can confirm the active configuration.",
+      "For an upgrade, consult the system manual for maximum capacity and supported ranks, speed, ECC, and registered status. If two modules should run in dual channel, use the paired slots identified by the board diagram. After installation, check reported memory and run the system diagnostic if errors appear.",
+      "An RDIMM buffers command and address signals through a register. A UDIMM does not. ECC describes error correction, so two ECC modules can still be incompatible. Check the board for registered or unbuffered support and the preferred slots for a matched pair."
+    ],
+    "example": "ECC memory can detect common bit errors and correct some single-bit errors, which helps reduce silent corruption in supported systems. The CPU and motherboard must support ECC, and ECC modules must match the system's registered or unbuffered requirement. For a home desktop without ECC support, installing an ECC module may fail to boot or run without error correction.",
+    "visual": {
+      "kind": "compare",
+      "title": "Error correction",
+      "items": [
+        {
+          "label": "ECC",
+          "detail": "Detects and corrects supported errors"
+        },
+        {
+          "label": "Platform",
+          "detail": "CPU and board must support"
+        },
+        {
+          "label": "Workload",
+          "detail": "Useful for data integrity"
+        }
+      ]
+    },
+    "question": "A supported workstation has two compatible non-ECC DIMMs installed, but firmware reports single-channel mode. What should the technician check?",
+    "choices": [
+      "Whether the modules are installed in the motherboard's recommended channel slots",
+      "Whether the display is set to 60 Hz",
+      "Whether the SSD is formatted as NTFS",
+      "Whether the CPU fan uses a four-pin connector"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Slot placement determines whether the memory controller can use both channels.",
+      "Refresh rate does not affect memory channel configuration.",
+      "Filesystem choice does not change RAM channel mode.",
+      "Fan connector type is unrelated to channel operation."
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Match processor and board features",
+    "opening": "The CPU socket must match the motherboard, and the board firmware must support the exact processor model. Chipset and board documentation identify supported CPU generations, memory type, and features such as virtualization. A physically matching socket alone does not prove compatibility. Check the manufacturer's CPU support list and minimum BIOS version before assembly.",
+    "paragraphs": [
+      "Motherboard form factor must fit the case. ATX boards are larger than microATX, while Mini-ITX uses a compact layout. Check the board's power connectors, SATA and M.2 slots, fan headers, front-panel headers, and expansion slots against the build. A PCIe x16 slot is typical for a graphics card; add-in cards also need case clearance and suitable power.",
+      "Build compatibility includes the case, board, CPU, memory, cooler, and expansion cards. Check board dimensions and standoff locations, then verify connector count and clearance. Before first boot, inspect the CPU socket for damage and connect the main board and CPU power leads.",
+      "Before installation, verify case and motherboard form factor, CPU socket and chipset support, connector placement, and required headers. UEFI settings control boot options, USB access, TPM, fan behavior, Secure Boot, passwords, and temperature monitoring. Enable virtualization only when required and supported. Match x86/x64 or ARM software to CPU architecture. Choose sound, video, capture, or NIC cards for the required expansion task and provide suitable cooling.",
+      "A processor needs the correct socket, chipset support, and a firmware version that recognizes it; socket fit alone is not enough. Confirm add-on cards fit an available supported PCIe slot and have compatible drivers. Connect case switches and indicators to the labeled front-panel headers, and connect the CPU cooler to its specified fan or pump header."
+    ],
+    "example": "CPU architecture and core count affect software compatibility and workloads. x86/x64 processors dominate general PCs, while ARM systems use a different instruction set. A motherboard may support integrated video or require a discrete video card. For example, a workstation build needs a board with a compatible socket, the required DDR generation, and enough PCIe lanes and clearance for its GPU.",
+    "visual": {
+      "kind": "parts",
+      "title": "Build compatibility",
+      "items": [
+        {
+          "label": "CPU socket",
+          "detail": "Must match motherboard"
+        },
+        {
+          "label": "Firmware",
+          "detail": "Must support processor"
+        },
+        {
+          "label": "Memory",
+          "detail": "Check DDR type and slots"
+        },
+        {
+          "label": "Cooling",
+          "detail": "Fit socket and thermal load"
+        }
+      ]
+    },
+    "question": "A new CPU fits the motherboard socket, but the board vendor lists it as supported only after a firmware update. What should be done before installing the CPU?",
+    "choices": [
+      "Update the board firmware using a supported CPU or recovery method, following vendor instructions",
+      "Assume socket fit guarantees that it will boot",
+      "Install DDR4 memory in DDR5 slots",
+      "Disable the CPU fan header"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The firmware must recognize and support the processor before normal operation.",
+      "Socket fit alone does not guarantee BIOS or firmware support.",
+      "DDR generations are physically and electrically incompatible.",
+      "The fan header supports required CPU cooling and should not be disabled."
+    ]
+  },
+  {
+    "title": "Plan cooling, firmware security, and expansion",
+    "opening": "A CPU transfers heat through thermal paste or a thermal pad to a heatsink. The cooler must fit the socket and case, and its cooling capacity must suit the processor. Mount the cooler evenly, connect its fan to the CPU_FAN header, and monitor temperature under a controlled workload. Liquid cooling also needs pump power and radiator clearance.",
+    "paragraphs": [
+      "BIOS or UEFI settings control boot order, USB permissions, virtualization, temperature monitoring, and security features. Enable Secure Boot when the operating system supports it. A TPM stores or protects keys used by platform security features; some systems provide firmware TPM, while others use a discrete module. Protect firmware settings with an administrator password when policy calls for it.",
+      "Firmware settings affect both security and operation. Select the intended boot device, enable virtualization when required, and set Secure Boot and TPM options to match the operating system and organizational policy. Do not change encryption-related TPM settings without checking recovery key and support procedures.",
+      "A laptop TPM can bind a disk key to that device and its boot state. A payment service that needs many servers to sign with a protected key can send signing requests to a hardware security module (HSM). The private key stays inside the module."
+    ],
+    "example": "Plan expansion before installing the board. Check PCIe slot spacing for a video, sound, capture, or network card, then verify power and driver support. Confirm that the power supply and case provide the needed connectors and airflow. For a virtual machine host, enable hardware virtualization in firmware and confirm the CPU and OS support the intended hypervisor.",
+    "visual": {
+      "kind": "flow",
+      "title": "Check CPU cooling",
+      "items": [
+        {
+          "label": "Mount cooler",
+          "detail": "Confirm even contact"
+        },
+        {
+          "label": "Apply compound",
+          "detail": "Use correct amount"
+        },
+        {
+          "label": "Connect fan",
+          "detail": "Use CPU fan header"
+        },
+        {
+          "label": "Verify temperature",
+          "detail": "Check under controlled load"
+        }
+      ]
+    },
+    "question": "A new system needs to run virtual machines and boot only trusted operating systems. Which firmware settings should the technician verify?",
+    "choices": [
+      "Hardware virtualization support and Secure Boot, along with compatible OS support",
+      "Only the system clock format",
+      "Disable TPM and all boot checks",
+      "Set the monitor to its maximum refresh rate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Enable virtualization for the hypervisor and Secure Boot when the OS configuration supports it.",
+      "Clock format does not enable virtualization or secure boot verification.",
+      "Disabling security checks conflicts with the stated trusted boot requirement.",
+      "Monitor refresh rate is unrelated to firmware security or virtualization."
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "title": "Choose ping, traceroute, and DNS lookup commands",
+    "opening": "A user cannot open an internal site by name. You can test the site by its server address, so you choose commands that separate name resolution from reachability and path problems.",
+    "paragraphs": [
+      "The ping command sends Internet Control Message Protocol (ICMP) echo requests and reports replies, round-trip time, and loss when the destination allows them. A failed ping does not prove a host is down because firewalls may block ICMP.",
+      "Traceroute on many Unix-like systems, or tracert on Windows, shows successive network hops toward a destination. It can reveal where replies stop, but routers may filter or deprioritize the probes. A row of timeouts does not by itself prove that normal application traffic stops there.",
+      "The nslookup command queries the Domain Name System (DNS) for a name or record. It can show which DNS server answered and what address it returned. The dig command offers similar DNS query detail on systems where it is installed.",
+      "Choose a test that matches the symptom. If a name fails but its known server address works, query DNS first. If the name resolves but the application times out, test the network path and service with approved methods.",
+      "Record the target, time, source network, command, and output. Use only approved destinations and test rates. Do not interpret one command as proof of the health of every protocol on that path."
+    ],
+    "example": "A browser reports that portal.office.example cannot be found. The technician runs nslookup for that name against the configured DNS server. The query times out, while a permitted ping to the known server address replies. This supports investigating DNS service or client DNS settings before changing routes.",
+    "question": "A hostname resolves to the expected address, but a connection to the application still times out. Which next command best helps show the routed path toward that server?",
+    "choices": [
+      "nslookup for an unrelated domain",
+      "traceroute on a Unix-like system or tracert on Windows",
+      "ipconfig /release on every office computer"
+    ],
+    "answer": 1,
+    "feedback": [
+      "An unrelated DNS query does not help trace the path to the application server.",
+      "Correct. Traceroute or tracert can show responding hops along the path, though filtered probes must be considered.",
+      "Releasing addresses across the office is disruptive and does not test the route."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose ping, traceroute, and DNS lookup commands",
+      "items": [
+        {
+          "label": "Ping",
+          "detail": "Tests replies and round-trip timing"
+        },
+        {
+          "label": "Traceroute",
+          "detail": "Reveals responding hops along a path"
+        },
+        {
+          "label": "DNS lookup",
+          "detail": "Queries name records and resolvers"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Inspect interfaces, routes, ARP, and VLANs",
+    "opening": "One desktop cannot reach a server in another subnet, while its neighbor can. A technician compares host settings with switch and router status to find where the paths differ.",
+    "paragraphs": [
+      "Host commands show local network settings. On Windows, ipconfig displays addresses and can show DHCP and DNS settings. On many Unix-like systems, ip or ifconfig displays interface information. Use the command supported by the operating system and note the interface being checked.",
+      "A routing table lists destination networks and next hops. Windows provides route print, while many Unix-like systems use ip route. Check that the host has a route for the destination, often through the expected default gateway. Use netstat to inspect active connections and listening ports when the question concerns a local service or session.",
+      "The Address Resolution Protocol (ARP) cache maps local IPv4 addresses to hardware addresses on a local link. The arp command can help check whether a host learned a mapping for its gateway. A missing or changing entry can be a clue, but it is not a complete diagnosis by itself.",
+      "On a managed switch, show interface can report port state and counters, while show vlan can confirm VLAN membership. Command syntax varies by vendor. Use read-only inspection commands unless an authorized change is part of the work.",
+      "Compare a working endpoint on the same segment with the affected endpoint. A difference in VLAN, address, gateway, or route can narrow the cause. Do not clear ARP entries or counters before recording them, because that removes useful evidence."
+    ],
+    "example": "A Windows desktop has a valid address and can reach its gateway. The technician runs route print and sees that traffic for the server subnet uses an unexpected gateway. The switch's show vlan output matches the port record, so the technician records the route evidence and escalates the host configuration correction.",
+    "question": "A managed switch port is up, but a connected device is in the wrong logical network. Which read-only command is most directly useful for checking the port's VLAN membership?",
+    "choices": [
+      "ping",
+      "nslookup",
+      "show vlan"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Ping tests IP reachability when allowed, but it does not directly show VLAN membership.",
+      "nslookup checks DNS records, not switch port VLAN assignment.",
+      "Correct. On many managed switches, show vlan displays VLAN membership. Confirm the device's command syntax and port details."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Inspect interfaces, routes, ARP, and VLANs",
+      "items": [
+        {
+          "label": "Interfaces",
+          "detail": "Inspect addresses and link settings"
+        },
+        {
+          "label": "Routes",
+          "detail": "Show selected destinations and gateways"
+        },
+        {
+          "label": "ARP",
+          "detail": "Maps local IPv4 peers to link addresses"
+        },
+        {
+          "label": "VLANs",
+          "detail": "Reveal local Layer 2 membership"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use packet, Wi-Fi, and cable analyzers",
+    "opening": "A user says a secure application disconnects every few minutes. The service team asks for evidence about whether packets arrive, whether the wireless link changes, or whether the cable has a fault.",
+    "paragraphs": [
+      "A protocol analyzer captures and examines network packets. tcpdump is a command-line packet capture tool, and a capture can show addresses, protocols, timing, retransmissions, and application exchanges when the capture point can observe them. Encryption usually protects payload contents, but metadata such as endpoints and timing may still be visible.",
+      "Capture only the traffic needed, for a defined period, with approval. Captures can contain sensitive information and consume storage. Protect the file, limit access, and follow retention rules.",
+      "A Wi-Fi analyzer reports nearby wireless networks, channels, and often signal levels. It can help identify channel overlap or weak coverage at a specific location. A reading at one desk does not represent the whole building.",
+      "A cable tester checks wire continuity and may identify opens, shorts, miswires, or length. More advanced certifiers compare a cable installation against performance limits. A simple continuity pass does not prove that a cable supports its intended data rate under all conditions.",
+      "Nmap can discover hosts and scan selected ports; use it only on authorized networks and within the approved scope. LLDP and CDP neighbor information can identify directly connected network devices. A speed tester measures throughput to a test endpoint, not the capacity available to every application. On network devices, commands such as show mac-address-table, show route, show interface, show config, show arp, show vlan, and show power inspect learned addresses, routes, interfaces, configuration, ARP, VLANs, and PoE status. Syntax and output vary by vendor. Choose the instrument that tests the suspected layer, and record where and when each measurement was taken."
+    ],
+    "example": "The application disconnects only when the user sits in one meeting room. The technician first measures signal and channel use with the approved Wi-Fi analyzer. If radio conditions look healthy, the team can capture a short, approved trace at the client or access point to inspect retransmissions and timing without collecting unrelated traffic.",
+    "question": "A wired port shows increasing errors, and the technician suspects a miswired patch cable. Which tool most directly tests the cable pairs?",
+    "choices": [
+      "A cable tester",
+      "A DNS lookup command",
+      "A Wi-Fi analyzer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A cable tester can identify wiring faults such as opens, shorts, and miswires, depending on its capabilities.",
+      "A DNS lookup checks name resolution and does not inspect cable pairs.",
+      "A Wi-Fi analyzer measures radio conditions, not a copper cable's wire map."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use packet, Wi-Fi, and cable analyzers",
+      "items": [
+        {
+          "label": "Packet analyzer",
+          "detail": "Examines captured protocol exchanges"
+        },
+        {
+          "label": "Wi-Fi analyzer",
+          "detail": "Measures channels signal and airtime"
+        },
+        {
+          "label": "Cable analyzer",
+          "detail": "Tests wire mapping and link faults"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select taps, toners, and visual fault locators",
+    "opening": "A technician needs to identify which unlabeled cable in a patch panel serves a desk and later inspect a short fiber link with a suspected break. The technician selects different physical tools for each task.",
+    "paragraphs": [
+      "A toner sends a traceable signal over a copper cable, and a probe helps locate the matching cable at a patch panel or outlet. Use equipment designed for the cable type and follow site rules so the signal does not disrupt connected services.",
+      "A network tap provides a copy of traffic on a link for monitoring or analysis. A tap can help capture traffic without placing a computer inline, but installation can still interrupt a link. Plan the work, select the correct tap type and speed, and get authorization.",
+      "A visual fault locator sends visible light into fiber. Light escaping from a break or sharp bend can show a fault location on short fiber runs. It does not certify link performance or replace optical power measurements.",
+      "A visual fault locator uses visible laser light. Never look directly into a fiber connector or the locator. Disconnect the fiber from active equipment according to procedure, use the proper eye precautions, and verify the fiber is safe before inspection.",
+      "Use a toner to identify copper cable runs, a tap to obtain a traffic copy, and a visual fault locator to find some fiber breaks or bends. For example, use a toner when labels are missing, a tap when an approved capture point is needed, and a visual fault locator when a short fiber link may be broken or sharply bent. A low optical power reading calls for an optical power meter rather than a toner. Confirm service impact before disconnecting cables or installing a tap, and follow fiber laser safety procedures. Label the repaired or identified cable and update the records."
+    ],
+    "example": "A rack has three unlabeled copper cables serving nearby offices. The technician disconnects one candidate only after confirming service impact is acceptable, applies a toner, and uses the probe at the office outlets to identify the matching run. The cable label and rack record are updated afterward.",
+    "question": "A technician needs a copy of traffic on a live switch link for an approved packet capture. Which hardware tool is designed for that purpose?",
+    "choices": [
+      "A toner and probe",
+      "A network tap",
+      "A visual fault locator"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A toner and probe trace a cable run; they do not copy packet traffic.",
+      "Correct. A network tap copies link traffic to a monitoring connection. Its installation still requires planning and authorization.",
+      "A visual fault locator helps find certain fiber faults and does not copy Ethernet frames."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select taps, toners, and visual fault locators",
+      "items": [
+        {
+          "label": "Tap",
+          "detail": "Copies live network traffic for analysis"
+        },
+        {
+          "label": "Toner",
+          "detail": "Traces a copper run to its endpoint"
+        },
+        {
+          "label": "Visual locator",
+          "detail": "Shows breaks in fiber with visible light"
+        }
+      ]
+    }
+  }
+]

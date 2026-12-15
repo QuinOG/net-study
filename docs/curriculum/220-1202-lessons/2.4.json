@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Recognize malware behavior and infection paths",
+    "opening": "Fake security alerts, altered files, redirects, and unexpected behavior can indicate malware but require verification.",
+    "paragraphs": [
+      "When compromise is likely, isolate the host, document symptoms and recent changes, and avoid interacting with suspicious prompts.",
+      "Containment limits spread while preserving useful evidence. A user reports fake antivirus messages and changed files after downloading a utility. Disconnect the PC from Wi-Fi, note the source and symptoms, and assess it with trusted tools."
+    ],
+    "example": "A program presented as a free game secretly collects browser activity. Its disguise describes a Trojan and its behavior describes spyware.",
+    "question": "A workstation shows fake antivirus alerts and begins changing files. What is the safest first response?",
+    "choices": [
+      "Isolate it from the network and document observed symptoms",
+      "Click the alertâ€™s cleanup button and enter an admin password",
+      "Download cleanup tools from links in the pop-up",
+      "Delete unfamiliar system files until alerts stop"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Disconnecting the workstation contains possible malware spread while documenting the alerts and file changes preserves useful evidence for response.",
+      "The alert is part of the suspected infection; clicking its cleanup control and entering an admin password could grant malware more access.",
+      "Links in a fake warning are untrusted and may download more malware instead of a legitimate cleanup tool.",
+      "Deleting unfamiliar system files can damage Windows and does not reliably remove the malicious process or preserve evidence."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize malware behavior and infection paths",
+      "items": [
+        {
+          "label": "Ransomware",
+          "detail": "Locks access to files"
+        },
+        {
+          "label": "Spyware",
+          "detail": "Collects information covertly"
+        },
+        {
+          "label": "Trojan",
+          "detail": "Disguises itself as useful software"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Contain, scan, and recover an affected device",
+    "opening": "Classify behavior before remediation: ransomware can encrypt files, adware may inject pop-ups, and browser hijackers redirect traffic.",
+    "paragraphs": [
+      "Quarantine, use updated trusted scanners, and consider Safe Mode or a preinstallation environment when the normal OS is compromised.",
+      "A redirect and recurring process persist after a basic cleanup. Keep the host isolated and scan with updated trusted tools from Safe Mode or a preinstallation environment."
+    ],
+    "example": "A workstation starts changing shared documents unexpectedly. Support isolates it before investigating whether other devices are affected.",
+    "question": "A suspicious process returns after cleanup and the browser redirects. What next?",
+    "choices": [
+      "Keep the host quarantined",
+      "Reconnect shared storage to fetch a cleanup utility from an unknown forum",
+      "Disable protection so the process can run normally",
+      "Restore from an unverified USB image immediately"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A returning suspicious process and browser redirects indicate cleanup did not contain the threat, so keep the host isolated while responders investigate.",
+      "Reconnecting shared storage can spread the infection to other systems, and an unknown forum is not a trusted source for remediation tools.",
+      "Disabling protection allows the suspicious process to continue and removes controls that could detect or block its activity.",
+      "An unverified USB image may contain malware or restore compromised files; recovery should use trusted media after the incident is assessed."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Contain, scan, and recover an affected device",
+      "items": [
+        {
+          "label": "Contain",
+          "detail": "Disconnect affected equipment"
+        },
+        {
+          "label": "Scan",
+          "detail": "Use trusted security tools"
+        },
+        {
+          "label": "Recover",
+          "detail": "Verify normal operation"
+        }
+      ]
+    }
+  }
+]

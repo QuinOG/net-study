@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import './styles/layout/AppShell.css';
+import './styles/layout/RouteStates.css';
 import './styles/layout/StudyNav.css';
 import { BrowserRouter as Router } from './router';
 import AppRoutes from './routes/AppRoutes';
@@ -35,22 +36,24 @@ function AppContent() {
     startGuestSession, showMilestone, setShowMilestone, milestoneData,
   } = context;
   const { theme, setTheme } = useTheme();
-  const [initializingGuest, setInitializingGuest] = useState(false);
+  const [guestRequested, setGuestRequested] = useState(
+    () => new URLSearchParams(window.location.search).get('mode') === 'guest'
+  );
 
+  // startGuestSession clears the token and any saved guest progress, so wait for
+  // the saved user to load and only start a session when there is none.
   useEffect(() => {
-    const mode = new URLSearchParams(window.location.search).get('mode');
-    if (mode === 'guest' && !user && !initializingGuest) {
-      setInitializingGuest(true);
-      window.history.replaceState({}, document.title, window.location.pathname);
-      try { startGuestSession(); } catch { setInitializingGuest(false); }
-    }
-  }, [loading, startGuestSession, user, initializingGuest]);
+    if (loading || !guestRequested) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('mode');
+    window.history.replaceState(window.history.state, '', url);
+    try {
+      if (!user) startGuestSession();
+    } catch { /* Storage is blocked. Show the landing page instead. */ }
+    setGuestRequested(false);
+  }, [loading, guestRequested, user, startGuestSession]);
 
-  useEffect(() => {
-    if (user && initializingGuest) setInitializingGuest(false);
-  }, [user, initializingGuest]);
-
-  if (loading || initializingGuest) {
+  if (loading || (guestRequested && !user)) {
     return <main className="nq-route-state" data-route-focus tabIndex="-1"><LoadingState label="Loading your dashboard" /></main>;
   }
 

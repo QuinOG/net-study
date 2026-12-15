@@ -96,3 +96,14 @@
   .subnet-play .subnet-play__field input { min-height: 52px; border-radius: 14px; }
   .subnet-play .subnet-play__submit { width: 100%; min-height: 52px; font-size: 17px; }
 }
+
+.subnet-play .subnet-play__address {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 clamp(15px, 2vw, 19px)/1 var(--pp-mono);
+  color: var(--pp-ink-2);
+}
+.subnet-play .subnet-play__address input { flex: 1; padding-inline: 4px; }
+.subnet-play .net-scenario { margin-top: 10px; font-size: 16px; }
+.subnet-play .net-steps { margin-top: 8px; font-size: .88em; }

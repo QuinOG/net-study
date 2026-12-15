@@ -1,0 +1,2712 @@
+{
+  "1.1": [
+    {
+      "topic": "Layer 1 - Physical",
+      "question": "When a signal must travel as light through a medium, which OSI layer handles its physical transmission?",
+      "answer": "The Physical layer (Layer 1) carries raw bits as electrical signals, radio waves, or light; it does not interpret frames or packets."
+    },
+    {
+      "topic": "Layer 2 - Data link",
+      "question": "A host sends a frame to another device on the same local link. Which OSI layer handles that link delivery?",
+      "answer": "The Data Link layer (Layer 2) packages bits into frames and uses link-local addressing such as MAC addresses; routers handle delivery between networks."
+    },
+    {
+      "topic": "Layer 3 - Network",
+      "question": "A packet must cross several IP networks to reach a remote subnet. Which OSI layer selects the path?",
+      "answer": "The Network layer (Layer 3) forwards packets between networks using logical IP addresses and routing decisions."
+    },
+    {
+      "topic": "Layer 4 - Transport",
+      "question": "A server receives traffic for several applications and must deliver each flow to the right process. Which OSI layer is responsible?",
+      "answer": "The Transport layer (Layer 4) uses ports to identify application processes and may provide reliable delivery, as TCP does."
+    },
+    {
+      "topic": "Layer 5 - Session",
+      "question": "Two applications need to keep track of an ongoing dialog. Which OSI layer describes that function?",
+      "answer": "The Session layer (Layer 5) establishes, manages, and ends communication sessions between applications."
+    },
+    {
+      "topic": "Layer 6 - Presentation",
+      "question": "An application must encode data consistently or encrypt it before an application consumes it. Which OSI layer is associated with that representation?",
+      "answer": "The Presentation layer (Layer 6) handles data representation, including encoding, compression, and encryption functions."
+    },
+    {
+      "topic": "Layer 7 - Application",
+      "question": "A user requests a web page using HTTP. Which OSI layer is closest to the user-facing network service?",
+      "answer": "The Application layer (Layer 7) defines network services and protocols such as HTTP and DNS used by applications."
+    }
+  ],
+  "1.2": [
+    {
+      "topic": "Physical and virtual appliances",
+      "question": "A branch needs routing, firewalling, and wireless access. Must each function be a separate hardware box?",
+      "answer": "Network functions can run in dedicated physical appliances or virtual software; choose based on performance, scale, resiliency, and management needs."
+    },
+    {
+      "topic": "Physical and virtual appliances / Router",
+      "question": "A packet must move from a branch subnet to a different destination subnet. Which appliance function makes that forwarding decision?",
+      "answer": "A router forwards IP packets between networks by consulting its routing table; a switch primarily forwards frames within a local network."
+    },
+    {
+      "topic": "Physical and virtual appliances / Switch",
+      "question": "A switch receives a frame for a known device on the same VLAN. What information does it use to choose an egress port?",
+      "answer": "A Layer 2 switch learns source MAC addresses and forwards using its MAC address table; it floods unknown unicast only within the VLAN."
+    },
+    {
+      "topic": "Physical and virtual appliances / Firewall",
+      "question": "A company needs to allow HTTPS but deny unsolicited inbound connections according to policy. Which appliance function enforces this?",
+      "answer": "A firewall filters traffic against rules such as source, destination, protocol, port, or application; stateful rules can track established connections."
+    },
+    {
+      "topic": "Physical and virtual appliances / Intrusion detection system (IDS)/intrusion prevention system (IPS)",
+      "question": "A security team wants suspicious traffic alerts without automatically interrupting connections. Should it use an IDS or IPS?",
+      "answer": "An intrusion detection system (IDS) monitors traffic and alerts, while an intrusion prevention system (IPS) can block detected activity inline."
+    },
+    {
+      "topic": "Physical and virtual appliances / Load balancer",
+      "question": "A popular application is hosted on several servers, and the team wants to spread incoming requests across them. What appliance function fits?",
+      "answer": "A load balancer distributes requests across backend servers, often using health checks so unavailable servers stop receiving traffic."
+    },
+    {
+      "topic": "Physical and virtual appliances / Proxy",
+      "question": "A user’s web requests must pass through an intermediary that can apply access policy. What network function is appropriate?",
+      "answer": "A proxy handles requests on behalf of clients or servers and can enforce policy or cache content; it is distinct from a router forwarding packets."
+    },
+    {
+      "topic": "Physical and virtual appliances / Network-attached storage (NAS)",
+      "question": "Several users need shared file folders over the ordinary IP network. Which storage appliance is designed for this?",
+      "answer": "Network-attached storage (NAS) provides file-level access over a network, commonly through protocols such as SMB or NFS."
+    },
+    {
+      "topic": "Physical and virtual appliances / Storage area network (SAN)",
+      "question": "Servers need shared block storage presented as disks over a dedicated storage fabric. What should the team deploy?",
+      "answer": "A storage area network (SAN) provides block-level storage to servers, unlike NAS, which presents shared files."
+    },
+    {
+      "topic": "Physical and virtual appliances / Wireless",
+      "question": "A site needs users to connect without Ethernet cables. What kind of network access provides that link?",
+      "answer": "Wireless networking carries data over radio rather than a physical cable; coverage, interference, security, and client capability affect performance."
+    },
+    {
+      "topic": "Physical and virtual appliances / Wireless / Access point (AP)",
+      "question": "Wi-Fi clients must join the wired LAN through radio. Which device provides this bridge?",
+      "answer": "A wireless access point (AP) bridges Wi-Fi clients to a wired network and advertises wireless networks; it is not necessarily a router."
+    },
+    {
+      "topic": "Physical and virtual appliances / Wireless / Controller",
+      "question": "An organization must centrally configure radio settings across many APs. What component helps coordinate them?",
+      "answer": "A wireless LAN controller manages settings and coordination for multiple access points, simplifying consistent policy and roaming support."
+    },
+    {
+      "topic": "Applications",
+      "question": "A firewall rule must permit web traffic but block a prohibited application. What kind of policy detail can it evaluate?",
+      "answer": "Application-aware rules can identify traffic by application as well as addresses, protocol, or port; a port alone may not reliably identify an application."
+    },
+    {
+      "topic": "Applications / Content delivery network (CDN)",
+      "question": "Users far from a company’s origin server need faster delivery of static content. What distributed service can help?",
+      "answer": "A content delivery network (CDN) caches and serves content from locations near users, reducing distance to the origin and often improving load time."
+    },
+    {
+      "topic": "Functions",
+      "question": "A network service performs a task such as tunneling or prioritizing traffic rather than acting as a physical device. How is it best described?",
+      "answer": "A network function is a service such as VPN or QoS that provides a specific capability and may be implemented in hardware or software."
+    },
+    {
+      "topic": "Functions / Virtual private network (VPN)",
+      "question": "A remote employee needs an encrypted path across the public internet to a company network. Which function provides it?",
+      "answer": "A virtual private network (VPN) creates an encrypted tunnel over an untrusted network, protecting traffic in transit between VPN endpoints."
+    },
+    {
+      "topic": "Functions / Quality of service (QoS)",
+      "question": "Voice calls become choppy when large file transfers saturate a link. Which function can prioritize delay-sensitive traffic?",
+      "answer": "Quality of service (QoS) classifies and schedules traffic to manage congestion; it can prioritize voice but cannot create extra link capacity."
+    },
+    {
+      "topic": "Functions / Time to live (TTL)",
+      "question": "A packet’s TTL reaches zero while crossing routers. What happens next?",
+      "answer": "Time to live (TTL) is decremented by each router; when it reaches zero, the packet is discarded to prevent indefinite looping."
+    }
+  ],
+  "1.3": [
+    {
+      "topic": "Network functions virtualization (NFV)",
+      "question": "A cloud operator wants router and firewall functions provisioned as software on shared compute. What approach enables this?",
+      "answer": "Network functions virtualization (NFV) runs network services such as routing or firewalls as software on general-purpose infrastructure rather than requiring dedicated appliances."
+    },
+    {
+      "topic": "Virtual private cloud (VPC)",
+      "question": "A cloud project needs an isolated virtual network with its own address ranges and subnets. What construct should it create?",
+      "answer": "A virtual private cloud (VPC) is a logically isolated cloud network where the customer defines address space, subnets, routes, and connectivity."
+    },
+    {
+      "topic": "Network security groups",
+      "question": "A VM should accept HTTPS from approved sources but reject other inbound traffic. Which cloud control is typically attached to its interface?",
+      "answer": "A network security group applies stateful traffic rules to a cloud resource or network interface; allow only required sources, ports, and protocols."
+    },
+    {
+      "topic": "Network security lists",
+      "question": "A cloud subnet needs ordered rules that can permit or deny traffic at the subnet boundary. Which control fits?",
+      "answer": "A network security list filters traffic for a subnet using ingress and egress rules; unlike many security groups, lists can be stateless and require return rules."
+    },
+    {
+      "topic": "Cloud gateways",
+      "question": "A private cloud subnet needs a path to an external network. What general role does a cloud gateway serve?",
+      "answer": "A cloud gateway connects a virtual cloud network to another network or service; the gateway type determines whether it provides internet, translation, or private connectivity."
+    },
+    {
+      "topic": "Cloud gateways / Internet gateway",
+      "question": "Instances with public addresses need a route to and from the public internet. Which gateway is used?",
+      "answer": "An internet gateway provides a VPC connection to the internet; route tables and public addressing or security rules still govern reachability."
+    },
+    {
+      "topic": "Cloud gateways / Network address translation (NAT) gateway",
+      "question": "Private instances need outbound internet access without accepting unsolicited inbound connections. Which gateway fits?",
+      "answer": "A NAT gateway translates private source addresses for outbound internet access and does not by itself allow new inbound sessions to those instances."
+    },
+    {
+      "topic": "Cloud connectivity options",
+      "question": "A business must connect its data center to cloud resources. Which broad choices should it compare?",
+      "answer": "Cloud connectivity options include VPN tunnels over the internet and dedicated private links; compare cost, bandwidth, latency, setup, and resilience."
+    },
+    {
+      "topic": "Cloud connectivity options / VPN",
+      "question": "A small office needs encrypted cloud connectivity using its existing internet service. Which option is practical?",
+      "answer": "A site-to-site VPN encrypts traffic between the office and cloud over the internet, usually at lower cost but with variable internet performance."
+    },
+    {
+      "topic": "Cloud connectivity options / Direct Connect",
+      "question": "A workload needs predictable private connectivity from a data center to a cloud provider. What option should be considered?",
+      "answer": "A dedicated cloud connection such as Direct Connect provides a private link with more predictable performance than internet VPN, but it needs provider connectivity and does not automatically encrypt traffic."
+    },
+    {
+      "topic": "Deployment models",
+      "question": "A company chooses how cloud infrastructure is hosted and shared. What is this choice called?",
+      "answer": "A cloud deployment model describes where infrastructure runs and who shares or controls it, such as public, private, or hybrid cloud."
+    },
+    {
+      "topic": "Deployment models / Public",
+      "question": "A startup wants provider-managed cloud resources shared across customers and provisioned on demand. Which deployment model is this?",
+      "answer": "Public cloud offers provider-operated services to multiple customers over shared infrastructure, with logical isolation between tenants."
+    },
+    {
+      "topic": "Deployment models / Private",
+      "question": "A regulated organization requires cloud infrastructure dedicated to its own use. Which deployment model matches?",
+      "answer": "Private cloud dedicates cloud infrastructure to one organization, offering more control but typically requiring greater management or cost."
+    },
+    {
+      "topic": "Deployment models / Hybrid",
+      "question": "An organization keeps sensitive systems in its data center but runs burst workloads in a public cloud. Which deployment model is this?",
+      "answer": "Hybrid cloud combines private infrastructure with public cloud and connects them so workloads or data can span both environments."
+    },
+    {
+      "topic": "Service models",
+      "question": "A buyer compares how much of a cloud stack the provider manages. What category describes those offerings?",
+      "answer": "Cloud service models define the provider and customer responsibility split; SaaS, PaaS, and IaaS offer progressively more customer control over the stack."
+    },
+    {
+      "topic": "Service models / Software as a service (SaaS)",
+      "question": "A team wants to use a hosted email application without managing its servers or runtime. Which service model fits?",
+      "answer": "Software as a service (SaaS) delivers a complete application managed by the provider; customers mainly manage use, data, and access settings."
+    },
+    {
+      "topic": "Service models / Infrastructure as a service (IaaS)",
+      "question": "A team needs virtual machines and networks but will manage the operating systems and applications. Which model fits?",
+      "answer": "Infrastructure as a service (IaaS) provides virtual compute, storage, and networking while the customer manages the guest OS and software stack."
+    },
+    {
+      "topic": "Service models / Platform as a service (PaaS)",
+      "question": "Developers want a managed runtime and deployment platform without administering the underlying OS. Which cloud model fits?",
+      "answer": "Platform as a service (PaaS) manages infrastructure and runtime so customers can focus on application code and data."
+    },
+    {
+      "topic": "Scalability",
+      "question": "An online service must handle a steadily growing user base by adding capacity. What capability does this describe?",
+      "answer": "Scalability is the ability to increase or decrease system capacity to meet workload demand, often by adding resources."
+    },
+    {
+      "topic": "Elasticity",
+      "question": "Demand rises sharply during an event, then falls afterward. What cloud capability automatically adjusts resources with demand?",
+      "answer": "Elasticity is the ability to provision and release resources dynamically as workload changes; scalability describes capacity growth or reduction more generally."
+    },
+    {
+      "topic": "Multitenancy",
+      "question": "Several customers use the same provider infrastructure while keeping their data and workloads isolated. What cloud property is this?",
+      "answer": "Multitenancy lets multiple customers share underlying infrastructure with logical isolation; it can improve efficiency but requires strong isolation controls."
+    }
+  ],
+  "1.4": [
+    {
+      "topic": "Internet Protocol (IP) types",
+      "question": "A network engineer asks which protocols are carried directly by IP and what their roles are. What distinction matters?",
+      "answer": "IP carries packets between hosts, while protocols such as ICMP, TCP, UDP, GRE, and IPsec provide control, transport, or tunneling and security functions."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Internet Control Message Protocol (ICMP)",
+      "question": "A host tests reachability and receives an echo reply, or a router reports an unreachable destination. Which protocol carries these messages?",
+      "answer": "Internet Control Message Protocol (ICMP) carries IP control and error messages, including echo requests and replies; it does not provide application data transport."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Transmission Control Protocol (TCP)",
+      "question": "A file transfer must arrive reliably and in order despite packet loss. Which transport protocol suits it?",
+      "answer": "Transmission Control Protocol (TCP) provides connection-oriented, reliable, ordered byte delivery with acknowledgments and retransmissions, adding overhead and delay."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / User Datagram Protocol (UDP)",
+      "question": "A real-time voice stream favors low delay and can tolerate occasional packet loss. Which transport protocol is commonly chosen?",
+      "answer": "User Datagram Protocol (UDP) sends datagrams without TCP’s connection setup or delivery guarantees, reducing overhead when the application handles loss or timing."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Generic Routing Encapsulation (GRE)",
+      "question": "A site-to-site tunnel must carry one network protocol inside another IP packet without encryption. Which tunneling protocol can encapsulate it?",
+      "answer": "Generic Routing Encapsulation (GRE) encapsulates network-layer packets to create a tunnel, but GRE alone does not encrypt or authenticate traffic."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Internet Protocol Security (IPSec)",
+      "question": "A company needs network-layer protection for traffic crossing an untrusted network. Which protocol suite provides it?",
+      "answer": "Internet Protocol Security (IPsec) protects IP traffic with authentication and/or encryption, commonly for site-to-site or remote-access VPNs."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Internet Protocol Security (IPSec) / Authentication Header (AH)",
+      "question": "An IPsec design needs packet integrity and source authentication but not payload confidentiality. Which component provides that?",
+      "answer": "IPsec Authentication Header (AH) authenticates packet integrity and origin but does not encrypt payloads; it is often unsuitable across address-translating NAT."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Internet Protocol Security (IPSec) / Encapsulating Security Payload (ESP)",
+      "question": "An IPsec tunnel must encrypt and protect packet payloads. Which component should it use?",
+      "answer": "Encapsulating Security Payload (ESP) provides IPsec confidentiality through encryption and can also provide integrity and authentication."
+    },
+    {
+      "topic": "Internet Protocol (IP) types / Internet Protocol Security (IPSec) / Internet Key Exchange (IKE)",
+      "question": "Two IPsec peers need to authenticate and agree on keys and security associations. Which protocol handles negotiation?",
+      "answer": "Internet Key Exchange (IKE) negotiates IPsec security associations, authenticates peers, and establishes keys; ESP or AH then protects data traffic."
+    },
+    {
+      "topic": "Traffic types",
+      "question": "A server must send a packet to one host, a selected group, the nearest instance, or every host on a local subnet. What property distinguishes these traffic types?",
+      "answer": "Traffic delivery types describe the recipient pattern: unicast to one host, multicast to a subscribed group, anycast to a suitable instance, and broadcast to all local hosts."
+    },
+    {
+      "topic": "Traffic types / Unicast",
+      "question": "A client sends a request to one specific server address. What delivery type is this?",
+      "answer": "Unicast is one-to-one delivery from a sender to one destination host, as in a client connecting to a particular server."
+    },
+    {
+      "topic": "Traffic types / Multicast",
+      "question": "A live stream should reach only clients that joined a receiver group. Which delivery type is designed for one-to-many group delivery?",
+      "answer": "Multicast sends traffic to a subscribed group rather than every host; network support and group membership determine who receives it."
+    },
+    {
+      "topic": "Traffic types / Anycast",
+      "question": "A client uses one address shared by several service locations and should reach an appropriate nearby instance. Which delivery method is this?",
+      "answer": "Anycast advertises the same destination address from multiple locations, and routing sends traffic to one selected instance, often the nearest by routing cost."
+    },
+    {
+      "topic": "Traffic types / Broadcast",
+      "question": "A host needs to reach all IPv4 devices on its local broadcast domain. Which delivery type does it use?",
+      "answer": "Broadcast sends a packet to all hosts on the local broadcast domain; routers generally do not forward directed broadcasts by default."
+    },
+    {
+      "topic": "Ports / FTP - 20/21",
+      "question": "A firewall review shows TCP 21 for an FTP session and a separate data connection. Which FTP role uses port 21, and what should you remember about data traffic?",
+      "answer": "FTP control commonly uses TCP 21; data uses a separate connection, whose ports depend on active or passive mode. Restrict FTP exposure and prefer encrypted file transfer when feasible."
+    },
+    {
+      "topic": "Ports / SFTP - 22",
+      "question": "A user needs encrypted file transfer through a service listening on TCP 22. Which protocol is likely, and how does it relate to SSH?",
+      "answer": "SFTP is the SSH File Transfer Protocol and commonly runs over SSH on TCP 22. It is distinct from FTP secured with TLS, even though both transfer files."
+    },
+    {
+      "topic": "Ports / SSH - 22",
+      "question": "An administrator connects securely to a server's TCP 22 service for remote shell access. Which protocol is the likely match?",
+      "answer": "SSH commonly provides encrypted remote login and administration over TCP 22. Limit access to authorized management hosts and use strong authentication."
+    },
+    {
+      "topic": "Ports / Telnet - 23",
+      "question": "A legacy device accepts remote terminal sessions on TCP 23 with no encryption. What service is likely, and what is the safer management choice?",
+      "answer": "Telnet commonly uses TCP 23 and sends session data without encryption. Replace it with SSH and restrict or disable Telnet access."
+    },
+    {
+      "topic": "Ports / SMTP - 25",
+      "question": "A mail gateway accepts messages from other mail servers on TCP 25. Which SMTP role is this, and what protection should administrators require?",
+      "answer": "SMTP on TCP 25 commonly handles mail transfer between servers. Require supported transport encryption and limit relay behavior to prevent unauthorized message relaying."
+    },
+    {
+      "topic": "Ports / DNS - 53",
+      "question": "A resolver sends a typical name lookup using UDP destination port 53. Which service is indicated, and when might TCP 53 appear?",
+      "answer": "DNS commonly uses UDP 53 for queries, while TCP 53 supports cases such as larger responses and zone transfers. Restrict zone transfers to authorized peers."
+    },
+    {
+      "topic": "Ports / DHCP - 67/68",
+      "question": "A client broadcasts a DHCP request and receives configuration from a server. Which UDP ports identify the server and client roles?",
+      "answer": "DHCP uses UDP 67 on servers and UDP 68 on clients. Unexpected DHCP servers can provide unsafe settings, so monitor and authorize them on managed networks."
+    },
+    {
+      "topic": "Ports / TFTP - 69",
+      "question": "A small device retrieves a network boot file using UDP port 69. Which protocol is likely, and what is its security limitation?",
+      "answer": "TFTP commonly uses UDP 69 for simple file transfer and has no built-in authentication or encryption. Keep it on controlled networks and avoid transferring sensitive files."
+    },
+    {
+      "topic": "Ports / HTTP - 80",
+      "question": "A browser requests an ordinary, unencrypted web page from TCP port 80. Which protocol is the likely match, and what should protect sensitive sessions?",
+      "answer": "HTTP commonly uses TCP 80 and does not itself encrypt traffic. Use HTTPS for credentials and sensitive data, and redirect users to protected pages where appropriate."
+    },
+    {
+      "topic": "Ports / NTP - 123",
+      "question": "A monitoring dashboard shows a host exchanging time queries over UDP port 123. Which service is likely, and why does it matter defensively?",
+      "answer": "NTP commonly uses UDP 123 to synchronize system clocks. Reliable time supports accurate logs and incident timelines, so use trusted time sources and restrict unnecessary access."
+    },
+    {
+      "topic": "Ports / SNMP - 161/162",
+      "question": "A monitoring station polls network equipment on UDP 161 and receives unsolicited notifications on UDP 162. Which protocol is this?",
+      "answer": "SNMP commonly uses UDP 161 for queries and UDP 162 for traps or notifications. Prefer SNMPv3 with authentication and privacy, and restrict management access."
+    },
+    {
+      "topic": "Ports / LDAP - 389",
+      "question": "An application queries a directory service over port 389. Which protocol is likely, and what protects credentials and directory data?",
+      "answer": "LDAP commonly uses TCP or UDP 389, depending on the use. Protect binds and sensitive data with TLS, such as StartTLS, or use LDAPS where configured."
+    },
+    {
+      "topic": "Ports / HTTPS - 443",
+      "question": "A browser connects to TCP port 443 and the session is encrypted with TLS. Which service is the likely match?",
+      "answer": "HTTPS commonly uses TCP 443 for HTTP protected by TLS. Check certificate validity and hostname because the port alone does not establish a trustworthy service."
+    },
+    {
+      "topic": "Ports / SMB - 445",
+      "question": "A workstation accesses shared files from a server over TCP 445. Which service is likely, and what is a sound exposure policy?",
+      "answer": "SMB commonly uses TCP 445 for file and printer sharing. Restrict it to trusted networks, keep systems patched, and block direct public exposure."
+    },
+    {
+      "topic": "Ports / Syslog - 514",
+      "question": "A log collector receives conventional syslog messages on UDP 514. What service is likely, and what limitation should you consider?",
+      "answer": "Syslog commonly uses UDP 514, which does not ensure delivery or encrypt messages. Use protected transport and trusted collectors when logs need confidentiality and reliable receipt."
+    },
+    {
+      "topic": "Ports / SMTPS - 587",
+      "question": "A mail client submits outgoing mail on TCP 587 and upgrades the connection with STARTTLS. How does this differ from port 465?",
+      "answer": "TCP 587 commonly provides message submission with STARTTLS upgrading the connection to TLS. Port 465 commonly uses implicit TLS from connection start; both require valid certificate checks."
+    },
+    {
+      "topic": "Ports / LDAPS - 636",
+      "question": "A directory client connects to TCP 636 and begins TLS immediately. Which service is this, and how does it differ from LDAP on 389?",
+      "answer": "LDAPS commonly uses TCP 636 with TLS from the start of the connection. LDAP on 389 can use StartTLS to upgrade a connection, so verify encryption and certificates in either setup."
+    },
+    {
+      "topic": "Ports / SQL Server - 1433",
+      "question": "A database client connects to a SQL Server using the conventional TCP port 1433. What does this suggest, and what should limit access?",
+      "answer": "TCP 1433 commonly indicates Microsoft SQL Server, though installations can use other ports. Allow database access only from required application or administration hosts and protect traffic with encryption."
+    },
+    {
+      "topic": "Ports / RDP - 3389",
+      "question": "A remote desktop service is reachable on TCP or UDP port 3389. Which service is likely, and what defensive controls reduce exposure?",
+      "answer": "RDP commonly uses TCP and UDP 3389 for remote desktop access. Restrict it behind a VPN or gateway, require strong authentication, and keep the service patched."
+    },
+    {
+      "topic": "Ports / SIP - 5060/5061",
+      "question": "A voice system uses port 5060 for call setup and separate negotiated ports for audio, while another listener uses 5061. What do these ports indicate?",
+      "answer": "SIP commonly uses UDP or TCP 5060 for signaling, while 5061 commonly signals SIP over TLS; media such as RTP uses separate ports. Restrict signaling and media to authorized systems and avoid exposing them broadly."
+    }
+  ],
+  "1.5": [
+    {
+      "topic": "Wireless",
+      "question": "A warehouse needs untethered local network access for handheld devices. What medium should the network use?",
+      "answer": "Wireless networking uses radio links instead of cabling, enabling mobility; coverage, interference, capacity, and security determine its suitability."
+    },
+    {
+      "topic": "Wireless / 802.11 standards",
+      "question": "An AP and client support different Wi-Fi generations. What must be true for them to use a particular 802.11 capability?",
+      "answer": "IEEE 802.11 amendments define Wi-Fi bands and capabilities; both AP and client must support the mode, and local spectrum rules also apply."
+    },
+    {
+      "topic": "Wireless / Cellular",
+      "question": "A worker needs WAN access while moving between locations covered by a carrier. Which wireless service fits?",
+      "answer": "Cellular networking uses a mobile carrier’s radio access network for wide-area connectivity; coverage, signal, congestion, and plan limits affect service."
+    },
+    {
+      "topic": "Wireless / Satellite",
+      "question": "A remote site lacks terrestrial broadband but has a clear view for a satellite dish. What access option can serve it?",
+      "answer": "Satellite internet can reach remote locations outside terrestrial coverage, but long signal paths may add latency and service depends on orbit and provider."
+    },
+    {
+      "topic": "Wired",
+      "question": "An office has fixed desktop computers and wants predictable connectivity without radio interference. Which medium is appropriate?",
+      "answer": "Wired networking carries signals over copper or fiber cabling and often offers consistent performance; the cable type and length constrain speed and reach."
+    },
+    {
+      "topic": "Wired / 802.3 standards",
+      "question": "A switch specification lists 1000BASE-T. What does the IEEE 802.3 designation tell the installer?",
+      "answer": "IEEE 802.3 defines Ethernet variants, including data rate and media; 1000BASE-T is 1 Gbps Ethernet over twisted-pair copper."
+    },
+    {
+      "topic": "Wired / Single-mode vs. multimode fiber",
+      "question": "A fiber link must cover a long distance between buildings. Which fiber mode is generally selected and why?",
+      "answer": "Single-mode fiber has a small core that carries one light mode and supports longer distances; multimode is commonly used for shorter links and compatible optics."
+    },
+    {
+      "topic": "Wired / Direct attach copper (DAC) cable",
+      "question": "Two switches in the same rack need an inexpensive short high-speed link. What cable can connect them directly?",
+      "answer": "Direct attach copper (DAC) is a short copper assembly with transceiver-style ends, suitable for nearby equipment but limited in reach compared with fiber."
+    },
+    {
+      "topic": "Wired / Direct attach copper (DAC) cable / Twinaxial cable",
+      "question": "A rack connection uses short copper conductors with a common shield and integrated transceiver-style ends. What cable construction is this?",
+      "answer": "Twinaxial cable, used in DAC assemblies, has two inner conductors and shielding; it supports short equipment links and is not ordinary twisted-pair Ethernet cabling."
+    },
+    {
+      "topic": "Wired / Coaxial cable",
+      "question": "A cable modem connects to a provider’s broadband feed. What cable type and physical design are typical?",
+      "answer": "Coaxial cable uses a central conductor surrounded by insulation and a conductive shield; it is common for cable broadband and RF systems."
+    },
+    {
+      "topic": "Wired / Cable speeds",
+      "question": "A link’s cable supports a lower rate than the switch port. What determines the usable cable speed?",
+      "answer": "Cable speed depends on the Ethernet standard, cable category or medium, distance, and termination quality; the link negotiates only a mutually supported rate."
+    },
+    {
+      "topic": "Wired / Plenum vs. non-plenum cable",
+      "question": "A cable route passes through an air-handling ceiling space. What jacket rating should the installer verify?",
+      "answer": "Plenum-rated cable is approved for air-handling spaces under applicable building codes; use non-plenum cable only where that rating is not required."
+    },
+    {
+      "topic": "Transceivers",
+      "question": "A fiber port needs to convert device electrical signals to light and back. What component performs this conversion?",
+      "answer": "A transceiver converts electrical signals to optical signals and back; it must match the port, protocol, rate, wavelength, fiber type, and distance."
+    },
+    {
+      "topic": "Transceivers / Protocol",
+      "question": "A module fits a switch slot but the link remains down because the module speaks the wrong data protocol. What must be matched?",
+      "answer": "A transceiver’s protocol must match the equipment and link, such as Ethernet or Fibre Channel; physical fit alone does not guarantee interoperability."
+    },
+    {
+      "topic": "Transceivers / Protocol / Ethernet",
+      "question": "A switch uses an optical Ethernet module to connect to another Ethernet device. What does the module need to support?",
+      "answer": "An Ethernet transceiver must match the Ethernet rate, optical wavelength, fiber mode, connector, and link distance at both ends."
+    },
+    {
+      "topic": "Transceivers / Protocol / Fibre Channel (FC)",
+      "question": "A storage array uses Fibre Channel over optical links. Can an Ethernet optic be assumed compatible because it fits?",
+      "answer": "Fibre Channel (FC) transceivers serve storage networking and must match FC equipment and speed; Ethernet modules may share a form factor but are not automatically compatible."
+    },
+    {
+      "topic": "Transceivers / Form factors",
+      "question": "A replacement module fits a port but its rate is unsupported. What does the module’s form factor establish?",
+      "answer": "A transceiver form factor describes its physical size and interface, not its protocol, speed, wavelength, or media compatibility."
+    },
+    {
+      "topic": "Transceivers / Form factors / Small form-factor pluggable (SFP)",
+      "question": "A switch has a small pluggable optical slot intended for a common single-lane module. Which form factor is likely?",
+      "answer": "Small form-factor pluggable (SFP) is a compact transceiver family; select the exact SFP variant for the required rate, protocol, optics, and device support."
+    },
+    {
+      "topic": "Transceivers / Form factors / Quad small form-factor pluggable (QSFP)",
+      "question": "A high-density switch port accepts a transceiver with four parallel channels. Which form factor may be used?",
+      "answer": "Quad small form-factor pluggable (QSFP) supports multiple lanes in a compact module; verify the specific QSFP generation and breakout or optic requirements."
+    },
+    {
+      "topic": "Connector types",
+      "question": "A fiber patch lead physically will not mate with an optic. What property should be checked first?",
+      "answer": "Connector type must match the transceiver port and fiber plant; also check fiber mode, polish, and polarity where applicable."
+    },
+    {
+      "topic": "Connector types / Subscriber connector (SC)",
+      "question": "A fiber panel has a larger square push-pull port. Which common connector may fit it?",
+      "answer": "Subscriber connector (SC) is a square, push-pull fiber connector, often larger than LC; confirm the port is SC before selecting the patch lead."
+    },
+    {
+      "topic": "Connector types / Local connector (LC)",
+      "question": "A compact duplex fiber port on an optic needs a small connector. Which connector is common for this use?",
+      "answer": "Local connector (LC) is a small form-factor fiber connector commonly used on transceivers; match its simplex or duplex arrangement to the port."
+    },
+    {
+      "topic": "Connector types / Straight tip (ST)",
+      "question": "A legacy fiber patch panel has a round bayonet-lock interface. Which connector is it likely to use?",
+      "answer": "Straight tip (ST) is a round fiber connector secured with a bayonet twist lock, common in older installations."
+    },
+    {
+      "topic": "Connector types / Multi-fiber push on (MPO)",
+      "question": "A parallel-optics link requires many fibers in one connector body. Which connector type is designed for that?",
+      "answer": "Multi-fiber push on (MPO) groups multiple fibers in one connector for parallel links; polarity and fiber count must match the optics and cabling."
+    },
+    {
+      "topic": "Connector types / Registered jack (RJ)11",
+      "question": "A traditional telephone handset or line uses a narrow modular connector with fewer conductors than Ethernet. What connector is typical?",
+      "answer": "RJ11 is a small modular connector commonly used for telephone wiring; it is narrower and has fewer positions than RJ45 Ethernet connectors."
+    },
+    {
+      "topic": "Connector types / RJ45",
+      "question": "A workstation connects to twisted-pair Ethernet using a modular plug. Which connector does it typically use?",
+      "answer": "RJ45 is the common modular connector for twisted-pair Ethernet; verify the cable category and termination for the target Ethernet speed."
+    },
+    {
+      "topic": "Connector types / F-type",
+      "question": "A coax broadband cable screws onto a threaded port on a modem. Which connector is typical?",
+      "answer": "An F-type connector is a threaded coax connector commonly used for cable television and broadband service."
+    },
+    {
+      "topic": "Connector types / Bayonet Neill–Concelman (BNC)",
+      "question": "A coax connection uses a quarter-turn bayonet coupling. Which connector is it?",
+      "answer": "Bayonet Neill–Concelman (BNC) is a bayonet-lock coax connector used in some data, video, and RF applications."
+    }
+  ],
+  "1.6": [
+    {
+      "topic": "Mesh",
+      "question": "When every site needs direct links to every other site, what topology provides that resilience and what is its cost?",
+      "answer": "A full mesh gives each site direct paths to all others, improving redundancy and path choice. It requires many links, so cost and management grow quickly as sites increase."
+    },
+    {
+      "topic": "Hybrid",
+      "question": "A network combines hub-and-spoke branches with direct links between selected sites. What topology describes it?",
+      "answer": "A hybrid topology combines multiple designs to fit site needs. It can balance cost and resilience, but its paths and dependencies need careful documentation."
+    },
+    {
+      "topic": "Star/hub and spoke",
+      "question": "A small office connects all endpoints to one central switch. Which topology is this, and what happens if the switch fails?",
+      "answer": "A star topology connects endpoints through a central device, making faults easier to isolate. The central switch is a single point of failure unless it is redundant."
+    },
+    {
+      "topic": "Spine and leaf",
+      "question": "A data center adds leaf switches for servers and spine switches for leaf uplinks. Why use a spine-and-leaf topology?",
+      "answer": "Spine-and-leaf provides predictable, high-capacity paths between server-facing leaves. Each leaf connects to every spine, supporting scalable east-west traffic."
+    },
+    {
+      "topic": "Point to point",
+      "question": "Two routers have a dedicated link between them and no other intervening node. What topology is that?",
+      "answer": "A point-to-point topology joins exactly two endpoints over a dedicated link. It is simple to understand, but offers no alternate path by itself."
+    },
+    {
+      "topic": "Three-tier hierarchical model",
+      "question": "A campus separates user-facing switching, policy aggregation, and high-speed backbone functions. Which model organizes these layers?",
+      "answer": "The three-tier hierarchical model separates access, distribution, and core roles. This modular design supports growth and fault isolation."
+    },
+    {
+      "topic": "Three-tier hierarchical model / Core",
+      "question": "A campus needs a fast backbone that transports traffic between distribution blocks. Which layer handles that role?",
+      "answer": "The core layer provides resilient, high-speed transport between distribution layers. It should avoid unnecessary policy or access complexity that could slow the backbone."
+    },
+    {
+      "topic": "Three-tier hierarchical model / Distribution",
+      "question": "Where should a campus apply routing policies and aggregate access switches before traffic reaches the core?",
+      "answer": "The distribution layer aggregates access and commonly applies routing, filtering, and policy. It forms the boundary between user access and the backbone."
+    },
+    {
+      "topic": "Three-tier hierarchical model / Access",
+      "question": "Which layer connects end devices and access points to the campus network?",
+      "answer": "The access layer connects users and devices to the network. It commonly provides edge features such as VLAN assignment and port security."
+    },
+    {
+      "topic": "Collapsed core",
+      "question": "A smaller campus combines backbone and distribution functions in one layer. What design is this?",
+      "answer": "A collapsed core combines the core and distribution roles, often reducing cost and complexity for smaller networks. It still needs adequate capacity and redundancy."
+    },
+    {
+      "topic": "Traffic flows",
+      "question": "Why map traffic flows before placing security controls or sizing links?",
+      "answer": "Traffic-flow analysis identifies which systems communicate, in what direction, and how much data they exchange. It helps place controls and capacity where they affect real paths."
+    },
+    {
+      "topic": "Traffic flows / North-south",
+      "question": "A user accesses a cloud service through the data center edge. What direction of traffic is this?",
+      "answer": "North-south traffic enters or leaves a network or data center. Firewalls and edge links often inspect or carry these flows."
+    },
+    {
+      "topic": "Traffic flows / East-west",
+      "question": "Virtual machines exchange data within the same data center. What direction of traffic is this?",
+      "answer": "East-west traffic moves between systems within a network or data center. High volumes can make internal switching capacity and segmentation important."
+    }
+  ],
+  "1.7": [
+    {
+      "topic": "Public vs. private",
+      "question": "A host has an internet-routable address, while another uses an address meant for internal networks. What distinction applies?",
+      "answer": "A public IP address is globally routable, subject to routing and filtering. A private IP address is reserved for internal use and normally needs translation or a private routed connection to reach the public internet."
+    },
+    {
+      "topic": "Public vs. private / Automatic Private IP Addressing (APIPA)",
+      "question": "A Windows host assigns itself an address in 169.254.0.0/16 and cannot reach its DHCP server. What does that suggest?",
+      "answer": "APIPA is IPv4 link-local self-assignment used when DHCP configuration fails. It supports limited local communication, not normal routed connectivity."
+    },
+    {
+      "topic": "Public vs. private / RFC1918",
+      "question": "Which IPv4 ranges can organizations reuse internally without conflicting with public address allocation?",
+      "answer": "RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. They are not globally routed on the public internet."
+    },
+    {
+      "topic": "Public vs. private / Loopback/localhost",
+      "question": "A test connects to 127.0.0.1. Which interface is reached and does traffic leave the host?",
+      "answer": "Loopback or localhost refers to the local system, with 127.0.0.1 as a common IPv4 address. The traffic stays within the host and tests its local IP stack."
+    },
+    {
+      "topic": "Subnetting",
+      "question": "An organization divides one network into smaller logical networks. What does subnetting enable?",
+      "answer": "Subnetting divides an address block into smaller networks using a subnet mask or prefix. It supports efficient address use and separates broadcast domains."
+    },
+    {
+      "topic": "Subnetting / Variable Length Subnet Mask (VLSM)",
+      "question": "Two departments need differently sized subnets from one allocation. Which method conserves addresses?",
+      "answer": "VLSM assigns different subnet mask lengths to subnets according to host needs. It reduces wasted addresses while requiring careful non-overlapping allocation."
+    },
+    {
+      "topic": "Subnetting / Classless Inter-domain Routing (CIDR)",
+      "question": "An address is written as 10.20.0.0/22. What does the slash notation specify?",
+      "answer": "CIDR notation gives the number of network prefix bits, so /22 leaves 10 bits for host addresses in IPv4. It supports address blocks independent of old class boundaries."
+    },
+    {
+      "topic": "IPv4 address classes",
+      "question": "Why are IPv4 address classes mostly a historical concept in modern network design?",
+      "answer": "Classful IPv4 divided addresses into fixed A, B, and C network sizes, with D for multicast and E reserved. CIDR replaced those rigid allocation boundaries."
+    },
+    {
+      "topic": "IPv4 address classes / Class A",
+      "question": "An IPv4 address begins with a first octet from 1 through 126. What historical class does it indicate?",
+      "answer": "Class A historically used first octets 1 through 126, with a default /8 network. Modern routing uses CIDR prefixes rather than relying on this class boundary."
+    },
+    {
+      "topic": "IPv4 address classes / Class B",
+      "question": "An IPv4 address begins with a first octet from 128 through 191. Which historical class applies?",
+      "answer": "Class B historically covered first octets 128 through 191 and used a default /16 network. Classful boundaries are obsolete for current allocation and routing."
+    },
+    {
+      "topic": "IPv4 address classes / Class C",
+      "question": "An IPv4 address begins with a first octet from 192 through 223. Which historical class applies?",
+      "answer": "Class C historically covered first octets 192 through 223 and used a default /24 network. CIDR allows networks to use other prefix lengths."
+    },
+    {
+      "topic": "IPv4 address classes / Class D",
+      "question": "A legacy reference labels 224.0.0.0/4 as Class D. What traffic does that range support?",
+      "answer": "Class D is the historical IPv4 multicast range, 224.0.0.0 through 239.255.255.255. Multicast delivers traffic to a group rather than one host."
+    },
+    {
+      "topic": "IPv4 address classes / Class E",
+      "question": "What is the historical purpose of IPv4 Class E addresses?",
+      "answer": "Class E covers 240.0.0.0 through 255.255.255.255 and was reserved for experimental use. It is not a normal unicast host allocation range."
+    }
+  ],
+  "1.8": [
+    {
+      "topic": "Software-defined network (SDN) and software-defined wide area network (SD-WAN)",
+      "question": "A controller centralizes network policy while forwarding devices handle packets. How does SDN differ from SD-WAN?",
+      "answer": "SDN separates control decisions from packet forwarding to manage a network programmatically. SD-WAN applies software-defined control to WAN links and can select paths using policy and application needs."
+    },
+    {
+      "topic": "Software-defined network (SDN) and software-defined wide area network (SD-WAN) / Application aware",
+      "question": "A WAN controller sends video over a low-latency link and backups over a cheaper link. Which SD-WAN capability is used?",
+      "answer": "Application-aware SD-WAN identifies traffic classes and selects paths according to application policy and link conditions. This can protect sensitive traffic while using lower-cost paths for less urgent data."
+    },
+    {
+      "topic": "Software-defined network (SDN) and software-defined wide area network (SD-WAN) / Zero-touch provisioning",
+      "question": "A new branch should receive its network configuration with minimal onsite setup. Which SD-WAN feature helps?",
+      "answer": "Zero-touch provisioning lets a device obtain approved configuration after basic connectivity and authentication. It reduces manual setup, while secure device identity remains essential."
+    },
+    {
+      "topic": "Software-defined network (SDN) and software-defined wide area network (SD-WAN) / Transport agnostic",
+      "question": "A branch has broadband and LTE links from different providers. What SD-WAN property allows use of both?",
+      "answer": "Transport-agnostic SD-WAN can use different underlay transports, such as broadband, MPLS, or cellular. The overlay applies consistent policy across those links."
+    },
+    {
+      "topic": "Software-defined network (SDN) and software-defined wide area network (SD-WAN) / Central policy management",
+      "question": "A company wants the same WAN access rules at every branch. What SD-WAN feature supports this?",
+      "answer": "Central policy management lets administrators define and distribute WAN rules from a central system. It improves consistency, but policy changes still need validation and access control."
+    },
+    {
+      "topic": "Virtual Extensible Local Area Network (VXLAN)",
+      "question": "How can VXLAN connect isolated Layer 2 segments across a routed data center fabric?",
+      "answer": "VXLAN encapsulates Layer 2 frames inside Layer 3 packets, creating logical Layer 2 overlays across an IP underlay. It supports many virtual segments beyond traditional VLAN scale."
+    },
+    {
+      "topic": "Virtual Extensible Local Area Network (VXLAN) / Data center interconnect (DCI)",
+      "question": "Two data centers must extend virtual network segments across a routed interconnect. How can VXLAN help?",
+      "answer": "VXLAN can carry overlay segments between sites across a routed underlay, supporting data center interconnect use cases. The underlay must provide reachability and sufficient MTU for encapsulation overhead."
+    },
+    {
+      "topic": "Virtual Extensible Local Area Network (VXLAN) / Layer 2 encapsulation",
+      "question": "What does VXLAN encapsulation add when carrying an Ethernet frame across an IP network?",
+      "answer": "VXLAN wraps the original Layer 2 frame in a UDP/IP packet for transport over Layer 3. The added headers consume MTU, so the underlay must accommodate the larger packet."
+    },
+    {
+      "topic": "Zero trust architecture (ZTA)",
+      "question": "A company requires verification each time a user or device requests access. What security approach is this?",
+      "answer": "Zero trust architecture evaluates each access request using identity, device, and policy context. It assumes no user or network location is inherently trusted."
+    },
+    {
+      "topic": "Zero trust architecture (ZTA) / Policy-based authentication",
+      "question": "A remote employee must prove identity and device health before reaching an application. What ZTA control is applied?",
+      "answer": "Policy-based authentication checks identity and relevant context against defined requirements before access. It helps prevent network location alone from granting trust."
+    },
+    {
+      "topic": "Zero trust architecture (ZTA) / Authorization",
+      "question": "After authentication, what determines which resources a user may access?",
+      "answer": "Authorization evaluates the authenticated identity and context against permissions for a resource. Authentication establishes who or what is requesting; authorization decides what it may do."
+    },
+    {
+      "topic": "Zero trust architecture (ZTA) / Least privilege access",
+      "question": "A contractor needs one application but requests broad network access. What ZTA principle should guide the grant?",
+      "answer": "Least privilege grants only the minimum access needed for the contractor's task and duration. Narrow permissions reduce impact if an account or device is compromised."
+    },
+    {
+      "topic": "Secure Access Secure Edge (SASE)/Security Service Edge (SSE)",
+      "question": "A remote workforce needs secure access, while a firm wants cloud-delivered security controls. How do SASE and SSE relate?",
+      "answer": "SASE combines networking functions such as SD-WAN with cloud-delivered security. SSE focuses on the security services portion, such as secure web access and zero trust access."
+    },
+    {
+      "topic": "Infrastructure as code (IaC)",
+      "question": "An administrator defines network resources in repeatable files rather than configuring each device manually. What practice is this?",
+      "answer": "Infrastructure as code describes infrastructure in machine-readable definitions that can be reviewed and applied consistently. It improves repeatability and makes changes easier to audit."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Automation",
+      "question": "Why automate routine network configuration tasks through infrastructure as code?",
+      "answer": "IaC automation applies repeatable changes across many systems with fewer manual errors. Reviews, testing, and controlled deployment remain important safeguards."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Automation / Playbooks/templates/ reusable tasks",
+      "question": "A team wants reusable network configurations for common device roles. What IaC artifacts can help?",
+      "answer": "Playbooks, templates, and reusable tasks encode repeatable steps or settings for different devices. Parameterized reuse improves consistency without duplicating every configuration."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Automation / Configuration drift/compliance",
+      "question": "A device's live settings no longer match the approved configuration in source control. What should the team detect?",
+      "answer": "Configuration drift is a difference between the intended state and a system's actual state. Compliance checks can identify it so staff can investigate and restore approved settings."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Automation / Upgrades",
+      "question": "A fleet of switches needs a consistent approved software release. How can IaC automation assist safely?",
+      "answer": "Automation can stage and apply upgrades consistently across a defined device inventory. Validate compatibility, backups, and a rollback plan before broad deployment."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Automation / Dynamic inventories",
+      "question": "A network automation job should target devices currently assigned to a site, even as membership changes. What inventory type helps?",
+      "answer": "A dynamic inventory discovers or queries current devices and groups them by attributes such as site or role. It avoids relying on a stale manually maintained list."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Source control",
+      "question": "Why keep network automation definitions in a source control system?",
+      "answer": "Source control records changes to IaC and supports review, history, and recovery. It makes the approved configuration easier to identify and audit."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Source control / Version control",
+      "question": "A change caused an outage, and the team needs the last known good network definition. Which version control benefit helps?",
+      "answer": "Version control stores a history of revisions so a team can inspect or restore a prior known-good version. A rollback should still be reviewed for changes made since then."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Source control / Central repository",
+      "question": "Several engineers need access to the approved automation files and change history. What does a central repository provide?",
+      "answer": "A central repository gives the team a shared location for versioned definitions and reviews. Access permissions and backups protect that source of truth."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Source control / Conflict identification",
+      "question": "Two engineers edit the same configuration and one update disappears during integration. What should source control help identify?",
+      "answer": "Conflict identification flags overlapping edits that require a person to reconcile them. Review the intended behavior before combining changes, especially for security policy."
+    },
+    {
+      "topic": "Infrastructure as code (IaC) / Source control / Branching",
+      "question": "A feature change should be reviewed without altering the approved production definition. What source control practice supports this?",
+      "answer": "Branching isolates work so changes can be developed and reviewed before merging into the main line. Merge only after checks and approvals pass."
+    },
+    {
+      "topic": "IPv6 addressing",
+      "question": "Why does IPv6 use 128-bit addresses instead of the 32-bit IPv4 address space?",
+      "answer": "IPv6's 128-bit address space supports vastly more unique addresses than IPv4. Its address format also enables hierarchical prefix allocation."
+    },
+    {
+      "topic": "IPv6 addressing / Mitigating address exhaustion",
+      "question": "An expanding service needs more unique host addresses than its IPv4 allocation can provide. What addressing change helps?",
+      "answer": "IPv6 mitigates address exhaustion with a much larger address space. Transition planning must account for applications, routing, and security controls."
+    },
+    {
+      "topic": "IPv6 addressing / Compatibility requirements",
+      "question": "A network upgrade introduces IPv6, but some services and devices still support only IPv4. What must the design address?",
+      "answer": "IPv4 and IPv6 compatibility requirements determine how systems communicate during transition. Verify support across endpoints, applications, security tools, and network paths."
+    },
+    {
+      "topic": "IPv6 addressing / Compatibility requirements / Tunneling",
+      "question": "An IPv6-only site must communicate across an IPv4-only segment. What compatibility method carries one protocol through the other network?",
+      "answer": "Tunneling encapsulates one protocol inside another to cross an incompatible network segment. It can bridge a transition gap, but adds overhead and operational complexity."
+    },
+    {
+      "topic": "IPv6 addressing / Compatibility requirements / Dual stack",
+      "question": "A network has systems that need to reach both IPv4 and IPv6 services natively. Which transition design fits?",
+      "answer": "Dual stack runs IPv4 and IPv6 side by side on devices and links. It supports gradual migration but requires managing both protocol configurations and policies."
+    },
+    {
+      "topic": "IPv6 addressing / Compatibility requirements / NAT64",
+      "question": "An IPv6 client needs to reach an IPv4-only server through a translation service. What mechanism can support it?",
+      "answer": "NAT64 translates between IPv6 and IPv4 for compatible client and server communication. DNS64 may synthesize IPv6 records when a service has only an IPv4 address."
+    }
+  ],
+  "2.1": [
+    {
+      "topic": "Static routing",
+      "question": "A small network has one stable path to a remote subnet and no need for automatic path discovery. Which routing approach is suitable?",
+      "answer": "Static routing uses administrator-defined routes and works well for simple, stable paths. Changes are not learned automatically, so updates require manual maintenance."
+    },
+    {
+      "topic": "Dynamic routing",
+      "question": "A link failure should cause routers to learn an alternate path without manual route edits. What routing approach is appropriate?",
+      "answer": "Dynamic routing protocols exchange reachability information and recalculate routes after changes. They adapt more readily than static routes but add protocol and configuration complexity."
+    },
+    {
+      "topic": "Dynamic routing / Border Gateway Protocol (BGP)",
+      "question": "An organization exchanges reachability with another autonomous system across the internet. Which routing protocol is designed for this?",
+      "answer": "BGP exchanges routing information between autonomous systems and applies path policies. It is suited to interdomain routing, not simply choosing the shortest internal path."
+    },
+    {
+      "topic": "Dynamic routing / Enhanced Interior Gateway Routing Protocol (EIGRP)",
+      "question": "A Cisco-focused enterprise needs an interior routing protocol that combines several routing concepts. What protocol may fit?",
+      "answer": "EIGRP is an interior gateway protocol that shares route information within an organization. Its use depends on equipment support and the network's interoperability requirements."
+    },
+    {
+      "topic": "Dynamic routing / Open Shortest Path First (OSPF)",
+      "question": "Routers need a standards-based interior protocol that calculates paths using link-state information. Which protocol fits?",
+      "answer": "OSPF is a link-state interior gateway protocol that builds a topology view and calculates shortest paths. It supports hierarchical areas for larger deployments."
+    },
+    {
+      "topic": "Route selection",
+      "question": "A router has multiple candidate routes to the same destination. What process selects the forwarding route?",
+      "answer": "Route selection compares eligible routes using prefix specificity, source preference, and protocol metric rules. The chosen route determines the next hop for matching traffic."
+    },
+    {
+      "topic": "Route selection / Administrative distance",
+      "question": "A router learns the same prefix from two routing sources. Which value usually prefers one source before comparing its path metric?",
+      "answer": "Administrative distance represents a router's trust preference for a route source, with lower values generally preferred. It is locally significant and differs from the protocol metric."
+    },
+    {
+      "topic": "Route selection / Prefix length",
+      "question": "A packet matches both 10.0.0.0/8 and 10.2.0.0/16 routes. Which route does the router use?",
+      "answer": "The longest prefix match selects 10.2.0.0/16 because it is more specific. Prefix length is considered before route-source preference and metric for forwarding."
+    },
+    {
+      "topic": "Route selection / Metric",
+      "question": "Two routes from the same routing protocol reach a destination. What does the metric help the router compare?",
+      "answer": "A routing metric measures path preference according to a protocol's rules, such as cost or bandwidth. Metric scales differ by protocol, so values from different protocols are not directly comparable."
+    },
+    {
+      "topic": "Address translation",
+      "question": "A private host needs to communicate with a public service using an address translation gateway. What function is taking place?",
+      "answer": "Address translation changes address information as packets cross a network boundary. It can conserve IPv4 addresses, but does not replace firewall policy or create end-to-end security."
+    },
+    {
+      "topic": "Address translation / NAT",
+      "question": "A gateway maps internal private addresses to publicly routable addresses. What is this technique called?",
+      "answer": "Network address translation, or NAT, translates IP addresses between networks. It commonly lets private hosts communicate through a public address."
+    },
+    {
+      "topic": "Address translation / Port address translation (PAT)",
+      "question": "Many inside clients share one public IPv4 address while maintaining distinct sessions. How does PAT distinguish them?",
+      "answer": "Port address translation maps multiple private flows to one public address using different transport port numbers. It conserves addresses but requires connection state at the translator."
+    },
+    {
+      "topic": "First Hop Redundancy Protocol (FHRP)",
+      "question": "The default gateway should remain available if one router fails. Which protocol can provide gateway redundancy?",
+      "answer": "FHRP lets multiple routers present a resilient default gateway, with one or more able to take over service. It reduces dependence on a single gateway device."
+    },
+    {
+      "topic": "Virtual IP (VIP)",
+      "question": "Clients use one gateway address even when the active router changes. What role does a virtual IP play?",
+      "answer": "A virtual IP is a shared logical address presented by a redundancy group. Clients keep using it while the protocol shifts forwarding to an available router."
+    },
+    {
+      "topic": "Subinterfaces",
+      "question": "One physical router port must carry traffic for several VLANs. What interface design enables this?",
+      "answer": "Subinterfaces divide a physical interface into logical interfaces, commonly assigning each a VLAN tag and network configuration. They allow router-on-a-stick routing over a trunk link."
+    }
+  ],
+  "2.2": [
+    {
+      "topic": "Virtual Local Area Network (VLAN)",
+      "question": "A switch must keep finance and guest devices in separate Layer 2 broadcast domains. What feature provides this separation?",
+      "answer": "A VLAN creates a logical Layer 2 broadcast domain on switching infrastructure. Inter-VLAN communication requires a Layer 3 device or routing function."
+    },
+    {
+      "topic": "Virtual Local Area Network (VLAN) / VLAN database",
+      "question": "A switch must recognize a locally defined VLAN before assigning ports to it. Where is that VLAN information maintained?",
+      "answer": "A VLAN database stores VLAN identifiers and names on a switch or management system. Ensure the VLAN exists and is consistently available on the required switches."
+    },
+    {
+      "topic": "Virtual Local Area Network (VLAN) / Switch Virtual Interface (SVI)",
+      "question": "A switch needs an IP interface for management or routing on one VLAN. What interface supplies it?",
+      "answer": "An SVI is a logical Layer 3 interface associated with a VLAN. It can provide switch management connectivity or routing when the switch supports that function."
+    },
+    {
+      "topic": "Interface configuration",
+      "question": "A switch port should match a device's role and link requirements. What does interface configuration control?",
+      "answer": "Interface configuration sets port behavior such as VLAN membership, speed, duplex, and security features. Correct settings should match the connected device and link purpose."
+    },
+    {
+      "topic": "Interface configuration / Native VLAN",
+      "question": "Untagged traffic arrives on a trunk link. Which VLAN assignment rule handles it?",
+      "answer": "The native VLAN carries untagged traffic on an 802.1Q trunk. Configure both ends consistently and avoid using a sensitive user VLAN as the native VLAN."
+    },
+    {
+      "topic": "Interface configuration / Voice VLAN",
+      "question": "A desk phone and computer share one switch port but need different VLANs. What feature separates their traffic?",
+      "answer": "A voice VLAN assigns phone traffic to a dedicated VLAN while the data device uses its own VLAN. This supports separation and voice-specific quality policies."
+    },
+    {
+      "topic": "Interface configuration / 802.1Q tagging",
+      "question": "How can a trunk link identify which VLAN an Ethernet frame belongs to?",
+      "answer": "802.1Q inserts a VLAN tag into Ethernet frames on a trunk. Endpoints on access ports typically send and receive untagged frames."
+    },
+    {
+      "topic": "Interface configuration / Link aggregation",
+      "question": "Two switch links should act as one logical connection with added capacity and redundancy. What feature can achieve this?",
+      "answer": "Link aggregation combines multiple physical links into one logical bundle. Both ends must use compatible settings, and aggregate capacity depends on traffic distribution."
+    },
+    {
+      "topic": "Interface configuration / Speed",
+      "question": "A switch port and attached device negotiate different link speeds. What should configuration ensure?",
+      "answer": "Speed settings should agree at both ends or use compatible auto-negotiation. A mismatch can prevent a link or reduce performance."
+    },
+    {
+      "topic": "Interface configuration / Duplex",
+      "question": "A link has errors and poor throughput because one side is full duplex and the other is half duplex. What setting needs correction?",
+      "answer": "Duplex settings must be compatible at both ends, usually full duplex for modern switched links. A duplex mismatch can cause collisions and degraded performance."
+    },
+    {
+      "topic": "Spanning tree",
+      "question": "A redundant Layer 2 topology has a switching loop risk. What mechanism prevents frames from circulating indefinitely?",
+      "answer": "Spanning tree blocks selected redundant paths to create a loop-free Layer 2 topology. It can restore a path after failure while preventing broadcast storms."
+    },
+    {
+      "topic": "Maximum transmission unit (MTU)",
+      "question": "A packet exceeds the maximum frame payload supported along a path. What link property may cause the issue?",
+      "answer": "MTU is the largest packet size a link or interface can carry without fragmentation at that layer. Path MTU mismatches can cause drops or fragmentation problems."
+    },
+    {
+      "topic": "Maximum transmission unit (MTU) / Jumbo frames",
+      "question": "A storage network needs frames larger than standard Ethernet payloads. What should be verified before enabling jumbo frames?",
+      "answer": "Jumbo frames raise the MTU above standard Ethernet size to carry larger payloads efficiently. Every device and path segment must support the configured MTU to avoid drops."
+    }
+  ],
+  "2.3": [
+    {
+      "topic": "Channels",
+      "question": "A nearby access point causes interference on the same wireless frequency. What radio resource should the administrator plan?",
+      "answer": "Wi-Fi channels divide a frequency band into selectable ranges. Coordinating channel use among nearby APs reduces co-channel and adjacent-channel interference."
+    },
+    {
+      "topic": "Channels / Channel width",
+      "question": "A wider Wi-Fi channel may increase throughput but overlap more spectrum. What channel property is being adjusted?",
+      "answer": "Channel width determines how much spectrum a Wi-Fi transmission occupies. Wider channels can offer higher data rates but leave fewer channels and increase interference exposure."
+    },
+    {
+      "topic": "Channels / Non-overlapping channels",
+      "question": "Two nearby 2.4 GHz access points should avoid overlapping channel use. Which common channel set is used in many regions?",
+      "answer": "Channels 1, 6, and 11 are commonly treated as non-overlapping in the 2.4 GHz band where permitted. Local regulatory rules and channel width still matter."
+    },
+    {
+      "topic": "Channels / Regulatory impacts",
+      "question": "A planned wireless channel is unavailable in a country or requires special handling. What should guide channel selection?",
+      "answer": "Regulatory domains define permitted frequencies, power levels, and channel behavior. Configure APs for their actual region to meet local requirements and avoid interference."
+    },
+    {
+      "topic": "Channels / Regulatory impacts / 802.11h",
+      "question": "A 5 GHz AP must respond to radar detection on a shared frequency. What standard feature governs this behavior?",
+      "answer": "802.11h adds mechanisms including Dynamic Frequency Selection and Transmit Power Control for regulatory compliance in 5 GHz. Radar detection can require the AP to vacate a channel."
+    },
+    {
+      "topic": "Frequency options",
+      "question": "An AP supports several radio bands, each with different range and capacity tradeoffs. What is being selected?",
+      "answer": "Frequency options determine the radio band used for wireless communication. Band choice affects available channels, propagation, interference, and client support."
+    },
+    {
+      "topic": "Frequency options / 2.4GHz",
+      "question": "A client needs broad coverage but competes with many household devices. What tradeoff characterizes 2.4 GHz Wi-Fi?",
+      "answer": "The 2.4 GHz band often reaches farther and penetrates obstacles better, but has fewer channels and more interference. It suits compatible devices where coverage matters more than peak capacity."
+    },
+    {
+      "topic": "Frequency options / 5GHz",
+      "question": "An office wants more channel choices and less interference than crowded 2.4 GHz. What band may help?",
+      "answer": "The 5 GHz band offers more channel capacity and often less congestion, with shorter range and weaker wall penetration than 2.4 GHz. Client and regulatory support determine usable channels."
+    },
+    {
+      "topic": "Frequency options / 6GHz",
+      "question": "A modern client and AP support the 6 GHz Wi-Fi band. What benefit can this band provide?",
+      "answer": "6 GHz offers additional spectrum and cleaner channel availability for supported Wi-Fi generations. It has shorter propagation and requires compatible clients and regulatory approval."
+    },
+    {
+      "topic": "Frequency options / Band steering",
+      "question": "A dual-band network should steer capable clients toward the less congested band. What AP feature can assist?",
+      "answer": "Band steering encourages dual-band clients to use a preferred frequency, often 5 or 6 GHz. Client behavior varies, so it complements rather than replaces coverage planning."
+    },
+    {
+      "topic": "Service set identifier (SSID)",
+      "question": "A user sees a network name when selecting Wi-Fi. What does that name identify?",
+      "answer": "An SSID is the advertised name of a wireless network. Multiple access points can share one SSID to offer access to the same logical WLAN."
+    },
+    {
+      "topic": "Service set identifier (SSID) / Basic service set identifier (BSSID)",
+      "question": "Several APs advertise the same network name, but a client needs to distinguish one radio cell. Which identifier helps?",
+      "answer": "A BSSID identifies a specific basic service set, commonly by an AP radio's MAC address. It distinguishes an individual cell even when many cells share an SSID."
+    },
+    {
+      "topic": "Service set identifier (SSID) / Extended service set identifier (ESSID)",
+      "question": "A user roams between access points that share one WLAN name. What does the extended service set represent?",
+      "answer": "An ESS is a group of connected basic service sets that share an SSID and distribution system. It supports client roaming across multiple AP cells."
+    },
+    {
+      "topic": "Network types",
+      "question": "A device must connect directly to another device or through an access point. What wireless network type distinguishes these arrangements?",
+      "answer": "Wireless networks may use infrastructure mode through an AP or ad hoc links directly between peers. The mode affects management, coverage, and available services."
+    },
+    {
+      "topic": "Network types / Mesh networks",
+      "question": "A home uses several access points that relay traffic between nodes to extend coverage. What design is this?",
+      "answer": "A mesh network uses interconnected nodes to provide coverage and paths through the wireless infrastructure. Placement and backhaul capacity affect performance."
+    },
+    {
+      "topic": "Network types / Ad hoc",
+      "question": "Two laptops communicate directly without an access point. Which wireless mode is being used?",
+      "answer": "Ad hoc mode connects wireless devices directly as peers without infrastructure AP coordination. It is useful for limited direct communication, not centrally managed coverage."
+    },
+    {
+      "topic": "Network types / Point to point",
+      "question": "A wireless bridge connects two fixed buildings over a dedicated link. What network type is appropriate?",
+      "answer": "A point-to-point wireless link connects two endpoints, often using directional antennas for a focused path. Line of sight and regulatory limits affect reliability."
+    },
+    {
+      "topic": "Network types / Infrastructure",
+      "question": "Clients connect to an AP that manages their wireless access and forwards traffic to the LAN. Which mode is this?",
+      "answer": "Infrastructure mode uses an access point to connect wireless clients to a network. It supports centralized access control and broader WLAN services."
+    },
+    {
+      "topic": "Encryption",
+      "question": "A public Wi-Fi network must protect data sent over the radio link. What security property should encryption provide?",
+      "answer": "Wireless encryption protects transmitted data from casual interception and helps verify access. Strong modern protocols and certificate or key management matter because encryption alone does not make a network trustworthy."
+    },
+    {
+      "topic": "Encryption / Wi-Fi Protected Access 2 (WPA2)",
+      "question": "A legacy client supports WPA2 but not WPA3. What security protocol can provide AES-based Wi-Fi protection?",
+      "answer": "WPA2 with AES-CCMP provides strong Wi-Fi encryption when configured securely. Avoid obsolete TKIP and use a unique strong key or enterprise authentication where possible."
+    },
+    {
+      "topic": "Encryption / WPA3",
+      "question": "A new WLAN should improve protection against password guessing and open-network eavesdropping. What protocol is preferred when supported?",
+      "answer": "WPA3 improves Wi-Fi security, including stronger password-based authentication in Personal mode and encryption for open networks with Enhanced Open. Confirm client compatibility before deployment."
+    },
+    {
+      "topic": "Guest networks",
+      "question": "Visitors need internet access without reaching internal corporate devices. What network design supports this?",
+      "answer": "A guest network places visitor devices in a separate, restricted segment with controlled internet access. Isolation and firewall rules should prevent access to internal resources."
+    },
+    {
+      "topic": "Guest networks / Captive portals",
+      "question": "A guest must accept terms or sign in before receiving network access. What mechanism provides this web gate?",
+      "answer": "A captive portal redirects guest users to a web page for terms or authentication. It controls onboarding but does not itself encrypt traffic or replace network isolation."
+    },
+    {
+      "topic": "Authentication",
+      "question": "A WLAN requires devices or users to prove they are permitted to join. What control is being applied?",
+      "answer": "Authentication verifies a user's or device's identity before network access. Use methods appropriate to the risk, and pair authentication with authorization and encryption."
+    },
+    {
+      "topic": "Authentication / Pre-shared key (PSK) vs. Enterprise",
+      "question": "A business needs individual credentials and revocation for staff Wi-Fi rather than one shared key. Which mode fits?",
+      "answer": "Enterprise Wi-Fi uses 802.1X authentication, commonly with a RADIUS server, for per-user or device credentials. A PSK shares one secret among users, making individual revocation harder."
+    },
+    {
+      "topic": "Antennas",
+      "question": "A wireless link has poor coverage despite an AP operating normally. What physical component can affect signal pattern?",
+      "answer": "An antenna shapes how radio energy is transmitted and received. Its gain, orientation, and placement affect coverage and must comply with radio power limits."
+    },
+    {
+      "topic": "Antennas / Omnidirectional vs. directional",
+      "question": "A warehouse needs broad coverage in all directions, while a building link needs focused energy. Which antenna patterns fit?",
+      "answer": "An omnidirectional antenna radiates broadly around its axis for area coverage. A directional antenna concentrates energy toward a target, improving a point-to-point path while narrowing coverage."
+    },
+    {
+      "topic": "Autonomous vs. lightweight access point",
+      "question": "An AP is managed locally in one branch, while another depends on a controller. What distinguishes these AP types?",
+      "answer": "An autonomous AP manages its configuration locally, while a lightweight AP receives centralized control from a wireless controller. Central management helps coordinate larger deployments but depends on controller reachability."
+    }
+  ],
+  "2.4": [
+    {
+      "topic": "Important installation implications",
+      "question": "A network room is selected before cabling and rack installation. Which installation constraints should planners check together?",
+      "answer": "Installation planning accounts for access, cable lengths, equipment space, airflow, power, cooling, and security. Early checks prevent costly relocation and unsafe operating conditions."
+    },
+    {
+      "topic": "Important installation implications / Locations",
+      "question": "A closet is too far from the users it must serve. What location factors should guide a better choice?",
+      "answer": "Choose equipment locations that meet cable distance limits and provide safe access, cooling, power, and security. A closer service area can reduce horizontal cable length."
+    },
+    {
+      "topic": "Important installation implications / Locations / Intermediate distribution frame (IDF)",
+      "question": "A building's floor closet aggregates local cabling and connects back to the main network room. What is this closet called?",
+      "answer": "An intermediate distribution frame, or IDF, serves a floor or area and uplinks to the MDF. It shortens local cable runs and should provide secure, serviceable equipment space."
+    },
+    {
+      "topic": "Important installation implications / Locations / Main distribution frame (MDF)",
+      "question": "The provider handoff and primary building network distribution equipment need a central location. Where should they be placed?",
+      "answer": "The main distribution frame, or MDF, is the building's primary network distribution location. It commonly houses core equipment and connects to IDFs and external services."
+    },
+    {
+      "topic": "Important installation implications / Rack size",
+      "question": "A new rack must hold current switches and planned growth. How should its size be chosen?",
+      "answer": "Rack capacity is measured in U, with one U equal to 1.75 inches of vertical space. Allow room for equipment, cable management, service clearance, and future growth; place heavy devices low for stability."
+    },
+    {
+      "topic": "Important installation implications / Port-side exhaust/intake",
+      "question": "A switch exhausts hot air from its rear panel, but the rack faces an obstructed return path. What layout issue should be corrected?",
+      "answer": "Port-side airflow varies by equipment, so align intakes with cool air and exhausts with the room's hot-air return. Preventing recirculation helps keep devices within operating temperature."
+    },
+    {
+      "topic": "Important installation implications / Cabling",
+      "question": "A permanent link crosses a building and must meet Ethernet distance and handling limits. What cabling factors matter?",
+      "answer": "Select cable type and pathway for the required distance, bandwidth, and environment, and observe bend and pulling limits. Correct labeling and separation support safe installation and troubleshooting."
+    },
+    {
+      "topic": "Important installation implications / Cabling / Patch panel",
+      "question": "A desk cable should remain fixed while technicians change its switch connection. Where should the permanent copper run end?",
+      "answer": "A patch panel terminates permanent horizontal copper cabling, with short patch cords linking it to switch ports. Labels and port maps make moves and fault tracing easier."
+    },
+    {
+      "topic": "Important installation implications / Cabling / Fiber distribution panel",
+      "question": "A technician needs to organize and protect backbone fiber terminations in a closet. What panel is intended for this?",
+      "answer": "A fiber distribution panel organizes fiber adapters and often splice trays for protected patching. Clean connectors and correct bend radius help prevent excessive signal loss."
+    },
+    {
+      "topic": "Important installation implications / Lockable",
+      "question": "A public corridor provides easy access to network switches and patching. What physical security change should be made?",
+      "answer": "Use a lockable equipment room or rack to restrict unauthorized physical access. Limit keys or credentials to authorized staff and retain safe technician access."
+    },
+    {
+      "topic": "Power",
+      "question": "A closet loses power and drops all connected users. Which installation resource needs planning alongside network capacity?",
+      "answer": "Power planning checks available circuits, outlets, voltage, load, and backup needs for installed equipment. The electrical path must stay within rated limits."
+    },
+    {
+      "topic": "Power / Uninterruptible power supply (UPS)",
+      "question": "A short outage should not interrupt critical switches before a generator starts. What device supplies temporary power?",
+      "answer": "An uninterruptible power supply, or UPS, provides battery power during an outage and may condition incoming power. Size it for equipment load and required runtime."
+    },
+    {
+      "topic": "Power / Power distribution unit (PDU)",
+      "question": "A rack needs an organized way to distribute electrical power from a UPS to equipment. What device is used?",
+      "answer": "A power distribution unit, or PDU, distributes power to rack devices and may provide metering or outlet control. A basic PDU does not provide battery backup."
+    },
+    {
+      "topic": "Power / Power load",
+      "question": "A rack's measured draw is near the branch circuit rating. What must be checked before adding another device?",
+      "answer": "Power load includes the combined equipment draw and relevant peak needs. Keep the UPS, PDU, receptacle, and circuit within their ratings to avoid overload."
+    },
+    {
+      "topic": "Power / Voltage",
+      "question": "A device's input voltage does not match the available receptacle supply. What installation property must be verified?",
+      "answer": "Voltage is the electrical potential supplied to equipment, and its input rating must match the source. Check device and power system specifications before connecting it."
+    },
+    {
+      "topic": "Environmental factors",
+      "question": "A closet runs reliably at first but later overheats and gathers dust. What broad installation concern should be reviewed?",
+      "answer": "Environmental factors include temperature, humidity, airflow, dust, water exposure, and fire protection. Monitor room conditions and keep vents and equipment areas clear."
+    },
+    {
+      "topic": "Environmental factors / Humidity",
+      "question": "A network room has very dry air in winter and condensation during humid periods. What condition should facilities monitor?",
+      "answer": "Humidity should remain within equipment guidance because very low levels increase static risk and excessive moisture can cause condensation or corrosion. Measure conditions near equipment and respond to trends."
+    },
+    {
+      "topic": "Environmental factors / Fire suppression",
+      "question": "A facility plans fire protection for an occupied room containing energized network equipment. What should guide suppression selection?",
+      "answer": "Fire detection and suppression should follow building codes, site plans, and qualified facilities guidance. Systems may vary by facility; water-based protection is not automatically prohibited in equipment rooms."
+    },
+    {
+      "topic": "Environmental factors / Temperature",
+      "question": "A temperature alarm triggers after storage boxes block a rack's cool-air intake. What should staff do first?",
+      "answer": "Temperature should remain within the equipment's rated operating range. Clear airflow obstructions and measure intake conditions before changing settings or ignoring the alarm."
+    }
+  ],
+  "3.1": [
+    {
+      "topic": "Documentation",
+      "question": "A technician needs to document how VLANs connect across switches, not where the equipment sits. Which diagram should they consult?",
+      "answer": "A logical network diagram shows relationships such as VLANs and links between devices; a physical diagram shows locations and cable paths."
+    },
+    {
+      "topic": "Documentation / Physical vs. logical diagrams",
+      "question": "During a move, staff need both device locations and network relationships. Which diagram types cover these views?",
+      "answer": "Physical diagrams show locations and cabling, while logical diagrams show connectivity and network organization."
+    },
+    {
+      "topic": "Documentation / Rack diagrams",
+      "question": "A technician must identify which server occupies rack unit U18 and what is mounted above it. Which document helps?",
+      "answer": "A rack diagram records equipment positions in a cabinet, often by rack unit, so technicians can locate and plan hardware."
+    },
+    {
+      "topic": "Documentation / Cable maps and diagrams",
+      "question": "A cable label is missing and a link must be traced between two patch panels. Which record is most useful?",
+      "answer": "A cable map documents cable endpoints and routes; it narrows the path to trace without confusing physical cabling with logical connectivity."
+    },
+    {
+      "topic": "Documentation / Network diagrams",
+      "question": "A team wants to understand how routers, switches, and networks relate without visiting the site. Which diagram should it use?",
+      "answer": "A logical network diagram depicts network relationships and paths; it does not primarily record physical placement or cable routes."
+    },
+    {
+      "topic": "Documentation / Network diagrams / Layer 1",
+      "question": "A link between two wall jacks must be traced after a construction change. Which network diagram layer captures that physical path?",
+      "answer": "A Layer 1 diagram shows physical links and cabling, making it useful for tracing a path between ports or locations."
+    },
+    {
+      "topic": "Documentation / Network diagrams / Layer 2",
+      "question": "A user cannot reach a printer in another VLAN, and the team needs to inspect switch and VLAN placement. Which diagram layer is relevant?",
+      "answer": "A Layer 2 diagram can show switches and VLANs, helping identify whether the devices share the intended switched network."
+    },
+    {
+      "topic": "Documentation / Network diagrams / Layer 3",
+      "question": "A routed subnet is missing from a topology map. Which diagram layer should include it?",
+      "answer": "A Layer 3 diagram shows IP networks and routers, so it helps trace routed paths between subnets."
+    },
+    {
+      "topic": "Documentation / Asset inventory",
+      "question": "An organization needs to find each device’s owner, location, warranty, and installed software. What record should it maintain?",
+      "answer": "An asset inventory tracks hardware and software along with ownership, location, licensing, warranty, and support details."
+    },
+    {
+      "topic": "Documentation / Asset inventory / Hardware",
+      "question": "A switch is due for replacement, and staff need its model, serial number, and location. Which inventory category provides these facts?",
+      "answer": "Hardware inventory records identify physical equipment such as model, serial number, and location, helping plan replacement and support."
+    },
+    {
+      "topic": "Documentation / Asset inventory / Software",
+      "question": "A security review asks which operating system and version run on a server. Which inventory data answers that?",
+      "answer": "Software inventory records applications and operating system versions, helping assess compatibility, patch status, and exposure."
+    },
+    {
+      "topic": "Documentation / Asset inventory / Licensing",
+      "question": "A software audit finds more installations than purchased seats. Which inventory detail helps resolve the mismatch?",
+      "answer": "License records track entitlements and assignments; compare them with deployed installations to identify compliance gaps."
+    },
+    {
+      "topic": "Documentation / Asset inventory / Warranty support",
+      "question": "A failed switch may still be covered by vendor support. Which asset detail should staff check?",
+      "answer": "Warranty and support records show coverage dates and service terms, which determine whether vendor repair or replacement is available."
+    },
+    {
+      "topic": "Documentation / IP address management (IPAM)",
+      "question": "Two teams plan addresses independently and risk assigning the same subnet. What system should they consult?",
+      "answer": "IP address management (IPAM) tracks address ranges, assignments, and reservations, reducing conflicts and showing available space."
+    },
+    {
+      "topic": "Documentation / Service-level agreement (SLA)",
+      "question": "A provider misses its promised uptime target. Which document defines the agreed service target and responsibility?",
+      "answer": "A service-level agreement (SLA) records service targets and responsibilities, providing the basis for measuring performance against commitments."
+    },
+    {
+      "topic": "Documentation / Wireless survey/heat map",
+      "question": "A meeting room has dead zones despite having an access point. What evidence should guide placement changes?",
+      "answer": "A wireless survey or heat map records measured signal coverage, revealing weak areas and helping guide access point placement."
+    },
+    {
+      "topic": "Life-cycle management",
+      "question": "A company wants to track assets from purchase through retirement. What practice covers this process?",
+      "answer": "Life-cycle management tracks an asset through deployment, maintenance, support changes, and retirement so decisions account for its full service life."
+    },
+    {
+      "topic": "Life-cycle management / End-of-life (EOL)",
+      "question": "A device vendor announces it will no longer sell a model, but still provides support. What does this status indicate?",
+      "answer": "End-of-life (EOL) means the product has reached the end of its lifecycle; support may continue until a separate end-of-support date."
+    },
+    {
+      "topic": "Life-cycle management / End-of-support (EOS)",
+      "question": "A router still operates but its vendor no longer supplies security fixes. What status matters most?",
+      "answer": "End-of-support (EOS) means the supplier no longer provides some or all support, increasing risk because fixes and assistance may be unavailable."
+    },
+    {
+      "topic": "Life-cycle management / Software management",
+      "question": "A network team needs to track software versions and approved updates across devices. What practice should it use?",
+      "answer": "Software management tracks versions, patches, bug fixes, and support status so devices remain consistent and maintainable."
+    },
+    {
+      "topic": "Life-cycle management / Software management / Patches and bug fixes",
+      "question": "A newly disclosed software defect has a vendor fix. What should administrators evaluate and track?",
+      "answer": "A patch or bug fix corrects known issues; evaluate compatibility and risk, then record deployment so affected systems are remediated consistently."
+    },
+    {
+      "topic": "Life-cycle management / Software management / Operating system (OS)",
+      "question": "A network appliance runs an outdated operating system. What should software life-cycle records help establish?",
+      "answer": "Operating system records identify versions and support status, helping determine whether to patch, upgrade, or replace the platform."
+    },
+    {
+      "topic": "Life-cycle management / Software management / Firmware",
+      "question": "A switch inventory omits the code version installed on the device. Which software component should be recorded?",
+      "answer": "Firmware inventory records the low-level software version that controls device hardware; tracking it supports compatibility and security maintenance."
+    },
+    {
+      "topic": "Life-cycle management / Decommissioning",
+      "question": "A retired access point still contains configuration and stored data. What process should remove it safely?",
+      "answer": "Decommissioning removes an asset from service in a controlled way, including data handling, record updates, and recovery of reusable components."
+    },
+    {
+      "topic": "Change management",
+      "question": "A firewall rule change needs approval, a rollback plan, and a maintenance window. Which process organizes these steps?",
+      "answer": "Change management records the reason, scope, risk, approval, schedule, implementation, rollback, and outcome to control production changes."
+    },
+    {
+      "topic": "Change management / Request process tracking/ service request",
+      "question": "A user asks for a standard new account and no infrastructure change. How should the request be tracked?",
+      "answer": "A service request follows the established request process for routine fulfillment; track its owner and status without treating it as an unreviewed production change."
+    },
+    {
+      "topic": "Configuration management",
+      "question": "A device’s settings drift from the approved design. What practice helps detect and control this?",
+      "answer": "Configuration management records approved and deployed settings so teams can compare changes, restore backups, and correct drift."
+    },
+    {
+      "topic": "Configuration management / Production configuration",
+      "question": "An outage investigation needs to know what settings the firewall currently uses. Which configuration record is relevant?",
+      "answer": "The production configuration records the device’s current operating settings; compare it with the approved baseline to identify drift."
+    },
+    {
+      "topic": "Configuration management / Backup configuration",
+      "question": "A failed router must be restored quickly using a known copy of its settings. What should the team maintain?",
+      "answer": "A backup configuration is a saved copy of device settings that can support recovery after failure or an unintended change."
+    },
+    {
+      "topic": "Configuration management / Baseline/golden configuration",
+      "question": "A new switch should match the organization’s approved standard. Which reference configuration should be applied?",
+      "answer": "A baseline or golden configuration defines approved settings for a device role, allowing consistent deployment and drift checks."
+    }
+  ],
+  "3.2": [
+    {
+      "topic": "Methods",
+      "question": "A team needs both device status and packet-level evidence during an outage. Which monitoring methods serve different purposes?",
+      "answer": "Monitoring methods vary: SNMP reads device counters, flow data summarizes conversations, and packet capture records individual packets for deeper analysis."
+    },
+    {
+      "topic": "Methods / SNMP",
+      "question": "A monitoring server polls a router’s interface counters. Which protocol is commonly used?",
+      "answer": "Simple Network Management Protocol (SNMP) lets a management system query device status and counters; secure versions and configuration matter."
+    },
+    {
+      "topic": "Methods / SNMP / Traps",
+      "question": "A switch should notify monitoring as soon as a power supply fails. Which SNMP mechanism fits?",
+      "answer": "An SNMP trap is an unsolicited event notification from a device, so it can report a fault without waiting for the next poll."
+    },
+    {
+      "topic": "Methods / SNMP / Management information base (MIB)",
+      "question": "A monitoring tool displays a named interface error counter. What defines that item and its identifier?",
+      "answer": "A management information base (MIB) defines managed data items and their identifiers, allowing tools to interpret device counters consistently."
+    },
+    {
+      "topic": "Methods / SNMP / Versions",
+      "question": "A team is choosing an SNMP version for production monitoring. What security distinction should guide the choice?",
+      "answer": "SNMP versions differ in security; prefer SNMPv3 with authentication and encryption when supported, because v2c community strings are not encrypted."
+    },
+    {
+      "topic": "Methods / SNMP / v2c",
+      "question": "An older monitoring system requires SNMPv2c. What risk should the administrator account for?",
+      "answer": "SNMPv2c uses community strings for access and does not encrypt them, so restrict reachability and migrate to a stronger supported option."
+    },
+    {
+      "topic": "Methods / SNMP / v3",
+      "question": "A network manager needs protected SNMP monitoring across a managed network. Which version offers security features?",
+      "answer": "SNMPv3 supports authentication and encryption when configured, protecting management access better than plaintext community-based v2c."
+    },
+    {
+      "topic": "Methods / SNMP / Community strings",
+      "question": "A legacy device’s SNMP community string appears in an unprotected capture. What does that reveal?",
+      "answer": "SNMP community strings in v1 or v2c act like shared access credentials and are not encrypted, so limit exposure and rotate compromised values."
+    },
+    {
+      "topic": "Methods / SNMP / Authentication",
+      "question": "An SNMPv3 device rejects a poll from an authorized monitor. What configuration should be checked first?",
+      "answer": "SNMPv3 authentication settings must match on the device and manager; verify the configured identity and security parameters before widening access."
+    },
+    {
+      "topic": "Methods / Flow data",
+      "question": "A manager asks which hosts exchanged the most data last hour but does not need payload contents. Which evidence fits?",
+      "answer": "Flow data summarizes conversations, endpoints, protocols, and byte counts, making it useful for traffic patterns without storing each packet payload."
+    },
+    {
+      "topic": "Methods / Packet capture",
+      "question": "An application handshake fails and the team needs to inspect protocol exchanges. Which method provides packet detail?",
+      "answer": "Packet capture records packets at a network point, exposing headers and possibly payloads; capture only authorized traffic because data can be sensitive."
+    },
+    {
+      "topic": "Methods / Baseline metrics",
+      "question": "A link’s utilization is usually low, but today it has sustained peaks. What comparison helps identify the change?",
+      "answer": "Baseline metrics describe normal performance over time; comparing current readings with that baseline helps distinguish anomalies from expected variation."
+    },
+    {
+      "topic": "Methods / Baseline metrics / Anomaly alerting/notification",
+      "question": "A monitoring system should alert when interface errors rise well above normal. What should trigger its notification?",
+      "answer": "Anomaly alerting compares current measurements with thresholds or a baseline and notifies staff when unusual behavior may need investigation."
+    },
+    {
+      "topic": "Methods / Log aggregation",
+      "question": "Several devices log the same outage at different times. What capability helps correlate their records?",
+      "answer": "Log aggregation centralizes records from multiple devices, enabling consistent search and timeline correlation across the network."
+    },
+    {
+      "topic": "Methods / Log aggregation / Syslog collector",
+      "question": "A router’s event messages need centralized storage and search. Which logging component collects them?",
+      "answer": "A syslog collector receives device messages centrally, making events easier to retain and review than logs stored only on each device."
+    },
+    {
+      "topic": "Methods / Log aggregation / Security information and event management (SIEM)",
+      "question": "A security team wants to correlate firewall alerts with identity and endpoint events. Which platform can help?",
+      "answer": "A security information and event management (SIEM) system collects and correlates security events from multiple sources to surface related activity."
+    },
+    {
+      "topic": "Methods / Application programming interface (API) integration",
+      "question": "A monitoring alert should automatically create a ticket with device details. What integration method enables this?",
+      "answer": "An application programming interface (API) can exchange structured data between monitoring and ticketing systems, supporting repeatable integration."
+    },
+    {
+      "topic": "Methods / Port mirroring",
+      "question": "An analyst needs to inspect traffic entering a particular switch port. How can the switch provide a copy for analysis?",
+      "answer": "Port mirroring copies selected port or VLAN traffic to a monitoring port, letting an analyzer observe it without becoming inline."
+    },
+    {
+      "topic": "Solutions",
+      "question": "A team must choose between discovery, traffic, and availability tools. How should it select?",
+      "answer": "Choose the monitoring solution that answers the operational question, then correlate its findings with other evidence because each tool has limits."
+    },
+    {
+      "topic": "Solutions / Network discovery",
+      "question": "A technician needs a current list of devices on an undocumented subnet. What capability should they use?",
+      "answer": "Network discovery identifies devices on a network, helping reveal inventory gaps and unexpected systems."
+    },
+    {
+      "topic": "Solutions / Network discovery / Ad hoc",
+      "question": "A one-time check is needed after a new switch is connected. Which discovery approach is appropriate?",
+      "answer": "Ad hoc discovery runs on demand for a specific question, such as checking whether a newly connected device appears on the network."
+    },
+    {
+      "topic": "Solutions / Network discovery / Scheduled",
+      "question": "A company wants to find devices added since last week without relying on staff reports. What should it schedule?",
+      "answer": "Scheduled network discovery runs at set intervals and can reveal newly detected devices for inventory review."
+    },
+    {
+      "topic": "Solutions / Traffic analysis",
+      "question": "A link is saturated, and administrators need to know which conversations consume bandwidth. What should they examine?",
+      "answer": "Traffic analysis examines flow summaries or packets to show how capacity is used and which conversations contribute to load."
+    },
+    {
+      "topic": "Solutions / Performance monitoring",
+      "question": "Users report slow file transfers, and the team needs latency, utilization, and loss trends. Which tool category fits?",
+      "answer": "Performance monitoring tracks measures such as latency, utilization, and packet loss, helping identify when and where service quality degrades."
+    },
+    {
+      "topic": "Solutions / Availability monitoring",
+      "question": "A monitoring probe cannot reach a server. What can an availability check establish by itself?",
+      "answer": "Availability monitoring checks whether a device or service responds; a failed check shows unavailability but does not prove its cause."
+    },
+    {
+      "topic": "Solutions / Configuration monitoring",
+      "question": "A router’s current access policy must be checked against the approved standard. Which monitoring function helps?",
+      "answer": "Configuration monitoring compares current settings with an approved version or policy, identifying unauthorized changes and configuration drift."
+    }
+  ],
+  "3.3": [
+    {
+      "topic": "DR metrics",
+      "question": "A recovery plan must state data loss, recovery duration, repair time, and reliability goals. Which metric addresses each?",
+      "answer": "Disaster recovery metrics distinguish acceptable data loss (RPO), restoration deadline (RTO), repair duration (MTTR), and operating time between failures (MTBF)."
+    },
+    {
+      "topic": "DR metrics / Recovery point objective (RPO)",
+      "question": "Backups run every four hours, and the business can tolerate losing at most four hours of updates. Which target describes this?",
+      "answer": "Recovery point objective (RPO) is the maximum acceptable data loss measured in time; a four-hour RPO sets that loss limit."
+    },
+    {
+      "topic": "DR metrics / Recovery time objective (RTO)",
+      "question": "A service must be restored within two hours after a site outage. Which target expresses that deadline?",
+      "answer": "Recovery time objective (RTO) is the target duration for restoring a service after disruption; it describes downtime, not data loss."
+    },
+    {
+      "topic": "DR metrics / Mean time to repair (MTTR)",
+      "question": "A repair team wants the average time needed to restore a failed device. Which metric should it track?",
+      "answer": "Mean time to repair (MTTR) estimates average repair duration, helping evaluate how quickly service can be restored after a failure."
+    },
+    {
+      "topic": "DR metrics / Mean time between failures (MTBF)",
+      "question": "A team wants to estimate how long a repairable appliance operates between failures. Which metric applies?",
+      "answer": "Mean time between failures (MTBF) estimates average operating time between failures for a repairable system; it is a reliability measure, not a repair duration."
+    },
+    {
+      "topic": "DR sites",
+      "question": "A business is comparing recovery facilities by readiness, restoration speed, and cost. What site choices should it weigh?",
+      "answer": "Disaster recovery sites range from minimally prepared cold sites to ready hot sites; greater readiness usually costs more but can reduce recovery delay."
+    },
+    {
+      "topic": "DR sites / Cold site",
+      "question": "A company has reserved building space for recovery but no installed systems or current data. What type of site is this?",
+      "answer": "A cold site provides space and basic facilities but little ready equipment or data, so recovery takes more setup and time."
+    },
+    {
+      "topic": "DR sites / Warm site",
+      "question": "A recovery location has some installed equipment but requires data restoration before service resumes. What type is it?",
+      "answer": "A warm site has some equipment and connectivity prepared, but may need restored data or additional setup before operation."
+    },
+    {
+      "topic": "DR sites / Hot site",
+      "question": "A service needs the fastest recovery and the alternate facility stays equipped and current. Which site fits?",
+      "answer": "A hot site is equipped and kept ready for faster use, though maintaining that readiness generally costs more than a cold or warm site."
+    },
+    {
+      "topic": "High-availability approaches",
+      "question": "A service needs to continue through a server failure. What availability design decision matters?",
+      "answer": "High-availability approaches use redundancy and failover to limit downtime; choose an architecture that meets capacity and recovery needs."
+    },
+    {
+      "topic": "High-availability approaches / Active-active",
+      "question": "Two servers both handle live requests, and either can continue if the other fails. What design is this?",
+      "answer": "Active-active runs multiple systems serving traffic at the same time, which can share load and provide continued service after a failure."
+    },
+    {
+      "topic": "High-availability approaches / Active-passive",
+      "question": "One server handles requests while a second waits to take over. What design is this?",
+      "answer": "Active-passive keeps a standby system ready to take over when the active system fails; standby capacity may sit unused during normal operation."
+    },
+    {
+      "topic": "Testing",
+      "question": "A recovery plan exists, but the organization has not checked whether staff can follow it. What should it do?",
+      "answer": "Disaster recovery testing checks whether plans, people, and systems can meet recovery targets and exposes gaps before a real disruption."
+    },
+    {
+      "topic": "Testing / Tabletop exercises",
+      "question": "Executives need to discuss decisions and roles during a simulated outage without changing systems. Which exercise fits?",
+      "answer": "A tabletop exercise walks participants through a disruption scenario and discusses roles, decisions, and communications without performing technical failover."
+    },
+    {
+      "topic": "Testing / Validation tests",
+      "question": "A team needs proof that backups can restore a working service. Which recovery test should it perform?",
+      "answer": "A validation test exercises recovery steps, such as restoring a backup or failing over, to confirm the procedure works in practice."
+    }
+  ],
+  "3.4": [
+    {
+      "topic": "Dynamic addressing",
+      "question": "A new client needs an address and gateway settings when it joins a network. What addressing approach can provide these automatically?",
+      "answer": "Dynamic addressing assigns network settings to clients automatically; DHCP is common for IPv4, while IPv6 may use SLAAC or DHCPv6."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP",
+      "question": "A laptop joins a subnet and must receive an address, gateway, and DNS resolver. Which service provides these settings?",
+      "answer": "Dynamic Host Configuration Protocol (DHCP) leases an address and can supply options such as gateway and DNS resolver to a client."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Reservations",
+      "question": "A printer should keep the same address while receiving settings from DHCP. What should the administrator configure?",
+      "answer": "A DHCP reservation associates a client identifier with a chosen address, providing predictable addressing while retaining centralized DHCP configuration."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Scope",
+      "question": "A DHCP server must assign addresses only from the range intended for a particular subnet. Which setting defines that range?",
+      "answer": "A DHCP scope defines the address pool and settings for a subnet, ensuring clients receive addresses from the correct network range."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Lease time",
+      "question": "A client may keep a DHCP address for eight hours before renewing. Which setting controls that period?",
+      "answer": "DHCP lease time defines how long a client may use an assigned address before renewal, balancing address reuse with client stability."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Options",
+      "question": "New clients receive addresses but cannot reach off-subnet services or resolve names. Which DHCP settings should be checked?",
+      "answer": "DHCP options can provide the default gateway and DNS resolver; incorrect or missing options leave clients with incomplete network settings."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Relay/IP helper",
+      "question": "Clients on a remote VLAN cannot reach a DHCP server on another subnet. What should be configured?",
+      "answer": "A DHCP relay or IP helper forwards client broadcasts to a remote server because routers do not normally forward local DHCP broadcasts."
+    },
+    {
+      "topic": "Dynamic addressing / DHCP / Exclusions",
+      "question": "The DHCP pool overlaps addresses assigned statically to servers. How should the pool avoid leasing them?",
+      "answer": "A DHCP exclusion removes selected addresses from the scope’s leasable pool, preventing dynamic clients from conflicting with statically assigned devices."
+    },
+    {
+      "topic": "Dynamic addressing / Stateless address autoconfiguration (SLAAC)",
+      "question": "An IPv6 host forms an address from router advertisements without contacting a stateful address server. What mechanism is it using?",
+      "answer": "Stateless Address Autoconfiguration (SLAAC) lets an IPv6 host form an address from information advertised by a router; it may still need separate service settings."
+    },
+    {
+      "topic": "Name resolution",
+      "question": "A client reaches an IP address but cannot use the service’s hostname. Which service maps names to addresses?",
+      "answer": "Name resolution maps human-readable hostnames to network addresses; verify resolver settings and records when IP access works but names fail."
+    },
+    {
+      "topic": "Name resolution / DNS",
+      "question": "A user enters a hostname and the client needs its corresponding address. Which system normally answers?",
+      "answer": "Domain Name System (DNS) resolves names to records such as IP addresses, letting users and applications locate services by name."
+    },
+    {
+      "topic": "Name resolution / DNS / Domain Name Security Extensions (DNSSEC)",
+      "question": "A resolver must validate that DNS data was signed by the zone owner. Which extension supports that check?",
+      "answer": "DNS Security Extensions (DNSSEC) use signatures to validate DNS data and its origin; they do not encrypt DNS queries."
+    },
+    {
+      "topic": "Name resolution / DNS / DNS over HTTPS (DoH) and DNS over TLS (DoT)",
+      "question": "A client needs to prevent observers on its local network from reading DNS queries in transit. Which transports can help?",
+      "answer": "DNS over HTTPS (DoH) and DNS over TLS (DoT) encrypt client-to-resolver transport, but encryption alone does not guarantee an answer is correct."
+    },
+    {
+      "topic": "Name resolution / DNS / Record types",
+      "question": "A mail server, host address, and alias each need different DNS record types. How should an administrator choose?",
+      "answer": "DNS record types serve distinct purposes: A and AAAA map addresses, MX routes mail, and CNAME aliases a name; select by the data needed."
+    },
+    {
+      "topic": "Name resolution / DNS / Address (A)",
+      "question": "A hostname must resolve to IPv4 address 192.0.2.12. Which DNS record should contain that mapping?",
+      "answer": "An A record maps a DNS name to an IPv4 address, so it fits a host with an IPv4 endpoint."
+    },
+    {
+      "topic": "Name resolution / DNS / AAAA",
+      "question": "A hostname must resolve to an IPv6 address. Which DNS record type is appropriate?",
+      "answer": "An AAAA record maps a DNS name to an IPv6 address; an A record is used for IPv4."
+    },
+    {
+      "topic": "Name resolution / DNS / Canonical name (CNAME)",
+      "question": "Several service names should point users to one canonical hostname. Which record can create those aliases?",
+      "answer": "A canonical name (CNAME) record points one DNS name to another name, simplifying aliases while leaving the target’s address in its own record."
+    },
+    {
+      "topic": "Name resolution / DNS / Mail exchange (MX)",
+      "question": "A domain needs to publish which mail servers accept its inbound email. Which DNS record is used?",
+      "answer": "A mail exchange (MX) record identifies mail servers for a domain and can assign their delivery priority."
+    },
+    {
+      "topic": "Name resolution / DNS / Text (TXT)",
+      "question": "A domain publishes verification text for a service and email policy data. Which DNS record commonly stores it?",
+      "answer": "A text (TXT) record stores arbitrary text data, often used for verification and email policies; it does not directly map a name to an address."
+    },
+    {
+      "topic": "Name resolution / DNS / Nameserver (NS)",
+      "question": "A resolver needs to know which servers are authoritative for a DNS zone. Which record identifies them?",
+      "answer": "A nameserver (NS) record identifies the name servers delegated to serve a zone, helping resolvers locate its authoritative DNS service."
+    },
+    {
+      "topic": "Name resolution / DNS / Pointer (PTR)",
+      "question": "An administrator needs a reverse lookup from an IP address to a hostname. Which record supports it?",
+      "answer": "A pointer (PTR) record maps an address in a reverse DNS zone to a name, complementing forward address records."
+    },
+    {
+      "topic": "Name resolution / DNS / Zone types",
+      "question": "A team must resolve names to addresses and addresses back to names. Which DNS zone types support these lookups?",
+      "answer": "Forward zones resolve names to addresses, while reverse zones support address-to-name lookups using PTR records."
+    },
+    {
+      "topic": "Name resolution / DNS / Forward",
+      "question": "An application knows a host’s name and needs its IP address. Which DNS lookup direction is required?",
+      "answer": "A forward lookup resolves a hostname to address records such as A or AAAA, which clients use to connect to the host."
+    },
+    {
+      "topic": "Name resolution / DNS / Reverse",
+      "question": "An incident responder has an IP address and wants to find its associated hostname. Which DNS lookup direction is needed?",
+      "answer": "A reverse lookup queries the address’s reverse zone for a PTR record, which may return an associated hostname if one is published."
+    },
+    {
+      "topic": "Name resolution / DNS / Authoritative vs. non-authoritative",
+      "question": "A recursive resolver returns a cached record, while a DNS server hosts the zone’s records. How do their roles differ?",
+      "answer": "An authoritative server holds zone data and answers for it; a non-authoritative recursive resolver finds or caches answers for clients."
+    },
+    {
+      "topic": "Name resolution / DNS / Primary vs. secondary",
+      "question": "A DNS team allows edits on one server and copies records to another for resilience. Which roles are these?",
+      "answer": "A primary server is the writable source for zone data; a secondary server keeps a replicated copy and can answer queries if the primary is unavailable."
+    },
+    {
+      "topic": "Name resolution / DNS / Recursive",
+      "question": "A client asks one resolver for a hostname, and that resolver queries other DNS servers as needed. What service is occurring?",
+      "answer": "Recursive DNS resolution has the resolver pursue the answer on the client’s behalf and return the result, often caching it for later requests."
+    },
+    {
+      "topic": "Name resolution / Hosts file",
+      "question": "A test hostname resolves to an old address on one workstation but is correct elsewhere. What local file should be checked?",
+      "answer": "A hosts file locally maps names to addresses and can override DNS on that system, explaining why one client may resolve differently."
+    },
+    {
+      "topic": "Time protocols",
+      "question": "A network requires consistent timestamps for logs, authentication, and event correlation. What service should synchronize clocks?",
+      "answer": "Time protocols synchronize system clocks; accurate shared time makes event ordering and time-based security checks more reliable."
+    },
+    {
+      "topic": "Time protocols / NTP",
+      "question": "A server needs clock synchronization over an IP network. Which widely used protocol provides it?",
+      "answer": "Network Time Protocol (NTP) synchronizes clocks over IP networks; use trusted sources and authentication protections where available."
+    },
+    {
+      "topic": "Time protocols / Precision Time Protocol (PTP)",
+      "question": "Industrial controllers need precise clock alignment on a local network with hardware support. Which protocol is suited?",
+      "answer": "Precision Time Protocol (PTP) can provide precise synchronization, especially on local networks with hardware timestamp support."
+    },
+    {
+      "topic": "Time protocols / Network Time Security (NTS)",
+      "question": "An organization needs to protect NTP synchronization against unauthenticated time sources. What extension should it use?",
+      "answer": "Network Time Security (NTS) adds authentication and protection for NTP, helping clients verify their time service exchanges."
+    }
+  ],
+  "3.5": [
+    {
+      "topic": "Site-to-site VPN",
+      "question": "A company needs two office LANs to communicate through gateways without configuring each user device. Which VPN design fits?",
+      "answer": "A site-to-site VPN connects networks through VPN gateways, allowing hosts at each location to communicate through an encrypted intersite tunnel."
+    },
+    {
+      "topic": "Client-to-site VPN",
+      "question": "An employee needs secure access to internal resources from a home laptop. Which VPN design fits?",
+      "answer": "A client-to-site VPN connects an individual remote device to the organization’s network, typically using a VPN client and user authentication."
+    },
+    {
+      "topic": "Client-to-site VPN / Clientless",
+      "question": "A contractor only needs browser access to a few internal web applications and cannot install software. Which VPN option may fit?",
+      "answer": "A clientless VPN provides limited remote access through a browser portal without a full VPN client, often suited to web applications."
+    },
+    {
+      "topic": "Client-to-site VPN / Split tunnel vs. full tunnel",
+      "question": "A remote worker’s corporate traffic must pass central inspection, including ordinary internet browsing. Which tunnel choice fits?",
+      "answer": "A full tunnel sends all client traffic through the VPN for centralized routing and inspection; split tunneling sends only selected traffic through it."
+    },
+    {
+      "topic": "Connection methods",
+      "question": "An administrator must choose between remote shell, browser controls, API automation, or local console. What guides the choice?",
+      "answer": "Connection methods differ in interface, automation, and dependency: choose based on task and access path, and protect the management channel."
+    },
+    {
+      "topic": "Connection methods / SSH",
+      "question": "A technician needs encrypted command-line administration of a network device over an IP network. Which method should be used?",
+      "answer": "Secure Shell (SSH) provides encrypted command-line access, unlike unencrypted remote terminal methods; restrict it to authorized management paths."
+    },
+    {
+      "topic": "Connection methods / Graphical user interface (GUI)",
+      "question": "A technician needs visual menus to configure an access point using a browser. Which connection method is appropriate?",
+      "answer": "A graphical user interface (GUI) provides interactive visual controls, often through a web browser; use authenticated HTTPS management when available."
+    },
+    {
+      "topic": "Connection methods / API",
+      "question": "A script must retrieve interface status from many devices in a structured, repeatable way. Which connection method fits?",
+      "answer": "An application programming interface (API) exchanges structured requests and responses, making it suitable for repeatable monitoring or automation."
+    },
+    {
+      "topic": "Connection methods / Console",
+      "question": "A router has no reachable IP management path, but a technician can connect locally to its management port. Which method applies?",
+      "answer": "A console connection uses a local console port, often over serial or USB, so it can provide access when network services are unavailable."
+    },
+    {
+      "topic": "Jump box/host",
+      "question": "Administrators need to reach devices in a restricted management subnet through one controlled system. What should they use?",
+      "answer": "A jump box or host is a hardened intermediary that administrators access before connecting to restricted devices, centralizing and logging entry."
+    },
+    {
+      "topic": "In-band vs. out-of-band management",
+      "question": "A production network failure blocks remote administration, but a separate management network remains available. What access category is in use?",
+      "answer": "Out-of-band management uses a separate path from production, so it can remain reachable during a production outage; in-band management shares the production network."
+    }
+  ],
+  "4.1": [
+    {
+      "topic": "Logical security",
+      "question": "In a network review, which controls protect systems from unauthorized logical access across several layers?",
+      "answer": "Logical security uses controls such as authentication, authorization, encryption, and filtering to protect systems and data; physical locks alone do not control account permissions."
+    },
+    {
+      "topic": "Logical security / Encryption",
+      "question": "A packet capture may expose readable customer data on a link. What control addresses this risk?",
+      "answer": "Encryption protects data confidentiality by making captured traffic unreadable without the required keys; it does not prevent traffic interception itself."
+    },
+    {
+      "topic": "Logical security / Encryption / Data in transit",
+      "question": "An employee sends a file over a public network. Which data state should encryption protect?",
+      "answer": "Data in transit is moving across a network or between processes, so use an authenticated encrypted channel such as TLS to protect it while moving."
+    },
+    {
+      "topic": "Logical security / Encryption / Data at rest",
+      "question": "A stolen backup drive contains customer records. Which data state and safeguard apply?",
+      "answer": "Data at rest is stored on media such as disks or backups; encrypt the storage and protect its keys because encryption does not replace access control."
+    },
+    {
+      "topic": "Logical security / Certificates",
+      "question": "A browser warns that a site's certificate name does not match its hostname. What should the user infer?",
+      "answer": "A certificate helps bind a public key to an identity, but the mismatch means the identity check failed; do not bypass the warning without verified cause."
+    },
+    {
+      "topic": "Logical security / Certificates / Public key infrastructure (PKI)",
+      "question": "How does PKI help a client decide whether to trust a service's public key?",
+      "answer": "Public key infrastructure uses certificate authorities, certificates, policies, and validation processes to establish trust; the client still must validate the certificate chain and name."
+    },
+    {
+      "topic": "Logical security / Certificates / Self-signed",
+      "question": "An internal test server uses a certificate signed by its own key. Why might clients warn?",
+      "answer": "A self-signed certificate lacks a signature from a CA already trusted by clients, so users must verify it through a trusted channel before adding trust."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM)",
+      "question": "A company needs consistent control of user accounts across many services. What discipline covers this?",
+      "answer": "Identity and access management handles identities, authentication, permissions, and account lifecycle; disabling departed users is as important as granting access."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Authentication",
+      "question": "A valid password is presented at login. What security decision has been made, and what remains?",
+      "answer": "Authentication verifies a claimed identity; authorization must still decide which resources that identity may use."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Multifactor authentication (MFA)",
+      "question": "A password alone is insufficient for a sensitive VPN. What makes MFA stronger?",
+      "answer": "Multifactor authentication requires evidence from at least two different factor categories, such as a password and possession of a token; two passwords are one factor type."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Single sign-on (SSO)",
+      "question": "An employee signs in once and opens several approved applications. What access model is this?",
+      "answer": "Single sign-on lets one authentication session access multiple configured services, while each service still enforces its own authorization."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Remote Authentication Dial-in User Service (RADIUS)",
+      "question": "A VPN needs centralized user authentication. Which protocol commonly serves this network access role?",
+      "answer": "RADIUS commonly centralizes authentication for network access such as VPN or Wi-Fi; TACACS+ is often chosen for administrative access to network devices."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / LDAP",
+      "question": "An application needs to look up user attributes in a directory. Which protocol fits?",
+      "answer": "LDAP provides directory access and lookups; it is not itself the same as a SAML assertion used to convey authentication between services."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Security Assertion Markup Language (SAML)",
+      "question": "An identity provider sends a browser based authentication assertion to an application. What standard is likely used?",
+      "answer": "SAML carries authentication assertions between an identity provider and a service, often supporting SSO; it does not by itself define the user's full permissions."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Terminal Access Controller Access Control System Plus (TACACS+)",
+      "question": "Network administrators need centralized control of device command access. Which protocol is commonly used?",
+      "answer": "TACACS+ is often used to authenticate and control administrator access to network devices; RADIUS more commonly supports end-user network access."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Time-based authentication",
+      "question": "A policy permits access only during an employee's scheduled shift. What control is being applied?",
+      "answer": "Time-based access restricts authentication or authorization to approved periods; reliable clocks and documented exceptions help avoid incorrect denials."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Authorization",
+      "question": "A user has authenticated, but should not be allowed to change firewall rules. Which decision denies that action?",
+      "answer": "Authorization determines what an authenticated identity may do; authentication alone does not grant administrative permission."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Least privilege",
+      "question": "A service account has broad permissions it never uses. What principle should guide a reduction?",
+      "answer": "Least privilege grants only the access needed for assigned work and only as long as needed; remove unused rights and review exceptions."
+    },
+    {
+      "topic": "Logical security / Identity and access management (IAM) / Role-based access control",
+      "question": "Staff in payroll need different permissions from help desk staff. What model organizes access by job function?",
+      "answer": "Role-based access control assigns permission sets to job roles, simplifying consistent access; review role membership to prevent excessive rights."
+    },
+    {
+      "topic": "Logical security / Geofencing",
+      "question": "A login is allowed only from an approved geographic area. What control is this, and what can it not prove?",
+      "answer": "Geofencing uses location to allow or restrict access under policy, but location alone does not authenticate a person or prove identity."
+    },
+    {
+      "topic": "Physical security",
+      "question": "A network cabinet is in an unlocked public hallway. What broader control category is missing?",
+      "answer": "Physical security protects equipment and facilities from unauthorized access or damage; network segmentation cannot stop someone who can physically alter a switch."
+    },
+    {
+      "topic": "Physical security / Camera",
+      "question": "A restricted equipment room needs a record of who entered and when. What device helps?",
+      "answer": "A security camera can monitor and record activity for deterrence and review, but it does not physically prevent entry like a controlled lock."
+    },
+    {
+      "topic": "Physical security / Locks",
+      "question": "A switch closet should be accessible only to authorized technicians. What physical control is appropriate?",
+      "answer": "A lock limits physical access to the closet; pair it with access procedures and monitoring because a lock does not establish network account permissions."
+    },
+    {
+      "topic": "Deception technologies",
+      "question": "An organization wants to detect unauthorized activity using decoy assets. What class of control is this?",
+      "answer": "Deception technology uses monitored decoys to attract or identify suspicious activity; it supplements rather than replaces production defenses."
+    },
+    {
+      "topic": "Deception technologies / Honeypot",
+      "question": "A monitored decoy server is placed on a network to reveal probing. What is it called?",
+      "answer": "A honeypot is a decoy system used to detect or study unauthorized activity; it should not host real production data."
+    },
+    {
+      "topic": "Deception technologies / Honeynet",
+      "question": "Several decoy systems and services simulate a small environment for monitoring. What is this?",
+      "answer": "A honeynet is a monitored network of decoys; isolate it so suspicious interactions cannot become a path into production."
+    },
+    {
+      "topic": "Common security terminology",
+      "question": "A security report uses risk, threat, vulnerability, and exploit interchangeably. What is the key distinction?",
+      "answer": "These terms describe different parts of security analysis: a weakness, possible cause of harm, way to abuse weakness, and likelihood-plus-impact exposure."
+    },
+    {
+      "topic": "Common security terminology / Risk",
+      "question": "Two flaws exist, but one is unlikely and has limited impact. How is its risk characterized?",
+      "answer": "Risk combines likelihood and impact; prioritize using both factors rather than treating every vulnerability as equally urgent."
+    },
+    {
+      "topic": "Common security terminology / Vulnerability",
+      "question": "A server runs an outdated service with a known weakness. What is the weakness called?",
+      "answer": "A vulnerability is a flaw or weakness that could be abused; patching or mitigating it reduces exposure before a threat exploits it."
+    },
+    {
+      "topic": "Common security terminology / Exploit",
+      "question": "A tester uses a flaw to cause unauthorized behavior. What is the method called?",
+      "answer": "An exploit takes advantage of a vulnerability; defenders reduce risk by fixing the weakness and monitoring for signs of abuse."
+    },
+    {
+      "topic": "Common security terminology / Threat",
+      "question": "A flood, attacker, or fire could harm a system. What term describes such a potential cause?",
+      "answer": "A threat is a possible cause of harm; it becomes a risk when considered with the likelihood and impact of an event."
+    },
+    {
+      "topic": "Common security terminology / Confidentiality, Integrity, and Availability (CIA) triad",
+      "question": "A policy must protect secrecy, prevent unauthorized changes, and keep services usable. Which model summarizes these goals?",
+      "answer": "The CIA triad means confidentiality, integrity, and availability; controls should balance all three, since protecting one can affect another."
+    },
+    {
+      "topic": "Audits and regulatory compliance",
+      "question": "A business must show that its controls meet obligations and work as intended. What process supports this?",
+      "answer": "Audits and compliance reviews assess evidence against policies or requirements; passing an audit does not guarantee that every risk is removed."
+    },
+    {
+      "topic": "Audits and regulatory compliance / Data locality",
+      "question": "A cloud provider stores regulated records in another country. What issue should be checked?",
+      "answer": "Data locality concerns where data is stored or processed and which jurisdictional rules apply; map locations to legal and contractual obligations."
+    },
+    {
+      "topic": "Audits and regulatory compliance / Payment Card Industry Data Security Standards (PCI DSS)",
+      "question": "A retailer processes payment card data. Which standard is relevant to its card environment?",
+      "answer": "PCI DSS sets security requirements for environments handling payment card data; scope the cardholder data environment and verify current obligations."
+    },
+    {
+      "topic": "Audits and regulatory compliance / General Data Protection Regulation (GDPR)",
+      "question": "A service handles personal data of people covered by EU privacy rules. Which regulation may apply?",
+      "answer": "GDPR governs covered personal data processing and includes obligations such as lawful handling and data subject rights; applicability depends on the processing context."
+    },
+    {
+      "topic": "Network segmentation enforcement",
+      "question": "A flat network lets every device reach every server. What control reduces unnecessary paths?",
+      "answer": "Network segmentation enforcement separates systems and permits only required flows; test both allowed and denied paths because a boundary needs effective policy."
+    },
+    {
+      "topic": "Network segmentation enforcement / Internet of Things (IoT) and Industrial Internet of Things (IIoT)",
+      "question": "A building sensor needs cloud updates but no access to payroll servers. How should it be segmented?",
+      "answer": "Place IoT or IIoT devices in a restricted segment and allow only required update or management services; their limited functions do not make them inherently trustworthy."
+    },
+    {
+      "topic": "Network segmentation enforcement / Supervisory control and data acquisition (SCADA), industrial control System (ICS), operational technology (OT)",
+      "question": "A plant controller must remain available and communicate with a small set of systems. What segmentation concern matters?",
+      "answer": "SCADA, ICS, and OT devices should be isolated with tightly limited required flows because operational impact and legacy constraints can make disruptive changes risky."
+    },
+    {
+      "topic": "Network segmentation enforcement / Guest",
+      "question": "Visitors need internet access but no internal file shares. What network design fits?",
+      "answer": "A guest segment should provide only needed internet access and block internal resources; isolation limits exposure if a visitor device is compromised."
+    },
+    {
+      "topic": "Network segmentation enforcement / Bring your own device (BYOD)",
+      "question": "Employees connect personal phones to company Wi-Fi. What should a BYOD segment allow?",
+      "answer": "A BYOD segment should permit only the business services personal devices need; keep it separate from sensitive systems and apply enrollment policy."
+    }
+  ],
+  "4.2": [
+    {
+      "topic": "Denial-of-service (DoS)/ distributed denial-of-service (DDoS)",
+      "question": "A service becomes unavailable after traffic overwhelms its link, with many sources involved. What event is likely?",
+      "answer": "A distributed denial-of-service attack uses multiple sources to overwhelm a service or link; upstream filtering and provider coordination can help restore availability."
+    },
+    {
+      "topic": "VLAN hopping",
+      "question": "A switch configuration weakens VLAN separation and traffic reaches another VLAN. What attack category is this?",
+      "answer": "VLAN hopping attempts to cross a VLAN boundary; secure trunk configuration and unused port controls reduce the opportunity."
+    },
+    {
+      "topic": "Media Access Control (MAC) flooding",
+      "question": "A switch's address table is overwhelmed and it begins flooding frames. What attack is indicated?",
+      "answer": "MAC flooding targets a switch's learned address table and can expose traffic or degrade service; port security and monitoring can limit abuse."
+    },
+    {
+      "topic": "Address Resolution Protocol (ARP) poisoning",
+      "question": "A local IPv4 host receives an incorrect hardware address mapping. What protocol mechanism is being abused?",
+      "answer": "ARP poisoning corrupts address-to-link-layer mappings on a local network, potentially redirecting or disrupting traffic; use protections such as Dynamic ARP Inspection where supported."
+    },
+    {
+      "topic": "ARP spoofing",
+      "question": "A host sends false ARP claims to impersonate another local system. What is this technique?",
+      "answer": "ARP spoofing forges local IP-to-MAC claims and can redirect traffic; switch protections and encrypted end-to-end protocols reduce impact."
+    },
+    {
+      "topic": "DNS poisoning",
+      "question": "A resolver's stored name record is altered so users reach an unintended address. What is this called?",
+      "answer": "DNS poisoning corrupts name data in a resolver or cache; secure resolver administration and monitoring help prevent or detect false answers."
+    },
+    {
+      "topic": "DNS spoofing",
+      "question": "A client receives a forged DNS answer during a lookup. What attack is occurring?",
+      "answer": "DNS spoofing supplies false name resolution data so a client may contact the wrong host; validate DNS responses and use trusted resolvers."
+    },
+    {
+      "topic": "Rogue devices and services",
+      "question": "An unknown device or service appears on the corporate network. What is the defensive concern?",
+      "answer": "A rogue device or service lacks approval and may bypass policy or expose access; investigate its owner and isolate it under incident procedures."
+    },
+    {
+      "topic": "Rogue devices and services / DHCP",
+      "question": "Clients receive unexpected network settings from an unauthorized server. What rogue service is likely?",
+      "answer": "A rogue DHCP server may assign harmful gateways or DNS settings; DHCP snooping can restrict which switch ports may provide DHCP service."
+    },
+    {
+      "topic": "Rogue devices and services / AP",
+      "question": "An unfamiliar wireless access point appears in an office. What risk does it create?",
+      "answer": "A rogue AP can bypass approved wireless controls or expose internal traffic; locate and remove it through authorized response procedures."
+    },
+    {
+      "topic": "Evil twin",
+      "question": "A nearby Wi-Fi network copies the company SSID to lure employees. What is this called?",
+      "answer": "An evil twin imitates a legitimate wireless network to attract connections; verify network identity and use managed authentication rather than trusting the name."
+    },
+    {
+      "topic": "On-path attack",
+      "question": "Traffic between two endpoints is secretly observed or changed in transit. What attack pattern is this?",
+      "answer": "An on-path attack places an adversary between communicating parties; authenticated encryption and certificate validation help detect interception or tampering."
+    },
+    {
+      "topic": "Social engineering",
+      "question": "A caller tricks an employee into revealing a password. What broad attack class is this?",
+      "answer": "Social engineering manipulates people into disclosing information or taking unsafe actions; verify requests through trusted channels and report suspicious contact."
+    },
+    {
+      "topic": "Social engineering / Phishing",
+      "question": "An email urges a user to open a fake sign-in page. What tactic is being used?",
+      "answer": "Phishing uses deceptive messages to steal information or prompt unsafe actions; report the message and reach services through known bookmarks."
+    },
+    {
+      "topic": "Social engineering / Dumpster diving",
+      "question": "A person searches discarded papers for sensitive information. What social engineering method is this?",
+      "answer": "Dumpster diving looks for information in discarded material; securely shred sensitive records and follow retention procedures."
+    },
+    {
+      "topic": "Social engineering / Shoulder surfing",
+      "question": "Someone watches a worker enter a PIN in a public area. What exposure is this?",
+      "answer": "Shoulder surfing observes sensitive information as it is entered or displayed; shield screens and keypads and choose private locations."
+    },
+    {
+      "topic": "Social engineering / Tailgating",
+      "question": "A visitor follows an employee through a secured door without authorization. What control failure is shown?",
+      "answer": "Tailgating exploits another person's authorized entry; require each person to badge in and challenge or report unescorted entrants."
+    },
+    {
+      "topic": "Malware",
+      "question": "A workstation runs software that steals files or disrupts operation. What is the general term?",
+      "answer": "Malware is software that performs unwanted actions such as theft or disruption; use endpoint protection, patching, and safe handling to reduce exposure."
+    }
+  ],
+  "4.3": [
+    {
+      "topic": "Device hardening",
+      "question": "A new switch exposes many functions and broad administrative access. What overall practice reduces its attack surface?",
+      "answer": "Device hardening applies secure settings and removes unnecessary exposure while protecting administration; maintain approved configurations and review them after changes."
+    },
+    {
+      "topic": "Device hardening / Disable unused ports and services",
+      "question": "A switch offers unused management services and active ports in empty offices. What should an administrator do?",
+      "answer": "Disable unused ports and services to reduce reachable attack paths; restrict any required management service to approved hosts and monitor exceptions."
+    },
+    {
+      "topic": "Device hardening / Change default passwords",
+      "question": "A new router still uses credentials printed in its manual. What is the first hardening step?",
+      "answer": "Change default passwords to unique, strong credentials before deployment; factory values are widely known and shared accounts weaken accountability."
+    },
+    {
+      "topic": "Network access control (NAC)",
+      "question": "A laptop connects to a corporate port and must meet identity or health policy. What control can enforce this?",
+      "answer": "Network access control evaluates a device or identity when it connects and can grant, restrict, or quarantine access; it applies policy at connection time."
+    },
+    {
+      "topic": "Network access control (NAC) / Port security",
+      "question": "A switch port should accept only an expected small number of device addresses. Which control fits?",
+      "answer": "Port security limits which MAC addresses a switch port accepts and defines violation behavior; it restricts devices but does not prove a user's identity."
+    },
+    {
+      "topic": "Network access control (NAC) / 802.1X",
+      "question": "A company wants authentication before a wired client receives normal network access. Which standard fits?",
+      "answer": "802.1X provides port-based access control using a supplicant, authenticator, and often an authentication server; it is stronger identity control than address filtering."
+    },
+    {
+      "topic": "Network access control (NAC) / MAC filtering",
+      "question": "A network allows listed MAC addresses, but an address can be copied. What is the limitation?",
+      "answer": "MAC filtering allows or denies devices by address, but addresses can be observed or changed; treat it as a weak supplementary control, not authentication."
+    },
+    {
+      "topic": "Key management",
+      "question": "An encrypted backup is safe only if its key stays protected. What does key management require?",
+      "answer": "Key management controls key access, storage, recovery, rotation, and revocation separately from protected data; never expose keys in shared files or scripts."
+    },
+    {
+      "topic": "Security rules",
+      "question": "A firewall must permit payroll access to one service and block other paths. What should guide the policy?",
+      "answer": "Security rules should express required source, destination, service, and direction, with a deliberate default action; test ordering and both permitted and denied flows."
+    },
+    {
+      "topic": "Security rules / Access control list (ACL)",
+      "question": "A broad deny rule appears before a specific permit on a first-match firewall. What happens?",
+      "answer": "An access control list is an ordered set of traffic permit and deny rules; the earlier matching deny may prevent the later permit from taking effect."
+    },
+    {
+      "topic": "Security rules / Uniform Resource Locator (URL) filtering",
+      "question": "Employees should be blocked from known malicious web addresses. Which control matches requests by address?",
+      "answer": "URL filtering applies policy to requested web addresses; maintain current categories and provide a review path for incorrectly blocked sites."
+    },
+    {
+      "topic": "Security rules / Content filtering",
+      "question": "A company blocks risky classes of web material rather than individual addresses. What control can do this?",
+      "answer": "Content filtering applies policy to web destinations or categories; use it with clear policy and investigate false positives."
+    },
+    {
+      "topic": "Zones",
+      "question": "A public service and internal database require different access policies. What network design helps?",
+      "answer": "Zones group systems by trust or purpose and apply boundaries between them; allow only documented flows across each boundary."
+    },
+    {
+      "topic": "Zones / Trusted vs. untrusted",
+      "question": "An internet host must not reach internal application servers directly. How should trust zones differ?",
+      "answer": "An untrusted zone includes networks outside organizational control, while a trusted zone contains more protected systems; firewall policy should tightly limit flows between them."
+    },
+    {
+      "topic": "Zones / Screened subnet",
+      "question": "A public web server needs internet access while its database stays protected. Where should the web server go?",
+      "answer": "A screened subnet or DMZ hosts services that must accept less-trusted connections; allow required web traffic to the server and only necessary database traffic onward."
+    }
+  ],
+  "5.1": [
+    {
+      "topic": "Identify the problem",
+      "question": "A user reports that one application is unavailable. What should you do first in a structured troubleshooting process?",
+      "answer": "Identify the problem by gathering facts about the affected service, users, scope, and symptoms before changing anything."
+    },
+    {
+      "topic": "Identify the problem / Gather information",
+      "question": "Several users report slow access to a shared service. What information helps establish the scope?",
+      "answer": "Gather information such as affected users, locations, times, error messages, and whether other services work to define the incident."
+    },
+    {
+      "topic": "Identify the problem / Question users",
+      "question": "A caller says, \"the network is broken.\" What should you ask to make the report actionable?",
+      "answer": "Question users about the exact task, error, timing, affected devices, and recent changes so you can reproduce a specific symptom."
+    },
+    {
+      "topic": "Identify the problem / Identify symptoms",
+      "question": "A workstation cannot reach a file server, but web browsing works. What does documenting symptoms help you determine?",
+      "answer": "Identifying symptoms separates the failing destination or service from functioning connectivity and narrows the investigation."
+    },
+    {
+      "topic": "Identify the problem / Determine if anything has changed",
+      "question": "A network printer stopped working after an office move. Why ask what changed?",
+      "answer": "Recent changes such as cabling, port moves, or VLAN updates can point to the cause and focus checks on the altered path."
+    },
+    {
+      "topic": "Identify the problem / Duplicate the problem, if possible",
+      "question": "An intermittent issue is reported but not currently visible. Why try to duplicate it?",
+      "answer": "Reproducing the problem under known conditions helps distinguish a repeatable fault from a one-time symptom and provides evidence for testing."
+    },
+    {
+      "topic": "Identify the problem / Approach multiple problems individually",
+      "question": "A user reports three unrelated problems at once. How should you approach them?",
+      "answer": "Handle multiple problems individually, recording each symptom and testing its cause so one issue does not obscure another."
+    },
+    {
+      "topic": "Establish a theory of probable cause",
+      "question": "Link lights are on, but a host cannot reach its gateway. What comes after gathering symptoms?",
+      "answer": "Establish a theory of probable cause, such as an address, VLAN, or gateway fault, based on the evidence collected."
+    },
+    {
+      "topic": "Establish a theory of probable cause / Question the obvious",
+      "question": "A cable appears connected, but the port has no link. Why should you question the obvious assumption that the cable is good?",
+      "answer": "A visible connection does not prove correct wiring or a working cable; inspect link state and test the cable before ruling out Layer 1."
+    },
+    {
+      "topic": "Establish a theory of probable cause / Consider multiple approaches",
+      "question": "A single theory does not explain all observations. What is the value of considering multiple approaches?",
+      "answer": "Consider several plausible causes and use evidence to choose tests, rather than forcing every symptom to fit one assumption."
+    },
+    {
+      "topic": "Establish a theory of probable cause / Consider multiple approaches / Top-to-bottom/bottom-to-top OSI model",
+      "question": "An application fails and you want to check from the user's app toward the link, or from the link toward the app. What approaches are these?",
+      "answer": "Top-to-bottom OSI troubleshooting starts at the application and moves down; bottom-to-top starts at the physical layer and moves up."
+    },
+    {
+      "topic": "Establish a theory of probable cause / Consider multiple approaches / Divide and conquer",
+      "question": "You know the user can reach the local gateway but not a remote server. Where can you test to narrow the fault?",
+      "answer": "Use divide and conquer by testing a point between the working local segment and failing destination, such as a routed hop or service boundary."
+    },
+    {
+      "topic": "Test the theory to determine the cause",
+      "question": "A suspected DNS fault has a clear, low-impact test available. What is the next troubleshooting step?",
+      "answer": "Test the theory with a targeted DNS query and compare the result with expected resolution before making a change."
+    },
+    {
+      "topic": "Test the theory to determine the cause / If theory is confirmed, determine next steps to resolve problem",
+      "question": "A test confirms that a switch port has the wrong VLAN. What should you do before changing it?",
+      "answer": "Determine the next steps to resolve the confirmed cause, including an authorized change plan and its potential effects."
+    },
+    {
+      "topic": "Test the theory to determine the cause / If theory is not confirmed, establish a new theory or escalate",
+      "question": "Your test does not support the suspected gateway fault. What should happen next?",
+      "answer": "Establish a new theory from the evidence or escalate with the tests and results documented; do not treat the unconfirmed theory as fact."
+    },
+    {
+      "topic": "Establish a plan of action to resolve the problem and identify potential effects",
+      "question": "A proposed switch change may disconnect a floor. What should the action plan include?",
+      "answer": "Plan the resolution, timing, rollback, and potential service effects so the fix is controlled and stakeholders can prepare."
+    },
+    {
+      "topic": "Implement the solution or escalate as necessary",
+      "question": "A fault is outside your access or expertise. What is the proper implementation step?",
+      "answer": "Escalate with relevant evidence when needed; otherwise implement only the approved solution and record what changed."
+    },
+    {
+      "topic": "Verify full system functionality and implement preventive measures if applicable",
+      "question": "A repair restores access to one server. What must you do before closing the incident?",
+      "answer": "Verify full system functionality across affected services and users, then add preventive measures when the cause supports them."
+    },
+    {
+      "topic": "Document findings, actions, outcomes, and lessons learned throughout the process",
+      "question": "Why document troubleshooting findings while work is in progress?",
+      "answer": "Document actions, results, outcomes, and lessons throughout the process to support handoff, auditability, and future prevention."
+    }
+  ],
+  "5.2": [
+    {
+      "topic": "Cable issues",
+      "question": "A new link uses a cable with the wrong connector or transmission type. What fault category is this?",
+      "answer": "An incorrect cable is a cable issue; match cable type and connectors to the interfaces and required link distance."
+    },
+    {
+      "topic": "Cable issues / Incorrect cable",
+      "question": "A fiber link fails after a single-mode optic is connected to multimode fiber. What mismatch should you check?",
+      "answer": "Incorrect cable selection can make the link fail; verify fiber mode, optic compatibility, connector, and specified reach."
+    },
+    {
+      "topic": "Cable issues / Incorrect cable / Single mode vs. multimode",
+      "question": "A long fiber run uses the wrong fiber mode for its optics. How do single-mode and multimode differ?",
+      "answer": "Single-mode fiber carries light over longer distances with a narrow core, while multimode uses a wider core for shorter-reach optics."
+    },
+    {
+      "topic": "Cable issues / Incorrect cable / Category 5/6/7/8",
+      "question": "A 10 Gb/s link over existing copper is unstable. Why check the cable category and run length?",
+      "answer": "Ethernet cable categories support different frequency and distance limits; confirm the installed Cat rating meets the link speed and length."
+    },
+    {
+      "topic": "Cable issues / Incorrect cable / Shielded twisted pair (STP) vs. unshielded twisted pair (UTP)",
+      "question": "A cable runs near electrical equipment and the link errors increase. When might STP help over UTP?",
+      "answer": "Shielded twisted pair can reduce electromagnetic interference when correctly grounded; UTP lacks shielding and is often adequate in ordinary environments."
+    },
+    {
+      "topic": "Cable issues / Signal degradation",
+      "question": "A link works at short range but has errors over a longer run. What broad cable condition could explain it?",
+      "answer": "Signal degradation weakens or distorts the signal along the medium; inspect length, interference, cable quality, and termination."
+    },
+    {
+      "topic": "Cable issues / Signal degradation / Crosstalk",
+      "question": "A receiver reports corrupted frames on a bundled copper run. What is crosstalk?",
+      "answer": "Crosstalk is unwanted signal coupling between wire pairs or adjacent cables, which can corrupt data despite a physical link."
+    },
+    {
+      "topic": "Cable issues / Signal degradation / Interference",
+      "question": "A copper cable near a motor shows intermittent errors when the motor runs. What should you suspect?",
+      "answer": "Electromagnetic interference can disrupt the signal; reroute or shield the cable appropriately and verify grounding and cable type."
+    },
+    {
+      "topic": "Cable issues / Signal degradation / Attenuation",
+      "question": "A signal becomes too weak near the far end of a long cable. What is attenuation?",
+      "answer": "Attenuation is signal loss over distance; stay within medium limits or use an appropriate repeater or alternate link."
+    },
+    {
+      "topic": "Cable issues / Improper termination",
+      "question": "A correctly rated cable still fails after a connector was replaced. What should you inspect?",
+      "answer": "Improper termination can break pair mapping or degrade performance; check the pinout and termination quality at both ends."
+    },
+    {
+      "topic": "Cable issues / Transmitter (TX)/Receiver (RX) transposed",
+      "question": "A fiber link stays down after replacing both transceivers. What simple connection error can cause this?",
+      "answer": "Transmitter and receiver may be transposed; align each optic's transmit path with the far end's receive path."
+    },
+    {
+      "topic": "Interface issues",
+      "question": "A switch reports faults on one port while neighboring ports work. What issue area should you examine?",
+      "answer": "Interface issues include port state, counters, configuration, and connected hardware; compare the affected interface with a known-good one."
+    },
+    {
+      "topic": "Interface issues / Increasing interface counters",
+      "question": "An interface's error counters rise during a user's disconnects. Why compare counter changes over time?",
+      "answer": "Increasing interface counters tie errors to the observation period; record a baseline and compare increments rather than relying on old totals."
+    },
+    {
+      "topic": "Interface issues / Increasing interface counters / Cyclic redundancy check (CRC)",
+      "question": "A port's CRC counter rises while frames arrive. What does that suggest?",
+      "answer": "Cyclic redundancy check errors indicate frames failed integrity checks, often due to cabling, interference, or a faulty interface."
+    },
+    {
+      "topic": "Interface issues / Increasing interface counters / Runts",
+      "question": "A switch records runts on a port connected to a noisy link. What are runts?",
+      "answer": "Runts are frames below the minimum valid Ethernet size; they can indicate collisions or physical-layer problems on the segment."
+    },
+    {
+      "topic": "Interface issues / Increasing interface counters / Giants",
+      "question": "A port records giants beyond the expected frame size. What should you verify?",
+      "answer": "Giants exceed the configured or standard frame limit; check jumbo-frame consistency and whether errors or misconfiguration explain them."
+    },
+    {
+      "topic": "Interface issues / Increasing interface counters / Drops",
+      "question": "A busy switch port drops packets without CRC errors. What do drops indicate?",
+      "answer": "Drops are packets discarded by the interface, often from congestion, queue limits, or resource pressure rather than frame corruption."
+    },
+    {
+      "topic": "Interface issues / Port status",
+      "question": "A device cannot communicate, and its switch port may not be forwarding. What should you inspect first?",
+      "answer": "Check port status for link and administrative state; a disabled or suspended port cannot carry traffic normally."
+    },
+    {
+      "topic": "Interface issues / Port status / Error disabled",
+      "question": "A switch automatically disables a port after repeated violations. What state is this?",
+      "answer": "Error-disabled means the switch shut the port in response to a fault or protection policy; identify the cause before authorized recovery."
+    },
+    {
+      "topic": "Interface issues / Port status / Administratively down",
+      "question": "A port shows down even though no fault counters increase. What does administratively down mean?",
+      "answer": "Administratively down means configuration intentionally disabled the interface; confirm the intended state before enabling it."
+    },
+    {
+      "topic": "Interface issues / Port status / Suspended",
+      "question": "A switch blocks a port after a negotiation or policy issue. What does suspended indicate?",
+      "answer": "Suspended means the platform has withheld normal forwarding due to a condition such as a negotiation or policy mismatch; inspect vendor status and cause."
+    },
+    {
+      "topic": "Hardware issues",
+      "question": "A device loses network service when a switch chassis restarts. What hardware area should be checked?",
+      "answer": "Hardware issues include power, interface modules, and transceivers; inspect device health and compatible components before replacing parts."
+    },
+    {
+      "topic": "Hardware issues / Power over Ethernet (PoE)",
+      "question": "An access point restarts when a phone is connected. Which switch feature may be involved?",
+      "answer": "Power over Ethernet supplies power over Ethernet cabling; check the port's PoE allocation, device draw, and supported standard."
+    },
+    {
+      "topic": "Hardware issues / Power over Ethernet (PoE) / Power budget exceeded",
+      "question": "Several new phones stop powering on after being added to a PoE switch. What limit may have been reached?",
+      "answer": "The PoE power budget is the total available switch power; per-port capacity can be fine while aggregate demand exceeds the budget."
+    },
+    {
+      "topic": "Hardware issues / Power over Ethernet (PoE) / Incorrect standard",
+      "question": "A high-power access point receives too little power from an older switch. What compatibility issue should you check?",
+      "answer": "The PoE standard determines supported power levels; verify both switch and endpoint support the required standard and class."
+    },
+    {
+      "topic": "Hardware issues / Transceivers",
+      "question": "A fiber interface reports no signal after an optic replacement. What component should you verify?",
+      "answer": "Check the transceiver type and compatibility with the port, fiber, wavelength, speed, and distance requirements."
+    },
+    {
+      "topic": "Hardware issues / Transceivers / Mismatch",
+      "question": "Two connected fiber interfaces use optics with different wavelengths or speeds. What is the likely problem?",
+      "answer": "A transceiver mismatch can prevent link establishment; use compatible optics at both ends and with the installed fiber."
+    },
+    {
+      "topic": "Hardware issues / Transceivers / Signal strength",
+      "question": "A fiber link flaps only on a long run despite compatible optics. What measurement helps assess the optical link?",
+      "answer": "Check signal strength against the transceiver's receive-power range; weak or excessive optical power can impair the link."
+    }
+  ],
+  "5.3": [
+    {
+      "topic": "Switching issues",
+      "question": "Multiple switches experience broadcast storms after a cabling change. Which technology area should you investigate?",
+      "answer": "Switching issues include Layer 2 loops, VLAN assignment, and spanning-tree behavior; examine topology and port roles."
+    },
+    {
+      "topic": "Switching issues / STP",
+      "question": "A redundant Layer 2 path causes repeated frame circulation. What protocol helps prevent this?",
+      "answer": "Spanning Tree Protocol (STP) blocks selected redundant paths to prevent switching loops while preserving a backup path."
+    },
+    {
+      "topic": "Switching issues / STP / Network loops",
+      "question": "Broadcast traffic rises sharply after someone connects a second switch cable. What switching fault is likely?",
+      "answer": "A network loop can cause broadcast storms and duplicate frames; inspect for redundant paths and confirm STP protection is operating."
+    },
+    {
+      "topic": "Switching issues / STP / Root bridge selection",
+      "question": "Two switches disagree about which device is the STP root. What determines root bridge selection?",
+      "answer": "STP selects the bridge with the lowest bridge ID, based on priority and MAC address; verify the intended root has the preferred priority."
+    },
+    {
+      "topic": "Switching issues / STP / Port roles",
+      "question": "An STP topology has one designated forwarding path and one alternate blocked path. What do port roles describe?",
+      "answer": "STP port roles identify each port's function in reaching the root, such as root, designated, or alternate; states describe forwarding behavior."
+    },
+    {
+      "topic": "Switching issues / STP / Port states",
+      "question": "A port participates in STP but is not yet forwarding user frames. What do STP port states describe?",
+      "answer": "Port states indicate whether STP is discarding, learning, or forwarding frames; a nonforwarding state can be normal during convergence or protection."
+    },
+    {
+      "topic": "Switching issues / Incorrect VLAN assignment",
+      "question": "A workstation receives an address from the guest network after moving desks. What switch setting should you verify?",
+      "answer": "Incorrect VLAN assignment places the port in the wrong Layer 2 broadcast domain; compare its access VLAN with the intended network."
+    },
+    {
+      "topic": "Switching issues / ACLs",
+      "question": "A route exists, but traffic to one server is blocked by a filtering rule. Which control should you inspect?",
+      "answer": "An access control list (ACL) permits or denies traffic based on configured fields; check rule order, addresses, protocol, and ports."
+    },
+    {
+      "topic": "Route selection",
+      "question": "A packet can reach a subnet through two possible paths. What determines the route a router chooses?",
+      "answer": "Route selection uses the best matching destination prefix and routing preference or metric; verify the chosen next hop against the design."
+    },
+    {
+      "topic": "Route selection / Routing table",
+      "question": "A router sends traffic for a host through an unexpected next hop. Where can you confirm its decision?",
+      "answer": "The routing table lists destination prefixes and selected next hops; inspect the most specific matching route for the target."
+    },
+    {
+      "topic": "Route selection / Default routes",
+      "question": "A router has no specific entry for an internet destination. Which route may still carry the traffic?",
+      "answer": "A default route matches destinations without a more specific route; confirm its next hop is valid and intended."
+    },
+    {
+      "topic": "Address pool exhaustion",
+      "question": "New clients cannot obtain addresses, but existing clients still work. What service condition should you check?",
+      "answer": "Address pool exhaustion occurs when DHCP has no free leases to offer; inspect scope utilization and lease duration before expanding capacity."
+    },
+    {
+      "topic": "Incorrect default gateway",
+      "question": "A host can reach local peers but not remote subnets. What configuration value is a likely cause?",
+      "answer": "An incorrect default gateway prevents traffic for remote networks from reaching a router; compare the host setting with the subnet design."
+    },
+    {
+      "topic": "Incorrect IP address",
+      "question": "A host has a valid link but an address outside its intended subnet. What should you verify?",
+      "answer": "An incorrect IP address can put the host on the wrong network or conflict with policy; check its assignment and compare with a peer."
+    },
+    {
+      "topic": "Incorrect IP address / Duplicate IP address",
+      "question": "Two devices intermittently lose connectivity while claiming the same IPv4 address. What is the likely cause?",
+      "answer": "A duplicate IP address makes hosts contend for one address; identify the conflicting assignment and correct the authorized source."
+    },
+    {
+      "topic": "Incorrect subnet mask",
+      "question": "A host has the expected IP and gateway but treats nearby addresses as remote. Which setting could be wrong?",
+      "answer": "An incorrect subnet mask changes which destinations the host considers local; compare the mask with the assigned subnet prefix."
+    }
+  ],
+  "5.4": [
+    {
+      "topic": "Congestion/contention",
+      "question": "Users report slow file transfers during peak hours, while latency rises on shared links. What broad issue fits?",
+      "answer": "Congestion or contention occurs when demand competes for limited network resources; correlate utilization and performance across the affected period."
+    },
+    {
+      "topic": "Bottlenecking",
+      "question": "Only traffic through one uplink is slow while other links are clear. What should you look for?",
+      "answer": "A bottleneck is a constrained component limiting end-to-end performance; locate the saturated link, interface, or device in the path."
+    },
+    {
+      "topic": "Bandwidth",
+      "question": "A service contract specifies a 1 Gb/s link. What does bandwidth describe?",
+      "answer": "Bandwidth is the link's theoretical capacity per unit time; actual application data rate is usually lower due to overhead and conditions."
+    },
+    {
+      "topic": "Bandwidth / Throughput capacity",
+      "question": "A speed test measures far less data than the link's advertised rate. What is throughput capacity in this context?",
+      "answer": "Throughput is the achieved data transfer rate; compare it with link capacity while accounting for protocol overhead, load, and test endpoint limits."
+    },
+    {
+      "topic": "Latency",
+      "question": "A remote session feels sluggish even though throughput is high. Which metric measures delay?",
+      "answer": "Latency is the time for data to travel between endpoints; high delay can hurt interactive applications even when bandwidth is ample."
+    },
+    {
+      "topic": "Packet loss",
+      "question": "A voice call has gaps while round-trip delay remains normal. Which metric may explain missing audio?",
+      "answer": "Packet loss is the share of packets that fail to arrive; even modest loss can disrupt real-time media and retransmissions."
+    },
+    {
+      "topic": "Jitter",
+      "question": "A voice call alternates between smooth and choppy despite low average latency. What should you measure?",
+      "answer": "Jitter is variation in packet arrival delay; excessive variation can empty a playback buffer even when average latency looks acceptable."
+    },
+    {
+      "topic": "Wireless",
+      "question": "Wired clients work, but nearby wireless clients cannot connect. Which network area should you investigate?",
+      "answer": "Wireless troubleshooting examines radio coverage, interference, client association, and roaming in addition to shared IP services."
+    },
+    {
+      "topic": "Wireless / Interference",
+      "question": "Wi-Fi performance worsens when a nearby microwave is active. What is a likely cause?",
+      "answer": "Wireless interference adds competing or disruptive radio energy; identify the band and source, then select an appropriate channel or placement."
+    },
+    {
+      "topic": "Wireless / Interference / Channel overlap",
+      "question": "Several nearby access points use overlapping channels and clients experience retries. What should an analyzer help assess?",
+      "answer": "Channel overlap is co-channel or adjacent-channel contention; use a Wi-Fi analyzer to compare local channel use and plan compatible channel assignments."
+    },
+    {
+      "topic": "Wireless / Signal degradation or loss",
+      "question": "A laptop disconnects at the edge of a room while other clients nearby remain connected. What should you measure?",
+      "answer": "Wireless signal degradation or loss may reflect weak signal, obstruction, or client radio problems; measure at the affected location and compare devices."
+    },
+    {
+      "topic": "Wireless / Insufficient wireless coverage",
+      "question": "Users in a meeting room see weak Wi-Fi while hall coverage is strong. What condition is likely?",
+      "answer": "Insufficient wireless coverage leaves a location with inadequate signal or capacity; survey the room and adjust AP placement or design."
+    },
+    {
+      "topic": "Wireless / Client disassociation issues",
+      "question": "A client repeatedly loses its association while stationary near an access point. Which issue should you examine?",
+      "answer": "Client disassociation can result from signal, authentication, roaming, or compatibility problems; compare client logs and AP events for the same time."
+    },
+    {
+      "topic": "Wireless / Roaming misconfiguration",
+      "question": "A user drops calls while walking between APs that share an SSID. What configuration area may be wrong?",
+      "answer": "Roaming misconfiguration can prevent timely transitions between access points; verify consistent security, coverage overlap, and supported roaming settings."
+    }
+  ],
+  "5.5": [
+    {
+      "topic": "Software tools",
+      "question": "You need to inspect traffic behavior without disconnecting devices. What software tool category fits?",
+      "answer": "Software tools include protocol analyzers, command-line utilities, discovery tools, and performance tests; select one for the question being investigated."
+    },
+    {
+      "topic": "Software tools / Protocol analyzer",
+      "question": "An application team needs evidence of retransmissions and packet timing. Which tool should you choose?",
+      "answer": "A protocol analyzer captures and decodes network exchanges; it reveals packet timing and metadata, while encryption usually hides payload contents."
+    },
+    {
+      "topic": "Software tools / Command line",
+      "question": "You need a quick read-only check of local network state. Why use command-line tools?",
+      "answer": "Command-line network tools query reachability, routes, interfaces, and services directly; choose the supported utility and preserve output as evidence."
+    },
+    {
+      "topic": "Software tools / Command line / ping",
+      "question": "A host's DNS name resolves, but you want to check whether the destination replies to ICMP. Which command can help?",
+      "answer": "Ping sends ICMP echo requests and reports replies, delay, and loss; a failed result may reflect filtering rather than an offline host."
+    },
+    {
+      "topic": "Software tools / Command line / traceroute/tracert",
+      "question": "A connection to a remote service times out and you need to see responding hops. Which utility can help?",
+      "answer": "Traceroute on Unix-like systems or tracert on Windows shows responding routers along a path; filtered probes mean missing replies do not prove a broken path."
+    },
+    {
+      "topic": "Software tools / Command line / nslookup",
+      "question": "A user cannot resolve an internal hostname. Which command can query DNS records and show the answering server?",
+      "answer": "Nslookup queries DNS for a name or record; compare its answer and resolver with expected settings to isolate name-resolution issues."
+    },
+    {
+      "topic": "Software tools / Command line / tcpdump",
+      "question": "A technician needs a short packet capture from an approved interface. What does tcpdump provide?",
+      "answer": "Tcpdump is a command-line packet capture analyzer; limit capture scope and duration because metadata and unencrypted content may be sensitive."
+    },
+    {
+      "topic": "Software tools / Command line / dig",
+      "question": "A DNS administrator needs detailed record and response information. Which utility is useful on supported systems?",
+      "answer": "Dig performs DNS queries and displays detailed response data; it is useful for examining record answers, authority, and timing."
+    },
+    {
+      "topic": "Software tools / Command line / netstat",
+      "question": "A user says an application is connected but behaves slowly. What can netstat help inspect?",
+      "answer": "Netstat can display active connections, listening ports, and related statistics; it shows local session state but does not diagnose the full path by itself."
+    },
+    {
+      "topic": "Software tools / Command line / ip/ifconfig/ipconfig",
+      "question": "A laptop has an unexpected address and DNS server. Which OS utilities show local interface settings?",
+      "answer": "Ipconfig is common on Windows, while ip or ifconfig is used on Unix-like systems; inspect the relevant interface and address configuration."
+    },
+    {
+      "topic": "Software tools / Command line / arp",
+      "question": "A workstation can reach its subnet gateway, but its ARP mapping appears wrong. What does arp examine?",
+      "answer": "Arp displays or manages the IPv4-to-hardware-address cache on the local link; use its entries as a clue, not a complete diagnosis."
+    },
+    {
+      "topic": "Software tools / Nmap",
+      "question": "A network owner needs an inventory of reachable hosts on an authorized subnet. What tool can assist?",
+      "answer": "Nmap can discover hosts and scan selected ports; use it only within approved scope because scanning can trigger alerts or affect fragile devices."
+    },
+    {
+      "topic": "Software tools / Link Layer Discovery Protocol (LLDP)/Cisco Discovery Protocol (CDP)",
+      "question": "A technician needs to identify the directly connected switch from a managed device. Which protocols can provide neighbor details?",
+      "answer": "LLDP is a vendor-neutral neighbor discovery protocol and CDP is Cisco's; their advertisements can reveal directly connected device and port information."
+    },
+    {
+      "topic": "Software tools / Speed tester",
+      "question": "A user asks whether their internet connection can transfer data at an expected rate. What does a speed tester measure?",
+      "answer": "A speed tester estimates throughput to a particular test endpoint; results reflect that route and load, not guaranteed capacity for every application."
+    },
+    {
+      "topic": "Hardware tools",
+      "question": "A software capture cannot explain whether a cable pair is miswired. Which broad tool category should you use?",
+      "answer": "Hardware tools test physical links and radio conditions directly; choose a cable, fiber, wireless, or traffic-copy tool for the suspected medium."
+    },
+    {
+      "topic": "Hardware tools / Toner",
+      "question": "A patch panel has unlabeled copper runs. Which tool helps trace a run to an outlet?",
+      "answer": "A toner and probe inject and detect a traceable signal on copper; use equipment suited to the cable and avoid disrupting active services."
+    },
+    {
+      "topic": "Hardware tools / Cable tester",
+      "question": "A newly terminated Ethernet cable has intermittent link. What does a cable tester check?",
+      "answer": "A cable tester checks continuity and may find opens, shorts, miswires, or length; a basic pass does not certify performance at every data rate."
+    },
+    {
+      "topic": "Hardware tools / Taps",
+      "question": "A team needs a monitoring copy of traffic from a live link. Which hardware tool is designed for this?",
+      "answer": "A network tap copies link traffic to an analyzer; installation can interrupt service, so plan and authorize the work."
+    },
+    {
+      "topic": "Hardware tools / Wi-Fi analyzer",
+      "question": "Clients experience slow Wi-Fi in one corner of an office. Which tool can reveal nearby channels and signal levels?",
+      "answer": "A Wi-Fi analyzer measures local networks, channel use, and often signal strength; take readings where users experience the issue."
+    },
+    {
+      "topic": "Hardware tools / Visual fault locator",
+      "question": "A short fiber patch may have a sharp bend or break. Which tool can help locate the fault?",
+      "answer": "A visual fault locator sends visible light through fiber and reveals some breaks or bends; never look into a connector or active fiber."
+    },
+    {
+      "topic": "Basic networking device commands",
+      "question": "You need to inspect switch or router state without making a change. What command class should you choose?",
+      "answer": "Basic networking device show commands provide read-only views of forwarding, routes, interfaces, configuration, and power; exact syntax varies by vendor."
+    },
+    {
+      "topic": "Basic networking device commands / show mac-address-table",
+      "question": "A frame reaches the wrong switch port and you need to see where its source MAC was learned. Which command helps?",
+      "answer": "Show mac-address-table displays learned MAC addresses and associated VLANs and ports; a missing entry may indicate no recent frame learning."
+    },
+    {
+      "topic": "Basic networking device commands / show route",
+      "question": "A router sends a destination through the wrong next hop. Which device command helps reveal its selected paths?",
+      "answer": "Show route displays routing entries and next hops; use the longest matching destination prefix to understand the selected route."
+    },
+    {
+      "topic": "Basic networking device commands / show interface",
+      "question": "A switch port has rising errors and intermittent link. What can show interface reveal?",
+      "answer": "Show interface reports port state, counters, and often negotiated settings; rising CRC or drop counts help classify the fault."
+    },
+    {
+      "topic": "Basic networking device commands / show config",
+      "question": "Before escalating an unexpected network behavior, where can you review the device's current settings?",
+      "answer": "Show config displays the device configuration in read-only form on many platforms; protect output because it may contain sensitive details."
+    },
+    {
+      "topic": "Basic networking device commands / show arp",
+      "question": "A router cannot resolve a local IPv4 neighbor to a hardware address. Which command checks its cache?",
+      "answer": "Show arp displays the device's IPv4-to-MAC mappings; compare the entry and interface with a known working neighbor."
+    },
+    {
+      "topic": "Basic networking device commands / show vlan",
+      "question": "A workstation lands in the wrong broadcast domain after a switch port move. Which command confirms VLAN membership?",
+      "answer": "Show vlan lists VLANs and often their member ports; confirm the affected port's assignment against the intended network."
+    },
+    {
+      "topic": "Basic networking device commands / show power",
+      "question": "A phone is not powering up on a PoE switch. Which command can show available or allocated port power?",
+      "answer": "Show power reports PoE status or power allocation on many platforms; compare the port draw and switch budget with the device requirement."
+    }
+  ]
+}

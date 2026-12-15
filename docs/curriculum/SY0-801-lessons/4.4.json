@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Collect system and application events",
+    "opening": "Monitoring begins with events that answer questions.",
+    "paragraphs": [
+      "Systems, applications, and infrastructure emit authentication, process, configuration, access, and health events. Synchronize clocks, include useful context, set retention, and protect logs from alteration.",
+      "Set meaningful alert conditions with owner and response. Limit sensitive collection. Archive securely and test a known benign event end-to-end."
+    ],
+    "example": "To investigate privileged logins, collect identity-provider, server authentication, and VPN events with synchronized times and user/device identifiers. Test a known login through the collector. Missing endpoint feed means no conclusion can be drawn about local logins.",
+    "question": "Investigators cannot correlate identity and server logins because timestamps differ by minutes. What improvement addresses this?",
+    "choices": [
+      "Synchronize clocks to approved time, check parser time zones, and test a known event from each source.",
+      "Increase retention; old events will align automatically.",
+      "Disable server authentication logging to avoid inconsistent times.",
+      "Use dashboard screenshots because structured records cannot be normalized."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Time synchronization and parser checks make event order meaningful; test end-to-end.",
+      "Retention does not correct clock skew or parsing.",
+      "Disabling logs removes access evidence needed for investigation.",
+      "Screenshots omit structured context; normalized events correlate more effectively."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Collect system and application events",
+      "items": [
+        {
+          "label": "System events",
+          "detail": "Capture account service and host changes"
+        },
+        {
+          "label": "App events",
+          "detail": "Record requests errors and outcomes"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Aggregate and tune alerts",
+    "opening": "A SIEM normalizes sources so searches compare fields such as user, host, event, and time.",
+    "paragraphs": [
+      "Parsing matters; preserve source identity and raw events where practical.",
+      "Alerts need severity, context, routing, and actionable runbooks. Correlation can expose sequences absent in a single source. Thresholds trigger investigation, not prove malice."
+    ],
+    "example": "A SIEM receives 600 daily failures from a scheduled test account. Validate owner/source, suppress only that account, source, and time window, retain out-of-window alerts, and review the exception monthly.",
+    "question": "A new rule creates hundreds of duplicates from an approved health-check account but should still detect other unusual failures. What tuning is best?",
+    "choices": [
+      "Correlate duplicates and narrowly suppress the verified account/source during its schedule; review the exception.",
+      "Disable the failed-login rule entirely.",
+      "Raise the global threshold until notifications stop, without baselining.",
+      "Discard raw events after aggregation so duplicates cannot be reconstructed."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Narrow suppression keeps coverage for other accounts and unexpected times.",
+      "Disabling loses visibility for real password attacks.",
+      "A global threshold can hide distributed or low-rate attacks and lacks baseline evidence.",
+      "Raw events support investigation; deletion weakens auditability and does not fix logic."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Aggregate and tune alerts",
+      "items": [
+        {
+          "label": "Correlation",
+          "detail": "Join related events across sources"
+        },
+        {
+          "label": "Tuning",
+          "detail": "Reduce noise while retaining real signals"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose monitoring tools and protocols",
+    "opening": "Choose tools by job.",
+    "paragraphs": [
+      "SIEM correlates events; antivirus detects malware; DLP monitors sensitive data movement; vulnerability scanners find known weaknesses; packet analyzers inspect captures; orchestration routes alerts or approved actions. Benchmarks define secure configuration comparisons.",
+      "Agents provide local detail; agentless queries use APIs/protocols. Port mirroring copies selected traffic to an analyzer but can overload links and expose content. Validate placement, volume, retention, and authorization."
+    ],
+    "example": "For interface trends and a packet-level approved test, poll counters using secured SNMP, export flows with NetFlow, mirror only the test VLAN to an analyzer during the authorized window, and restrict/delete captures per retention policy.",
+    "question": "A team needs switch interface error counters and a packet capture for an approved application test. Which setup fits?",
+    "choices": [
+      "Use secured SNMP polling for counters and a scoped port mirror feeding a packet analyzer during the test.",
+      "Use syslog alone to reconstruct every packet and counter even if devices do not emit them.",
+      "Use DLP to capture all traffic forever and remove access limits.",
+      "Use a vulnerability scanner as the capture source and infer counters."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SNMP exposes device counters; mirroring supplies selected packets. Scope and secure capture.",
+      "Syslog cannot guarantee packet contents or unreported counters.",
+      "DLP is not unrestricted packet-capture infrastructure; broad permanent capture creates risk.",
+      "A vulnerability scanner probes weaknesses and does not replace polling or packet capture."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose monitoring tools and protocols",
+      "items": [
+        {
+          "label": "Collection",
+          "detail": "Select tools that fit monitored assets"
+        },
+        {
+          "label": "Transport",
+          "detail": "Protect telemetry while sending it"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use dashboards and network telemetry",
+    "opening": "Dashboards summarize telemetry for a decision.",
+    "paragraphs": [
+      "Network management tracks health/configuration; dashboards show capacity, availability, alerts, and trends. NetFlow/IPFIX gives peers, timing, and volume, not payload. Packet analyzers inspect selected mirrored traffic.",
+      "Monitor ingestion delay, dropped events, agent failures, collector capacity, and refresh. Restrict dashboards because they expose infrastructure and incident detail; retain underlying records."
+    ],
+    "example": "A dashboard shows outbound flow rise from a file server. Check source, destination, bytes, time; compare backup schedule; corroborate with endpoint/authentication logs. Flow alone cannot identify transferred files. If needed, authorize targeted packet capture.",
+    "question": "A dashboard shows a large outbound transfer from a file server but contains only NetFlow summaries. What can be concluded and what next?",
+    "choices": [
+      "Treat it as endpoint/time/volume signal; compare expected activity and corroborate with endpoint or application logs before claiming which data moved.",
+      "Conclude confidential records were exfiltrated because NetFlow reports byte counts.",
+      "Dismiss it because flow records lack payload and have no investigative value.",
+      "Capture all organization traffic indefinitely without scope or authorization."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Flow metadata scopes and correlates a transfer but does not reveal payload contents.",
+      "Bytes and endpoints do not identify files or data; that overstates evidence.",
+      "Flow data is useful for timing, volume, and communication patterns.",
+      "Broad capture creates privacy and exposure risk; use authorized targeted collection and retention."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use dashboards and network telemetry",
+      "items": [
+        {
+          "label": "Dashboard",
+          "detail": "Summarize status for quick review"
+        },
+        {
+          "label": "Telemetry",
+          "detail": "Trace flows and performance across network"
+        }
+      ]
+    }
+  }
+]

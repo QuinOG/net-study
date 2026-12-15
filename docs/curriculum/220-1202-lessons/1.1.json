@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Match desktop and mobile OS roles",
+    "opening": "Desktop and mobile systems differ in hardware, interface, and management.",
+    "paragraphs": [
+      "Windows, Linux, macOS, and ChromeOS are workstation systems; iOS, iPadOS, and Android target mobile devices.",
+      "Choose an OS that supports required applications, management controls, and device hardware. NTFS and ReFS are Windows-oriented; APFS is native to Apple; ext4 and XFS are Linux formats; FAT32, exFAT, and ReFS have distinct compatibility and capability limits. Check filesystem support on both ends before moving data."
+    ],
+    "example": "A store runs a Windows-only label program at checkout. An Android tablet works for stock counts because the inventory app supports touch and the built-in camera.",
+    "visual": {
+      "kind": "compare",
+      "title": "Match desktop and mobile OS roles",
+      "items": [
+        {
+          "label": "Desktop",
+          "detail": "Run workstation applications"
+        },
+        {
+          "label": "Mobile",
+          "detail": "Manage touch, sensors and app permissions"
+        }
+      ]
+    },
+    "question": "A team moves 8 GB video files between a Windows PC and a Mac on one removable disk. Neither needs OS-specific permissions. Which format is the best fit?",
+    "choices": [
+      "FAT32",
+      "exFAT, after confirming both systems support it",
+      "APFS",
+      "ext4"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. FAT32 has broad compatibility, but its 4 GB maximum file size blocks this transfer.",
+      "Correct. exFAT supports files larger than 4 GB and is commonly supported by both systems. Verify the exact OS and device support before formatting.",
+      "Not the best choice. APFS is native to Apple systems and is not a dependable writable choice for Windows without additional software.",
+      "Not the best choice. ext4 is a Linux filesystem and is not natively writable across this Windows and macOS workflow."
+    ]
+  },
+  {
+    "title": "Choose a filesystem and check lifecycle limits",
+    "opening": "Filesystem choice depends on operating systems, features, and lifecycle.",
+    "paragraphs": [
+      "NTFS supports Windows permissions and journaling; ReFS targets resilient Windows storage use; APFS supports Apple features; ext4 and XFS are Linux options.",
+      "FAT32 has broad device support but a 4 GB per-file limit. exFAT is useful for removable media but lacks some filesystem permissions and journaling. An OS at end-of-life no longer receives normal vendor security updates; replacing it does not automatically solve a disk-format mismatch. Back up and verify readability before reformatting.",
+      "A shared Windows volume using ReFS can detect corruption with integrity streams and repair data when a healthy redundant copy exists. XFS is a journaling filesystem common on Linux servers. Neither is a substitute for a backup."
+    ],
+    "example": "A Windows team needs different folder permissions for payroll and sales. NTFS supports those access lists. An exFAT volume would lose them.",
+    "visual": {
+      "kind": "compare",
+      "title": "Choose a filesystem and check lifecycle limits",
+      "items": [
+        {
+          "label": "NTFS",
+          "detail": "Windows file permissions"
+        },
+        {
+          "label": "APFS",
+          "detail": "Modern Apple storage"
+        },
+        {
+          "label": "ext4",
+          "detail": "Common Linux filesystem"
+        },
+        {
+          "label": "exFAT",
+          "detail": "Large files across platforms"
+        }
+      ]
+    },
+    "question": "A replacement laptop cannot mount an old drive. The old OS is end-of-life, and the drive contains the only copy of project files. What is the safest first action?",
+    "choices": [
+      "Reformat the drive as exFAT immediately",
+      "Back up the files through a compatible system",
+      "Keep the old OS online because the drive still mounts",
+      "Convert the drive to APFS without checking the replacement OS"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Formatting destroys existing filesystem structures and may lose the only copy of the files.",
+      "Correct. First preserve the data using a system that can read the current format. Then move to a supported OS and select a format compatible with both endpoints.",
+      "Not the best choice. An end-of-life OS lacks current vendor support and remains an exposure even if it can read the drive.",
+      "Not the best choice. The replacement OS may not support APFS. Confirm compatibility and preserve the data before changing formats."
+    ]
+  }
+]

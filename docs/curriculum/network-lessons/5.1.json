@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Gather symptoms and identify recent changes",
+    "opening": "Several employees report that the timekeeping website stopped loading after lunch. Email and other sites still work. You need to learn what failed before changing network settings.",
+    "paragraphs": [
+      "Start by defining the problem in observable terms. Ask who is affected, which device and application they use, when the failure began, and the exact error message. Record whether the failure is constant or intermittent.",
+      "Compare affected users with users who still have service. If one device fails while a nearby device works, the fault may be local to that device or its connection. If an entire floor fails, check shared equipment or services on that path.",
+      "Ask what changed shortly before the problem began. A software update, moved cable, new firewall rule, or changed DNS setting can narrow the search. A recent change is a clue, not proof of cause.",
+      "Try to reproduce the issue with permission and without exposing private information. Test one variable at a time, such as opening the same site from another approved device. Keep separate reports as separate problems unless evidence connects them.",
+      "Write down the time, affected systems, symptoms, and tests. A clear baseline lets another technician repeat the checks and helps distinguish a new symptom from normal behavior."
+    ],
+    "example": "Two users cannot open the timekeeping site, but they can reach other websites. A third user can open it. The two affected users share the same office subnet. You record the error, test the site from an approved device on that subnet, and ask whether any network changes occurred after lunch.",
+    "question": "A user says a file share is slow. Which first action gives the most useful evidence before you change a setting?",
+    "choices": [
+      "Replace the user's switch port configuration",
+      "Ask when the slowdown began, what files and devices are affected, and whether anything changed",
+      "Restart the file server immediately"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Changing a port before identifying the scope can create another problem and does not establish a cause.",
+      "Correct. The onset, scope, and recent changes define symptoms and guide a testable theory.",
+      "Restarting can interrupt other users and erase useful evidence. First gather symptoms and check scope."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Gather symptoms and identify recent changes",
+      "items": [
+        {
+          "label": "Scope",
+          "detail": "Record who what when and error"
+        },
+        {
+          "label": "Compare",
+          "detail": "Check affected and unaffected users"
+        },
+        {
+          "label": "Recent changes",
+          "detail": "Look for events near failure onset"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Form and test a probable cause",
+    "opening": "A staff laptop can reach the office gateway but cannot open one internal application. A technician must choose a first theory that can be tested safely.",
+    "paragraphs": [
+      "Use the symptoms to form a probable cause, which is a specific explanation that predicts what a check will show. For example, if a service name fails but its server address works, name resolution is a stronger theory than a broken cable.",
+      "Question obvious assumptions. A user's report that 'the network is down' may mean one application, one name, or one device is failing. Compare a known working service and a known working device when permitted.",
+      "You can test layer by layer through the Open Systems Interconnection (OSI) model, starting with the physical connection and moving toward the application. You can also start at the application and move downward if evidence points there.",
+      "Divide and conquer checks a point between the endpoints to narrow the fault. For example, if a client reaches its local gateway but not a remote server, inspect the route or an intermediate device next. A failed test narrows the path; it does not always identify the exact faulty device.",
+      "Change one test condition at a time and record the expected and actual result. If evidence rejects the theory, form another theory or escalate with the observations collected."
+    ],
+    "example": "The laptop opens the application by server IP address but not by its usual name. The theory is that DNS name resolution is failing. You use an approved lookup utility to query the configured DNS server. If it returns the expected address, the theory is weakened and the next check should examine the application connection itself.",
+    "question": "A desktop cannot reach any website. It can ping its configured default gateway, but a coworker's desktop works. What is the best next step?",
+    "choices": [
+      "Assume the internet provider is down and open a provider ticket",
+      "Replace the office router",
+      "Check the desktop's name resolution and route settings, guided by the specific failed tests"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A working gateway and a working coworker make a broad provider outage less likely. Gather more specific evidence before escalation.",
+      "Replacing shared equipment is a high-impact action without evidence that it is the cause.",
+      "Correct. Local name resolution or route settings are plausible causes. Check them one at a time and use the results to select the next test."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Form and test a probable cause",
+      "items": [
+        {
+          "label": "Hypothesis",
+          "detail": "Predict a specific observable result"
+        },
+        {
+          "label": "Test",
+          "detail": "Check the prediction with targeted evidence"
+        },
+        {
+          "label": "Revise",
+          "detail": "Update the cause when evidence disagrees"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Plan and apply a low-impact fix",
+    "opening": "A network technician confirms that one conference room switch port has the wrong access VLAN. Before correcting it, the technician considers who could lose service and how to restore the prior state.",
+    "paragraphs": [
+      "After a test confirms the cause, plan a fix that addresses it while limiting effects on other users. An access VLAN is the local network assigned to a switch port. Correcting the affected port is narrower than changing the VLAN on a shared trunk.",
+      "Review the intended configuration and applicable change process. Confirm the device, port, target value, and current value. A saved configuration or change record helps you restore the previous state if the fix causes an unexpected result.",
+      "Consider timing, dependencies, and impact. A change to a single unused port may have little effect. A change to a core route or shared switch can interrupt many services and may need approval or a maintenance window.",
+      "Apply one planned change at a time, using authorized access. Avoid broad resets or unrelated updates during diagnosis because they make cause and effect harder to identify.",
+      "If the fix exceeds your access or risk authority, stop and escalate with the evidence, proposed action, expected impact, and rollback plan. Escalation is a normal step when the safe next action belongs to another team."
+    ],
+    "example": "A conference room device is connected to switch port 1/0/18. The approved port record says it belongs to VLAN 30, but the current configuration assigns VLAN 10. You document the current setting, confirm no other devices depend on the port, then change only that port to VLAN 30 under the change process.",
+    "question": "A verified route error affects one branch subnet. Which repair plan best limits risk?",
+    "choices": [
+      "Change the documented incorrect route during the approved window, record its prior value, and prepare a rollback",
+      "Reset the branch router to factory defaults",
+      "Change all routes at once, then check which change helped"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The plan targets the confirmed fault, accounts for impact, and provides a way to restore service if needed.",
+      "A factory reset can remove unrelated configuration and interrupt the entire branch. It is not a narrow fix for one route.",
+      "Changing many routes at once increases risk and obscures which change caused the result."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan and apply a low-impact fix",
+      "items": [
+        {
+          "label": "Limit scope",
+          "detail": "Change only the affected component"
+        },
+        {
+          "label": "Plan rollback",
+          "detail": "Prepare a safe way to restore settings"
+        },
+        {
+          "label": "Apply",
+          "detail": "Make the smallest effective correction"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Verify service and document the result",
+    "opening": "A technician corrects a DHCP scope setting after several laptops receive unusable addresses. The network link now appears active, but the technician still needs to confirm that users can work normally.",
+    "paragraphs": [
+      "Verification checks the service that failed and the related functions that could have been affected. A link light alone does not prove that a client received a correct address or can reach its required server.",
+      "Repeat the original test under the same conditions when possible. Check the client's address, subnet mask, default gateway, and DNS server if those settings relate to the fault. Confirm that the intended application or destination works.",
+      "Check for side effects within the affected scope. A corrected DHCP setting should not cause clients in another subnet to receive addresses from the wrong pool. Use normal monitoring and user confirmation where appropriate.",
+      "If service still fails, do not mark the issue resolved. Reassess the theory, capture the new evidence, and continue with a safe test or escalate.",
+      "Document symptoms, tests, cause, action, verification, and any follow-up. Clear records support handoff, future troubleshooting, and preventive work such as correcting a configuration template."
+    ],
+    "example": "After correcting the DHCP pool, the technician renews the address on one affected laptop. It receives an address in the correct subnet, can reach the gateway, resolves the application name, and opens the application. The technician checks a second laptop, records the scope correction, and closes the incident with the test results.",
+    "question": "After replacing a failed access point, users can see the wireless network name. What should the technician do before closing the incident?",
+    "choices": [
+      "Assume service is restored because the network name appears",
+      "Verify a client can join, receive expected network settings, and reach the required service, then document the result",
+      "Delete the original incident notes to avoid confusion"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A visible network name does not confirm successful association, address assignment, or application access.",
+      "Correct. Testing the user path confirms service, and the record preserves what was changed and observed.",
+      "Incident notes are evidence. Keep them and add the outcome rather than deleting the troubleshooting history."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Verify service and document the result",
+      "items": [
+        {
+          "label": "Repeat test",
+          "detail": "Retest the original failing service"
+        },
+        {
+          "label": "Check impact",
+          "detail": "Confirm related services still work"
+        },
+        {
+          "label": "Document",
+          "detail": "Record evidence fix and outcome"
+        }
+      ]
+    }
+  }
+]

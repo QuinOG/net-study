@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Read POST and power symptoms",
+    "opening": "A workstation shuts down under load, sometimes shows a blank screen, and recorded a POST beep pattern.",
+    "paragraphs": [
+      "POST checks hardware during startup. Beeps or proprietary crash screens can narrow the fault, but codes vary by vendor. Record the exact pattern and check system documentation before replacing parts.",
+      "No power suggests checking outlet, cable, PSU switch, connectors, and front-panel path. A blank screen can involve display path, graphics, memory, or board. Sluggish performance and app crashes can have several causes; avoid assuming a single failed part.",
+      "Overheating, random shutdown, fan noise, burning smell, and swollen capacitors point to cooling or electrical faults. Burning odor or visible damage is a stop condition: disconnect safely and escalate rather than repeatedly powering the system.",
+      "An inaccurate clock after power loss can indicate a weak CMOS battery or settings that do not persist. Note whether the system also resets other firmware settings.",
+      "An application that crashes while the operating system and other apps remain stable points first toward that app, its data, or a compatibility issue. If several unrelated apps fail after a memory or firmware change, broaden diagnosis to shared system causes. Record the error and recent changes before reinstalling or resetting.",
+      "Use the exact system or board documentation to interpret POST beeps and proprietary crash codes. A date/time reset after power loss suggests checking the CMOS battery and persistence settings. A single application crash calls for recording errors and recent changes before system-wide hardware replacement. Burning smell, swollen capacitors, or unsafe electrical symptoms require stopping use and disconnecting power safely.",
+      "For no-power symptoms, begin with the outlet, cable, PSU switch, and external connections. Do not open a PSU. For thermal shutdowns, check fan operation, heatsink contact, airflow, and temperature evidence before replacing parts. Record POST codes and consult the system vendor's code reference because meanings vary by model."
+    ],
+    "example": "A vendor-documented memory POST code appears. The technician records it, powers down and unplugs, follows ESD precautions, then tests compatible DIMMs in documented slots. One module fails while another passes, isolating the suspect module before replacement.",
+    "visual": {
+      "kind": "flow",
+      "title": "Startup fault path",
+      "items": [
+        {
+          "label": "Power",
+          "detail": "Fans and board receive power"
+        },
+        {
+          "label": "POST",
+          "detail": "Diagnostic LED marks stage"
+        },
+        {
+          "label": "Memory",
+          "detail": "Reseat and test safely"
+        }
+      ]
+    },
+    "question": "What is the best next step after a memory POST code?",
+    "choices": [
+      "Replace the motherboard because every POST code proves board failure",
+      "Record the code, consult the system reference, and test compatible memory with power disconnected and ESD controls",
+      "Keep rebooting until the warning clears",
+      "Apply thermal paste because all shutdowns under load are overheating"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Replace the motherboard because every POST code proves board failure is incorrect. The code narrows diagnosis but does not prove board failure.",
+      "Correct. Vendor references interpret the exact code; safe memory testing isolates a module or slot.",
+      "Keep rebooting until the warning clears is incorrect. Repeated starts do not diagnose the fault and may risk damage.",
+      "Apply thermal paste because all shutdowns under load are overheating is incorrect. Thermal paste does not address a memory code or every load shutdown."
+    ]
+  },
+  {
+    "title": "Isolate heat, memory, and board faults",
+    "opening": "A workstation slows during rendering, overheats, and crashes. A technician sees a swollen capacitor.",
+    "paragraphs": [
+      "Sluggish load performance can reflect thermal throttling, memory faults, CPU limits, or another bottleneck. Check temperatures, fans, heatsink seating, and airflow before assuming CPU failure.",
+      "Crashes can arise from unstable memory, heat, firmware, or software. Record timing and codes. If memory is suspected, use compatible known-good modules and documented slots, changing one variable at a time.",
+      "A swollen capacitor is visible board damage. Burning smell, damaged components, or repeated shutdowns require stopping use and disconnecting safely. Do not stress-test a visibly damaged board.",
+      "If the clock is wrong, check whether firmware settings reset after power removal; a CMOS battery may be weak. Keep this separate from heat symptoms unless evidence connects them."
+    ],
+    "example": "A rendering PC reaches 95°C, its CPU fan stalls, and it shuts down. The technician stops work, powers down, checks fan connection and heatsink seating, repairs the cooling fault, then briefly retests temperatures. If a swollen capacitor were also present, they would stop and escalate instead.",
+    "visual": {
+      "kind": "flow",
+      "title": "Thermal fault isolation",
+      "items": [
+        {
+          "label": "Observe",
+          "detail": "Compare load temperature"
+        },
+        {
+          "label": "Inspect",
+          "detail": "Check fan and heatsink"
+        },
+        {
+          "label": "Retest",
+          "detail": "Repeat workload after repair"
+        }
+      ]
+    },
+    "question": "The system has a swollen capacitor and burning smell. What should the technician do?",
+    "choices": [
+      "Continue a stress test to capture a crash code",
+      "Disconnect power safely, stop use, and document damage for repair or board replacement",
+      "Replace CMOS battery and return it to service",
+      "Disable the fan warning in firmware"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Continue a stress test to capture a crash code is incorrect. Stress testing increases risk with visible electrical damage.",
+      "Correct. Physical damage and burning odor require taking the system out of service.",
+      "Replace CMOS battery and return it to service is incorrect. A CMOS battery does not address a swollen capacitor or burning smell.",
+      "Disable the fan warning in firmware is incorrect. Hiding a warning does not correct the hardware fault."
+    ]
+  }
+]

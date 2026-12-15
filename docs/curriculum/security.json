@@ -1,0 +1,374 @@
+[
+  {
+    "code": "SY0-801",
+    "title": "Security+",
+    "source": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf",
+    "domains": [
+      {
+        "name": "General Security Concepts",
+        "weight": 16,
+        "items": [
+          {
+            "id": "1.1",
+            "title": "Security principles and controls",
+            "lessons": [
+              "Confidentiality, integrity, and availability",
+              "Identity checks and access decisions",
+              "Layered defense and least privilege",
+              "Control categories and purposes"
+            ],
+            "check": "Classify four safeguards by category and purpose, then identify the security principle each supports.",
+            "assets": []
+          },
+          {
+            "id": "1.2",
+            "title": "Secure change management",
+            "lessons": [
+              "Change requests and ownership",
+              "Impact, dependencies, and test results",
+              "Approval and maintenance windows",
+              "Backout plans and change records"
+            ],
+            "check": "Review a proposed firewall change and identify its approver, dependencies, test evidence, maintenance window, and rollback step.",
+            "assets": []
+          },
+          {
+            "id": "1.3",
+            "title": "Cryptographic solutions",
+            "lessons": [
+              "Hashing, salting, and obfuscation",
+              "Symmetric and public key encryption",
+              "Certificates and trust chains",
+              "Signatures, key handling, and encryption scope"
+            ],
+            "check": "Choose an appropriate way to protect a stored password, verify a downloaded file, and encrypt a confidential transfer.",
+            "assets": [
+              "encryption"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Threats, Vulnerabilities, and Attacks",
+        "weight": 24,
+        "items": [
+          {
+            "id": "2.1",
+            "title": "Threat and vulnerability characteristics",
+            "lessons": [
+              "Threat sources and intelligence",
+              "Likelihood and impact",
+              "Vulnerability records and scoring",
+              "Prioritize by risk and exposure"
+            ],
+            "check": "Rank three patch findings using severity, asset exposure, likely impact, and available mitigations.",
+            "assets": []
+          },
+          {
+            "id": "2.2",
+            "title": "Threat actors and motives",
+            "lessons": [
+              "Common actor types",
+              "Resources and capability",
+              "Financial, political, and personal motives",
+              "Use context to assess likely intent"
+            ],
+            "check": "Given three incident summaries, identify the most likely actor category and motive supported by each set of facts.",
+            "assets": []
+          },
+          {
+            "id": "2.3",
+            "title": "Threat vectors and sources",
+            "lessons": [
+              "Messages, attachments, and browser content",
+              "Network and remote access paths",
+              "People, devices, and physical access",
+              "Third-party and supply chain exposure"
+            ],
+            "check": "Map each entry point in a short incident report to its vector and name one defensive control for it.",
+            "assets": []
+          },
+          {
+            "id": "2.4",
+            "title": "Vulnerabilities and attack surfaces",
+            "lessons": [
+              "Unsupported and unmanaged assets",
+              "Exposed services and applications",
+              "Code, credentials, and configuration flaws",
+              "Cloud, mobile, and AI-related exposure"
+            ],
+            "check": "Inspect an asset inventory and configuration summary, then list the three exposures to fix first and why.",
+            "assets": []
+          },
+          {
+            "id": "2.5",
+            "title": "Indicators of malicious activity",
+            "lessons": [
+              "Malware and physical warning signs",
+              "Network and social engineering indicators",
+              "Application and credential attack signs",
+              "Correlate indicators of compromise"
+            ],
+            "check": "Correlate a set of sanitized login and endpoint alerts, state the likely incident, and select the next defensive response.",
+            "assets": []
+          },
+          {
+            "id": "2.6",
+            "title": "Risks in AI use",
+            "lessons": [
+              "Model and training data manipulation",
+              "Prompt injection and unsafe outputs",
+              "Privacy, bias, and explainability",
+              "Limit access and validate AI results"
+            ],
+            "check": "Review an AI assistant workflow and identify where sensitive data could leak and what guardrails to add.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Security Architecture",
+        "weight": 19,
+        "items": [
+          {
+            "id": "3.1",
+            "title": "Architecture models and tradeoffs",
+            "lessons": [
+              "Cloud and on-premises models",
+              "Segmentation and air gaps",
+              "Microservices and infrastructure as code",
+              "Compare ownership, risk, resilience, and cost"
+            ],
+            "check": "Recommend an architecture for a small service using its data location, availability, staffing, and recovery requirements.",
+            "assets": []
+          },
+          {
+            "id": "3.2",
+            "title": "Protect infrastructure architecture",
+            "lessons": [
+              "Place assets in security zones",
+              "Apply Zero Trust checks",
+              "Control remote and service access",
+              "Manage identities and failure modes"
+            ],
+            "check": "Mark trust boundaries on a small network diagram and assign access controls to users, devices, and services.",
+            "assets": [
+              "L3",
+              "topology",
+              "firewall"
+            ]
+          },
+          {
+            "id": "3.3",
+            "title": "Protect data through its life cycle",
+            "lessons": [
+              "Classify structured and unstructured data",
+              "Protect data at rest, in use, and in transit",
+              "Select masking, tokens, hashes, or encryption",
+              "Assign data roles and handling rules"
+            ],
+            "check": "Create a handling plan for a customer record covering its classification, access, storage, sharing, retention, and disposal.",
+            "assets": [
+              "encryption"
+            ]
+          },
+          {
+            "id": "3.4",
+            "title": "Resilience and recovery",
+            "lessons": [
+              "Redundancy and recovery sites",
+              "Backups, retention, and restoration tests",
+              "Failover and continuity exercises",
+              "Set recovery metrics and capacity"
+            ],
+            "check": "Choose a backup and recovery design that meets stated recovery time and recovery point limits, then explain how to test it.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Security Operations",
+        "weight": 27,
+        "items": [
+          {
+            "id": "4.1",
+            "title": "Apply defensive controls",
+            "lessons": [
+              "Harden and segment systems",
+              "Choose endpoint and network detection",
+              "Filter traffic and control applications",
+              "Protect email, repositories, and operating systems"
+            ],
+            "check": "Select layered controls for a small office scenario and explain what each control prevents or detects.",
+            "assets": [
+              "L3",
+              "firewall"
+            ]
+          },
+          {
+            "id": "4.2",
+            "title": "Manage technology assets",
+            "lessons": [
+              "Plan and acquire assets",
+              "Assign ownership and record inventory",
+              "Track software and data changes",
+              "Decommission and dispose securely"
+            ],
+            "check": "Complete an asset record for a departing employee's laptop, software, and stored data through secure disposal.",
+            "assets": []
+          },
+          {
+            "id": "4.3",
+            "title": "Manage vulnerabilities",
+            "lessons": [
+              "Find issues with scans and reviews",
+              "Prioritize by severity and business context",
+              "Choose and document remediation",
+              "Verify fixes and report results"
+            ],
+            "check": "Turn a vulnerability scan summary into a prioritized remediation ticket with verification evidence and a report audience.",
+            "assets": []
+          },
+          {
+            "id": "4.4",
+            "title": "Monitor and alert",
+            "lessons": [
+              "Collect system and application events",
+              "Aggregate and tune alerts",
+              "Choose monitoring tools and protocols",
+              "Use dashboards and network telemetry"
+            ],
+            "check": "Given sample event records, define one useful alert condition and identify the data source that can confirm it.",
+            "assets": []
+          },
+          {
+            "id": "4.5",
+            "title": "Manage identity and access",
+            "lessons": [
+              "Provision and verify identities",
+              "Compare access models and account types",
+              "Use federation, SSO, and MFA",
+              "Review permissions and credential policy"
+            ],
+            "check": "Grant a temporary worker the minimum role needed for a task, select an authentication method, and state when to revoke access.",
+            "assets": []
+          },
+          {
+            "id": "4.6",
+            "title": "Automate secure operations",
+            "lessons": [
+              "Automate repeatable account and resource tasks",
+              "Set desired state and workflow triggers",
+              "Add guardrails and human review",
+              "Assess deployment risk and AI use"
+            ],
+            "check": "Design a safe account provisioning workflow with validation, approval, logging, and a recovery step.",
+            "assets": []
+          },
+          {
+            "id": "4.7",
+            "title": "Respond to incidents",
+            "lessons": [
+              "Prepare roles, playbooks, and exercises",
+              "Identify and investigate incidents",
+              "Contain, eradicate, and restore",
+              "Notify stakeholders and record lessons"
+            ],
+            "check": "Order the response actions for a lost work laptop and identify who must be notified before data is restored.",
+            "assets": []
+          },
+          {
+            "id": "4.8",
+            "title": "Use evidence in investigations",
+            "lessons": [
+              "Choose logs and telemetry by question",
+              "Preserve files and system images",
+              "Check evidence integrity and custody",
+              "Parse records and involve stakeholders"
+            ],
+            "check": "Select evidence sources for an unauthorized login investigation and document how to preserve and correlate them.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Security Program Management and Oversight",
+        "weight": 14,
+        "items": [
+          {
+            "id": "5.1",
+            "title": "Governance and security artifacts",
+            "lessons": [
+              "Distinguish policies, standards, and guidelines",
+              "Use procedures and runbooks consistently",
+              "Connect plans to business needs",
+              "Keep artifacts current and approved"
+            ],
+            "check": "Choose the right artifact to set a rule, describe a routine task, and guide recovery in a stated scenario.",
+            "assets": []
+          },
+          {
+            "id": "5.2",
+            "title": "Manage organizational risk",
+            "lessons": [
+              "Identify assets, owners, and risks",
+              "Estimate likelihood and impact",
+              "Select treatment and record residual risk",
+              "Review risk with business stakeholders"
+            ],
+            "check": "Complete a brief risk register entry with owner, likelihood, impact, treatment, and residual risk for a lost-device scenario.",
+            "assets": []
+          },
+          {
+            "id": "5.3",
+            "title": "Manage third-party risk",
+            "lessons": [
+              "Screen vendors and perform due diligence",
+              "Match agreements to service needs",
+              "Monitor assurance and service performance",
+              "Account for legal, location, and lock-in limits"
+            ],
+            "check": "Review a vendor proposal and list the contract terms, evidence, and monitoring checks needed before approval.",
+            "assets": []
+          },
+          {
+            "id": "5.4",
+            "title": "Meet security compliance duties",
+            "lessons": [
+              "Train and monitor compliance",
+              "Protect privacy rights and choices",
+              "Follow legal holds and retention duties",
+              "Assess consequences and report gaps"
+            ],
+            "check": "Given a data request and retention rule, decide what to disclose, restrict, preserve, and document.",
+            "assets": []
+          },
+          {
+            "id": "5.5",
+            "title": "Audit and assessment activities",
+            "lessons": [
+              "Set scope and gather evidence",
+              "Compare internal, external, and gap reviews",
+              "Use frameworks and benchmarks",
+              "Define authorized test boundaries"
+            ],
+            "check": "Draft a short assessment scope that names systems, evidence, responsible parties, and allowed testing limits.",
+            "assets": []
+          },
+          {
+            "id": "5.6",
+            "title": "Build effective security awareness",
+            "lessons": [
+              "Match training to role and risk",
+              "Choose a useful delivery method",
+              "Teach reporting and safe handling",
+              "Measure behavior and improve training"
+            ],
+            "check": "Create a targeted training plan for staff handling suspicious messages and choose a metric that measures reporting behavior.",
+            "assets": []
+          }
+        ]
+      }
+    ]
+  }
+]

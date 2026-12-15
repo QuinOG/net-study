@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Trace print jobs through queue and driver",
+    "opening": "One employee's job remains pending in a shared queue, but other users print successfully.",
+    "paragraphs": [
+      "A job passes through application, local/server queue, driver, connection, and printer. When one user is affected, compare queue selection, permissions, job format, and driver with a working user before troubleshooting hardware.",
+      "Pending jobs or a frozen queue may involve a stuck job, spooler, server queue, or connectivity. Cancel only the affected job when possible; restart a service or clear a queue under site procedure, preserving other users? work.",
+      "Garbled output can signal a wrong or corrupt driver. Orientation may be a document or driver setting. A tray warning points to tray sensing/configuration; connectivity requires checking device and network path.",
+      "Confirm with a small test page and affected application. If all users fail, investigate shared queue/server/network/printer; if one user fails, focus on that path.",
+      "If one user fails, inspect that client queue and driver; if every user fails, check the shared printer, server, address, and network. Repeating jams suggest the same feed path or worn roller. Faded, speckled, garbled, or echoed output points to different consumables or imaging components. Use the model procedure for jams and finishing units, then confirm with a test page.",
+      "When print quality is normal on an internal test page, isolate client queues, drivers, and job settings before replacing printer hardware. If only one user is affected, check that workstation first. If all clients are affected, trace the shared queue, connection, and printer configuration; match garbled output to driver or printer-language compatibility."
+    ],
+    "example": "One user's PDF stays pending; colleagues print, and the printer test page succeeds. The technician verifies the shared queue, removes only the stuck job, installs the approved driver, and tests one page. Success isolates the user queue/driver path.",
+    "visual": {
+      "kind": "flow",
+      "title": "Print job path",
+      "items": [
+        {
+          "label": "App",
+          "detail": "Submit to selected printer"
+        },
+        {
+          "label": "Queue",
+          "detail": "Check stuck job"
+        },
+        {
+          "label": "Driver",
+          "detail": "Confirm model and OS"
+        },
+        {
+          "label": "Device",
+          "detail": "Check shared failures"
+        }
+      ]
+    },
+    "question": "Other users print and the device test page works, but one user's jobs stay pending. What should be checked first?",
+    "choices": [
+      "Replace fuser because the local test page works",
+      "Inspect that user's queue, pending job, permissions, and driver",
+      "Clear everyone's jobs and restart network switches",
+      "Replace paper tray because one workstation cannot see it"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Replace fuser because the local test page works is incorrect. A working device test and other users make a printer-wide fuser fault unlikely.",
+      "Correct. The evidence isolates the user path; inspect queue, job, access, and driver first.",
+      "Clear everyone's jobs and restart network switches is incorrect. This disrupts other users and is unsupported by a single-user symptom.",
+      "Replace paper tray because one workstation cannot see it is incorrect. A printer tray fault would not normally affect one workstation's queue only."
+    ]
+  },
+  {
+    "title": "Diagnose jams, quality, and connectivity",
+    "opening": "A printer creates faint pages with repeated marks, sometimes misfeeds sheets, and reports a tray warning.",
+    "paragraphs": [
+      "Faded output, lines, speckling, and echo images are quality symptoms. Match repeated marks to cartridge, drum, fuser, transfer component, or contamination using the service guide and test pages; do not replace parts by guesswork.",
+      "Jams, nonfeeding, and multipage misfeeds can involve paper condition, guides, rollers, tray loading, or sensors. Use specified paper, align guides, and follow documented jam removal direction.",
+      "A tray-not-recognized warning can mean improper seating, wrong size setting, obstructed sensor, or damaged tray. Compare configuration with loaded media, reseat, then inspect status.",
+      "Grinding, finishing faults, orientation, connectivity, and frozen queues concern different subsystems. Stop unusual mechanical noise and follow service procedures; test network reachability separately from print quality.",
+      "If print quality is normal but every user cannot reach a network printer, check address, link, and network reachability before changing toner or the print driver. If only stapled jobs fail while ordinary pages print, isolate the finishing option and job settings from the print path."
+    ],
+    "example": "A laser printer repeats a mark at the same interval. The technician prints a test page and checks the manufacturer pattern guide, which identifies drum circumference. They replace the specified drum per procedure and confirm the mark is gone. They separately reseat the tray and correct its paper size.",
+    "visual": {
+      "kind": "parts",
+      "title": "Thermal printer parts",
+      "items": [
+        {
+          "label": "Media",
+          "detail": "Must match print process"
+        },
+        {
+          "label": "Feed",
+          "detail": "Moves paper through device"
+        },
+        {
+          "label": "Thermal head",
+          "detail": "Heats image areas"
+        }
+      ]
+    },
+    "question": "A laser printer repeats a mark at the same position on each page while network printing works. What best diagnoses it?",
+    "choices": [
+      "Use a test page and service guide to match the pattern to an imaging component",
+      "Replace switch because marks indicate packet loss",
+      "Clear queue because pending jobs cause paper defects",
+      "Set landscape orientation to remove the mark"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A repeated physical pattern can identify a rotating component; use service evidence to target repair.",
+      "Replace switch because marks indicate packet loss is incorrect. Network faults can interrupt jobs but do not create recurring marks on paper.",
+      "Clear queue because pending jobs cause paper defects is incorrect. Queue state does not explain a consistent physical defect.",
+      "Set landscape orientation to remove the mark is incorrect. Orientation changes layout, not physical print quality."
+    ]
+  }
+]

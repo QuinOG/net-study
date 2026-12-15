@@ -2,7 +2,9 @@
 
 # Net Study (NetQuest)
 
-**Full-stack interactive computer networking platform with 8 games, Markdown learning modules, XP progression, achievements, and leaderboards.**
+[Certification roadmap and Supabase migration plan](docs/certification-sdlc.md)
+
+**Full-stack interactive computer networking platform with 7 games, certification courses, XP progression, achievements, and leaderboards.**
 
 ![React 19](https://img.shields.io/badge/React-19.2-149ECA?style=flat-square&logo=react&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8.1-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -20,7 +22,7 @@
   <img src="docs/redesign/phase-0/reference-screenshots/dark/1280/dashboard.png" alt="Net Study dashboard in dark theme" width="760" />
 </div>
 
-Net Study (branded in the interface as NetQuest) teaches networking concepts through 8 interactive browser games and structured Markdown lessons. Players can practice offline as guests or sign in to sync XP, streaks, achievements, daily challenges, and leaderboard rankings to MongoDB.
+Net Study (branded in the interface as NetQuest) teaches networking concepts through 331 lessons across A+, Network+ and Security+, 7 practice games and 7 extra labs. Players can practice offline as guests or sign in to sync XP, streaks, achievements, daily challenges, and leaderboard rankings to MongoDB.
 
 ## Games and lessons
 
@@ -39,7 +41,8 @@ Net Study (branded in the interface as NetQuest) teaches networking concepts thr
 
 ### Learning paths and progression
 
-- **Markdown lessons.** Seven lesson files under `public/modules/` render with `react-markdown`, `remark-gfm`, and syntax highlighting at `/dashboard/learning/module/:moduleId/lesson/:lessonId`.
+- **Network+ N10-009.** The app loads each objective from docs/curriculum/network-lessons/ using the order in docs/curriculum/network.json. After editing, run node docs/curriculum/build-reader.mjs and node docs/curriculum/check-reader.cjs to refresh and verify the standalone reader.
+- **Extra labs.** Seven lesson files under `public/modules/` render with `react-markdown`, `remark-gfm`, and syntax highlighting at `/dashboard/learning/module/:moduleId/lesson/:lessonId`.
 - **Guest and account modes.** `GuestUser.js` supports local play without registration. JWT authentication syncs progress to MongoDB.
 - **Audio and themes.** Howler plays sound effects from `public/sounds/`, and `useTheme.js` switches between light and dark themes.
 

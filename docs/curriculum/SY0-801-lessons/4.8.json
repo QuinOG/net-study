@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Choose logs and telemetry by question",
+    "opening": "Choose evidence that can answer the investigative question.",
+    "paragraphs": [
+      "Authentication and access/accounting records show who signed in and what they accessed; device, server, application, endpoint, and audit logs describe local actions.",
+      "Communication and network telemetry, including NetFlow/IPFIX, show connections and flow metadata; packet captures provide more detail. Physical access records and surveillance can corroborate presence. Vulnerability scans, automated reports, dashboards, and security tools add context but may not prove a specific action. Example: normalize a firewall timestamp from UTC and a server timestamp from local time before correlating a login, then preserve originals and record the conversion. NetFlow shows communicating endpoints and flow timing but not necessarily payload; packet capture may show protocol details but can be encrypted or incomplete. Endpoint logs give host activity, while surveillance corroborates presence rather than application actions. Hash collected exports and record custody transfers."
+    ],
+    "example": "To investigate a login followed by data transfer, correlate authentication and application audit logs with endpoint events and NetFlow/IPFIX around the same timestamps. A packet capture may clarify the session if one was retained; a dashboard summary alone may lack the underlying detail.",
+    "question": "To investigate a login followed by data transfer, correlate authentication and application audit logs with endpoint events and NetFlow/IPFIX around the same timestamps. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Use a vulnerability scan to determine exactly which user downloaded a file.",
+      "Use a dashboard summary as conclusive proof without checking its underlying source records.",
+      "Use surveillance footage alone to establish what an authenticated user did inside an application.",
+      "A packet capture may clarify the session if one was retained; a dashboard summary alone may lack the underlying detail."
+    ],
+    "answer": 3,
+    "feedback": [
+      "This is not the best choice. Use a vulnerability scan to determine exactly which user downloaded a file. Choose evidence that can answer the investigative question. Authentication and access/accounting records show who signed in and what they accessed; de",
+      "This is not the best choice. Use a dashboard summary as conclusive proof without checking its underlying source records. Choose evidence that can answer the investigative question. Authentication and access/accounting records show who signed in and what they accessed; de",
+      "This is not the best choice. Use surveillance footage alone to establish what an authenticated user did inside an application. Choose evidence that can answer the investigative question. Authentication and access/accounting records show who signed in and what they accessed; de",
+      "Correct. Choose evidence that can answer the investigative question. Authentication and access/accounting records show who signed in and what they accessed; device, server, application, endpoint, and audit logs describe local actions. Communication and network telemetry, including NetFlow/IPFIX, show connections and flow metadata; packet captures provide more detail. Physical access records and surveillance can corroborate presence. Vulnerability scans, automated reports, dashboards, and security tools add context but may not prove a specific action."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose logs and telemetry by question",
+      "items": [
+        {
+          "label": "Log",
+          "detail": "Use event records to explain actions"
+        },
+        {
+          "label": "Telemetry",
+          "detail": "Use measurements to show system behavior"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Preserve files and system images",
+    "opening": "Preservation keeps relevant data in a state suitable for later analysis.",
+    "paragraphs": [
+      "Identify scope and authority, isolate volatile systems when needed, record system time and collection method, and capture files or a forensic image using approved procedures.",
+      "Avoid analyzing the only original when a verified working copy is available. Document tools, operator, timestamps, and any changes caused by collection."
+    ],
+    "example": "For a potentially compromised laptop, responders record its asset ID and displayed time, isolate it according to the response plan, and create a forensic image with a documented tool. They calculate a hash, secure the original, and analyze a verified copy.",
+    "question": "For a potentially compromised laptop, responders record its asset ID and displayed time, isolate it according to the response plan, and create a forensic image with a documented tool. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "They calculate a hash, secure the original, and analyze a verified copy.",
+      "Open and inspect the original files before making a documented copy.",
+      "Capture only a screenshot of the alert, because it preserves all underlying endpoint evidence.",
+      "Shut down every system immediately without considering volatile evidence or response procedures."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Preservation keeps relevant data in a state suitable for later analysis. Identify scope and authority, isolate volatile systems when needed, record system time and collection method, and capture files or a forensic image using approved procedures. Avoid analyzing the only original when a verified working copy is available. Document tools, operator, timestamps, and any changes caused by collection.",
+      "This is not the best choice. Open and inspect the original files before making a documented copy. Preservation keeps relevant data in a state suitable for later analysis. Identify scope and authority, isolate volatile systems when needed, record sy",
+      "This is not the best choice. Capture only a screenshot of the alert, because it preserves all underlying endpoint evidence. Preservation keeps relevant data in a state suitable for later analysis. Identify scope and authority, isolate volatile systems when needed, record sy",
+      "This is not the best choice. Shut down every system immediately without considering volatile evidence or response procedures. Preservation keeps relevant data in a state suitable for later analysis. Identify scope and authority, isolate volatile systems when needed, record sy"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Preserve files and system images",
+      "items": [
+        {
+          "label": "Files",
+          "detail": "Copy relevant data with metadata intact"
+        },
+        {
+          "label": "Image",
+          "detail": "Capture system state for later analysis"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check evidence integrity and custody",
+    "opening": "File and log integrity checks help detect alteration.",
+    "paragraphs": [
+      "Cryptographic hashes can show whether a collected copy changed after hashing, but cannot alone prove that the source was authentic or collection was correct.",
+      "Chain-of-custody records identify the evidence, collector, timestamp, purpose, storage location, and every transfer. Restrict access and use tamper-evident storage; document any gap promptly."
+    ],
+    "example": "A responder hashes a collected log archive at acquisition, records the value and tool in the evidence form, then hashes it again before transfer to the examiner. Matching hashes support unchanged content since acquisition; the signed custody log records who handled it.",
+    "question": "A responder hashes a collected log archive at acquisition, records the value and tool in the evidence form, then hashes it again before transfer to the examiner. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Treat a matching hash as proof that the original source was authentic and properly collected.",
+      "Matching hashes support unchanged content since acquisition; the signed custody log records who handled it.",
+      "Record only the first collector, since later evidence transfers do not affect chain of custody.",
+      "Store the evidence in a shared writable folder so investigators can annotate it directly."
+    ],
+    "answer": 1,
+    "feedback": [
+      "This is not the best choice. Treat a matching hash as proof that the original source was authentic and properly collected. File and log integrity checks help detect alteration. Cryptographic hashes can show whether a collected copy changed after hashing, but cannot alone p",
+      "Correct. File and log integrity checks help detect alteration. Cryptographic hashes can show whether a collected copy changed after hashing, but cannot alone prove that the source was authentic or collection was correct. Chain-of-custody records identify the evidence, collector, timestamp, purpose, storage location, and every transfer. Restrict access and use tamper-evident storage; document any gap promptly.",
+      "This is not the best choice. Record only the first collector, since later evidence transfers do not affect chain of custody. File and log integrity checks help detect alteration. Cryptographic hashes can show whether a collected copy changed after hashing, but cannot alone p",
+      "This is not the best choice. Store the evidence in a shared writable folder so investigators can annotate it directly. File and log integrity checks help detect alteration. Cryptographic hashes can show whether a collected copy changed after hashing, but cannot alone p"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check evidence integrity and custody",
+      "items": [
+        {
+          "label": "Integrity",
+          "detail": "Hash evidence before and after transfer"
+        },
+        {
+          "label": "Custody",
+          "detail": "Log each handler time and action"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Parse records and involve stakeholders",
+    "opening": "Normalize timestamps, time zones, host identifiers, and account names before correlating records.",
+    "paragraphs": [
+      "Preserve original records and note parsing rules so transformed data can be reproduced.",
+      "Join events by reliable identifiers and a bounded time window, then distinguish observed facts from hypotheses. Involve system owners for context, privacy/legal staff for handling constraints, and investigators for evidence requirements."
+    ],
+    "example": "Authentication logs use UTC while a server audit file uses local time. Convert both to a documented common timeline, correlate by account and source address, retain the originals, and ask the service owner whether a scheduled job explains the activity before labeling it malicious.",
+    "question": "Authentication logs use UTC while a server audit file uses local time. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Change the original timestamps into local time and discard source records to simplify comparison.",
+      "Correlate events by display name alone without accounting for time zones or shared accounts.",
+      "Convert both to a documented common timeline, correlate by account and source address, retain the originals, and ask the service owner whether a scheduled job explains the activity before labeling it malicious.",
+      "Treat a matched timestamp as proof of malicious intent without checking system-owner context."
+    ],
+    "answer": 2,
+    "feedback": [
+      "This is not the best choice. Change the original timestamps into local time and discard source records to simplify comparison. Normalize timestamps, time zones, host identifiers, and account names before correlating records. Preserve original records and note parsing rules so ",
+      "This is not the best choice. Correlate events by display name alone without accounting for time zones or shared accounts. Normalize timestamps, time zones, host identifiers, and account names before correlating records. Preserve original records and note parsing rules so ",
+      "Correct. Normalize timestamps, time zones, host identifiers, and account names before correlating records. Preserve original records and note parsing rules so transformed data can be reproduced. Join events by reliable identifiers and a bounded time window, then distinguish observed facts from hypotheses. Involve system owners for context, privacy/legal staff for handling constraints, and investigators for evidence requirements.",
+      "This is not the best choice. Treat a matched timestamp as proof of malicious intent without checking system-owner context. Normalize timestamps, time zones, host identifiers, and account names before correlating records. Preserve original records and note parsing rules so "
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Parse records and involve stakeholders",
+      "items": [
+        {
+          "label": "Parsing",
+          "detail": "Normalize fields to compare event records"
+        },
+        {
+          "label": "Stakeholders",
+          "detail": "Add system and business context"
+        }
+      ]
+    }
+  }
+]

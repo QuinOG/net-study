@@ -1,0 +1,175 @@
+[
+  {
+    "title": "Compare public, private, and hybrid clouds",
+    "opening": "A retailer wants to host its public shopping site in a cloud service, but its order database must stay in a company data center. This design uses resources in both places.",
+    "paragraphs": [
+      "A public cloud provider owns and operates shared infrastructure. Customers rent resources over a network and keep their workloads logically separated. Public cloud does not mean that every workload or data set is open to everyone.",
+      "A private cloud provides cloud-style pooled and managed resources for one organization. The organization or a service provider can operate it. It may run in the organization's own facility or in a provider's facility.",
+      "A hybrid cloud connects private and public cloud environments so workloads or data can work across them. The retailer can run its site in the public cloud and connect it to the private database. The connection and access rules need deliberate design.",
+      "Choose a model based on ownership, access, control, and where workloads run. A company using a public cloud provider for email still uses a public cloud service, even if only employees can sign in."
+    ],
+    "example": "A university runs its student records system on infrastructure reserved for the university, and uses a public cloud for its public website. If the environments are integrated, this is a hybrid cloud design. The website's public audience does not make the private student records public.",
+    "question": "A hospital runs its patient database in a private cloud and runs a public appointment website with a cloud provider. The two environments exchange approved data. Which deployment model describes the integrated design?",
+    "choices": [
+      "Public cloud only, because the website is public",
+      "Hybrid cloud, because private and public environments are connected",
+      "Private cloud only, because the hospital owns the data"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A public website does not make the whole design public cloud only. The dedicated patient environment is also part of the design.",
+      "Correct. The integrated design uses a private environment and a public cloud environment.",
+      "Data ownership does not determine the deployment model. The connected public cloud environment makes this hybrid."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare public, private, and hybrid clouds",
+      "items": [
+        {
+          "label": "Public",
+          "detail": "Provider shares infrastructure across customers"
+        },
+        {
+          "label": "Private",
+          "detail": "One organization controls cloud resources"
+        },
+        {
+          "label": "Hybrid",
+          "detail": "Connects private and public environments"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Distinguish SaaS, PaaS, and IaaS",
+    "opening": "A small team needs a shared customer support application. It can subscribe to a finished web app or rent servers and install software itself. The amount it manages separates the service models.",
+    "paragraphs": [
+      "Software as a service (SaaS) gives the customer a complete application managed by the provider. The customer manages user access and data settings, while the provider operates the application and its underlying platform.",
+      "Platform as a service (PaaS) provides a managed environment for building or running customer applications. The provider manages servers, operating systems, and much of the runtime. The customer manages its application code and data.",
+      "Infrastructure as a service (IaaS) provides virtual computing resources such as virtual machines, networks, and storage. The customer installs and manages the operating system and applications. The provider manages the physical hardware and virtualization layer.",
+      "These models describe service responsibility, not whether a cloud is public or private. A public cloud can offer all three. Check who manages the application, operating system, and hardware to classify a service."
+    ],
+    "example": "A developer uploads application code to a provider's managed runtime and does not patch the servers or operating system. This is PaaS. If the developer instead rents a virtual machine and patches its operating system, that is IaaS.",
+    "question": "A design team signs in to a hosted project management application through a browser. The provider updates the application and operates the servers. Which service model is this?",
+    "choices": [
+      "IaaS",
+      "SaaS",
+      "PaaS"
+    ],
+    "answer": 1,
+    "feedback": [
+      "IaaS would give the customer infrastructure such as a virtual machine to manage. The team receives a complete application.",
+      "Correct. The provider supplies and operates the finished application, which is SaaS.",
+      "PaaS supplies a platform for the customer to deploy its own application. The team is using the provider's finished application."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Distinguish SaaS, PaaS, and IaaS",
+      "items": [
+        {
+          "label": "SaaS",
+          "detail": "Use a provider-managed application"
+        },
+        {
+          "label": "PaaS",
+          "detail": "Deploy code on a managed platform"
+        },
+        {
+          "label": "IaaS",
+          "detail": "Manage systems on rented compute"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select gateways, security groups, and private connectivity",
+    "opening": "A company moves a web application to a virtual private cloud (VPC) but keeps a database in its office. The web tier needs internet access, while database traffic should use a protected company connection.",
+    "paragraphs": [
+      "A VPC is a logically isolated network that a customer configures inside a public cloud. It can contain subnets, routes, and virtual machines. Isolation does not remove the need to control traffic into and out of it.",
+      "A security group is a set of traffic rules associated with cloud resources or network interfaces. A network security list applies rules at a subnet boundary in platforms that provide that feature. Their exact stateful behavior and rule syntax depend on the provider.",
+      "An internet gateway provides a path between a cloud network and the public internet when routes and security rules allow it. A network address translation (NAT) gateway commonly lets private subnet resources initiate outbound internet connections without accepting unsolicited inbound connections through that gateway.",
+      "A virtual private network (VPN) can create an encrypted tunnel over the internet between an organization and its cloud network. A dedicated private connection, such as a provider's Direct Connect service, uses a private circuit instead of the public internet path. It is not automatically encrypted, so apply encryption when required.",
+      "Network functions virtualization (NFV) runs network functions such as routing or firewalling as software on general-purpose compute rather than requiring a separate purpose-built appliance. Cloud services commonly deliver these functions as managed or virtual appliances."
+    ],
+    "example": "Put the web server in a public subnet with a route to an internet gateway, and allow only required web traffic in its security rules. Put the database in a private subnet. Use a VPN or dedicated private connection to reach the office database, and allow only the application server to connect to its database port.",
+    "question": "A cloud application in a private subnet must download operating system updates, but internet hosts must not start connections to it. Which component commonly provides this outbound-only internet path?",
+    "choices": [
+      "A NAT gateway",
+      "A network security group by itself",
+      "A direct private circuit to the office"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A NAT gateway commonly allows private resources to initiate internet connections without exposing them to unsolicited inbound connections through that gateway.",
+      "A security group filters traffic but does not create a route or internet gateway path.",
+      "A private circuit connects networks privately. It does not by itself provide the requested internet egress path."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select gateways, security groups, and private connectivity",
+      "items": [
+        {
+          "label": "VPC",
+          "detail": "Defines isolated cloud subnets and routes"
+        },
+        {
+          "label": "Security group",
+          "detail": "Filters traffic to attached resources"
+        },
+        {
+          "label": "Gateway",
+          "detail": "Connects cloud networks to destinations"
+        },
+        {
+          "label": "Private link",
+          "detail": "Reaches services without public routing"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Explain elasticity, scalability, and multitenancy",
+    "opening": "An online store's traffic rises sharply during a holiday sale and falls afterward. Its cloud application adds capacity during the rush and releases it when demand drops.",
+    "paragraphs": [
+      "Scalability is the ability of a system to handle more or less work by changing its capacity. Vertical scaling gives a resource more capacity, such as a larger virtual machine. Horizontal scaling adds or removes resource instances.",
+      "Elasticity is the ability to adjust capacity in response to changing demand, often automatically and over a short period. A system can be scalable without being elastic if an administrator must schedule and perform every capacity change.",
+      "Multitenancy means that a provider's infrastructure or application serves multiple customers, called tenants. The provider separates each tenant's data and access logically. Tenants share underlying resources, but should not have access to each other's data.",
+      "Cloud capacity is not unlimited. Quotas, service limits, application design, and regional capacity can constrain growth. A scaling policy also needs thresholds that match the workload, or it can add capacity too late or waste resources."
+    ],
+    "example": "A video service adds application instances when request volume crosses a threshold, then removes instances after demand subsides. This is horizontal scaling used elastically. Multiple customers using the same hosted service with separate accounts is multitenancy.",
+    "question": "A company manually upgrades a virtual machine to a larger size once each year as its workload grows. Which concept does this action most directly demonstrate?",
+    "choices": [
+      "Elasticity, because capacity changes automatically with demand",
+      "Vertical scalability, because one resource receives more capacity",
+      "Multitenancy, because customers share a service"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The upgrade is manual and scheduled, not an automatic response to changing demand. That is not elasticity as described.",
+      "Correct. The company increases the capacity of one machine, which is vertical scaling.",
+      "Multitenancy concerns multiple customers sharing provider infrastructure. The scenario describes one company's capacity change."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Explain elasticity, scalability, and multitenancy",
+      "items": [
+        {
+          "label": "Scalability",
+          "detail": "Capacity changes to handle workload"
+        },
+        {
+          "label": "Vertical",
+          "detail": "Increase resources on one instance"
+        },
+        {
+          "label": "Horizontal",
+          "detail": "Add or remove resource instances"
+        },
+        {
+          "label": "Elasticity",
+          "detail": "Adjust capacity as demand changes"
+        }
+      ]
+    }
+  }
+]

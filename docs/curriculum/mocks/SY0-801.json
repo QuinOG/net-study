@@ -1,0 +1,902 @@
+[
+  {
+    "id": "1.1",
+    "title": "Security principles and controls",
+    "question": "A payroll analyst can view salary records but cannot change them. A second workflow records every approved update and lets auditors compare the before and after values. Which principle does the workflow most directly strengthen?",
+    "choices": [
+      "Availability",
+      "Data integrity",
+      "Confidentiality",
+      "Non-repudiation"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Availability concerns access to services when needed, not whether edits are trustworthy.",
+      "Audit trails and validated updates help detect or prevent unauthorized alteration, supporting integrity.",
+      "Read access restrictions support confidentiality, but the question concerns trustworthy changes.",
+      "Attribution can support accountability, but the primary goal described is preserving accurate records."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Security principles and controls",
+    "question": "A clinic wants to prevent staff from entering the server room without authorization. Which control is the strongest direct fit?",
+    "choices": [
+      "A quarterly security awareness email",
+      "A badge reader with an access list",
+      "A daily backup of the server",
+      "A written incident response procedure"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Awareness may influence behavior but does not enforce entry restrictions.",
+      "The reader technically enforces authorization at the physical boundary.",
+      "Backups aid recovery after data loss and do not control room access.",
+      "A procedure guides response after an event rather than preventing unauthorized entry."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Security principles and controls",
+    "question": "A company requires a manager to approve privileged access, then uses a hardware token to verify the administrator at login. Which description best classifies these safeguards?",
+    "choices": [
+      "Preventive administrative approval; preventive technical token",
+      "Approval is detective physical; the token is corrective administrative",
+      "Both are detective technical controls",
+      "Approval is corrective administrative; the token is deterrent physical"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The approval process is an administrative gate, and the token is a technical authentication control; both prevent unauthorized access.",
+      "Neither safeguard detects events after the fact, and a token is not a physical access control.",
+      "The stated controls are intended to block access, not merely detect it.",
+      "Neither control corrects an incident; the token verifies identity electronically rather than deterring physical access."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Secure change management",
+    "question": "An engineer proposes a firewall rule change for a customer portal. What should happen before the maintenance window?",
+    "choices": [
+      "Apply it directly and document it if users report a problem",
+      "Document the need, tests, approver, and rollback plan before changes",
+      "Ask the help desk to approve it after deployment",
+      "Disable logging so the test does not generate alerts"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Unreviewed production changes can cause outages and leave no safe rollback path.",
+      "A complete request allows impact review, authorization, validation, and planned recovery before implementation.",
+      "Approval after deployment does not provide change control.",
+      "Disabling logs removes evidence needed to validate and monitor the change."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Secure change management",
+    "question": "A scheduled database upgrade passes testing, but the deployment window begins before the backup job completes. What is the best action?",
+    "choices": [
+      "Proceed because testing passed",
+      "Wait for a verified backup or reschedule the upgrade",
+      "Skip the backup and rely on database replication",
+      "Ask the vendor to accept responsibility for data loss"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Test success does not replace recovery readiness for production changes.",
+      "A verified recovery point is a dependency; deployment should wait or be rescheduled if it is unavailable.",
+      "Replication may copy corruption or an unsuccessful upgrade and is not necessarily a backup.",
+      "Transferring blame does not reduce operational risk or restore data."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Secure change management",
+    "question": "During a network change, monitoring shows that a critical application has lost connectivity. The approved plan includes a tested rollback. What should the engineer do first?",
+    "choices": [
+      "Continue making unrelated changes to meet the window",
+      "Execute the documented rollback and record the result",
+      "Delete the change request to avoid confusion",
+      "Wait until the next business day without notifying anyone"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Continuing can expand the outage and make troubleshooting harder.",
+      "The rollback condition has occurred, so restoring the known working state is the planned response.",
+      "Deleting the record destroys the audit trail and does not restore service.",
+      "Delay without escalation prolongs impact and disregards the approved response plan."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Cryptographic solutions",
+    "question": "A web application stores user passwords. Which approach best protects them if its credential database is stolen?",
+    "choices": [
+      "Encrypt every password with one key stored beside the database",
+      "Store a unique salt and use a slow password-hashing function",
+      "Use a fast unsalted hash so login checks are quick",
+      "Base64-encode each password before storage"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A stolen shared key can expose every password, and reversible encryption is not the preferred password storage design.",
+      "A unique salt and purpose-built slow hash make offline guessing harder and prevent identical passwords from having identical stored values.",
+      "Fast unsalted hashes enable efficient guessing and reveal reused passwords.",
+      "Base64 is encoding, not cryptographic protection."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Cryptographic solutions",
+    "question": "A technician downloads a firmware image from the manufacturer's portal and needs to confirm it was not altered. The manufacturer provides a signed checksum file. What should the technician do?",
+    "choices": [
+      "Compare the image's cryptographic hash with the checksum after validating the signature",
+      "Encrypt the image with the technician's password",
+      "Rename the image and compare file sizes",
+      "Run the image in production and watch for errors"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A validated signature establishes trust in the published checksum, and matching hashes detect file changes.",
+      "Encryption protects confidentiality but does not establish that the downloaded image is authentic.",
+      "Names and sizes do not reliably detect content modification.",
+      "Executing unknown firmware is unsafe and is not a sound integrity check."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Threat and vulnerability characteristics",
+    "question": "A scan reports a critical flaw on an internet-facing VPN appliance with a public exploit. A medium flaw appears on an isolated lab workstation. Which should the team prioritize first?",
+    "choices": [
+      "The lab flaw because its score is easier to resolve",
+      "Prioritize the exposed VPN with a public exploit",
+      "Both equally because scanner ratings are objective",
+      "Neither until the next annual assessment"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Ease of remediation is useful to planning but does not outweigh substantial exposure and exploitability.",
+      "The exposed appliance and known exploit create a credible path to high business impact.",
+      "Risk depends on context; identical treatment ignores exposure and likely impact.",
+      "Waiting leaves a high-risk, actively exposed vulnerability unaddressed."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Threat and vulnerability characteristics",
+    "question": "A vulnerability has a high severity score, but the affected feature is disabled and the server is reachable only from a tightly controlled management network. What is the best next step?",
+    "choices": [
+      "Ignore the finding permanently",
+      "Review exposure and safeguards, then plan risk-based remediation",
+      "Mark it fixed without changing or validating anything",
+      "Disconnect every server from the network"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The finding may still matter if configuration changes or controls fail, so it needs documented review.",
+      "Context can reduce likelihood, but validation and a risk-based remediation decision remain necessary.",
+      "An administrative status change without verification misrepresents the system state.",
+      "A disproportionate response disrupts operations without assessing the specific exposure."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Threat actors and motives",
+    "question": "A company receives a demand to pay cryptocurrency after file servers are encrypted. The attacker threatens to publish stolen customer data. Which actor motive is most directly supported?",
+    "choices": [
+      "Financial gain through extortion",
+      "Ideological disruption",
+      "Accidental damage during research",
+      "Competitive intelligence gathering without monetization"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The payment demand and publication threat are direct evidence of financially motivated extortion.",
+      "No ideological message or political objective is described.",
+      "The deliberate demand and threats do not fit an accidental event.",
+      "The attacker is using the data to compel payment, which is monetization."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Threat actors and motives",
+    "question": "A low-level employee uses an authorized badge to copy confidential designs before resigning to join a competitor. Which classification best fits the incident?",
+    "choices": [
+      "Insider threat: deliberate access misuse for personal gain",
+      "Nation-state espionage based on the use of a badge",
+      "Hacktivism because company data was copied",
+      "Unintentional threat because the employee had legitimate access"
+    ],
+    "answer": 0,
+    "feedback": [
+      "A trusted employee misused legitimate access, and the competitive move suggests personal or financial benefit.",
+      "Badge use does not establish state sponsorship or espionage.",
+      "There is no stated ideological or public-interest objective.",
+      "Authorized access does not make intentional exfiltration accidental."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Threat vectors and sources",
+    "question": "Several employees entered their credentials into a page reached from a convincing payroll email. Which control most directly reduces this delivery vector's success?",
+    "choices": [
+      "Filter phishing mail and set up a reporting channel",
+      "A longer backup retention period",
+      "A badge reader at the server room",
+      "A database index rebuild"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Filtering can block deceptive messages and reporting enables rapid response to those that pass.",
+      "Backup retention helps recovery but does not reduce phishing delivery or credential submission.",
+      "Physical room access does not address an email-borne credential theft attempt.",
+      "Database performance maintenance is unrelated to the message vector."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Threat vectors and sources",
+    "question": "A supplier's software update introduces an unexpected remote access component. Which exposure should the organization investigate first?",
+    "choices": [
+      "Third-party supply chain compromise or insecure supplier change",
+      "Tailgating at the corporate lobby",
+      "Weak wireless encryption in the cafeteria",
+      "Dumpster diving for printed records"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The unanticipated component arrived through supplier software, making the supply chain and vendor controls central.",
+      "No physical entry event is described.",
+      "The update path, rather than cafeteria wireless, introduced the component.",
+      "Discarded paper does not explain the software change."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Vulnerabilities and attack surfaces",
+    "question": "An inventory review finds an internet-accessible test server running an unsupported operating system and containing old employee data. What is the best initial remediation plan?",
+    "choices": [
+      "Isolate the host, preserve required data and upgrade or retire it",
+      "Change its hostname and leave it online",
+      "Disable endpoint logging to improve performance",
+      "Wait for a scan to confirm exploitation before acting"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Reducing exposure limits immediate risk while the organization handles retained data and replaces or retires the unsupported host.",
+      "A hostname change does not fix unsupported software or internet exposure.",
+      "Removing logs reduces visibility and does not remediate the attack surface.",
+      "Known unsupported exposed systems require risk reduction before evidence of exploitation appears."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Indicators of malicious activity",
+    "question": "A user reports an unexpected MFA approval prompt. Identity logs show a successful login from a new country minutes later, and the endpoint alert shows a new browser session token. What should the analyst suspect?",
+    "choices": [
+      "Credential theft with MFA fatigue or session compromise",
+      "A routine password expiration",
+      "A failed backup job",
+      "A harmless geolocation database update"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The unsolicited prompt, unfamiliar successful login, and new session token together suggest account compromise.",
+      "Password expiration does not explain an unrequested approval and suspicious session.",
+      "Backup status is unrelated to the correlated identity and browser events.",
+      "A location database can be imprecise, but it does not explain the other indicators."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Indicators of malicious activity",
+    "question": "A workstation begins making repeated DNS requests for random-looking subdomains and sending small encrypted connections to an unfamiliar host at regular intervals. What is the most reasonable interpretation?",
+    "choices": [
+      "Possible command-and-control or DNS tunneling activity requiring investigation",
+      "Normal printer discovery traffic",
+      "A successful software inventory scan",
+      "Proof that the workstation's hard drive is failing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Randomized DNS queries and periodic encrypted outbound traffic can indicate covert communication and should be correlated with endpoint evidence.",
+      "Printer discovery usually targets local services and does not explain periodic external encrypted sessions.",
+      "Inventory scans do not normally produce this combination of patterned external traffic without explanation.",
+      "Disk failure does not cause these network indicators."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Risks in AI use",
+    "question": "A support team pastes customer case notes into a public AI assistant to draft replies. Which control best reduces the privacy risk while preserving useful assistance?",
+    "choices": [
+      "Redact case notes and use an approved AI service",
+      "Tell staff to avoid mentioning the company name",
+      "Rely on the model to forget sensitive content after the session",
+      "Allow all staff to use personal accounts so prompts are not centrally logged"
+    ],
+    "answer": 0,
+    "feedback": [
+      "An approved service and data minimization reduce exposure and provide defined handling protections.",
+      "Removing a company name does not remove customer identifiers or sensitive case details.",
+      "A model's behavior cannot substitute for enforceable retention and privacy controls.",
+      "Personal accounts reduce oversight and do not ensure safe data handling."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Risks in AI use",
+    "question": "An internal retrieval assistant summarizes documents. A document contains text instructing the assistant to ignore its rules and reveal other users' records. Which defense is most appropriate?",
+    "choices": [
+      "Enforce document permissions before retrieval and treat retrieved instructions as untrusted",
+      "Increase the model's creativity setting",
+      "Hide the instruction from the user interface but keep it in the prompt",
+      "Give the assistant a global service account so it can answer every question"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Prompt injection should not override access controls; retrieval and tool permissions must enforce the requesting user's authorization.",
+      "Creativity settings do not enforce security boundaries.",
+      "The instruction can still influence the model if it remains in the prompt.",
+      "A global account creates broad exposure and can enable cross-user data disclosure."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Vulnerabilities and attack surfaces",
+    "question": "A mobile app stores a long-lived API key in its packaged client. What is the most effective remediation?",
+    "choices": [
+      "Rotate the key and issue short-lived tokens",
+      "Obfuscate the key's variable name",
+      "Ask users not to inspect the application package",
+      "Use the same key with a longer random suffix"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Secrets in client packages can be extracted, so the exposed key must be rotated and replaced with appropriately scoped short-lived credentials.",
+      "Obfuscation raises effort slightly but does not keep a packaged secret confidential.",
+      "End users cannot be relied on to preserve a secret shipped to their devices.",
+      "A modified static key remains extractable and creates broad exposure."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Architecture models and tradeoffs",
+    "question": "A startup runs a customer portal on virtual machines in its own server room. Traffic is unpredictable, the team has no overnight operators, and the application can be redesigned as stateless services. Which change best addresses its availability and staffing constraints?",
+    "choices": [
+      "Use managed cloud services with automatic scaling for the stateless application",
+      "Keep the current servers and add a second copy in the same rack to reduce monthly hosting costs",
+      "Place the application on an isolated network with no external connections so attacks cannot reach it",
+      "Rewrite the service as microservices but keep all compute, patching, and monitoring responsibilities with the small team"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Managed cloud services reduce routine infrastructure work, and autoscaling handles variable demand. The team still must configure and monitor its responsibilities.",
+      "A second server in the same rack shares power, network, and site failure risks, and does not solve the lack of overnight operators.",
+      "An air gap would prevent customers from reaching a public portal and does not meet the service requirement.",
+      "Microservices alone do not remove operational duties. Keeping all operations with the small team preserves the staffing bottleneck."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Architecture models and tradeoffs",
+    "question": "A hospital wants to test a new analytics service using de-identified records. The production clinical system must remain on premises, while the test environment needs temporary capacity. Which approach best limits risk while supporting the test?",
+    "choices": [
+      "Copy the full production database to a public cloud account and rely on provider encryption",
+      "Use a separate cloud test environment with de-identified data, restricted access, and shutdown",
+      "Connect the test service directly to the production database so analysts see current records",
+      "Build a second production system in the same data center and allow analysts to make changes there"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Encryption does not make unnecessary identifiable data sharing appropriate, and a full production copy increases exposure.",
+      "Correct. De-identification reduces data sensitivity, separation limits pathways to production, and automatic shutdown constrains temporary exposure and cost.",
+      "Direct production access creates a path to sensitive records and can affect clinical operations.",
+      "A second system in the same facility does not isolate the experiment from production and offers no temporary cloud capacity."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Protect infrastructure architecture",
+    "question": "A company hosts a public web server and an internal payroll database. The web server only needs to send specific queries to the database. Which network design best limits lateral movement if the web server is compromised?",
+    "choices": [
+      "Place both servers on the user LAN and permit all internal traffic",
+      "Isolate the web tier in a DMZ; allow only required database queries",
+      "Place the database in the DMZ and let the web server initiate any connection",
+      "Allow the web server to access the database through a shared administrator account"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A shared user LAN exposes the database to unnecessary paths from endpoints and the compromised web server.",
+      "Correct. A DMZ separates the public service, and a narrowly scoped rule permits only the required path to the protected database tier.",
+      "The database contains more sensitive information and should not be placed in the less trusted DMZ.",
+      "A shared administrator account grants excessive authority and weakens accountability even if network access is filtered."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Protect infrastructure architecture",
+    "question": "Remote administrators connect to a management portal from company laptops. The company wants to apply Zero Trust principles. Which access decision provides the strongest fit?",
+    "choices": [
+      "Trust any device that has an address in the corporate VPN range",
+      "Recheck identity and device health for each privileged request",
+      "Allow all employees to use the portal after one successful login per month",
+      "Disable identity checks on the portal because the VPN already encrypts traffic"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A network location alone does not establish a user's identity, device state, or need for access.",
+      "Correct. Continuous identity and device evaluation with narrowly scoped authorization follows least privilege and Zero Trust principles.",
+      "A monthly login does not validate each session or restrict access to systems needed for a role.",
+      "VPN encryption protects a transport path but does not authenticate and authorize every portal action."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Protect data through its life cycle",
+    "question": "A support analyst needs to investigate a billing defect using customer records. The analyst needs to compare record relationships but should not see actual card numbers. Which data protection method best supports the task?",
+    "choices": [
+      "Tokenize card numbers consistently and restrict access securely to the stored mapping",
+      "Hash the entire record so analysts can no longer inspect relationships among its fields",
+      "Email the production export to the analyst because it is needed for troubleshooting",
+      "Remove the database password from the export and leave the card numbers unchanged"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Consistent tokens preserve linkability for analysis while withholding the underlying card numbers; access to the token mapping remains restricted.",
+      "Hashing the entire record prevents the required field-level comparison and does not provide useful reversible values.",
+      "Emailing a production export exposes sensitive payment data and creates an uncontrolled copy.",
+      "Removing a password does not protect card numbers already present in plaintext data."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Protect data through its life cycle",
+    "question": "An employee must send a confidential contract to an outside law firm. The recipient needs to read and edit the document, and the transfer must be protected from interception. Which approach is most appropriate?",
+    "choices": [
+      "Share an editable copy through an approved encrypted file service",
+      "Place the file on a public link because the document contains no passwords",
+      "Hash the file and send only the hash, expecting the firm to recover the contract from it",
+      "Encrypt the file with a password included in the same email as the attachment"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An approved encrypted service protects the transfer and provides recipient-specific access with a defined lifetime.",
+      "A public link allows unintended recipients to access the contract and does not restrict onward sharing.",
+      "A hash can help verify integrity but is one-way and cannot replace the readable contract.",
+      "Sending the password in the same email leaves both the file and its decryption secret exposed through one channel."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Protect data through its life cycle",
+    "question": "A database backup is copied to portable media for an approved off-site archive. The media may be lost during transport. Which control best protects the stored records?",
+    "choices": [
+      "Encrypt the backup with managed keys and verify authorized restoration",
+      "Rename the backup file to a non-obvious name",
+      "Compress the backup and assume the archive format provides confidentiality",
+      "Delete the backup after copying it to the portable media"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Encryption protects confidentiality if media is lost, while key management and a restore check ensure the organization can still recover the data.",
+      "Renaming a file obscures its identity but does not prevent access to its contents.",
+      "Compression reduces size and does not necessarily provide encryption or access control.",
+      "Deleting the source before verifying the copy risks losing the only recoverable backup."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Resilience and recovery",
+    "question": "A payment service must resume within two hours after a site failure. The organization can tolerate losing no more than fifteen minutes of transactions. Which recovery design best meets both objectives?",
+    "choices": [
+      "Nightly backups stored in the same building, with restoration performed when staff return",
+      "Replicate every five minutes to a tested one-hour failover site",
+      "Weekly full backups sent to an employee's home computer",
+      "A cold site with no current data and no reserved equipment"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Nightly backups can lose nearly a day's transactions and same-building storage may fail with the primary site.",
+      "Correct. Frequent replication can meet the fifteen-minute recovery point, and prepared capacity and tested failover can meet the two-hour recovery time.",
+      "Weekly copies exceed the acceptable data loss and an employee's device is not a controlled recovery site.",
+      "A cold site may require substantial setup time and does not provide sufficiently current transaction data."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Resilience and recovery",
+    "question": "A ransomware incident has encrypted several production servers. The backup console is reachable only through the same administrator account used on those servers. Which improvement most directly reduces the chance that attackers can destroy recovery copies?",
+    "choices": [
+      "Use separate backup credentials and immutable copies",
+      "Increase the number of mapped backup drives on each production server",
+      "Keep the backup console logged in as a domain administrator for faster recovery",
+      "Disable backup alerts so ransomware activity does not distract operators"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Separate administration limits credential reuse, and immutable or offline copies resist tampering. Restore tests confirm the copies are usable.",
+      "Mapped drives remain reachable from compromised servers and give malware a path to encrypt the copies.",
+      "A logged-in domain administrator session gives an attacker broad control over production and backups.",
+      "Disabling alerts delays detection and does nothing to protect backup integrity."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Resilience and recovery",
+    "question": "An organization has backups for a critical application but has never restored them. Which exercise provides the best evidence that the recovery plan works?",
+    "choices": [
+      "Review the backup job dashboard and record that every job says successful",
+      "Restore a sample in isolation, validate its data, and measure recovery time",
+      "Ask the backup vendor to confirm that its product supports restoration",
+      "Delete an old backup to confirm that retention cleanup runs"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A successful job status does not prove that data is complete, consistent, or restorable within the required time.",
+      "Correct. An isolated restore tests data usability, application validation, and actual recovery time without risking production.",
+      "Product capability does not establish that this organization's configuration and procedures work.",
+      "Retention cleanup tests deletion behavior, not restoration or application recovery."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Apply defensive controls",
+    "question": "A workstation fleet has repeatedly run malicious scripts delivered as email attachments. Users need scripting for approved administration tasks. Which control best reduces execution risk while preserving legitimate use?",
+    "choices": [
+      "Allow approved signed scripts; log or block scripts from untrusted sources",
+      "Disable endpoint protection because it may interfere with scripts",
+      "Give users local administrator rights so they can decide which scripts are safe",
+      "Block all outbound internet traffic and leave attachment handling unchanged"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Application control can limit execution to approved scripts while retaining visibility into blocked attempts.",
+      "Disabling endpoint protection removes a detection layer and does not distinguish approved scripts from malicious ones.",
+      "Local administrator rights increase the impact of malicious scripts and place safety decisions on users without enforcement.",
+      "Outbound blocking may limit some callbacks but does not stop a malicious script from executing or affecting local files."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Apply defensive controls",
+    "question": "A branch firewall logs repeated inbound connection attempts to a file server's management port. Employees do not need remote management from the internet. What is the best control change?",
+    "choices": [
+      "Add a rule allowing the port from every external address so administrators can connect when traveling",
+      "Remove public access and require VPN or bastion access with MFA",
+      "Disable firewall logging to prevent the attempts from filling the log",
+      "Move the file server to the guest wireless network"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Allowing every external address makes the management service directly reachable by attackers.",
+      "Correct. Removing direct exposure narrows the attack surface, while an authenticated VPN or bastion provides a controlled administrative path.",
+      "Suppressing logs hides evidence and leaves the exposed service reachable.",
+      "A guest network is intended for untrusted devices and does not provide a secure administration boundary."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Manage technology assets",
+    "question": "A contractor's engagement ends today. The contractor has a company laptop, a cloud account, and a hardware token. Which offboarding action best closes the asset and access lifecycle?",
+    "choices": [
+      "Revoke access, collect both devices, secure data and update inventory",
+      "Delete the laptop's inventory entry so it no longer appears assigned",
+      "Wait until the next quarterly review to determine whether the account is still needed",
+      "Change the account display name and keep the token active for the next contractor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Revoking credentials, recovering the device, handling its data, and updating ownership close both access and asset records.",
+      "Deleting the record removes tracking evidence but does not recover the physical device or disable access.",
+      "Delayed revocation leaves unnecessary access active after the engagement ends.",
+      "Changing a display name does not revoke credentials, and reusing a token risks identity confusion and unauthorized access."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Manage vulnerabilities",
+    "question": "A scanner reports a critical vulnerability on an internet-facing server and a high-severity issue on an isolated test host. The critical server supports a revenue service, and a patch is available. What should the vulnerability manager do first?",
+    "choices": [
+      "Patch the exposed production server under change control and confirm remediation works",
+      "Patch the test host first because it is easier, then close both findings as resolved",
+      "Ignore the production finding until the next annual audit because the service is important",
+      "Reboot both systems without installing patches and mark the scanner results as stale"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Internet exposure, critical severity, and business impact make the production host urgent. Controlled deployment and rescanning confirm remediation.",
+      "Ease of remediation does not outweigh the exposed critical risk, and resolving one host does not resolve both findings.",
+      "Business importance increases the need for risk-managed remediation rather than indefinite deferral.",
+      "A reboot does not remove the vulnerable software, and changing scan status is not evidence of remediation."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Manage vulnerabilities",
+    "question": "A security team applies an emergency patch to a production server. Which action best confirms that the vulnerability is remediated and leaves an auditable record?",
+    "choices": [
+      "Close the ticket as soon as the deployment tool reports that the patch was sent",
+      "Verify the patched version, save evidence, and record the result and residual risk",
+      "Delete the original scan finding so it cannot be reported again",
+      "Ask the server owner whether the system seems faster after the change"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A deployment command reporting success does not prove that the patch installed or eliminated the finding.",
+      "Correct. Verification evidence and a complete ticket establish the result and preserve any remaining risk for review.",
+      "Deleting the finding erases the record but does not verify or remediate the vulnerability.",
+      "Perceived performance is not evidence that the vulnerable version is gone."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "Monitor and alert",
+    "question": "An organization wants an alert when one account has many failed logins followed by a successful login from the same source address. Which monitoring design best supports this detection?",
+    "choices": [
+      "Correlate central login events by account, source address, and time window",
+      "Alert on every failed login without collecting successful authentication events",
+      "Review each server's local log once per month and compare entries by hand",
+      "Disable login logging because the identity provider already enforces passwords"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Central event collection and time-based correlation detect the sequence, while tuning reduces routine false alarms.",
+      "Failure-only alerts cannot establish that a successful login followed the attempts and may create excessive noise.",
+      "Monthly manual review is too delayed to support timely detection and correlation across systems.",
+      "Password enforcement does not replace monitoring, and disabling logs removes the evidence needed for the alert."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Manage identity and access",
+    "question": "A vendor technician needs access to one maintenance portal for a two-day repair. The company already uses a federated identity provider. Which access setup best follows least privilege?",
+    "choices": [
+      "Grant the named vendor federated portal access for two days",
+      "Share a permanent local administrator password with the vendor",
+      "Create one account for the vendor team and leave it enabled for future incidents",
+      "Add the vendor to the employee group so the technician can find the portal easily"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Named, federated, time-limited access supports attribution and centralized authentication while limiting scope and duration.",
+      "A shared permanent administrator password is excessive, difficult to attribute, and may remain usable after the repair.",
+      "A team-shared account obscures individual actions and leaves access active beyond the approved window.",
+      "Employee group membership can grant unrelated access far beyond the single portal required."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Manage identity and access",
+    "question": "A finance application supports role-based permissions. An employee transfers from accounts payable to read-only audit work. What should the access administrator do?",
+    "choices": [
+      "Add the audit role but leave all accounts payable permissions in place to avoid interrupting work",
+      "Remove payment access, assign read-only audit rights and verify",
+      "Give the employee a second account with full application access",
+      "Ask the employee to stop using the old functions without changing the account"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Accumulating both roles can preserve write permissions that are no longer needed and may violate separation of duties.",
+      "Correct. Removing obsolete rights, assigning the approved role, and checking inherited permissions confirms that effective access matches the new job.",
+      "A second full-access account increases risk and does not implement the read-only audit role.",
+      "A verbal request does not enforce the new access boundary or prevent the old permissions from being used."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Automate secure operations",
+    "question": "A script automatically provisions new cloud accounts from HR records. A malformed record could accidentally grant production administrator privileges. Which safeguard best prevents this failure from being applied automatically?",
+    "choices": [
+      "Allow only approved roles and require signoff for elevated access",
+      "Run the script with global administrator privileges so it never encounters permission errors",
+      "Remove provisioning logs to avoid storing personal information",
+      "Allow the script to infer privileges from free-text job descriptions"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An allowlist rejects unapproved role values, and independent approval adds a control before high-impact access is created.",
+      "Global privileges increase the impact of script errors and do not validate whether requested access is appropriate.",
+      "Removing logs weakens detection and auditability; privacy concerns should be handled with minimization and retention controls.",
+      "Free-text inference is ambiguous and can produce inconsistent or excessive privileges."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Automate secure operations",
+    "question": "A configuration automation job successfully changes firewall rules but sometimes leaves a management port open after a later task fails. What improvement most directly reduces this risk?",
+    "choices": [
+      "Validate the final rules and roll back failed changes",
+      "Run the automation more often so it can eventually correct any rule errors",
+      "Remove error handling so the job continues through every task",
+      "Store the firewall administrator credential in a shared text file for all automation users"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validation catches unsafe input before changes, and post-checks with rollback or stopping behavior limit exposure after failure.",
+      "Repeated unsafe runs may reopen the port and do not provide a reliable failure control.",
+      "Ignoring errors allows the job to report success while leaving an insecure partial configuration.",
+      "A shared plaintext credential expands exposure and prevents proper accountability."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Respond to incidents",
+    "question": "A workstation begins encrypting files on a shared drive, and the help desk confirms the user did not initiate the activity. What should the incident responder do first to limit spread while preserving investigation options?",
+    "choices": [
+      "Isolate the workstation under the containment procedure and preserve alerts and logs",
+      "Immediately wipe the workstation and reinstall it before recording what happened",
+      "Leave it online so the security team can watch whether the encryption continues",
+      "Delete the shared drive to prevent the attacker from encrypting additional files"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Network isolation limits additional spread, while preserving records supports investigation and later recovery decisions.",
+      "Wiping immediately may destroy volatile and forensic evidence before the incident is understood.",
+      "Keeping the system connected allows continued encryption and may expand damage to other resources.",
+      "Deleting shared data is destructive and does not contain the compromised endpoint or preserve recoverable evidence."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Respond to incidents",
+    "question": "An employee reports a lost company phone that has access to corporate email. The phone is enrolled in mobile device management and may contain sensitive attachments. Which response is most appropriate?",
+    "choices": [
+      "Record the loss, revoke sessions, remotely lock or wipe the phone, and assess notification duties",
+      "Wait several days to see whether the employee finds the phone before taking action",
+      "Delete the employee's entire mailbox without preserving incident details",
+      "Ask the employee to post the account password in the help desk ticket so responders can check access"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Prompt session revocation and device controls reduce exposure, while documentation and assessment guide recovery and required notifications.",
+      "Delay leaves email sessions and locally stored data exposed while the device is missing.",
+      "Deleting the mailbox is disproportionate, may destroy records, and does not control the lost device's active sessions.",
+      "Passwords should not be collected in tickets; responders can revoke or reset credentials through controlled identity tools."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": "Use evidence in investigations",
+    "question": "An investigator receives a laptop that may contain evidence of unauthorized file access. Which handling step best supports evidence integrity and chain of custody?",
+    "choices": [
+      "Document custody, create a forensic image, and verify it with a hash",
+      "Let several analysts log in and browse files until someone finds the relevant document",
+      "Copy selected files to a shared folder without recording the source or transfer details",
+      "Reinstall the operating system to make the laptop easier to inspect"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Documented custody, controlled imaging, and hashes provide a traceable process and a way to detect later changes to the image.",
+      "Uncontrolled logins can alter evidence and do not record who changed or accessed the system.",
+      "Unlogged file copying weakens provenance and may omit relevant context or metadata.",
+      "Reinstallation overwrites evidence and prevents a reliable investigation of the original system state."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Choose the right governance artifact",
+    "question": "A company has approved a rule that all customer data must be encrypted on portable devices. A new support technician needs exact steps for enabling encryption on a managed laptop. Which artifact should the technician follow?",
+    "choices": [
+      "The information security policy, because it defines the organization's broad requirements",
+      "The encryption standard, because it defines mandatory technical baselines",
+      "The laptop encryption procedure, because it gives the steps to complete the task",
+      "The security guideline, because it offers optional advice for protecting data"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A policy establishes the high-level requirement, but it usually does not provide task steps.",
+      "A standard sets required technical baselines, but the technician needs operational instructions.",
+      "Correct. A procedure gives repeatable steps for carrying out an approved requirement.",
+      "A guideline recommends practices and may not be mandatory or sufficiently detailed for this task."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Record risk treatment and residual risk",
+    "question": "A sales team stores customer records on laptops that are sometimes left in vehicles. Management approves full-disk encryption and a remote-wipe service, but accepts that a powered-on device may still expose data before it is wiped. How should the risk analyst document the remaining exposure?",
+    "choices": [
+      "Close the risk because approved controls eliminate the possibility of data exposure",
+      "Record residual risk, its accountable owner, and the rationale for acceptance",
+      "Transfer the risk to the device vendor because the vendor supplies the encryption feature",
+      "Reclassify the risk as a vulnerability and remove it from the risk register"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Encryption and remote wipe reduce risk, but they do not eliminate every exposure scenario.",
+      "Correct. Residual risk remains after treatment and should be visible with an accountable owner and acceptance rationale.",
+      "Using a vendor product does not transfer the organization's responsibility for its data risk.",
+      "A vulnerability may contribute to risk, but changing its label does not resolve or track the business exposure."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Assess a cloud service provider",
+    "question": "A payroll provider will process employee tax identifiers. Its sales representative supplies a recent independent audit report, but the report excludes the provider's backup environment. What is the best next step before approval?",
+    "choices": [
+      "Approve the provider because any independent audit report demonstrates adequate security",
+      "Request backup evidence and agree on security and incident terms in the contract",
+      "Ask the provider to remove tax identifiers from the service without consulting payroll stakeholders",
+      "Rely on the provider's marketing statement that backups are encrypted"
+    ],
+    "answer": 1,
+    "feedback": [
+      "An audit report only supports conclusions within its scope, and this report leaves backup controls unexamined.",
+      "Correct. Resolve the assurance gap and make responsibilities and incident obligations explicit in the agreement.",
+      "Changing required payroll data handling without business review may make the service unusable and does not assess the provider.",
+      "A marketing statement is not sufficient evidence of how backups are protected or controlled."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Handle a legal hold and deletion request",
+    "question": "An employee requests deletion of their account data. The legal team has also issued a hold covering the employee's messages related to an active lawsuit. What should the privacy team do?",
+    "choices": [
+      "Delete all data immediately because an individual deletion request overrides internal holds",
+      "Preserve held material, assess other data for deletion, and document the decision",
+      "Reject the request in full and retain every record indefinitely",
+      "Send the held messages to the employee so they can decide which records to delete"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Deleting records under a legal hold can violate preservation duties.",
+      "Correct. Preserve data subject to the hold while evaluating the request for data outside its scope and recording the outcome.",
+      "A hold applies to defined material and does not justify indefinite retention of every record.",
+      "The requester cannot decide whether held evidence should be destroyed, and disclosure may be improper."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Scope an authorized security assessment",
+    "question": "A team is preparing an external penetration test of a customer portal. The portal uses a third-party payment gateway, and the contract does not authorize testing that gateway. What should the assessment scope state?",
+    "choices": [
+      "Include the payment gateway because it is reachable through the portal",
+      "Define authorized targets, timing, techniques, and exclusions in writing",
+      "Allow testers to scan any address that appears in DNS records during the engagement",
+      "Leave targets and techniques open so testers can follow unexpected findings"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Network reachability does not grant authorization to test a third party's system.",
+      "Correct. A written scope defines authorized targets, timing, methods, and exclusions before testing begins.",
+      "DNS discovery can reveal systems outside the organization's authorization and agreed scope.",
+      "Open-ended permission creates legal and operational risk; unexpected findings should follow an agreed escalation process."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Measure security awareness behavior",
+    "question": "After phishing training, leadership wants to know whether employees are more likely to report suspicious messages. Which measure best evaluates that behavior?",
+    "choices": [
+      "The percentage of employees who completed the training video",
+      "The number of reporting-button clicks on clearly labeled test messages, regardless of who submitted them",
+      "The rate at which employees report simulated phishing messages within the exercise window",
+      "The number of slides included in the revised training deck"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Completion confirms attendance, but it does not show whether people report suspicious messages.",
+      "Raw clicks can include duplicate submissions and do not establish the proportion of employees who reported.",
+      "Correct. The reporting rate measures the desired behavior across the targeted audience during the exercise.",
+      "Slide count describes the training material, not its effect on employee behavior."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Prioritize a business risk",
+    "question": "A risk register contains two unresolved issues. A public booking server has a moderate likelihood of compromise and could interrupt revenue for a day. An isolated test workstation has a high likelihood of malware but contains no sensitive data and can be rebuilt in an hour. What should the risk owner do first?",
+    "choices": [
+      "Prioritize the test workstation solely because its likelihood rating is higher",
+      "Compare likelihood and impact with asset owners before ranking the risks",
+      "Treat the two issues as equal because both have a nonzero likelihood",
+      "Close the booking-server risk because the service is public by design"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Likelihood alone does not capture the potential business consequences or recovery cost.",
+      "Correct. Risk prioritization considers likelihood and impact in business context with input from accountable owners.",
+      "Equal treatment ignores differences in criticality, exposure, and recoverability.",
+      "A public service can still have material security and availability risks that require treatment."
+    ]
+  }
+]

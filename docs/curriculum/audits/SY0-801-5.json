@@ -1,0 +1,164 @@
+[
+  {
+    "id": "5.1",
+    "taught": [
+      "Distinguish policies, standards, and guidelines",
+      "Use procedures and runbooks consistently",
+      "Connect plans to business needs",
+      "Keep artifacts current and approved"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Distinguish policies, standards, and guidelines",
+      "Use procedures and runbooks consistently",
+      "Connect plans to business needs",
+      "Keep artifacts current and approved"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Update a stale security procedure",
+      "Connect recovery plans to business needs"
+    ]
+  },
+  {
+    "id": "5.2",
+    "taught": [
+      "Identify assets, owners, and risks",
+      "Estimate likelihood and impact",
+      "Select treatment and record residual risk",
+      "Review risk with business stakeholders"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Identify assets, owners, and risks",
+      "Estimate likelihood and impact",
+      "Select treatment and record residual risk",
+      "Review risk with business stakeholders"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Compare risk treatments",
+      "Assess risk after a control change"
+    ]
+  },
+  {
+    "id": "5.3",
+    "taught": [
+      "Screen vendors and perform due diligence",
+      "Match agreements to service needs",
+      "Monitor assurance and service performance",
+      "Account for legal, location, and lock-in limits"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Screen vendors and perform due diligence",
+      "Match agreements to service needs",
+      "Monitor assurance and service performance",
+      "Account for legal, location, and lock-in limits"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Review a vendor's subprocessor change",
+      "Plan for vendor exit and data return"
+    ]
+  },
+  {
+    "id": "5.4",
+    "taught": [
+      "Train and monitor compliance",
+      "Protect privacy rights and choices",
+      "Follow legal holds and retention duties",
+      "Assess consequences and report gaps"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Train and monitor compliance",
+      "Protect privacy rights and choices",
+      "Follow legal holds and retention duties",
+      "Assess consequences and report gaps"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Limit access to a privacy request",
+      "Escalate a compliance gap"
+    ]
+  },
+  {
+    "id": "5.5",
+    "taught": [
+      "Set scope and gather evidence",
+      "Compare internal, external, and gap reviews",
+      "Use frameworks and benchmarks",
+      "Define authorized test boundaries"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set scope and gather evidence",
+      "Compare internal, external, and gap reviews",
+      "Use frameworks and benchmarks",
+      "Define authorized test boundaries"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose an independent assessment",
+      "Use a benchmark without overclaiming"
+    ]
+  },
+  {
+    "id": "5.6",
+    "taught": [
+      "Match training to role and risk",
+      "Choose a useful delivery method",
+      "Teach reporting and safe handling",
+      "Measure behavior and improve training"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match training to role and risk",
+      "Choose a useful delivery method",
+      "Teach reporting and safe handling",
+      "Measure behavior and improve training"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Measure safe handling behavior",
+      "Improve training from results"
+    ]
+  }
+]

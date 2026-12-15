@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Secure accounts, data, and physical access",
+    "opening": "Workstation hardening combines encryption, current patches, unique passwords, standard accounts, screen locks, and restricted permissions.",
+    "paragraphs": [
+      "Disable guest access, AutoRun, and unused services.",
+      "Apply failed-login limits and logon restrictions according to policy; change default firmware credentials where applicable. A shared front-desk workstation holds records. Require individual accounts, role-based permissions, encryption, a short screen timeout, and disabled guest access."
+    ],
+    "example": "A receptionist locks the workstation before leaving the desk. The next visitor cannot use the open customer database.",
+    "question": "Which setup best hardens a shared workstation?",
+    "choices": [
+      "Individual restricted accounts",
+      "One shared complex password and an unlocked session between shifts",
+      "Administrator rights for all staff with end-of-day logoff",
+      "Disable firewall and unused services to improve performance"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Individual restricted accounts make activity attributable to each worker and limit each person?s access to the tasks they perform.",
+      "A shared password obscures who performed an action, and leaving the session unlocked lets the next person use the prior worker?s identity.",
+      "Administrator rights for every staff member exceed normal work needs; logging off later does not prevent misuse during the shift.",
+      "Disabling the firewall and unused services reduces security protections and does not harden a shared workstation."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Secure accounts, data, and physical access",
+      "items": [
+        {
+          "label": "Screen lock",
+          "detail": "Protect an unattended session"
+        },
+        {
+          "label": "Encryption",
+          "detail": "Protect stored data"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose safe habits for daily device use",
+    "opening": "Users should lock or log off when away, protect laptops and PII, and use password managers.",
+    "paragraphs": [
+      "Account expiration and login-time controls should reflect business policy.",
+      "Technical controls reduce dependence on perfect user behavior; report lost devices promptly to revoke sessions. A laptop containing PII is left unattended. Lock the screen, secure the device, and report loss immediately so support can revoke access and assess exposure."
+    ],
+    "example": "A password manager generates a separate password for each service. A disclosure at one provider leaves the other passwords independent.",
+    "question": "An employee steps away from an unlocked laptop containing PII. Best immediate practice?",
+    "choices": [
+      "Lock the screen and keep the device physically secured",
+      "Hide the browser window but leave the session active",
+      "Lengthen password expiration and leave the screen open",
+      "Write the password under the keyboard for the next shift"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Locking the screen blocks walk-up access to the open PII session, and keeping the laptop physically secured protects the device itself.",
+      "Hiding a window leaves the authenticated session accessible, so someone nearby could still open the PII or use the employee?s account.",
+      "Longer password expiration does not secure an unattended unlocked session; the screen should be locked immediately.",
+      "A password under the keyboard is exposed to anyone using the workstation and does not protect the employee?s account."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose safe habits for daily device use",
+      "items": [
+        {
+          "label": "Password manager",
+          "detail": "Keep credentials unique"
+        },
+        {
+          "label": "Updates",
+          "detail": "Close known software flaws"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "title": "Choose bands, channels, and channel widths",
+    "opening": "A meeting room has many nearby wireless networks and video calls drop during busy hours. The access point has a strong signal, but it shares radio airtime with neighboring networks.",
+    "paragraphs": [
+      "Wi-Fi uses radio frequency bands. The 2.4 GHz band often reaches farther and passes through some obstacles better, but it has fewer non-overlapping channels and shares spectrum with devices such as Bluetooth equipment and microwaves.",
+      "The 5 GHz band offers more channels and often less interference than 2.4 GHz, though its range through walls can be shorter. The 6 GHz band adds more spectrum for supported Wi-Fi 6E and Wi-Fi 7 devices, subject to regional rules and equipment support. Band steering lets an access point encourage a dual-band client to use a preferred band, often 5 GHz or 6 GHz. The client makes the final connection choice, so band steering does not guarantee which band it uses.",
+      "A channel is a portion of a band. Nearby access points using overlapping channels can interfere. Channel width determines how much spectrum a transmission occupies. Wider channels can provide higher peak data rates, but leave fewer channels for reuse and can increase contention in dense areas.",
+      "Choose channel width and channel assignments for the local environment. In a crowded 2.4 GHz area, 20 MHz channels and careful channel reuse are common. Regulatory rules limit permitted frequencies and power. Dynamic frequency selection and 802.11h requirements can affect some 5 GHz channels."
+    ],
+    "example": "In a crowded apartment building, an access point uses 20 MHz channels in 2.4 GHz to reduce overlap. A nearby 5 GHz client may use a wider channel if a site survey shows clear spectrum and the client supports it.",
+    "question": "An office has dense neighboring Wi-Fi and most clients support 5 GHz. The administrator wants to reduce channel overlap instead of maximizing peak speed. Which choice is most suitable as a starting point?",
+    "choices": [
+      "Use very wide channels on every nearby access point.",
+      "Use a narrower channel width and plan channel reuse from a survey.",
+      "Place all access points on the same channel to eliminate contention."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Wider channels consume more spectrum and can increase overlap in a dense environment.",
+      "Correct. Narrower channels and a channel plan based on local measurements can reduce co-channel and adjacent-channel interference.",
+      "Using one channel everywhere makes nearby access points share airtime. It does not eliminate contention."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose bands, channels, and channel widths",
+      "items": [
+        {
+          "label": "2.4 GHz",
+          "detail": "Fewer channels but broader reach"
+        },
+        {
+          "label": "5 GHz",
+          "detail": "More channels with shorter typical range"
+        },
+        {
+          "label": "Channel width",
+          "detail": "Wider channels use more spectrum"
+        },
+        {
+          "label": "Interference",
+          "detail": "Overlapping networks compete for airtime"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Configure SSIDs and distinguish BSSID from ESSID",
+    "opening": "A worker walks through an office and stays connected while a phone moves between access points. The Wi-Fi name remains the same, although the phone changes which radio it uses.",
+    "paragraphs": [
+      "A service set identifier, or SSID, is the network name users see when choosing a Wi-Fi network. An administrator configures an SSID with security and network settings. Hiding the name does not provide meaningful access control.",
+      "A basic service set identifier, or BSSID, identifies a particular basic service set, usually a radio on one access point. It is commonly represented by that radio's MAC address. A dual-band access point can advertise separate BSSIDs for its radios.",
+      "An extended service set identifier, or ESSID, refers to an SSID shared across multiple access points in an extended service set. Client devices can roam between access points that advertise the same network name and compatible security settings. In infrastructure mode, devices connect through an access point. In ad hoc mode, devices connect directly to one another without an access point. A mesh network uses wireless links between access points to carry traffic across the network.",
+      "Roaming decisions are made by the client with support from network features. Keeping the SSID consistent does not guarantee an uninterrupted session if coverage, authentication, or configuration differs. Plan overlapping coverage and validate roaming with the client types in use.",
+      "A point-to-point wireless link uses directional radios to connect two locations, often as a bridge between buildings. Unlike infrastructure Wi-Fi, it is a fixed link between endpoints rather than a client access service; unlike mesh, it does not depend on intermediate APs forwarding traffic. Check line of sight, alignment, legal transmit power, and interference before treating it as a cable replacement."
+    ],
+    "example": "Three office access points advertise the SSID \"StaffNet\". Each radio has its own BSSID. A phone moves from one BSSID to another while remaining on the same extended wireless network name.",
+    "question": "A technician wants to identify the specific access point radio a client is using. Which identifier should the technician inspect?",
+    "choices": [
+      "The BSSID associated with the client connection.",
+      "The SSID, which is always unique per radio.",
+      "The ESSID, which is the access point's IP gateway."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The BSSID identifies the specific basic service set, usually one access point radio.",
+      "An SSID is the network name and can be shared by many access points and radios.",
+      "An ESSID is the shared network name for an extended service set. It is not a gateway address."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Configure SSIDs and distinguish BSSID from ESSID",
+      "items": [
+        {
+          "label": "SSID",
+          "detail": "Names the wireless network users select"
+        },
+        {
+          "label": "BSSID",
+          "detail": "Identifies one access point radio"
+        },
+        {
+          "label": "ESSID",
+          "detail": "Shares one network name across APs"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select WPA2 or WPA3 and PSK or enterprise login",
+    "opening": "A company has employee laptops managed through a central identity system and visitor devices that need temporary internet access. One shared password would be hard to revoke for a single employee or visitor.",
+    "paragraphs": [
+      "Wi-Fi Protected Access 2, or WPA2, and Wi-Fi Protected Access 3, or WPA3, provide security modes for wireless networks. WPA3 improves protections in supported configurations, but client support and deployment mode affect which option a network can use.",
+      "A pre-shared key, or PSK, is a shared secret configured on the access point and client devices. It is simple for a small group, but everyone may know the same credential. Changing it can require reconfiguring every device.",
+      "Enterprise Wi-Fi authentication uses an authentication server, commonly with 802.1X and the Extensible Authentication Protocol. Users or devices authenticate with individual credentials or certificates. An administrator can revoke one account without changing the credentials for every other client.",
+      "Use the strongest compatible security mode supported by the access points and clients. Keep guest access separate from internal resources, and use a captive portal or other policy when appropriate. A captive portal is not a substitute for wireless encryption."
+    ],
+    "example": "Employees connect to a WPA2 or WPA3 Enterprise SSID backed by the company's RADIUS authentication service. Visitors use a separate guest SSID with internet-only access and a time-limited portal process.",
+    "question": "An organization needs to disable one departed employee's Wi-Fi access without changing the credentials on every other employee device. Which authentication approach best supports this?",
+    "choices": [
+      "One shared PSK distributed to all employees.",
+      "Enterprise authentication with individual identities or certificates.",
+      "An open SSID with a hidden network name."
+    ],
+    "answer": 1,
+    "feedback": [
+      "A shared PSK is difficult to revoke for one person without changing it for all users who know it.",
+      "Correct. Individual enterprise credentials or certificates can be disabled for one user or device.",
+      "Hiding an SSID does not authenticate users or encrypt wireless traffic."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select WPA2 or WPA3 and PSK or enterprise login",
+      "items": [
+        {
+          "label": "WPA2",
+          "detail": "Broad client support for protected Wi-Fi"
+        },
+        {
+          "label": "WPA3",
+          "detail": "Adds stronger supported authentication protections"
+        },
+        {
+          "label": "PSK",
+          "detail": "Shares one passphrase among users"
+        },
+        {
+          "label": "Enterprise",
+          "detail": "Authenticates users through central credentials"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Plan guest access, antennas, and AP management",
+    "opening": "A hotel adds guest Wi-Fi to a lobby and meeting rooms. The design must keep guests away from staff systems, provide useful coverage, and let the operations team manage many access points consistently.",
+    "paragraphs": [
+      "A guest network should limit access to the internet and required guest services while blocking internal networks. A captive portal can present terms or collect access information, but network segmentation and firewall rules enforce the actual traffic limits.",
+      "An omnidirectional antenna radiates in many directions around its axis and often suits open coverage areas. A directional antenna focuses more energy in a chosen direction and can serve a corridor or point-to-point link. Antenna choice affects coverage shape, not only signal strength.",
+      "An autonomous access point is configured and managed individually. A lightweight access point relies on a wireless LAN controller or cloud management system for centralized configuration and coordination. Central management can simplify many-access-point deployments, but adds a controller or management dependency.",
+      "A mesh network uses wireless links between access points to carry traffic where cabling is unavailable. Mesh links consume radio resources and need careful placement. Site surveys help determine access point locations, antenna patterns, channel use, and guest coverage boundaries."
+    ],
+    "example": "A hotel places centrally managed lightweight access points in the lobby and meeting rooms. The guest SSID maps to an isolated VLAN with internet-only firewall access. A directional antenna covers a long corridor where omnidirectional coverage would spill into nearby rooms.",
+    "question": "A venue needs to prevent guest Wi-Fi clients from reaching staff printers and wants consistent configuration across dozens of access points. Which design choice best addresses both requirements?",
+    "choices": [
+      "Place guests and staff on one flat network and hide the staff SSID.",
+      "Separate guest traffic with VLAN and firewall policy, and centrally manage the access points.",
+      "Use directional antennas as the only control preventing guest access to printers."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Hiding a network name is not access control, and a flat network does not isolate guest traffic from printers.",
+      "Correct. Segmentation and firewall rules restrict guest reach, while central management makes configuration consistent.",
+      "Antenna direction shapes radio coverage. It does not enforce network access policy."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan guest access, antennas, and AP management",
+      "items": [
+        {
+          "label": "Guest isolation",
+          "detail": "Blocks access to internal network segments"
+        },
+        {
+          "label": "Antennas",
+          "detail": "Shape signal direction and coverage"
+        },
+        {
+          "label": "Controller",
+          "detail": "Coordinates settings across managed access points"
+        }
+      ]
+    }
+  }
+]

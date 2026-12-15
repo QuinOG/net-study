@@ -1,0 +1,299 @@
+[
+  {
+    "id": "3.1",
+    "taught": [
+      "LCD panel types: IPS, TN, and VA",
+      "OLED and Mini-LED backlighting tradeoffs",
+      "Touch digitizers and older CCFL inverter symptoms",
+      "Resolution, pixel density, refresh rate, and color gamut",
+      "Resolution, refresh rate, and color gamut describe different properties. A 4K panel can show fine detail at 60 Hz, while a 1080p panel may provide smoother motion at 144 Hz. Verify the port and cable can carry the requested combination before diagnosing a display that falls back to a lower mode."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare panel and backlight types",
+      "Match resolution and refresh rate to use"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson gives selection principles but does not teach a detailed display repair procedure for a failed digitizer or backlight."
+      ],
+      "practice": [
+        "Pixel-density comparisons and backlight or inverter symptom diagnosis still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Recognize display image retention",
+      "Isolate a laptop touchscreen fault",
+      "Choose a display for color-critical work",
+      "Trace a refresh-rate limitation",
+      "Compare pixel density",
+      "Identify an LCD inverter symptom"
+    ],
+    "scopeNotes": [
+      "Detailed display repair procedures vary by model."
+    ]
+  },
+  {
+    "id": "3.2",
+    "taught": [
+      "Ethernet twisted pair, T568A/T568B, coax, and fiber",
+      "Single-mode and multimode fiber use",
+      "Plenum and direct-burial cable",
+      "HDMI, DisplayPort, DVI, VGA, USB-C video, USB, Thunderbolt, serial, SATA, eSATA, and Molex",
+      "RJ11, RJ45, F-type, ST, SC, LC, DB9, microUSB, miniUSB, Lightning, and punchdown blocks",
+      "Adapters and end-to-end signal compatibility",
+      "Connector shape does not establish protocol support. USB-C may carry USB data, charging, DisplayPort Alt Mode, or Thunderbolt depending on the device and cable. SATA data and power are separate connections, and an adapter cannot convert an unsupported signal into a compatible one."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize network and peripheral cables",
+      "Match video, storage, and power connectors"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson identifies cable families but does not provide a connector identification drill or complete pinout diagram."
+      ],
+      "practice": [
+        "Fiber transceiver and polish matching, USB-C/Thunderbolt capability, SATA versus eSATA, and video-adapter signal compatibility still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Select cable for an air-handling space",
+      "Terminate straight-through Ethernet",
+      "Select a coax connector",
+      "Choose a console cable",
+      "Connect an eSATA drive",
+      "Adapt a video output",
+      "Choose a fiber transceiver",
+      "Match fiber connector polish",
+      "Check Thunderbolt compatibility",
+      "Select an active adapter"
+    ]
+  },
+  {
+    "id": "3.3",
+    "taught": [
+      "DIMM versus SODIMM form factors",
+      "DDR generation and platform compatibility",
+      "Memory capacity and speed constraints",
+      "Single- and dual-channel slot placement",
+      "ECC versus non-ECC and registered-memory compatibility",
+      "For an upgrade, consult the system manual for maximum capacity and supported ranks, speed, ECC, and registered status. If two modules should run in dual channel, use the paired slots identified by the board diagram. After installation, check reported memory and run the system diagnostic if errors appear."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match DIMM and SODIMM to a system",
+      "Compare DDR, channels, and error correction"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson does not cover detailed timing values or memory rank organization. These are not explicit subtopics in the referenced objective."
+      ],
+      "practice": [
+        "Registered versus unbuffered memory and dual-channel slot placement need further scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Install dual-channel memory",
+      "Select ECC memory",
+      "Match memory form factor and generation",
+      "Check ECC platform support",
+      "Distinguish registered and unbuffered memory",
+      "Place a single memory module"
+    ],
+    "scopeNotes": [
+      "Memory timing and rank restrictions depend on the board and CPU."
+    ]
+  },
+  {
+    "id": "3.4",
+    "taught": [
+      "HDD spindle speed, 2.5-inch and 3.5-inch form factors",
+      "SSD benefits and SATA, NVMe, PCIe, and SAS interfaces",
+      "M.2 and mSATA form factors and interface distinction",
+      "Flash drives, memory cards, and optical media",
+      "RAID 0, 1, 5, 6, and 10 purposes and data risk",
+      "RAID is not a backup",
+      "Choose RAID based on its failure behavior. RAID 1 keeps mirrored copies, RAID 5 tolerates one drive failure, RAID 6 tolerates two, and RAID 10 combines mirrors and striping. Confirm the controller supports the level and maintain a separate tested backup for recovery."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare HDD and SSD form factors",
+      "Match interfaces and removable media to a workload"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons describe RAID purpose and failure risk but do not walk through array creation or controller-specific rebuild steps."
+      ],
+      "practice": [
+        "SATA/SAS controller compatibility, removable and optical media, and practical RAID 0/1/5/10 tradeoffs still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose an NVMe replacement drive",
+      "Choose parity RAID for disk fault tolerance",
+      "Select a high-capacity hard drive",
+      "Compare RAID fault tolerance",
+      "Choose RAID 10 for performance and redundancy",
+      "Check SAS and SATA drive compatibility",
+      "Choose removable media",
+      "Select a recordable optical format",
+      "Compare RAID 1 and RAID 5"
+    ],
+    "scopeNotes": [
+      "Practice array creation on a lab controller."
+    ]
+  },
+  {
+    "id": "3.5",
+    "taught": [
+      "ATX, microATX, and Mini-ITX form factors",
+      "Board connectors, headers, slots, M.2, SATA, and PCIe expansion",
+      "CPU socket, chipset, and firmware support",
+      "x86/x64 and ARM architecture distinction",
+      "BIOS/UEFI boot settings, USB permissions, passwords, Secure Boot, and temperature monitoring",
+      "TPM, HSM, encryption, and virtualization support",
+      "Expansion cards and cooling with fans, heatsinks, thermal paste, pads, and liquid cooling",
+      "Firmware settings affect both security and operation. Select the intended boot device, enable virtualization when required, and set Secure Boot and TPM options to match the operating system and organizational policy. Do not change encryption-related TPM settings without checking recovery key and support procedures."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match processor and board features",
+      "Plan cooling, firmware security, and expansion"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson names TPM and HSM roles but does not explain HSM deployment or encryption key workflows in depth."
+      ],
+      "practice": [
+        "Firmware boot/security settings, TPM/HSM deployment, cooling selection, and specific motherboard headers still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Check Mini-ITX board compatibility",
+      "Protect encryption keys with TPM",
+      "Verify processor and board compatibility",
+      "Match architecture and expansion",
+      "Identify motherboard front-panel headers",
+      "Distinguish HSM and TPM",
+      "Improve processor cooling",
+      "Use UEFI boot settings"
+    ],
+    "scopeNotes": [
+      "A production HSM deployment depends on the hardware and key management policy."
+    ]
+  },
+  {
+    "id": "3.6",
+    "taught": [
+      "110 to 120 VAC and 220 to 240 VAC input compatibility",
+      "3.3 V, 5 V, and 12 V output rails",
+      "20+4-pin motherboard power",
+      "Wattage estimation and headroom",
+      "Efficiency ratings and their limits",
+      "Modular PSU cable compatibility",
+      "Redundant supply capacity and failure behavior",
+      "In a redundant system, connect each PSU to an independent supported power source when site design permits. Replace a failed unit with a compatible model and verify that the remaining supply reports normal status. Efficiency reduces wasted input power but does not provide redundancy."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Calculate power and connector needs",
+      "Compare efficiency and redundant supplies"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson explains selection concepts but does not give a worked load calculation from component specifications."
+      ],
+      "practice": [
+        "Efficiency tradeoffs, modular cable compatibility, and redundant supply capacity still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Select a PSU for component load",
+      "Provide redundant server power",
+      "Calculate PSU capacity and headroom",
+      "Match PSU input and output connections",
+      "Interpret PSU efficiency",
+      "Use modular PSU cables safely",
+      "Size redundant PSU capacity"
+    ]
+  },
+  {
+    "id": "3.7",
+    "taught": [
+      "Safe unboxing and placement",
+      "PCL versus PostScript driver selection and firmware",
+      "USB, Ethernet, and wireless connectivity",
+      "Printer sharing and print-server roles",
+      "Duplex, orientation, tray, paper, and quality settings",
+      "Authentication, badge release, audit logs, and secure print",
+      "Email, SMB, and cloud scan destinations",
+      "ADF versus flatbed use",
+      "For scan-to-SMB, confirm the destination server, share and folder permissions, account format, and supported protocol. Limit the scan account to the required folder and test both an allowed and denied access case. Use an authenticated scan service rather than saving broad administrator credentials on the printer."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Install drivers and connect a printer",
+      "Set print, scan, sharing, and security options"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson does not provide an OS-by-OS driver installation walkthrough or the vendor-specific steps for configuring scan services."
+      ],
+      "practice": [
+        "Printer setup locations, connection methods, ADF versus flatbed selection, cloud or email scanning, and tray or print-quality settings need more scenario coverage."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose a PostScript printer driver",
+      "Secure scan-to-folder access",
+      "Choose a secure print-release method",
+      "Select an appropriate scanning destination",
+      "Set a print job's paper options",
+      "Scan to a cloud repository",
+      "Troubleshoot scan to email"
+    ],
+    "scopeNotes": [
+      "Driver installation screens depend on the OS and vendor."
+    ]
+  },
+  {
+    "id": "3.8",
+    "taught": [
+      "Laser drum, toner transfer, fuser, cleaning, calibration, toner, and maintenance kit functions",
+      "Inkjet cartridges, printheads, rollers, feeders, cleaning, alignment, and jam maintenance",
+      "Thermal feed assembly, special paper, heating element, cleaning, and debris removal",
+      "Impact ribbon, printhead, and multipart paper",
+      "Identify the printing process before replacing consumables. Inkjet uses liquid ink, thermal uses heat-sensitive paper, impact uses a ribbon and strikes paper, and laser uses toner and a fuser. Match the symptom to that mechanism, then follow the manufacturer's cleaning and replacement instructions."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Follow the laser printing cycle and replace worn parts",
+      "Match inkjet, thermal, impact and 3D printers to their maintenance needs"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Thermal-printer debris and jam procedures, inkjet cleaning or calibration, and maintenance-kit selection still need additional scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Service a laser printer maintenance kit",
+      "Restore faint impact-printer output",
+      "Identify an inkjet feed fault",
+      "Address repeating laser marks",
+      "Remove thermal printer debris",
+      "Clean an inkjet printhead",
+      "Isolate a paper jam",
+      "Correct impact printer alignment"
+    ]
+  }
+]

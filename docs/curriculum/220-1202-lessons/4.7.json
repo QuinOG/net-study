@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Set expectations and explain technical work",
+    "opening": "Tell users what the evidence shows, what work remains and when they will hear from support again.",
+    "paragraphs": [
+      "Keep explanations relevant to their request.",
+      "Use language and steps the user can follow. Protect other customers' information and never request passwords or secrets."
+    ],
+    "example": "A repair is taking longer than expected. The technician explains the delay and agrees on a time for the next update.",
+    "question": "A laptop repair needs a replacement fan that arrives tomorrow. The user asks whether files are lost; diagnostics show storage is healthy, and the repair will not touch the drive.",
+    "choices": [
+      "Promise the laptop will be ready at 09:00 and guarantee no data could ever be lost",
+      "Explain the fan delay",
+      "Tell the user to read the ticket because the technical details are already there",
+      "Discuss another customer's repair to show that delays are common"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The exact delivery time and absolute data guarantee are unsupported.",
+      "State what the evidence shows, what remains pending, and when you will update the user.",
+      "The user asked a direct question and needs a clear spoken or written answer.",
+      "Another customer's information is private and irrelevant."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set expectations and explain technical work",
+      "items": [
+        {
+          "label": "Expectation",
+          "detail": "Agree on a follow-up time"
+        },
+        {
+          "label": "Explanation",
+          "detail": "Describe the user-visible impact"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Protect privacy and adapt communication to the user",
+    "opening": "Ask what the person wants to accomplish and what they are comfortable sharing before opening their files.",
+    "paragraphs": [
+      "Keep explanations relevant to their request.",
+      "Use language and steps the user can follow. Protect other customers' information and never request passwords or secrets."
+    ],
+    "example": "A customer shares a screen with financial details open. The technician pauses the session so the customer can close the document.",
+    "question": "A caller cannot follow the term 'DNS cache.' Their accessible browser works on other sites, but the company portal fails with a name lookup message.",
+    "choices": [
+      "Repeat 'flush DNS' more slowly and ask them to find an admin prompt",
+      "Use plain language to explain the computer has trouble finding the portal",
+      "Ask the caller to read out their password so you can test the portal",
+      "Assume the caller caused the problem and close the ticket"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Repeating jargon does not make the steps clearer, and admin access may be outside their role.",
+      "Describe the symptom plainly and choose steps the user can safely complete.",
+      "Passwords must not be shared with support.",
+      "The error is observable and warrants troubleshooting without blame."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect privacy and adapt communication to the user",
+      "items": [
+        {
+          "label": "Consent",
+          "detail": "Ask before viewing private files"
+        },
+        {
+          "label": "Clarity",
+          "detail": "Use familiar terms"
+        }
+      ]
+    }
+  }
+]

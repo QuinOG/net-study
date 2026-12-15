@@ -1,0 +1,321 @@
+[
+  {
+    "id": "1.1",
+    "taught": [
+      "Windows, Linux, macOS, and ChromeOS workstation roles; iOS, iPadOS, and Android mobile roles",
+      "NTFS, ReFS, FAT32, ext4, XFS, APFS, and exFAT purpose and compatibility limits",
+      "Vendor end-of-life and update limitations",
+      "Cross-OS removable-media choice with data-preserving format checks"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match desktop and mobile OS roles",
+      "Choose a filesystem and check lifecycle limits"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "No practice question compares mobile OS administration or the ReFS/XFS feature set directly."
+      ]
+    },
+    "practiceEvidence": [
+      "Select mobile management platform",
+      "Choose a resilient server filesystem",
+      "Match Linux storage to workload"
+    ]
+  },
+  {
+    "id": "1.2",
+    "taught": [
+      "USB, network, internet, recovery, internal, external, and multiboot boot methods",
+      "Clean install, upgrade, image deployment, remote/zero-touch deployment, repair install, and recovery options",
+      "GPT/MBR and UEFI/legacy boot relationship",
+      "Backup, driver, app, hardware, feature-update, and lifecycle checks"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose boot and installation methods",
+      "Plan partitions, drivers, and upgrade checks"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not demonstrate a complete unattended deployment or hands-on partitioning sequence."
+      ],
+      "practice": [
+        "The questions do not assess multiboot, zero-touch, recovery partition, repair installation, or MBR constraints directly."
+      ]
+    },
+    "practiceEvidence": [
+      "Recover a damaged Windows installation",
+      "Provision remote laptops without user setup",
+      "Choose a firmware compatible disk layout",
+      "Preserve a second operating system",
+      "Use a factory recovery partition"
+    ],
+    "scopeNotes": [
+      "Hands-on deployment, partitioning and multiboot setup need a lab machine."
+    ]
+  },
+  {
+    "id": "1.3",
+    "taught": [
+      "Windows 10/11 Home, Pro, Pro for Workstations, Enterprise, and N edition differences",
+      "Domain/workgroup, RDP, BitLocker, gpedit.msc, RAM limits, and user-interface differences",
+      "TPM/UEFI requirements and supported in-place versus clean upgrade paths"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare edition features and limits",
+      "Choose an upgrade path that meets hardware requirements"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Edition-specific RAM ceilings and all upgrade-path combinations are not enumerated."
+      ],
+      "practice": [
+        "Practice focuses on domain and BitLocker decisions; it does not test RDP, N editions, RAM limits, or Pro for Workstations."
+      ]
+    },
+    "practiceEvidence": [
+      "Enable remote desktop hosting",
+      "Meet a workstation memory requirement",
+      "Resolve missing media features",
+      "Choose a high capacity Windows edition"
+    ]
+  },
+  {
+    "id": "1.4",
+    "taught": [
+      "Task Manager services, startup, performance, processes, and users",
+      "Event Viewer, Disk Management, Task Scheduler, Device Manager, Certificate Manager, local users/groups, Performance Monitor, and Group Policy Editor",
+      "System Information, Resource Monitor, System Configuration, Disk Cleanup, defragmentation, and Registry Editor roles"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Find processes, services, and devices",
+      "Use management consoles to inspect system state"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons identify tool purpose but do not walk through each console?s full interface or advanced filters."
+      ],
+      "practice": [
+        "Practice checks Event Viewer and Device Manager selection, not all listed snap-ins and additional tools."
+      ]
+    },
+    "practiceEvidence": [
+      "Inspect a scheduled maintenance task",
+      "Review a user's certificate store",
+      "Find a sudden memory consumer"
+    ],
+    "scopeNotes": [
+      "Console navigation varies by Windows version."
+    ]
+  },
+  {
+    "id": "1.5",
+    "taught": [
+      "Navigation, network, disk, file, informational, and OS-management command families",
+      "cd, dir, ipconfig, ping, netstat, nslookup, net use, tracert, pathping, chkdsk, format, diskpart, md, rmdir, robocopy, hostname, net user, winver, whoami, help syntax, gpupdate, gpresult, and sfc",
+      "Layered IP and DNS diagnosis; safe command selection"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Navigate files and inspect network settings",
+      "Select commands for repair and diagnostics"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not provide full syntax coverage for every switch or a destructive-command lab."
+      ],
+      "practice": [
+        "Questions exercise DNS and network diagnosis; file copying, disk, policy, and system-file commands remain untested."
+      ]
+    },
+    "practiceEvidence": [
+      "Copy a directory tree with metadata",
+      "Refresh a changed policy",
+      "Inspect protected Windows file integrity",
+      "Inspect Windows disk layout"
+    ]
+  },
+  {
+    "id": "1.6",
+    "taught": [
+      "Internet Options, Devices and Printers, Programs and Features, Network and Sharing Center, System, Firewall, Mail, Sound, User Accounts, Device Manager, Indexing, and Administrative Tools",
+      "File Explorer visibility and view controls",
+      "Power plans, sleep, hibernate, lid behavior, fast startup, and USB selective suspend",
+      "Ease of Access, language/time, updates, personalization, apps, privacy, devices, network, gaming, and account settings"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Manage apps, accounts, and display settings",
+      "Configure accessibility and built-in utilities"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not show the exact navigation path for every Settings and Control Panel version."
+      ],
+      "practice": [
+        "Practice tests file extensions and USB power behavior, not the full settings catalog."
+      ]
+    },
+    "practiceEvidence": [
+      "Configure an accessibility display",
+      "Stop a laptop waking in a bag",
+      "Identify an unknown device"
+    ],
+    "scopeNotes": [
+      "Settings locations vary by OS build."
+    ]
+  },
+  {
+    "id": "1.7",
+    "taught": [
+      "Domain versus workgroup resource access; shares, printers, file servers, and mapped drives",
+      "Client IP, subnet, gateway, DNS, and static versus dynamic addressing",
+      "Firewall application exceptions, VPN and wireless connectivity",
+      "Layered diagnosis from local configuration through private share access"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set addressing, DNS, and firewall options",
+      "Connect to shares, VPN, and wireless networks"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not cover every VPN protocol or a detailed firewall rule creation walkthrough."
+      ],
+      "practice": [
+        "Practice tests VPN file-share access but not printer sharing, static addressing, or workgroup/domain join steps."
+      ]
+    },
+    "practiceEvidence": [
+      "Share a printer with a workgroup",
+      "Choose fixed addressing for a device",
+      "Join a managed workstation to its domain"
+    ]
+  },
+  {
+    "id": "1.8",
+    "taught": [
+      "macOS Finder, System Settings, Activity Monitor, Disk Utility, Time Machine, FileVault, Gatekeeper, Console, and Apple Diagnostics",
+      "Backup verification before erase; non-destructive First Aid versus destructive disk actions",
+      "Managed-device and privacy considerations"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Manage apps, files, and system settings",
+      "Use backup, security, and diagnostic tools"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not provide a full macOS enrollment, user migration, or command-line workflow."
+      ],
+      "practice": [
+        "Practice checks Time Machine and Disk Utility, not detailed FileVault recovery or Gatekeeper configuration."
+      ]
+    },
+    "practiceEvidence": [
+      "Restore access to encrypted Mac files",
+      "Allow a trusted Mac application",
+      "Check a Mac startup failure"
+    ],
+    "scopeNotes": [
+      "Device enrollment and recovery depend on management policy."
+    ]
+  },
+  {
+    "id": "1.9",
+    "taught": [
+      "Linux ls, pwd, mv, cp, rm, chmod, chown, grep, and find file-management roles",
+      "Owner/group/other permissions and least-privilege mode changes",
+      "Package-manager purpose; mount and fsck filesystem roles; justified sudo use"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Navigate files and permissions in a shell",
+      "Manage packages and system settings"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Distribution-specific package manager syntax and filesystem repair procedures are not taught."
+      ],
+      "practice": [
+        "Practice checks file copy and chmod; it does not test grep/find, chown, package installation, mount, or fsck."
+      ]
+    },
+    "practiceEvidence": [
+      "Find a string across configuration files",
+      "Assign ownership to a service account",
+      "Install a package from the configured repository",
+      "Check an offline Linux volume",
+      "Access a Linux data volume"
+    ],
+    "scopeNotes": [
+      "Distribution-specific package management needs a live environment."
+    ]
+  },
+  {
+    "id": "1.10",
+    "taught": [
+      "Signed and approved application sources; user versus managed deployment",
+      "Bandwidth, caching, staged rollout, pilot rings, dependencies, architecture, licensing, privilege, rollback, and launch verification"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose a deployment method",
+      "Check device, network, and business impact"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not walk through a specific management platform or package format."
+      ],
+      "practice": [
+        "Practice tests bandwidth staging and runtime dependency handling, not licensing failure or rollback execution."
+      ]
+    },
+    "practiceEvidence": [
+      "Diagnose an application license failure",
+      "Roll back a faulty application release",
+      "Confirm licensed deployment scope"
+    ]
+  },
+  {
+    "id": "1.11",
+    "taught": [
+      "Cloud email, storage and sync/folder settings, documents, spreadsheets, presentations, meetings, and messaging",
+      "Identity synchronization source and account state",
+      "License service-plan verification, mailbox provisioning, and scoped shared-storage permissions"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set up mail, storage, and collaboration",
+      "Manage identity sync and license assignment"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lessons do not give vendor-specific administration steps or advanced sync conflict recovery."
+      ],
+      "practice": [
+        "Practice tests service-plan/mailbox diagnosis and core provisioning, not a specific spreadsheet, meeting, or sync-client configuration."
+      ]
+    },
+    "practiceEvidence": [
+      "Configure a spreadsheet collaboration",
+      "Set up a recurring video meeting",
+      "Resolve cloud sync conflict safely"
+    ]
+  }
+]

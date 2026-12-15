@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Diagnose app, update, and battery faults",
+    "opening": "Mobile tickets often involve storage, power, app state or one network profile.",
+    "paragraphs": [
+      "Record the device model, OS version, exact message and whether other services work.",
+      "Use built-in settings and approved management tools to test the narrowest likely cause. Protect unsynced work and confirm the affected app or connection after the change."
+    ],
+    "example": "A phone loses power rapidly after a new app installation. Battery usage shows the app runs for hours in the background.",
+    "question": "A company iPhone has 18% free storage. A managed field app fails its update with a storage warning, and the user says Bluetooth audio still works.",
+    "choices": [
+      "Remove the Bluetooth profile and pair the headset again",
+      "Delete the app and its local job records to free space",
+      "Check storage by category",
+      "Reset all settings because the update failed"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Bluetooth works, so pairing does not address the update warning.",
+      "Deleting job records could remove unsynced work.",
+      "The warning names storage. Free space without deleting business data, then retest the update.",
+      "A settings reset is broader than the evidence supports."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Diagnose app, update, and battery faults",
+      "items": [
+        {
+          "label": "App crash",
+          "detail": "Check compatibility"
+        },
+        {
+          "label": "Update failure",
+          "detail": "Check storage"
+        },
+        {
+          "label": "Battery drain",
+          "detail": "Inspect background activity"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check connectivity and device settings",
+    "opening": "Find out whether one app, one device or the whole network is offline before changing any settings.",
+    "paragraphs": [
+      "Record the device model, OS version, exact message and whether other services work.",
+      "Use built-in settings and approved management tools to test the narrowest likely cause. Protect unsynced work and confirm the affected app or connection after the change."
+    ],
+    "example": "A tablet works on Wi-Fi but has no mobile data. Checking its cellular settings reveals the data plan is disabled.",
+    "question": "A staff Android tablet cannot join the office Wi-Fi after its saved password changed. It joins a phone hotspot, and other staff tablets reach the office network.",
+    "choices": [
+      "Forget the office network",
+      "Factory reset the tablet to clear its network profile",
+      "Change the office access point channel because one device cannot join",
+      "Disable the device certificate requirement for all tablets"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The hotspot and peer tests isolate the saved office profile. Refresh it and verify the connection.",
+      "A factory reset erases local state without testing the stale credential.",
+      "Other tablets connect, so an access point change is unsupported by the evidence.",
+      "Removing certificate checks weakens network access for every device."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check connectivity and device settings",
+      "items": [
+        {
+          "label": "Wi-Fi",
+          "detail": "Check network association"
+        },
+        {
+          "label": "Airplane mode",
+          "detail": "Check disabled radios"
+        },
+        {
+          "label": "Cellular",
+          "detail": "Check service coverage"
+        }
+      ]
+    }
+  }
+]

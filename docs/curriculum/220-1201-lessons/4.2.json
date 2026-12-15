@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Distinguish cloud service models",
+    "opening": "A company wants hosted email without maintaining its server OS.",
+    "paragraphs": [
+      "Cloud service models describe who operates each layer. IaaS supplies virtual compute, storage, and networking; the customer generally manages guest OS, applications, and data.",
+      "PaaS supplies a managed runtime and development platform for customer code. The provider runs more of the stack than with IaaS, while the customer manages its application and data.",
+      "SaaS delivers a finished application. The provider operates the application and platform; customers configure users, access, and their use of the service. Hosted email is typically SaaS.",
+      "Cloud adoption does not remove customer duties. Confirm access controls, data handling, availability needs, and the provider/customer division of work.",
+      "Cloud characteristics affect operations and cost. Metered utilization can count ingress or egress; elasticity scales resources with demand; availability depends on service design and provider commitments; multitenancy shares underlying resources between customers. Synchronization tools need conflict handling and version history when users work offline. Choose a service model by responsibility: SaaS is ready-to-use software, PaaS provides an application platform, and IaaS provides virtual infrastructure.",
+      "Choose IaaS when the team needs control of virtual machines and operating systems, PaaS when it wants to deploy code on a managed runtime, and SaaS when it needs a finished application. Set recovery time objective (RTO) and recovery point objective (RPO) with business owners, then verify provider availability and restore commitments against those targets."
+    ],
+    "example": "The provider patches a hosted mail service and its platform. The company creates accounts and mailbox access rules. Staff consume an application rather than managing an OS or deploying code, which fits SaaS.",
+    "visual": {
+      "kind": "flow",
+      "title": "Cloud service ownership",
+      "items": [
+        {
+          "label": "IaaS",
+          "detail": "Customer manages OS and apps"
+        },
+        {
+          "label": "PaaS",
+          "detail": "Customer deploys code"
+        },
+        {
+          "label": "SaaS",
+          "detail": "Provider runs application"
+        }
+      ]
+    },
+    "question": "Which service model fits hosted email consumed as a finished application?",
+    "choices": [
+      "IaaS, where the customer manages virtual machines and guest OSs",
+      "PaaS, where the customer deploys its own code",
+      "SaaS, where the provider operates a finished application",
+      "Private cloud, which defines application-layer ownership"
+    ],
+    "answer": 2,
+    "feedback": [
+      "IaaS, where the customer manages virtual machines and guest OSs is incorrect. IaaS supplies infrastructure; customer still manages the guest OS and applications.",
+      "PaaS, where the customer deploys its own code is incorrect. PaaS supports customer code on a managed platform, not simply consuming hosted email.",
+      "Correct. SaaS provides the complete provider-operated application; the customer still manages users and usage.",
+      "Private cloud, which defines application-layer ownership is incorrect. Private cloud is a deployment model, not a service model."
+    ]
+  },
+  {
+    "title": "Compare public, private, hybrid, and community clouds",
+    "opening": "Several clinics need shared scheduling with common access rules, while retaining separate patient systems.",
+    "paragraphs": [
+      "A public cloud uses provider-operated resources shared across customers. Logical tenant separation and configuration still matter; shared infrastructure does not mean shared data access.",
+      "A private cloud is dedicated to one organization and may be hosted internally or by a provider. A community cloud serves organizations with common requirements and shared governance.",
+      "A hybrid cloud connects distinct environments, often private or on-premises systems with public cloud services. Identity, networking, data movement, and application integration need planning.",
+      "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls.",
+      "If two users edit the same synchronized file offline, the service may create a conflict copy rather than safely merge every change. Availability planning also considers recovery time and recovery point: a service can be reachable while recent data is still being restored. Define access, backup, and conflict handling for the workload."
+    ],
+    "example": "Three clinics jointly govern a scheduling service under shared requirements but keep patient data in separate systems. The shared service is a community cloud. Connecting it to each clinic's private environment would also create a hybrid architecture; the terms describe different aspects.",
+    "visual": {
+      "kind": "compare",
+      "title": "Cloud deployment models",
+      "items": [
+        {
+          "label": "Public",
+          "detail": "Provider serves many customers"
+        },
+        {
+          "label": "Private",
+          "detail": "Dedicated to one organization"
+        },
+        {
+          "label": "Community",
+          "detail": "Shared needs and governance"
+        },
+        {
+          "label": "Hybrid",
+          "detail": "Connected cloud environments"
+        }
+      ]
+    },
+    "question": "Which model best fits a jointly governed service shared by organizations with common requirements?",
+    "choices": [
+      "Public cloud, because it serves unrelated customers",
+      "Private cloud, because each clinic owns a separate environment",
+      "Community cloud, because participants share requirements and governance",
+      "Hybrid cloud, because every multi-organization service combines environments"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Public cloud, because it serves unrelated customers is incorrect. Public cloud is generally available to customers; shared governance among a defined group points to community.",
+      "Private cloud, because each clinic owns a separate environment is incorrect. Private cloud is dedicated to one organization, unlike this jointly shared service.",
+      "Correct. Community cloud serves organizations with shared requirements and governance.",
+      "Hybrid cloud, because every multi-organization service combines environments is incorrect. Hybrid means connected distinct environments; multiple organizations alone do not make it hybrid."
+    ]
+  }
+]

@@ -1,0 +1,1496 @@
+[
+  {
+    "id": "1.1",
+    "title": "Preserve evidence of an approved action",
+    "question": "A finance approver denies authorizing a high-value vendor change. Which record would best support or refute the claim that the approver performed the action?",
+    "choices": [
+      "A verifiable signed approval with a timestamp",
+      "A screenshot of the approval page without a visible account, timestamp, or audit trail",
+      "The vendor invoice and payment details stored in the finance folder",
+      "A successful login record showing portal access, but no approval event"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A verifiable signature binds the approval to a key and protects the record from undetected alteration, supporting non-repudiation. It does not prove the key was never compromised.",
+      "A screenshot without identity and time context is weak evidence and can be altered.",
+      "The invoice shows a transaction document, not who approved the change.",
+      "A login shows account access, but not that the approver authorized this specific action."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Classify a compensating safeguard",
+    "question": "A legacy controller cannot support the required MFA. The owner approves a monitored jump host with MFA and session recording as a temporary substitute. What best describes this safeguard's purpose?",
+    "choices": [
+      "Compensating, an approved alternate that reduces risk",
+      "Corrective, because the recording restores the controller after a failure",
+      "Deterrent, because the MFA prompt warns users that access is restricted",
+      "Directive, because the jump host displays a written access procedure"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compensating control is an approved alternative that reduces risk when the preferred control is infeasible.",
+      "Corrective controls restore a safer state after an incident; recording sessions does not restore the controller.",
+      "MFA enforces an access condition. The scenario does not describe a warning intended to discourage behavior.",
+      "A procedure may direct staff, but the described jump host is a technical alternate safeguard."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Verify a Zero Trust access decision",
+    "question": "A contractor requests access to a sensitive application from a newly enrolled laptop. Which policy decision best follows Zero Trust principles?",
+    "choices": [
+      "Grant access because the contractor is already connected to the corporate VPN",
+      "Check the user's identity, device health, requested resource, and current risk, then grant only the required session access",
+      "Trust the laptop because it is physically inside an office",
+      "Allow all contractor access until the next quarterly review"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A VPN connection establishes a network path, not continuing trust in the user or device.",
+      "Correct. Zero Trust evaluates identity and context for the specific resource and limits the resulting access.",
+      "Physical location alone does not establish identity or device integrity.",
+      "Broad standing access ignores changing risk and grants more privilege than needed."
+    ]
+  },
+  {
+    "id": "1.1",
+    "title": "Identify overlapping control purposes",
+    "question": "A data center posts a warning that entry is logged, uses a badge reader to enforce entry rules, and sounds an alarm after forced entry. Which statement best describes the safeguards?",
+    "choices": [
+      "The warning is deterrent, badge enforcement is preventive, and the alarm is detective; one safeguard may also have multiple classifications",
+      "All three are corrective because they relate to a physical incident",
+      "The badge reader is directive and the alarm is compensating because both communicate a rule",
+      "A safeguard can have only one category and one control type"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Controls can be classified by different dimensions. The warning discourages, the reader blocks unauthorized entry, and the alarm detects an event.",
+      "None of these safeguards restores a system or corrects damage after an incident, which is the corrective purpose.",
+      "The reader technically enforces access, and the alarm detects forced entry. Neither is described as an alternate substitute control.",
+      "A control can serve more than one purpose or fit multiple classification dimensions."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Maintain a controlled operating procedure",
+    "question": "During a network change, an engineer follows a printed runbook that predates the current approved firewall rules. What is the best improvement for future changes?",
+    "choices": [
+      "Version the procedure, assign an owner, and link revisions to change records",
+      "Allow each engineer to edit a local copy so the procedure reflects personal experience",
+      "Replace the procedure with a screenshot of the firewall configuration",
+      "Delete prior versions so staff cannot compare old instructions"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Ownership and version history let staff identify the current approved steps and trace changes to authorization and evidence.",
+      "Uncontrolled copies create conflicting instructions and remove a reliable source of truth.",
+      "A configuration screenshot does not provide ordered steps, decision points, or rollback instructions.",
+      "Retaining prior versions supports auditability and recovery of known approved instructions."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a safe change recovery path",
+    "question": "A new deny-list rule blocks the intended malicious destination, but monitoring shows it also blocks a required update service. The previous rule set is available and tested. What should the change owner do?",
+    "choices": [
+      "Roll back to the tested rules and reassess the exception",
+      "Keep the rule because blocking extra traffic reduces exposure",
+      "Disable filtering until the required update service is reachable",
+      "Edit the production rule directly without recording the change"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The change failed an expected outcome and the tested rollback is available. Restore service safely, record results, and revise the proposal.",
+      "Unintended denial of a required dependency is an adverse impact that should be addressed, not ignored.",
+      "Disabling all filtering creates broad exposure and exceeds the scope of the approved change.",
+      "An undocumented live edit bypasses change control and leaves no reliable record or recovery path."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Restart a service after a controlled change",
+    "question": "An approved certificate replacement requires restarting a customer-facing service. The maintenance window ends in 20 minutes, and the service has not passed its health check. What should the operator do?",
+    "choices": [
+      "Restart it repeatedly until it becomes healthy, even if the window expires",
+      "Follow the documented stop condition, invoke the tested backout or escalation path, and record the outcome",
+      "Extend the window without notifying stakeholders because the change is already approved",
+      "Disable monitoring so the failed health check does not delay completion"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Repeated unplanned restarts can worsen the outage and ignore the approved change limits.",
+      "Correct. A change plan should define stop conditions and recovery actions. Escalate within the approved scope and preserve an accurate record.",
+      "Approval for a defined window does not automatically approve extending customer impact or the maintenance period.",
+      "Monitoring provides evidence of service health and should not be disabled to mask a failed outcome."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Choose a fail-forward decision",
+    "question": "A database migration completed, and the new application version is healthy. Rolling back would require restoring a backup and would discard valid transactions entered after migration. What is the safest next step?",
+    "choices": [
+      "Immediately restore the old database regardless of new transactions",
+      "Use the approved fail-forward plan, preserve the new transactions, and monitor the defined recovery checks",
+      "Delete the change record because the migration succeeded",
+      "Make an undocumented schema edit directly in production"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A blind rollback could lose valid transactions and may not be safer than repairing forward.",
+      "Correct. When rollback risks greater data loss and the system is healthy, follow the approved forward recovery plan and its checks.",
+      "Successful implementation still requires a complete change record and evidence.",
+      "Unapproved production edits create additional risk and make recovery and audit more difficult."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Handle a certificate signing request",
+    "question": "A web administrator must obtain a publicly trusted certificate for a server while keeping its private key secret. Which workflow is appropriate?",
+    "choices": [
+      "Generate the server key pair, submit a CSR with its public key and names, then install the issued certificate",
+      "Send the private key to the certificate authority so it can create the CSR",
+      "Use the CSR as the server's private key and discard the issued certificate",
+      "Create a self-signed certificate and assume browsers will trust it publicly"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The CSR carries the public key and identity request. The private key stays under the organization's control.",
+      "A private key must not be sent to the certificate authority; the CA only needs the public key and validated identity details.",
+      "A CSR is a request, not a private key or an issued identity certificate.",
+      "A self-signed certificate lacks a public trust chain by default and will trigger trust warnings in ordinary clients."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Protect recoverable encryption keys",
+    "question": "A company encrypts regulated archives but must recover them if the sole administrator leaves unexpectedly. Which key-management design best addresses the recovery requirement?",
+    "choices": [
+      "Escrow the key with dual approval and audited retrieval",
+      "Email the key to archive users so any one of them can recover files",
+      "Store the key beside each archive for faster recovery",
+      "Replace the key with its hash so the archive can be decrypted"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Controlled escrow supports authorized recovery while limiting who can retrieve the key and recording access.",
+      "Broad email distribution increases exposure and prevents meaningful control over key access.",
+      "Keeping keys beside ciphertext allows one theft or access path to expose both.",
+      "A hash is one-way and cannot serve as the decryption key."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Check certificate name scope",
+    "question": "A team needs certificates for api.example.org and portal.example.org, but not arbitrary subdomains. Which certificate choice best limits scope?",
+    "choices": [
+      "A wildcard certificate for *.example.org shared across every service",
+      "A certificate with only the required subject alternative names, issued from the organization's approved trust chain",
+      "A self-signed certificate installed without distributing its trust anchor",
+      "One certificate whose private key is copied to every unrelated server"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A wildcard covers a broader set of names and a shared key increases the impact of compromise.",
+      "Correct. Explicit required names limit certificate scope while an approved trust chain supports client validation.",
+      "Clients will not automatically trust a self-signed certificate without a managed trust configuration.",
+      "Copying a private key broadly expands exposure and complicates revocation and accountability."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Select a sound encryption protocol",
+    "question": "A service owner proposes using a short legacy key and an obsolete transport protocol because the connection is internal. What should the security engineer recommend?",
+    "choices": [
+      "Accept it because internal traffic cannot be intercepted",
+      "Use a currently approved protocol and key sizes, then verify compatibility and certificate validation before deployment",
+      "Replace encryption with base64 encoding to improve compatibility",
+      "Keep the design but hide the protocol name from users"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Internal networks can be misconfigured or compromised, so location does not make weak cryptography safe.",
+      "Correct. Approved protocols and key sizes provide stronger protection; compatibility and validation checks prevent unsafe rollout.",
+      "Base64 is encoding, not encryption, and does not provide confidentiality.",
+      "Obscuring a protocol does not strengthen its cryptographic properties."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Separate a vulnerability from an exploit",
+    "question": "A vendor bulletin describes a bounds-checking flaw in a network appliance. No exploit is known, but the appliance is exposed to the internet and stores sensitive records. Which statement is most accurate?",
+    "choices": [
+      "The weakness creates risk through exposure and impact, even without a known exploit",
+      "The flaw is a threat actor because it can affect a device",
+      "The internet connection is proof that the appliance has already been compromised",
+      "The absence of a known exploit means the vulnerability has no risk"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A vulnerability is a weakness. Risk depends on factors including exposure, likelihood, and potential impact, not only confirmed exploitation.",
+      "A threat actor is a person or group capable of causing harm, not a software weakness.",
+      "Exposure creates an attack path but does not prove that an attack succeeded.",
+      "Unknown exploitation does not eliminate the possibility of exploitation or the impact of this exposed asset."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Use vulnerability records to guide remediation",
+    "question": "A remediation ticket says only 'patch the server soon.' Which added detail would most help another analyst verify that the finding is resolved?",
+    "choices": [
+      "Record the asset, flaw, fix version, owner, due date, and rescan",
+      "The scanner brand and a statement that the issue looks serious",
+      "The administrator's preferred maintenance day, with no asset identifier",
+      "A screenshot of the patch download page"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A useful record ties the weakness to an asset and remediation target, assigns accountability, and captures evidence that the fix worked.",
+      "A tool name and subjective severity do not identify the affected system or show successful remediation.",
+      "A schedule preference without an asset, owner, or target version cannot guide or verify the fix.",
+      "A download page shows availability of a patch, not that it was installed on the affected system."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Follow the threat intelligence lifecycle",
+    "question": "An analyst receives several reports about a campaign, checks which details apply to the company's exposed systems, and sends a concise risk summary to system owners. Which lifecycle step is the summary primarily part of?",
+    "choices": [
+      "Dissemination of analyzed intelligence to decision makers",
+      "Collection of raw indicators before requirements are defined",
+      "Exploitation of the reported vulnerability",
+      "Eradication of the threat actor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Communicating relevant, analyzed findings to those who can act is dissemination.",
+      "The analyst has already received and assessed information; this is not raw collection.",
+      "Threat intelligence work informs defenders; it does not mean exploiting a system.",
+      "A report does not itself remove an actor or compromised presence."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Classify a vulnerability type",
+    "question": "A web application checks whether a user may access a record, but another request can change the record owner between the check and the update. Which vulnerability class best fits this behavior?",
+    "choices": [
+      "Race condition involving a time-of-check to time-of-use gap",
+      "Reflected cross-site scripting",
+      "Weak wireless encryption",
+      "Insufficient backup retention"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The authorization state changes between the check and use, creating a TOCTOU race condition.",
+      "Reflected XSS injects attacker-controlled script into a response; that is not the described timing flaw.",
+      "Wireless encryption does not explain a changing record owner during an application operation.",
+      "Backup retention affects recovery, not the authorization check-use sequence."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Infer motive without overclaiming attribution",
+    "question": "A group defaces a municipal website with a political slogan during a public debate. Investigators have no reliable evidence about the operators' identities. What conclusion is best supported?",
+    "choices": [
+      "The political message suggests hacktivism, but does not identify the operators",
+      "The government target proves the operators are a nation-state group",
+      "The defacement is financially motivated because it targets a public site",
+      "The slogan proves the operators belong to the named political group"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The public political message supports a tentative motive and actor style, but does not establish the operators' identity.",
+      "A government target alone does not establish state sponsorship or capability.",
+      "The observed message points to political expression; no demand or payment evidence is given.",
+      "Attackers can falsely claim affiliation. A slogan is not reliable identity proof."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Assess insider access and intent",
+    "question": "A departing contractor downloads project files that were within the contractor's role. The files are later offered for sale from an anonymous account. Which assessment is most defensible?",
+    "choices": [
+      "Investigate possible insider misuse and motive; preserve evidence before attribution",
+      "Conclude the contractor sold the files because the download occurred before departure",
+      "Classify the incident as an external attack because the offer was anonymous",
+      "Treat it as harmless because the download was permitted by the role"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Context raises a reasonable insider-misuse hypothesis, but attribution requires corroborating evidence such as account, device, and transfer records.",
+      "Timing is relevant but does not prove who operated the anonymous account or made the offer.",
+      "An anonymous marketplace account does not establish whether the source was internal or external.",
+      "Authorized access can still be misused, and subsequent exposure creates potential harm."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Separate actor evidence from motive",
+    "question": "A compromised account downloaded customer data. The account belongs to a former employee, but investigators have not identified who used it or why. What is the most defensible report?",
+    "choices": [
+      "The former employee conducted espionage because the account was theirs",
+      "The account was used to download data; actor identity and motive remain unconfirmed",
+      "A competitor was responsible because customer data has financial value",
+      "The event was harmless because motive is unknown"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Account ownership alone does not prove who used it or establish an espionage motive.",
+      "Correct. State observed evidence and clearly separate it from unresolved attribution and motive.",
+      "The data's value does not identify a particular actor or motive.",
+      "Uncertain motive does not reduce the need to investigate and contain possible data exposure."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "Assess a suspected insider action",
+    "question": "An employee copied unusual files shortly before resigning. Which evidence would best help assess whether the activity was authorized and what motive may have applied?",
+    "choices": [
+      "Access approvals, file activity, role requirements, and relevant communications reviewed through the approved investigation process",
+      "The employee's job title alone",
+      "A social media post showing the employee accepted another job",
+      "A general assumption that departing employees always steal data"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Correlate relevant access and activity records with authorization and context, while treating motive as an inference requiring evidence.",
+      "A title does not show what data was accessed, whether it was approved, or why.",
+      "A new job may provide context but does not establish unauthorized copying or intent.",
+      "A blanket assumption is not evidence and can lead to unfair or inaccurate attribution."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Reduce supply-chain exposure",
+    "question": "A facilities contractor needs to update firmware on a building controller. What is the safest way to reduce the risk that a compromised contractor laptop reaches the operational network?",
+    "choices": [
+      "Verify the window and firmware, then use an isolated, monitored, time-limited transfer path",
+      "Give the contractor a permanent account on the controller network for future convenience",
+      "Let the contractor connect any laptop directly because the controller is not a user workstation",
+      "Disable logging during the update to avoid collecting contractor information"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate the change and software source, constrain the access path and duration, and retain monitoring for investigation.",
+      "Permanent access expands exposure and does not enforce least privilege or time bounds.",
+      "Operational technology can have safety and availability impacts; it still requires controlled, verified access.",
+      "Logging provides accountability and incident evidence. It should be handled appropriately, not disabled."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Respond to a session-token theft path",
+    "question": "A user reports that an unapproved browser extension appeared after installing a free utility. The identity provider then records access from a new location without a new password challenge. Which response best addresses the likely path?",
+    "choices": [
+      "Remove the extension, revoke tokens, and inspect browser and identity logs",
+      "Reset the password only and assume existing sessions are invalidated",
+      "Block the user's office IP address and leave the browser unchanged",
+      "Ask the user to forward the suspicious extension to coworkers for comparison"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A malicious extension may steal session tokens. Remove the suspected source, invalidate existing sessions, and investigate access evidence.",
+      "A password reset may not revoke already issued session tokens, so active access can persist.",
+      "Blocking an office IP does not remove the extension or revoke a stolen token used elsewhere.",
+      "Sharing the extension could expose more users to the same malicious code."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Verify a QR code destination",
+    "question": "A poster in a lobby asks employees to scan a QR code to view a new schedule. What is the safest way to verify the destination?",
+    "choices": [
+      "Scan it with a personal phone because QR codes cannot contain links",
+      "Use the organization's approved preview or reporting process, inspect the full destination, and confirm it through a known channel",
+      "Enter corporate credentials immediately if the page uses the company logo",
+      "Forward the code to coworkers so they can determine whether it is safe"
+    ],
+    "answer": 1,
+    "feedback": [
+      "QR codes can encode URLs and other content that leads to malicious sites.",
+      "Correct. Treat embedded links like other untrusted content and verify their destination and legitimacy before use.",
+      "A logo can be copied, and credentials should not be entered before verifying the site.",
+      "Forwarding unverified content can spread risk rather than establish legitimacy."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Control a sensitive OT signal path",
+    "question": "A vendor needs to diagnose an industrial sensor network that has no direct internet connection. Which approach best preserves the intended isolation?",
+    "choices": [
+      "Connect a vendor laptop to the sensor network and its public Wi-Fi at the same time",
+      "Use an approved, time-limited maintenance path with a controlled gateway, monitoring, and a documented operator escort",
+      "Bridge the sensor network to the corporate guest network for convenience",
+      "Allow persistent remote access because the devices are industrial"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Dual-homing can bridge separated networks and bypass the isolation boundary.",
+      "Correct. A controlled maintenance path supports necessary work while limiting connectivity, duration, and unmonitored access.",
+      "A guest network connection can create an unintended path into sensitive OT systems.",
+      "Persistent access expands exposure and ignores the need for scoped, monitored maintenance."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Interpret a biometric threshold change",
+    "question": "After a fingerprint reader update, more enrolled employees are denied entry. Tests with unenrolled visitors still reject every attempt. Which measured rate increased?",
+    "choices": [
+      "False rejection rate",
+      "False acceptance rate",
+      "True acceptance rate",
+      "Enrollment failure rate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The reader rejects more legitimate users.",
+      "No unauthorized test users gained access.",
+      "Fewer authorized users are accepted.",
+      "The employees already have enrolled fingerprints."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Limit an exposed cloud service",
+    "question": "A development team discovers that a cloud storage bucket containing test exports permits anonymous listing. The exports include realistic customer data. What should the team do first?",
+    "choices": [
+      "Block public access, preserve logs, and assess the exposed data",
+      "Rename the bucket but keep its anonymous listing and read permissions",
+      "Delete the access logs to prevent the test data from spreading",
+      "Wait for the next penetration test before changing bucket permissions"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Contain the exposure promptly, preserve evidence, and assess which data may have been accessed.",
+      "A new name does not change the access policy or stop anonymous reads.",
+      "Deleting logs removes evidence needed to determine whether the data was accessed.",
+      "A known public exposure requires immediate containment rather than waiting for a later assessment."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Secure an AI tool's data path",
+    "question": "A department wants staff to paste internal reports into a public generative AI service. The reports contain unreleased product plans. Which control is the best first step?",
+    "choices": [
+      "Use an approved service with enforceable limits on access, storage, and secondary use",
+      "Tell staff to remove the company name but leave all detailed plans and customer references",
+      "Allow submissions if staff add a prompt asking the model to keep the information secret",
+      "Rely on a disclaimer in the output that says the answer may be inaccurate"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Sensitive information needs a vetted service and enforceable limits on storage, access, and secondary use.",
+      "Removing a name may not de-identify detailed or distinctive business information.",
+      "A prompt cannot enforce the provider's data retention or access practices.",
+      "An accuracy disclaimer does not prevent disclosure or control how input data is handled."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Handle a zero-day disclosure",
+    "question": "A vendor confirms an actively exploited zero-day in a public-facing service, but no patch is available. What should the security team do first?",
+    "choices": [
+      "Wait for the next routine patch cycle because no fix exists",
+      "Assess exposure, apply vendor-recommended mitigations or isolate affected functionality, and increase monitoring while tracking remediation",
+      "Install an unverified patch from a public file-sharing site",
+      "Disable all logging to reduce load during exploitation"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Active exploitation and public exposure require timely risk reduction even before a patch is available.",
+      "Correct. Determine affected assets, use verified mitigations, constrain exposure, monitor, and continue toward a validated fix.",
+      "Unverified software can introduce additional compromise and should not be installed.",
+      "Logging helps detect exploitation and should not be disabled to hide activity or save marginal resources."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Respond to unsafe exception handling",
+    "question": "A service catches every error and returns a success response, while partially completing account changes. What is the most important remediation?",
+    "choices": [
+      "Make failures explicit, validate transaction completion, and ensure partial changes are safely rolled back or handled",
+      "Suppress additional logs so users see fewer errors",
+      "Retry every operation indefinitely without checking its state",
+      "Treat every success response as proof that the account state is correct"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Clear failure handling and transaction integrity prevent unsafe partial state and give operators reliable evidence.",
+      "Suppressing logs reduces visibility and does not correct inconsistent changes.",
+      "Unbounded retries can repeat side effects and worsen an inconsistent state.",
+      "A misleading success response cannot establish that the intended operation completed safely."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Locate the failed isolation boundary",
+    "question": "An incident review confirms that a process crossed from a guest VM into its host despite unchanged account permissions. Which component should the remediation team prioritize?",
+    "choices": [
+      "Hypervisor isolation controls",
+      "Identity provider group mappings",
+      "Certificate renewal settings",
+      "Cloud storage retention rules"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The failed boundary separates a guest from its host.",
+      "Those mappings grant roles to users rather than separating guest and host execution.",
+      "Certificate validity governs trust in identities rather than memory isolation.",
+      "Retention affects stored data lifetime rather than process isolation."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Distinguish credential abuse indicators",
+    "question": "An identity alert shows one account trying hundreds of different passwords against one mailbox, with no successful login. Which activity does this most strongly indicate?",
+    "choices": [
+      "Password guessing against the account",
+      "Credential stuffing using one known password across many accounts",
+      "A successful session hijack",
+      "A denial-of-service attack against the mail server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Many password attempts against one account are consistent with password guessing or brute force.",
+      "Credential stuffing typically reuses known username-password pairs across many accounts or services.",
+      "No successful authentication or stolen session evidence is described.",
+      "The alert describes authentication attempts, not service resource exhaustion."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Correlate a physical access indicator",
+    "question": "A server-room door alarm reports repeated forced-entry attempts. The badge system shows no valid entry, but the server console logs a new local administrator session minutes later. What is the best next action?",
+    "choices": [
+      "Treat the events as linked; restrict the system and preserve access evidence",
+      "Close the door alert because the badge system shows no authorized entry",
+      "Delete the console session log because the door alarm already explains the event",
+      "Assume the console login is routine because no badge was used"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The physical alarm and unexpected privileged session are related indicators that need containment and evidence correlation.",
+      "No valid badge entry does not rule out forced entry or another access path.",
+      "The console log may be key evidence and should be preserved, not deleted.",
+      "The timing and privilege level make the login suspicious despite missing badge evidence."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Interpret a file hash indicator",
+    "question": "An endpoint alert includes a SHA-256 hash associated with known malware. What should an analyst infer from that indicator?",
+    "choices": [
+      "It is a useful exact-file pivot for searching, but a different hash does not prove a file is benign",
+      "Every file from the same publisher is malicious",
+      "The hash proves how the file entered the system and who executed it",
+      "The indicator should be ignored because hashes never help investigations"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A matching hash can identify a known file, while repacking or modification changes the hash and limits its coverage.",
+      "A hash identifies file content, not every file from a publisher.",
+      "A hash does not establish delivery path, execution, or actor identity by itself.",
+      "Hashes are useful pivots when combined with context and other indicators."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "Investigate possible log tampering",
+    "question": "A server's audit log has an unexplained gap that begins shortly after a privileged login from an unfamiliar location. What is the best interpretation and response?",
+    "choices": [
+      "Treat the gap as a possible indicator of tampering, preserve available evidence, and correlate independent logs",
+      "Assume the missing entries prove the administrator is guilty",
+      "Delete the remaining logs so the record is consistent",
+      "Ignore the event because there are no entries during the gap"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Missing logs are suspicious context, not conclusive attribution. Preserve evidence and compare independent sources.",
+      "The gap does not prove who caused it or why; additional evidence is needed.",
+      "Deleting evidence destroys useful records and weakens investigation.",
+      "Absence of records may itself be significant and should be investigated."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Prevent unsafe AI tool execution",
+    "question": "An internal AI assistant can summarize support tickets and invoke a shell tool to troubleshoot. A ticket may contain hostile instructions supplied by an external customer. Which design most directly limits prompt-injection impact?",
+    "choices": [
+      "Treat ticket text as untrusted and require an allowlisted, human-approved action before shell use",
+      "Give the model administrator rights so it can complete troubleshooting without interruption",
+      "Hide the shell tool's name from the model's user interface",
+      "Ask the model to ignore malicious instructions while leaving unrestricted command execution enabled"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Untrusted content should not directly authorize actions. Narrow allowlists and human approval constrain execution even if the model is manipulated.",
+      "Administrator rights increase the potential impact of malicious or mistaken commands.",
+      "Hiding a tool does not remove the model's ability to invoke it or validate the action.",
+      "A natural-language instruction alone is not a reliable security boundary for unrestricted execution."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Detect training-data poisoning",
+    "question": "After a model is retrained, it begins giving a specific vendor's product an unusually favorable rating whenever a rare phrase appears. What should the team investigate first?",
+    "choices": [
+      "Check whether training data was altered to associate the phrase with the vendor",
+      "Whether users are entering longer prompts than before",
+      "Whether the inference servers have enough memory",
+      "Whether the interface color changed during the retraining window"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A targeted behavior triggered by a rare phrase after retraining is consistent with poisoned training or fine-tuning examples.",
+      "Prompt length may affect output but does not explain the new, specific trigger tied to retraining.",
+      "Insufficient memory may cause failures or latency, not a targeted learned preference.",
+      "An interface color change does not affect model behavior or its training data."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Reduce AI session hijacking risk",
+    "question": "An employee reports that an AI service session remained active on a shared kiosk after they left. Which control change best addresses the immediate risk?",
+    "choices": [
+      "Revoke active sessions, require sign-out and short inactivity timeouts, and avoid persistent sessions on shared devices",
+      "Ask users to share one team account so sessions are easier to track",
+      "Increase the number of prompts required before each answer while leaving sessions active",
+      "Disable audit logging to avoid recording user prompts"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Ending exposed sessions and limiting persistence reduces the chance that another user can act through the prior user's identity.",
+      "Shared accounts weaken attribution and do not secure an already active session.",
+      "Prompt count does not end or protect an authenticated session.",
+      "Logging can support detection and accountability; privacy should be managed with appropriate safeguards, not blind disabling."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Distinguish poisoning from prompt injection",
+    "question": "An attacker secretly adds misleading examples to a model's training data so that it later classifies a safety-critical item incorrectly. What risk is being demonstrated?",
+    "choices": [
+      "Training-data poisoning that manipulates model behavior through altered training inputs",
+      "Prompt injection limited to a single user prompt at inference time",
+      "A session hijack that steals an authenticated browser cookie",
+      "A denial-of-service caused only by high request volume"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Poisoned training examples can bias learned behavior after training or fine-tuning.",
+      "Prompt injection manipulates instructions or context at use time, rather than altering training data.",
+      "Session hijacking involves taking over an authenticated session, which is not described.",
+      "High request volume affects availability and does not explain intentionally altered training examples."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Secure an infrastructure-as-code pipeline",
+    "question": "A team provisions cloud networks from infrastructure-as-code templates. A developer's pull request would expose a management port to the internet. Which control best prevents this error from reaching production?",
+    "choices": [
+      "Test and review the template, then restrict deployment credentials",
+      "Allow local edits by each engineer to capture personal experience",
+      "Replace the procedure with a firewall configuration screenshot",
+      "Delete old revisions so staff cannot compare earlier instructions"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Automated checks can catch unsafe configuration before deployment, while review and limited credentials reduce unauthorized or mistaken changes.",
+      "Direct edits create configuration drift and bypass the controlled, reviewed source.",
+      "Credentials in source code can be exposed to everyone with repository access and should be managed separately.",
+      "Repeatable deployment does not guarantee that the template itself is safe."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Set governance for a community cloud",
+    "question": "Several regional hospitals are considering a community cloud for shared research. Which decision should they settle before moving sensitive data?",
+    "choices": [
+      "Define membership, access, ownership, response, and shared responsibilities",
+      "Which hospital can use the most colorful dashboard",
+      "Whether each hospital can create unrelated administrator accounts with no shared review",
+      "Which participant can opt out of reporting an incident affecting shared services"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Community cloud participants need clear governance and responsibility for shared identity, data, incidents, and operations.",
+      "A dashboard preference does not resolve security responsibility or data handling.",
+      "Uncoordinated administrator access weakens accountability across the shared environment.",
+      "Incident reporting duties must be agreed and coordinated so participants can contain shared risks."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Review an IaC pipeline change",
+    "question": "A pull request changes infrastructure code to open a management port to the internet. Which pipeline control best prevents an unsafe deployment?",
+    "choices": [
+      "Require peer review, automated policy checks, and approval before a trusted runner applies the change",
+      "Let the author apply directly from a personal workstation using a shared administrator key",
+      "Skip plan review because infrastructure code is version controlled",
+      "Store cloud credentials in the repository so each run is reproducible"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Review, policy enforcement, and controlled deployment credentials can catch risky changes before they affect infrastructure.",
+      "Direct privileged access with shared keys bypasses review and weakens accountability.",
+      "Version control records a change but does not establish that the result is safe or approved.",
+      "Repository credentials can be exposed to anyone with code access and should be managed securely."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "Choose a community cloud governance model",
+    "question": "Several public agencies with shared regulatory needs plan a community cloud. Which arrangement best supports clear security accountability?",
+    "choices": [
+      "Define shared governance, data and control responsibilities, incident coordination, and each agency's retained obligations in agreements",
+      "Assume the cloud provider owns every security and compliance responsibility",
+      "Allow each agency to change shared controls without notifying other members",
+      "Use the community label as evidence that every agency's data is isolated automatically"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Shared infrastructure needs explicit governance, responsibilities, coordination, and obligations for each participant.",
+      "Cloud responsibilities are divided; customers retain duties for their data, configuration, and use.",
+      "Uncoordinated changes can weaken shared services and create inconsistent controls.",
+      "A deployment label does not prove tenant isolation or satisfy each agency's requirements."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Constrain service-to-service identity",
+    "question": "A monitoring service needs to read metrics from six servers. Which identity design best limits damage if the monitoring service is compromised?",
+    "choices": [
+      "Use a managed, read-only identity for the six servers, with central revocation",
+      "Use a shared domain administrator password on every server",
+      "Reuse a human operator's account so actions have a familiar name",
+      "Grant read and write access across the entire domain to avoid future permission requests"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A dedicated managed identity and narrow permissions limit credential exposure and the scope of compromise.",
+      "A shared administrator secret has broad impact and obscures which service performed an action.",
+      "Human accounts should not be reused as service identities; this weakens accountability and lifecycle control.",
+      "Domain-wide write access exceeds the service's stated need and increases potential impact."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Reduce infrastructure monoculture risk",
+    "question": "A ransomware campaign exploits a flaw present in every server using the same hypervisor build. Which architecture change would most directly reduce the chance that one flaw disables all recovery capacity?",
+    "choices": [
+      "Use a separate recovery platform with tested compatibility and independent credentials",
+      "Add more servers using the same vulnerable build to increase capacity",
+      "Place the recovery servers on the same management network and identity system as production",
+      "Create more virtual machines on the same affected host"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A separately managed recovery platform reduces shared failure modes, while compatibility testing keeps recovery practical.",
+      "More identical systems increase capacity but preserve the common vulnerability.",
+      "Shared management and identity paths can let one compromise reach both production and recovery.",
+      "Virtual machines on the same host still depend on the host and its vulnerable hypervisor."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Select secure service edge components",
+    "question": "A company wants consistent policy for remote users accessing web and private applications without routing all traffic through its data center. Which service edge design best fits?",
+    "choices": [
+      "Combine identity-aware private access with secure web filtering and cloud-delivered policy enforcement, based on application needs",
+      "Deploy a consumer VPN with no identity integration or endpoint checks",
+      "Place every remote user on the same flat internal network",
+      "Replace access controls with DNS filtering alone"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SSE commonly combines capabilities such as ZTNA and secure web controls with cloud-delivered enforcement; deployment should match user and application needs.",
+      "A basic VPN without identity and device policy does not provide the requested per-application controls.",
+      "A flat network grants broad reach and conflicts with application-specific access.",
+      "DNS filtering can block some destinations but does not provide private application access or comprehensive session policy."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "Use infrastructure diversity deliberately",
+    "question": "A business runs every critical application on the same virtualization platform and hardware generation. A platform defect recently affected all of them. Which improvement best addresses this common-mode risk?",
+    "choices": [
+      "Introduce a tested, supportable alternate platform for selected critical workloads and include it in recovery exercises",
+      "Buy more identical hosts and treat capacity as protection against platform failure",
+      "Disable platform updates across the entire environment",
+      "Move all workloads to one larger cluster using the same platform"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Deliberate diversity can reduce shared failure modes when the alternate is maintained and tested for recovery.",
+      "More identical hosts may improve capacity but preserve the same platform-wide defect exposure.",
+      "Avoiding updates can increase vulnerabilities and does not remove existing common-mode risk.",
+      "A larger single cluster remains subject to the same platform and generation failure."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Assign responsibility for outsourced processing",
+    "question": "A company decides why customer data is collected, while a hosted analytics provider processes it under the company's instructions. Which roles best describe the parties?",
+    "choices": [
+      "The company controls the data; the provider processes it",
+      "The company is the processor; the provider controls the data",
+      "Both parties are independent controllers of all processed data",
+      "The provider is the data controller and the company is its processor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The controller determines purposes and means of processing; a processor handles data on the controller's instructions.",
+      "Hosting the infrastructure does not by itself make the provider the controller of the company's data use.",
+      "A custodian maintains data, while a data subject is the person the data concerns; these do not fit the described relationship.",
+      "A data subject is the individual represented in the records, not an organization with access."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Choose a safe test-data transformation",
+    "question": "A software test needs realistic record formats but must not expose real customer identities. Which approach is safest when testers do not need to reverse the transformation?",
+    "choices": [
+      "Use synthetic or irreversibly de-identified data, then test for re-identification",
+      "Replace names with initials while leaving addresses, birth dates, and account numbers unchanged",
+      "Encrypt the production file and give every tester the decryption key",
+      "Move the production file to a test folder and remove its classification label"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Synthetic or carefully de-identified data reduces identity exposure, and re-identification review checks combinations that may reveal a person.",
+      "Initials do not hide identity when other direct or identifying fields remain.",
+      "Encryption protects data at rest but broad key distribution gives testers access to real identities.",
+      "Changing a folder or label does not change the sensitivity or content of the records."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Apply a data-location obligation",
+    "question": "A health provider plans to store identifiable patient records with a processor in another country. What should the data owner do before approving the transfer?",
+    "choices": [
+      "Determine applicable health and cross-border requirements, confirm approved safeguards and contract terms, and document the transfer decision",
+      "Proceed because encryption removes every jurisdictional obligation",
+      "Ask the processor to choose the governing law after data has been uploaded",
+      "Remove the data classification so the transfer has fewer restrictions"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Health and personal data can have jurisdiction-specific requirements. Confirm applicable rules, safeguards, and processor obligations before transfer.",
+      "Encryption can reduce exposure but does not automatically remove legal or contractual duties.",
+      "Terms and applicable requirements should be assessed before the transfer, not deferred until afterward.",
+      "Changing a label does not change the data's sensitivity or applicable obligations."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "Filter sensitive fields from a dataset",
+    "question": "A development team needs transaction dates and totals to test a report, but does not need customer names, account numbers, or contact details. Which transformation best minimizes exposure?",
+    "choices": [
+      "Filter out fields the test does not need, and verify the resulting dataset contains no hidden or derived sensitive fields",
+      "Obfuscate the full dataset with a reversible character shift and share the key with all developers",
+      "Transpose rows and columns while retaining every identifier",
+      "Hash the entire file name and leave all personal values unchanged"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Filtering removes unnecessary data. Review derived fields and metadata to ensure sensitive values were not retained elsewhere.",
+      "A reversible shift is weak protection and still exposes unneeded content to anyone with the key.",
+      "Changing data layout does not remove or protect sensitive identifiers.",
+      "Hashing a filename does not transform or minimize sensitive values inside the dataset."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Avoid common-mode recovery failure",
+    "question": "A company has redundant application servers, but both depend on one power feed and one storage array. Which investment best addresses the remaining availability risk?",
+    "choices": [
+      "Add independent power and a separate backup, then test both",
+      "Add a third application server connected to the same power and storage",
+      "Increase the application servers' CPU allocation",
+      "Document a recovery time target without changing dependencies"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Independent power and storage address shared single points of failure; testing confirms the alternate paths work.",
+      "Another server does not help if the common power feed or storage array fails.",
+      "More CPU does not address a power or storage outage.",
+      "A target guides recovery planning, but it does not remove the shared failure modes."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Match recovery-site capacity to demand",
+    "question": "During a regional outage, a warm recovery site restores the database but cannot support normal transaction volume. What should the continuity team change before the next exercise?",
+    "choices": [
+      "Validate recovery compute, network, storage, and staffing capacity",
+      "Shorten the documented RTO so the site appears to recover sooner",
+      "Use the same recovery capacity and skip load testing to save time",
+      "Increase backup retention without changing recovery-site capacity"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Recovery requires enough capacity across the full service path, not merely a restored database. Validate it under expected workload.",
+      "Changing a target does not improve actual recovery performance or meet the business need.",
+      "Skipping a load test leaves the known capacity gap unresolved.",
+      "Retention helps preserve recovery points but does not add the capacity needed to serve transactions."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Size emergency power for critical load",
+    "question": "A site has critical equipment drawing 18 kW. The planned UPS supports 20 kW but only for five minutes, while the generator needs eight minutes to start and stabilize. What should the continuity team conclude?",
+    "choices": [
+      "The design has insufficient ride-through time and needs a tested bridge or longer runtime before deployment",
+      "The UPS is adequate because its power rating exceeds the load",
+      "The generator can be assumed to start instantly during an outage",
+      "The team should remove the UPS because the generator has a higher power rating"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Capacity in kW is adequate, but five minutes of runtime does not bridge an eight-minute generator startup. The power transition needs testing.",
+      "Power rating addresses load capacity, not how long the UPS can supply it.",
+      "Generator startup and stabilization take time and should be validated rather than assumed.",
+      "Removing the UPS leaves a gap before generator power is available."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "Prevent storage as a recovery bottleneck",
+    "question": "A backup can restore the required database within the target time only when storage throughput is at its normal level. During a regional recovery, storage traffic is expected to double. What is the best planning action?",
+    "choices": [
+      "Load-test restore throughput under expected recovery contention and provide enough capacity or a tested alternate storage path",
+      "Assume backup completion proves the restore target will be met",
+      "Reduce backup verification because the storage is already in use",
+      "Count the database's compressed backup size as its restore time"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Restore throughput and contention determine whether recovery targets are achievable; test realistic load and remediate bottlenecks.",
+      "Successful backup creation does not prove that restoration meets its time objective.",
+      "Reducing verification removes evidence and does not add recovery capacity.",
+      "Data size alone does not determine restore duration; throughput, contention, and processing also matter."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Validate email authentication",
+    "question": "A supplier reports that attackers are spoofing its domain in invoices sent to your staff. Which defensive change best reduces acceptance of forged messages while preserving legitimate mail?",
+    "choices": [
+      "Publish and monitor DMARC aligned with the supplier's SPF and DKIM",
+      "Block all inbound messages that contain a PDF attachment",
+      "Disable DKIM signing so forwarded messages remain unchanged",
+      "Allow messages from any sender that uses the supplier's display name"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. DMARC checks alignment with SPF or DKIM and lets the domain owner request handling of failed authentication. Start with monitoring and validate legitimate senders before tightening enforcement.",
+      "Blocking every PDF would disrupt valid business and would not stop spoofing through other content types.",
+      "DKIM provides a cryptographic domain signature. Disabling it removes a useful authentication signal.",
+      "Display names are easy to forge and do not authenticate the sending domain."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "Scan a code repository",
+    "question": "A developer accidentally commits a production API key to a private repository, then deletes the line in a follow-up commit. What should the security team do first?",
+    "choices": [
+      "Revoke and rotate the key, then review repository history and access logs",
+      "Rely on the repository's private setting because outsiders cannot see the commit",
+      "Delete the latest commit and assume all copies of the key are gone",
+      "Add the key to a password manager but leave the deployed credential active"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A committed secret may remain in history, clones, caches, or logs. Revoke it promptly, issue a replacement through approved secret management, and assess access.",
+      "Private repositories still have authorized users, integrations, and possible compromise paths. Exposure requires credential rotation.",
+      "Removing a later line does not erase earlier commits or copies already made.",
+      "Secure storage does not neutralize a credential that has already been exposed."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Reconcile an untracked SaaS account",
+    "question": "A finance team discovers that employees have been using a file-sharing service that is absent from the asset register. The service contains regulated exports. What is the best first response?",
+    "choices": [
+      "Identify the owner, data, users, contract, and retention needs; assess and record the service",
+      "Immediately delete every account before determining whether the exports are needed for operations or a legal hold",
+      "Treat the service as approved because the employees used corporate email addresses",
+      "Record only the vendor name and leave ownership and renewal details blank"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Establish ownership and understand data, access, contractual, and retention context before choosing containment or migration. Then update the inventory and risk record.",
+      "Unplanned deletion can destroy needed records or interrupt business. First establish preservation and operational requirements.",
+      "Corporate email use does not establish procurement approval or adequate security.",
+      "An inventory needs enough information to assign accountability and manage the service over time."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "Prove secure media sanitization",
+    "question": "A clinic replaces encrypted SSDs that held patient records. The drives will leave the clinic's control. Which action gives the strongest evidence that the old data was handled securely?",
+    "choices": [
+      "Sanitize the SSD with an approved method, verify it, and retain the record",
+      "Delete the files in the operating system and send the drives to general recycling",
+      "Reformat each drive once and rely on the technician's verbal confirmation",
+      "Remove the asset labels before handing the drives to an unknown recycler"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SSD behavior can make ordinary overwrite assumptions unreliable. Use a validated method appropriate to the media and retain chain-of-disposition evidence.",
+      "Deleting file references does not reliably sanitize the underlying media.",
+      "A quick format and verbal assurance provide weak evidence and may not sanitize SSD storage.",
+      "Removing labels does not erase data or establish a controlled transfer."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Handle an unpatchable server",
+    "question": "A vendor confirms that an internet-facing appliance has a critical vulnerability but will not release a patch for three weeks. The service must remain available. What is the best interim plan?",
+    "choices": [
+      "Record the risk, restrict access, monitor exploitation, and set a review date",
+      "Mark the finding resolved because the vendor is preparing a patch",
+      "Run the scanner again every day without changing exposure or tracking an owner",
+      "Disable all logging to improve appliance performance during the waiting period"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A temporary mitigation should reduce exposure, have an accountable owner, and remain tracked until patching and verification are complete.",
+      "A future patch does not remediate the current exposure.",
+      "Repeated scanning can measure status but does not reduce risk or assign accountability.",
+      "Logging helps detect exploitation and should not be disabled as a substitute for remediation."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "Confirm an exception has ended",
+    "question": "A server was excluded from a vulnerability scan during a fragile application migration. The migration is complete. What should the vulnerability manager do next?",
+    "choices": [
+      "End the exception, scan the server, and track findings",
+      "Keep the exception active because its original approval remains valid",
+      "Backdate the scan report to show the exception was addressed",
+      "Delete the exception record without checking the server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Exceptions should have scope and an expiration or review point. Once the condition changes, assess the asset and record remediation work.",
+      "A past constraint does not justify an indefinite blind spot. Reassess when circumstances change.",
+      "Completing a migration is not evidence that vulnerabilities were fixed.",
+      "Risk acceptance can document a decision but does not reveal the server's current exposure."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "Choose telemetry for encrypted traffic",
+    "question": "A network team needs to identify which internal hosts are sending unusually large encrypted uploads to an external address. It does not need packet contents. Which telemetry is the best fit?",
+    "choices": [
+      "NetFlow or IPFIX showing endpoints, timing, and byte counts",
+      "A vulnerability scan of the internal hosts",
+      "A DNS zone transfer containing host records only",
+      "A packet capture collected after the upload has ended"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Flow records provide connection metadata and volume that can expose unusual transfer patterns without payload inspection.",
+      "A vulnerability scan assesses weaknesses, not which host transferred the data.",
+      "DNS records alone do not establish upload volume or connection duration.",
+      "A later packet capture cannot reconstruct traffic that was not captured at the time."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "Detect missing endpoint telemetry",
+    "question": "A SIEM alert depends on endpoint process events, but one workstation produces no events even though its network and authentication logs arrive normally. What should the analyst investigate first?",
+    "choices": [
+      "Check agent health, policy assignment, and last successful event upload",
+      "Raise the alert threshold so the missing workstation stops generating gaps",
+      "Assume the workstation is clean because it has no process alerts",
+      "Replace the missing events with a dashboard screenshot from another host"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A silent source may indicate a collection or policy failure. Verify the sensor and event pipeline before relying on detections.",
+      "Threshold tuning cannot restore telemetry that was never received.",
+      "Absence of alerts is not evidence of safety when required data is missing.",
+      "Another host's events cannot establish what happened on this workstation."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Select a federation protocol",
+    "question": "A company wants employees to sign in to a browser-based SaaS application using its central identity provider. The application needs an assertion about the authenticated user. Which protocol is commonly used for this federation exchange?",
+    "choices": [
+      "SAML",
+      "LDAP",
+      "SNMP",
+      "NetFlow"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SAML commonly carries authentication assertions between an identity provider and a service provider for browser-based federation.",
+      "LDAP is a directory access protocol. It does not itself provide the federation assertion described here.",
+      "SNMP is used to monitor and manage network devices, not federate employee sign-ins.",
+      "NetFlow describes network traffic metadata and is unrelated to identity federation."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Separate authorization from authentication",
+    "question": "A workforce application authenticates users through an identity provider. A team proposes granting every authenticated employee access to every project because sign-in already requires MFA. What should the application owner do?",
+    "choices": [
+      "Authenticate at the identity provider; authorize project access by approved role or attribute",
+      "Treat successful MFA as proof that each employee is authorized for every project",
+      "Create one shared project account so individual permissions are unnecessary",
+      "Disable sign-in federation and rely on an unlogged local administrator account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Authentication establishes identity. Authorization still needs to limit each identity to approved resources and actions.",
+      "MFA strengthens authentication but does not decide which project data a user may access.",
+      "A shared account removes individual accountability and does not provide least privilege.",
+      "An unlogged shared administrator account weakens accountability and access control."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "Separate directory queries from delegation",
+    "question": "An internal address book reads staff attributes from a directory. A scheduling app needs revocable permission to read a user's calendar without learning their password. Which pairing fits?",
+    "choices": [
+      "LDAP for staff lookup and OAuth for calendar access",
+      "OAuth for staff lookup and LDAP for calendar access",
+      "SAML for staff lookup and DNS for calendar access",
+      "LDAP for staff lookup and a shared password for calendar access"
+    ],
+    "answer": 0,
+    "feedback": [
+      "LDAP queries directory entries. OAuth delegates scoped access to a resource.",
+      "LDAP does not issue scoped calendar access tokens.",
+      "A federation assertion is not a directory search and DNS only resolves names.",
+      "The lookup works but the third party would receive reusable credentials."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Put a human gate on a risky automation",
+    "question": "An automated workflow can disable accounts after a high-confidence termination event. A false match could lock out a current employee. Which design best controls that risk?",
+    "choices": [
+      "Validate identity and event data, approve ambiguous matches, log actions, and test recovery",
+      "Disable every account whose display name resembles a termination record, without logging",
+      "Let a language model decide whether to disable accounts based only on free-text notes",
+      "Remove the workflow's error handling so failures do not delay account changes"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate inputs and reserve human review for uncertain or high-impact decisions. Logging and recovery help operators detect and correct mistakes.",
+      "Display names are not reliable identifiers, and unlogged actions are hard to investigate or reverse.",
+      "Free-text interpretation alone is not a reliable basis for a high-impact identity action.",
+      "Error handling prevents partial or unsafe execution and should be part of a controlled workflow."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "Limit AI access to operational data",
+    "question": "An operations team wants an AI assistant to summarize incident tickets. Tickets can contain access tokens and customer details. Which deployment choice best reduces exposure?",
+    "choices": [
+      "Use an approved, scoped service, redact sensitive fields, and review outputs",
+      "Give the assistant a global administrator token so it can retrieve context from every system",
+      "Paste all tickets into a public chatbot and ask it to retain the data for future answers",
+      "Allow generated remediation commands to run automatically without review"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Limit data and permissions, use an approved environment, and validate generated summaries before acting on them.",
+      "A global token grants excessive access and increases the impact of compromise or misuse.",
+      "A public service with persistent retention may disclose sensitive operational and customer information.",
+      "Generated commands can be incorrect or unsafe. Require validation and approval for operational changes."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Preserve evidence under legal hold",
+    "question": "During a suspected data breach, counsel issues a legal hold for an employee's laptop. The response lead planned to reimage it to restore work quickly. What should the team do?",
+    "choices": [
+      "Preserve the held device, coordinate collection with counsel, and provide a replacement",
+      "Reimage immediately because restoring business service always takes priority over evidence",
+      "Ask the employee to copy any important files and then wipe the laptop",
+      "Return the laptop to the employee and rely on memory for the investigation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A legal hold requires preservation. Coordinate collection and custody with counsel while restoring work on a separate device.",
+      "Reimaging may destroy evidence subject to preservation duties.",
+      "User-selected copies do not preserve system state, logs, or other relevant evidence.",
+      "Returning the device risks changes or loss and does not preserve a defensible record."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": "Sequence incident response phases",
+    "question": "Responders confirm that a compromised test server is beaconing to an attacker. They have captured the necessary volatile evidence and can isolate it without affecting production. What should they do next?",
+    "choices": [
+      "Contain the server, eradicate the compromise, and recover under the plan",
+      "Restore the server from backup while leaving it connected to the network",
+      "Publish a public incident statement before coordinating with the response lead",
+      "Close the incident ticket because evidence collection is complete"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. After identification and evidence collection, containment limits spread. Eradication and controlled recovery follow.",
+      "Restoring while the server remains connected can permit continued attacker activity or reinfection.",
+      "External communications should follow the organization's notification and approval process.",
+      "Collection alone does not contain or resolve the active compromise."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": "Preserve a volatile process image",
+    "question": "A workstation suspected of running fileless malware is still powered on. The investigation needs evidence of active processes and network connections. Which action best preserves relevant evidence?",
+    "choices": [
+      "Capture volatile memory with a documented forensic process before shutdown",
+      "Power it off immediately and assume disk files contain all needed evidence",
+      "Run cleanup software first so the investigator receives a stable system",
+      "Ask the user to email a screenshot of the desktop after restarting"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Volatile state is lost at shutdown. A documented forensic capture can preserve processes and connections while supporting integrity and custody.",
+      "Powering off destroys volatile memory that may be central to a fileless malware investigation.",
+      "Cleanup changes the system and can destroy evidence before it is collected.",
+      "A screenshot after restart cannot show the prior process or connection state."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": "Correlate clocks across evidence sources",
+    "question": "Authentication logs show a suspicious login at 14:10, while an application audit log records a download at 09:12. The servers may use different time zones. What should the investigator do before inferring event order?",
+    "choices": [
+      "Normalize timestamps using each source?s timezone and clock offset; document the conversion",
+      "Assume the application download happened first because its timestamp is earlier",
+      "Change the original log timestamps to match the identity system",
+      "Discard whichever log has the older timestamp"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Normalize time using known timezone and offset information, preserving original records and documenting any conversion.",
+      "Different time zones or clock drift can make raw timestamps appear out of order.",
+      "Altering original evidence undermines its integrity. Keep originals and record normalized interpretations separately.",
+      "A timestamp discrepancy is a reason to investigate clock settings, not discard evidence."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Update a stale security procedure",
+    "question": "A recovery procedure names a cloud console that the organization retired last quarter. The document is still marked approved. What should the control owner do?",
+    "choices": [
+      "Update and test the procedure, obtain approval, and publish the revision",
+      "Leave it unchanged because the approval date has not expired",
+      "Let each operator improvise and avoid documenting a revision",
+      "Delete the procedure without checking whether recovery still depends on it"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Artifacts should reflect current operations. Validate the steps, obtain approval, and publish the controlled revision with appropriate version history.",
+      "A document can become inaccurate before a scheduled review date when systems change.",
+      "Uncontrolled improvisation can produce inconsistent or unsafe recovery actions.",
+      "Deleting a needed procedure can leave the organization without documented recovery guidance."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "Connect recovery plans to business needs",
+    "question": "A business unit says its order system can be unavailable for at most two hours and can tolerate losing no more than fifteen minutes of transactions. Which planning step best translates these needs into recovery requirements?",
+    "choices": [
+      "Set the two-hour RTO and fifteen-minute RPO, then validate the design",
+      "Set both objectives to one day because that is the default for other systems",
+      "Use backup frequency alone as proof the service will recover within two hours",
+      "Ask the IT team to choose targets without confirming business impact"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. RTO expresses the maximum acceptable restoration time, and RPO expresses the maximum acceptable data loss interval. The design and tests should demonstrate both.",
+      "Generic defaults may not meet this system's documented business tolerance.",
+      "Backup frequency alone does not prove restoration time or successful recovery.",
+      "Business owners should validate the impact and tolerances that drive recovery targets."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Compare risk treatments",
+    "question": "A small nonprofit cannot afford to replace a legacy donor database this year. A supported network restriction and read-only export process can reduce exposure, but cannot remove the database flaw. What is the best risk decision?",
+    "choices": [
+      "Document residual risk, controls, owner, and review date for acceptance",
+      "Mark the risk eliminated because network access is restricted",
+      "Transfer ownership to the security analyst and stop informing the business owner",
+      "Remove the issue from the register until funding becomes available"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The controls reduce exposure but leave residual risk. An accountable business owner should accept and periodically review it with a clear plan.",
+      "Restriction lowers likelihood or exposure but does not remove the underlying flaw or all attack paths.",
+      "Security can advise, but the business owner remains accountable for the operational risk decision.",
+      "An unfunded remediation remains a risk and should stay visible and tracked."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "Assess risk after a control change",
+    "question": "A company enables phishing-resistant MFA for administrators. Which evidence best supports updating the related risk assessment?",
+    "choices": [
+      "Check enrollment, exceptions, logs, and remaining recovery or bypass paths",
+      "The purchase invoice for the MFA product alone",
+      "A statement that phishing can no longer affect any account",
+      "The number of help desk staff who attended an MFA briefing"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Evaluate whether the control is deployed and used, identify exceptions, and consider remaining paths before changing likelihood or residual risk.",
+      "Buying a product does not show that it is correctly deployed or effective.",
+      "MFA reduces some account takeover risk but does not eliminate phishing, recovery, or bypass risks.",
+      "Briefing attendance does not show administrator coverage or control effectiveness."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Review a vendor's subprocessor change",
+    "question": "A payment processor notifies the company that a new subprocessor will handle transaction data in another region. Which action best addresses the change?",
+    "choices": [
+      "Review data location, flows, contract, notices, and vendor controls; update the risk record",
+      "Ignore the notice because the primary vendor remains the same",
+      "Terminate the service immediately without checking contract terms or business continuity needs",
+      "Ask the vendor for a marketing sheet and treat it as a complete review"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A subprocessor or location change can alter privacy, legal, and security exposure. Assess the terms and controls, then document the decision and any required action.",
+      "Subprocessor changes can affect data handling and jurisdiction even when the primary vendor is unchanged.",
+      "Termination may create service and data risks. Review obligations and continuity before deciding.",
+      "Marketing material does not provide sufficient evidence about data flows, obligations, or security controls."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "Plan for vendor exit and data return",
+    "question": "A cloud records vendor's contract is up for renewal. The company wants to avoid being unable to retrieve its records if it changes providers. Which contract term is most useful?",
+    "choices": [
+      "Specify export format, return period, deletion, and termination support",
+      "A promise that the vendor will remain in business indefinitely",
+      "An automatic renewal with no notice window or exit procedure",
+      "A clause allowing the vendor to retain all customer data after service ends"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Exit provisions should make data retrieval, transition timing, and verified deletion clear so the customer can change services safely.",
+      "No contract can guarantee that a vendor will operate indefinitely.",
+      "Automatic renewal without an exit window increases lock-in risk.",
+      "Unlimited retention conflicts with controlled data handling and may create ongoing exposure."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Limit access to a privacy request",
+    "question": "A customer asks for a copy of personal data held by the company. Several systems contain matching records. What should the privacy team do before disclosure?",
+    "choices": [
+      "Verify identity, locate records, review disclosure limits, and document the response",
+      "Send every matching record to the email address in the request without verification",
+      "Delete the records as soon as the request arrives",
+      "Ask each system administrator to send complete database exports directly to the customer"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Confirm identity and scope, review applicable disclosure limits and third-party data, and keep evidence of how the request was handled.",
+      "Sending records without verification can expose another person's data to an impostor.",
+      "An access request is not automatically a deletion instruction, and records may have retention duties.",
+      "Unreviewed full database exports can disclose excessive information and bypass controlled response procedures."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "Escalate a compliance gap",
+    "question": "A quarterly review finds that a required access review was missed for one regulated system. The review cannot be recreated from reliable records. What should the compliance owner do?",
+    "choices": [
+      "Record the gap, assess impact, complete the review, and track corrective action",
+      "Backdate a review form so the evidence appears complete",
+      "Delete the control from the compliance register to avoid future misses",
+      "Assume no access changed and make no record of the gap"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Report the control failure accurately, assess exposure, perform the overdue review, and track changes that prevent recurrence.",
+      "Backdating creates false evidence and undermines compliance records.",
+      "Removing a requirement does not correct the missed review or its potential impact.",
+      "Without reliable evidence, the owner cannot assume that access remained appropriate."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Choose an independent assessment",
+    "question": "A customer contract requires independent evidence that a service provider's controls were tested by an outside assessor. Which engagement best meets that need?",
+    "choices": [
+      "An external audit or attestation with a defined scope and current report",
+      "An internal self-assessment completed only by the service owner",
+      "A gap analysis that lists controls but gathers no test evidence",
+      "A penetration test of one public web page with no control assurance scope"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An external assessment provides independent evidence, subject to reviewing its scope, period, exceptions, and relevance to the service.",
+      "A self-assessment is not independent evidence from an outside assessor.",
+      "A gap analysis identifies differences from a framework but does not by itself test operating effectiveness.",
+      "A narrow penetration test does not establish that the provider's broader controls were independently assessed."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "Use a benchmark without overclaiming",
+    "question": "A system team applies a secure configuration benchmark and reports that every checked setting passed. What is the most accurate conclusion for an audit report?",
+    "choices": [
+      "The checked settings matched this benchmark; assess other controls separately",
+      "The system is fully secure and complies with every legal requirement",
+      "The benchmark proves that no exploitable vulnerabilities exist",
+      "Passing settings removes the need to identify the benchmark version or test scope"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A benchmark check supports a scoped configuration claim, not a universal security or compliance conclusion.",
+      "No configuration benchmark proves complete security or compliance with every law.",
+      "Configuration checks do not establish the absence of software vulnerabilities or all attack paths.",
+      "Reproducible evidence requires recording the benchmark version, scope, and measurement context."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Measure safe handling behavior",
+    "question": "After training staff to use an approved channel for reporting exposed credentials, the security team wants to know whether the habit changed. Which measure is most useful?",
+    "choices": [
+      "Share of exposure reports sent through the approved channel on time",
+      "The number of employees who opened the training invitation",
+      "The length of the training video",
+      "The number of new security policies published that month"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. This measures the reporting behavior the training targeted, including channel and timeliness.",
+      "Opening an invitation does not show whether staff followed the reporting process.",
+      "Video length measures content duration, not learning or behavior.",
+      "Policy publication is unrelated to whether employees report exposed credentials correctly."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "Improve training from results",
+    "question": "A simulated social engineering exercise shows that reception staff often admit unverified visitors, while most other teams correctly challenge them. What should the awareness lead do next?",
+    "choices": [
+      "Give reception targeted practice, review visitor checks, and measure results",
+      "Repeat the same general video for all employees and report only course completion",
+      "Publicly name employees who made mistakes so others are discouraged",
+      "Stop measuring behavior because the exercise has identified a weakness"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use the observed gap to tailor practical training and improve the process, then measure whether the behavior changes.",
+      "Completion alone does not address the specific behavior or show whether it improved.",
+      "Public shaming can reduce reporting and does not teach a safe verification response.",
+      "Follow-up measurement is needed to assess whether corrective training and process changes work."
+    ]
+  }
+]

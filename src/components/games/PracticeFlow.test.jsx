@@ -24,13 +24,21 @@ const games = [
   ['Tech acronyms', TechAcronymQuiz],
 ];
 
-function renderGame(Game) {
+it('switches between port recall and protocol decisions in one setup', async () => {
+  const user = userEvent.setup();
+  renderGame(PortGame, '/dashboard/port');
+  expect(screen.getByRole('link', { name: 'Port numbers' })).toHaveAttribute('aria-current', 'page');
+  await user.click(screen.getByRole('link', { name: 'Protocol decisions' }));
+  expect(screen.getByRole('link', { name: 'Protocol decisions' })).toHaveAttribute('aria-current', 'page');
+});
+
+function renderGame(Game, path = '/') {
   const context = {
     addXP: vi.fn(),
     recordGameResult: vi.fn(),
   };
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <UserContext.Provider value={context}>
         <Game />
       </UserContext.Provider>
@@ -100,8 +108,6 @@ describe.each(games)('%s practice flow', (_name, Game) => {
         await user.type(field, '192.0.2.' + index);
       }
       await user.keyboard('{Enter}');
-    } else if (Game === ProtocolGame || Game === EncryptionChallengeGame) {
-      await user.type(screen.getByRole('textbox'), 'unknown{Enter}');
     } else if (Game === FirewallRulesGame) {
       const [action, protocol] = screen.getAllByRole('combobox');
       await user.selectOptions(action, 'allow');
@@ -119,11 +125,5 @@ describe.each(games)('%s practice flow', (_name, Game) => {
       expect(feedback.textContent).not.toBe(instructions);
       expect(feedback).toHaveTextContent(/correct|points|rules|score/i);
     });
-    if (Game === ProtocolGame) {
-      const input = screen.getByRole('textbox');
-      await user.type(input, 'FT');
-      await waitFor(() => expect(feedback).toHaveTextContent(instructions), { timeout: 2500 });
-      expect(input).toHaveValue('FT');
-    }
   });
 });

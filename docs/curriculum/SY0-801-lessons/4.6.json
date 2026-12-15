@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Automate repeatable account and resource tasks",
+    "opening": "Automation and scripts can provision users and resources, enforce desired configuration, detect anomalies, and create or route tickets.",
+    "paragraphs": [
+      "Orchestration links steps across systems, such as an approved request, directory update, cloud resource creation, and ticket closure.",
+      "Use repeatable inputs, idempotent actions, logging, and clear failure handling so retries do not create duplicate or excessive access. Example: automate account disablement when HR confirms a departure, but require a human gate if identity matching is uncertain or the account owns critical services. Set retries and an alert for failed steps, constrain deployment to a tested maintenance window, and verify the intended account state afterward. AI can summarize routine tickets but should not approve privilege changes without accountable review."
+    ],
+    "example": "An approved employee request triggers creation of a named account and standard laptop configuration. The workflow validates manager approval and role, logs each step, and opens a ticket if directory creation fails rather than silently marking the request complete.",
+    "question": "An approved employee request triggers creation of a named account and standard laptop configuration. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Have the workflow create the account before checking the manager's approval to reduce delay.",
+      "Retry the entire workflow without an idempotency check, even if account creation already succeeded.",
+      "Mark the ticket complete when the request is submitted, without checking whether provisioning worked.",
+      "The workflow validates manager approval and role, logs each step, and opens a ticket if directory creation fails rather than silently marking the request complete."
+    ],
+    "answer": 3,
+    "feedback": [
+      "This is not the best choice. Have the workflow create the account before checking the manager's approval to reduce delay. Automation and scripts can provision users and resources, enforce desired configuration, detect anomalies, and create or route tickets. Orchestration ",
+      "This is not the best choice. Retry the entire workflow without an idempotency check, even if account creation already succeeded. Automation and scripts can provision users and resources, enforce desired configuration, detect anomalies, and create or route tickets. Orchestration ",
+      "This is not the best choice. Mark the ticket complete when the request is submitted, without checking whether provisioning worked. Automation and scripts can provision users and resources, enforce desired configuration, detect anomalies, and create or route tickets. Orchestration ",
+      "Correct. Automation and scripts can provision users and resources, enforce desired configuration, detect anomalies, and create or route tickets. Orchestration links steps across systems, such as an approved request, directory update, cloud resource creation, and ticket closure. Use repeatable inputs, idempotent actions, logging, and clear failure handling so retries do not create duplicate or excessive access."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Automate repeatable account and resource tasks",
+      "items": [
+        {
+          "label": "Consistency",
+          "detail": "Apply the same approved steps each run"
+        },
+        {
+          "label": "Scope",
+          "detail": "Restrict automation to assigned targets"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Set desired state and workflow triggers",
+    "opening": "Desired state describes the approved configuration that systems should maintain.",
+    "paragraphs": [
+      "A controller detects drift and restores the baseline or raises an exception.",
+      "Triggers can come from a verified HR event, ticket state, deployment, or anomaly alert. Define prerequisites, sequence, ownership, retries, and rollback before connecting integrations; otherwise one bad event can propagate across services."
+    ],
+    "example": "For a cloud project, a signed approval ticket triggers a workflow to create a tagged network and storage bucket from a reviewed template. A post-deployment check compares actual settings with the baseline and creates a remediation ticket on mismatch.",
+    "question": "For a cloud project, a signed approval ticket triggers a workflow to create a tagged network and storage bucket from a reviewed template. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "A post-deployment check compares actual settings with the baseline and creates a remediation ticket on mismatch.",
+      "Trigger resource creation from any ticket update, whether or not approval is complete.",
+      "Treat the template as a one-time deployment and ignore later configuration drift.",
+      "Automatically overwrite every mismatch, including documented exceptions and production changes."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Desired state describes the approved configuration that systems should maintain. A controller detects drift and restores the baseline or raises an exception. Triggers can come from a verified HR event, ticket state, deployment, or anomaly alert. Define prerequisites, sequence, ownership, retries, and rollback before connecting integrations; otherwise one bad event can propagate across services.",
+      "This is not the best choice. Trigger resource creation from any ticket update, whether or not approval is complete. Desired state describes the approved configuration that systems should maintain. A controller detects drift and restores the baseline or raises an exc",
+      "This is not the best choice. Treat the template as a one-time deployment and ignore later configuration drift. Desired state describes the approved configuration that systems should maintain. A controller detects drift and restores the baseline or raises an exc",
+      "This is not the best choice. Automatically overwrite every mismatch, including documented exceptions and production changes. Desired state describes the approved configuration that systems should maintain. A controller detects drift and restores the baseline or raises an exc"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set desired state and workflow triggers",
+      "items": [
+        {
+          "label": "Desired state",
+          "detail": "Declare approved configuration values"
+        },
+        {
+          "label": "Trigger",
+          "detail": "Run workflow when defined condition occurs"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Add guardrails and human review",
+    "opening": "Guardrails bound automation with least privilege, approved templates, input validation, rate limits, allowlists, and separation of duties.",
+    "paragraphs": [
+      "Human review is useful for high-impact or ambiguous decisions, while routine low-risk actions can proceed automatically with logging.",
+      "Test process logic and failure modes in a limited environment; account for complexity, operating cost, and recovery before broad deployment."
+    ],
+    "example": "A workflow detects a suspected compromised account. It may automatically revoke active sessions, but requires an analyst to approve disabling a shared service identity after checking dependencies. Both actions create timestamped audit records.",
+    "question": "A workflow detects a suspected compromised account. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Require an analyst to approve every low-risk routine task, removing the time savings of automation.",
+      "It may automatically revoke active sessions, but requires an analyst to approve disabling a shared service identity after checking dependencies",
+      "Let the workflow use a broad administrator token so it can handle any unexpected case.",
+      "Automatically disable any identity flagged by the model, even if it is a shared service account."
+    ],
+    "answer": 1,
+    "feedback": [
+      "This is not the best choice. Require an analyst to approve every low-risk routine task, removing the time savings of automation. Guardrails bound automation with least privilege, approved templates, input validation, rate limits, allowlists, and separation of duties. Human revie",
+      "Correct. Guardrails bound automation with least privilege, approved templates, input validation, rate limits, allowlists, and separation of duties. Human review is useful for high-impact or ambiguous decisions, while routine low-risk actions can proceed automatically with logging. Test process logic and failure modes in a limited environment; account for complexity, operating cost, and recovery before broad deployment.",
+      "This is not the best choice. Let the workflow use a broad administrator token so it can handle any unexpected case. Guardrails bound automation with least privilege, approved templates, input validation, rate limits, allowlists, and separation of duties. Human revie",
+      "This is not the best choice. Automatically disable any identity flagged by the model, even if it is a shared service account. Guardrails bound automation with least privilege, approved templates, input validation, rate limits, allowlists, and separation of duties. Human revie"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Add guardrails and human review",
+      "items": [
+        {
+          "label": "Automation",
+          "detail": "Limit actions with explicit policy checks"
+        },
+        {
+          "label": "Human review",
+          "detail": "Pause high impact changes for approval"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Assess deployment risk and AI use",
+    "opening": "Evaluate automation by its intended outcome, deployment scope, process risks, integration complexity, and financial cost.",
+    "paragraphs": [
+      "CI/CD security workflows can run checks on each change and block releases that violate defined policy.",
+      "AI capabilities include chatbots, agentic systems, predictive analysis, and AI-augmented baselines. Treat AI output as a signal: validate it against trusted data, constrain permissions, and require review before consequential changes."
+    ],
+    "example": "A predictive model flags a server as anomalous. The pipeline opens an incident ticket and gathers approved telemetry, but does not let an agent isolate a production database without a verified rule or operator approval.",
+    "question": "A predictive model flags a server as anomalous. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Let an agentic model change production access based only on its prediction, with no policy check.",
+      "Deploy the automation everywhere at once before measuring failures, cost, or integration complexity.",
+      "The pipeline opens an incident ticket and gathers approved telemetry, but does not let an agent isolate a production database without a verified rule or operator approval.",
+      "Block the CI/CD release whenever the AI baseline reports a deviation, without validating the finding."
+    ],
+    "answer": 2,
+    "feedback": [
+      "This is not the best choice. Let an agentic model change production access based only on its prediction, with no policy check. Evaluate automation by its intended outcome, deployment scope, process risks, integration complexity, and financial cost. CI/CD security workflows can",
+      "This is not the best choice. Deploy the automation everywhere at once before measuring failures, cost, or integration complexity. Evaluate automation by its intended outcome, deployment scope, process risks, integration complexity, and financial cost. CI/CD security workflows can",
+      "Correct. Evaluate automation by its intended outcome, deployment scope, process risks, integration complexity, and financial cost. CI/CD security workflows can run checks on each change and block releases that violate defined policy. AI capabilities include chatbots, agentic systems, predictive analysis, and AI-augmented baselines. Treat AI output as a signal: validate it against trusted data, constrain permissions, and require review before consequential changes.",
+      "This is not the best choice. Block the CI/CD release whenever the AI baseline reports a deviation, without validating the finding. Evaluate automation by its intended outcome, deployment scope, process risks, integration complexity, and financial cost. CI/CD security workflows can"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Assess deployment risk and AI use",
+      "items": [
+        {
+          "label": "Blast radius",
+          "detail": "Stage rollout to limit impact"
+        },
+        {
+          "label": "AI output",
+          "detail": "Check results before production use"
+        }
+      ]
+    }
+  }
+]

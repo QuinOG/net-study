@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { Link, useLocation } from '../../router';
 import PracticeSetupFrame, { ArrowIcon } from './PracticeSetupFrame';
 import '../../styles/ui/GameModeSelectScreen.css';
 
@@ -29,11 +30,22 @@ const MODES = [
  */
 function GameModeSelectScreen({ topic, gameStats, practiceDescription, onTimeAttackSelect, onPracticeModeSelect, notice }) {
   const headingId = useId();
+  const { pathname } = useLocation();
+  const drill = pathname.match(/^\/dashboard\/(port|protocol)\/?$/)?.[1];
   const handlers = { practice: onPracticeModeSelect, 'time-attack': onTimeAttackSelect };
 
   return (
-    <PracticeSetupFrame topic={topic} gameStats={gameStats} screen="mode" labelledBy={headingId}>
+    <PracticeSetupFrame topic={drill ? 'Ports & Protocols' : topic} gameStats={gameStats} screen="mode" labelledBy={headingId}>
       <h1 id={headingId} className="nq-setup__title">Choose your pace</h1>
+      {drill && (
+        <div className="nq-services">
+          <nav aria-label="Ports and protocols practice">
+            <Link to="/dashboard/port" aria-current={drill === 'port' ? 'page' : undefined}>Port numbers</Link>
+            <Link to="/dashboard/protocol" aria-current={drill === 'protocol' ? 'page' : undefined}>Protocol decisions</Link>
+          </nav>
+          <p>{drill === 'port' ? 'Match a service to its port and transport.' : 'Choose the protocol that fits the situation.'}</p>
+        </div>
+      )}
       {notice && <div className="nq-setup__notice">{notice}</div>}
       <ul className="nq-mode__choices">
         {MODES.map((mode) => (

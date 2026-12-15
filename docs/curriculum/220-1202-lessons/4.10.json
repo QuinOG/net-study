@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Check AI output for accuracy and bias",
+    "opening": "Check AI-generated technical claims against reliable documentation and the device evidence.",
+    "paragraphs": [
+      "Correct errors and unsupported recommendations before sharing them.",
+      "Follow organizational rules for AI tools. Remove private data and secrets, and use only an approved service for support material."
+    ],
+    "example": "An assistant suggests a switch setting that exists only in newer firmware. Checking the installed version prevents an invalid change.",
+    "question": "An AI assistant suggests deleting a Windows event log to fix a slow laptop and claims the step is Microsoft-recommended. The answer includes no source link.",
+    "choices": [
+      "Paste the advice into the user reply because it sounds specific",
+      "Check current vendor documentation and the device evidence",
+      "Ask the AI to repeat the claim with more confidence",
+      "Delete the log on a test device without authorization"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Specific wording does not prove accuracy or suitability.",
+      "Verify claims against reliable sources and local evidence before sharing advice.",
+      "A repeated answer is not independent evidence.",
+      "Testing a destructive change still requires authorization and a sound basis."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check AI output for accuracy and bias",
+      "items": [
+        {
+          "label": "Accuracy",
+          "detail": "Check against trusted documentation"
+        },
+        {
+          "label": "Bias",
+          "detail": "Test across representative cases"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Protect private data and follow usage policy",
+    "opening": "An approved AI tool may still have restrictions on what you can submit. Check the rules for the data you are handling.",
+    "paragraphs": [
+      "Correct errors and unsupported recommendations before sharing them.",
+      "Follow organizational rules for AI tools. Remove private data and secrets, and use only an approved service for support material."
+    ],
+    "example": "A ticket includes a customer's address. Support replaces identifying details with fictional values before using an approved writing tool.",
+    "question": "A technician wants to paste a full support transcript into a public AI chatbot to summarize it. The transcript includes names, email addresses and a reset token.",
+    "choices": [
+      "Paste it because summarization does not change the data",
+      "Remove personal details and secrets",
+      "Replace the names with initials but leave the reset token",
+      "Ask the user to upload the transcript to their personal chatbot account"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The transcript contains identifiable data and a live secret.",
+      "Minimize data and use an approved service that meets policy requirements.",
+      "A reset token remains a secret even when names are removed.",
+      "A personal account is outside the organization's approved handling controls."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect private data and follow usage policy",
+      "items": [
+        {
+          "label": "Policy",
+          "detail": "Use approved services"
+        },
+        {
+          "label": "Privacy",
+          "detail": "Remove identifying information"
+        }
+      ]
+    }
+  }
+]

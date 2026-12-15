@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Calculate power and connector needs",
+    "opening": "A PSU converts wall AC into DC rails used by the computer. It must accept the site's input voltage, such as 110 to 120 VAC or 220 to 240 VAC; check the label and switch where present before connection. Its DC outputs include 3.3 V, 5 V, and 12 V. The motherboard usually uses a 20+4-pin main connector, with additional CPU and device connectors as required.",
+    "paragraphs": [
+      "Estimate the combined load of the CPU, graphics card, drives, fans, and add-in cards, then select a reputable unit with suitable capacity and reserve. Match the exact connectors, especially native PCIe or 12VHPWR style connectors required by a graphics card. Avoid overloading splitters or using adapters to compensate for missing required outputs.",
+      "Use the PSU rating for continuous DC output, not a short marketing peak. Consider the graphics card's required cable type, CPU EPS connector, number of SATA devices, and input voltage. Leave practical capacity for transient load and future supported upgrades.",
+      "Worked estimate: add 180 W for the CPU, 300 W for the GPU, and 120 W for drives, fans, and board. The expected DC load is 180 + 300 + 120 = 600 W. A 750 W unit leaves 750 - 600 = 150 W of nominal headroom. Check transient requirements, rated continuous output, supported input voltage, and native connectors before choosing it.",
+      "Check that PSU input supports the local AC supply and output connectors match the motherboard and components. The 20+4 connector serves the motherboard; 3.3 V, 5 V, and 12 V rails feed different components. Modular PSU cables are not universally interchangeable, even when plugs fit. Redundant supplies require platform support and sufficient remaining capacity after a unit fails."
+    ],
+    "example": "Efficiency ratings describe how much input power becomes useful output rather than heat. A higher efficiency rating does not mean the PSU has enough wattage or the right connectors. Modular PSUs allow unused cables to be removed, which can help cable routing. Use only cables designed for that exact PSU model because modular cable pinouts are not universal.",
+    "visual": {
+      "kind": "parts",
+      "title": "Choose a PSU",
+      "items": [
+        {
+          "label": "Wattage",
+          "detail": "Allow suitable load headroom"
+        },
+        {
+          "label": "Connectors",
+          "detail": "Match GPU and board needs"
+        },
+        {
+          "label": "Quality",
+          "detail": "Choose reputable rated unit"
+        }
+      ]
+    },
+    "question": "A PC build estimates 460 W peak draw and requires a 20+4-pin motherboard connector and two native PCIe GPU connectors. Which PSU choice is suitable?",
+    "choices": [
+      "A quality PSU with adequate headroom and all three required connectors",
+      "A 400 W PSU with only SATA power leads",
+      "A 750 W unit with no motherboard connector",
+      "A 500 W unit chosen solely for its efficiency label"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Confirm the wattage rating, AC input support, and exact connectors.",
+      "The PSU is below expected load and lacks the required outputs.",
+      "Without the motherboard connector, the system cannot be powered as designed.",
+      "An efficiency label does not guarantee adequate capacity or connectors."
+    ]
+  },
+  {
+    "title": "Compare efficiency and redundant supplies",
+    "opening": "A redundant PSU setup uses two supplies so the system can continue if one unit fails, provided the chassis and load support that configuration. Check whether the system is rated for N+1 operation and whether one supply can carry the full load. Redundant supplies do not combine their voltage outputs or guarantee protection from a failed power circuit.",
+    "paragraphs": [
+      "An efficiency rating compares useful DC output with AC input under defined load conditions. Less wasted energy means less heat and often lower operating cost. Efficiency does not measure build quality, surge protection, connector count, or available wattage. Compare the PSU's rated output and independent protection features as well as its efficiency label.",
+      "In a redundant system, connect each PSU to an independent supported power source when site design permits. Replace a failed unit with a compatible model and verify that the remaining supply reports normal status. Efficiency reduces wasted input power but does not provide redundancy."
+    ],
+    "example": "For a workstation with a 520 W peak component load and two graphics connectors, a quality 750 W PSU with both native connectors provides practical capacity and connector support. In a server, use matching hot-swappable supplies and separate power feeds when the design supports them. Follow the manufacturer's replacement procedure and confirm status after a supply swap.",
+    "visual": {
+      "kind": "compare",
+      "title": "Redundant power",
+      "items": [
+        {
+          "label": "Supply A",
+          "detail": "Carries normal system load"
+        },
+        {
+          "label": "Supply B",
+          "detail": "Ready if A fails"
+        },
+        {
+          "label": "Capacity",
+          "detail": "Verify remaining unit can cope"
+        }
+      ]
+    },
+    "question": "A server is configured for redundant PSUs. What must be true for one supply to carry the system after the other fails?",
+    "choices": [
+      "The remaining supply and power path must be rated to handle the full current load",
+      "Each supply must provide exactly half the needed voltage",
+      "The CMOS battery must supply the server",
+      "The failed supply must remain connected to the motherboard"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Redundancy works only if the surviving supply and system design can support the whole load.",
+      "PSUs do not divide the required voltage this way.",
+      "The CMOS battery cannot power the computer.",
+      "A failed unit should be replaced according to vendor procedure; it does not provide useful power."
+    ]
+  }
+]

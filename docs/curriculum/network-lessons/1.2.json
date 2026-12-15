@@ -1,0 +1,139 @@
+[
+  {
+    "title": "Compare routers, switches, firewalls, and IDS or IPS",
+    "opening": "A small clinic adds a second department network and wants to limit unwanted traffic. The network technician must choose devices by the job each one performs.",
+    "paragraphs": [
+      "A switch connects devices on a local network. It forwards Ethernet frames based on Media Access Control (MAC) addresses. Managed switches can place ports in separate virtual local area networks (VLANs), which creates separate Layer 2 broadcast domains. Communication between VLANs requires a Layer 3 function such as routing.",
+      "A router forwards Internet Protocol (IP) packets between different IP networks. It uses a routing table to select a next hop or outgoing interface. A home router often combines routing, switching, wireless access, and firewall features in one box, but these are distinct functions.",
+      "A firewall enforces traffic rules between networks or hosts. Rules can allow or block traffic based on such details as source, destination, protocol, port, or application. A firewall does not automatically make every allowed connection safe; its rules and the systems behind it still matter.",
+      "An intrusion detection system (IDS) examines activity for signs of attacks or policy violations and raises alerts. An intrusion prevention system (IPS) can take action to block or limit detected traffic. Detection and blocking depend on the system's rules, visibility, and placement.",
+      "These functions can run in dedicated physical appliances or as virtual software. One device may combine several functions. When troubleshooting or planning, identify the function being used rather than relying only on the product name.",
+      "A wireless access point (AP) bridges Wi-Fi clients onto a wired network and advertises wireless networks. A wireless LAN controller centrally configures and coordinates multiple APs, such as by managing radio settings and roaming support. For example, a campus can change channel and security settings in one place, while each AP still provides the local radio connection."
+    ],
+    "example": "The clinic puts staff computers and guest Wi-Fi in separate VLANs on a managed switch. A router provides the path between the staff network and the internet. A firewall applies a rule that allows staff web traffic but blocks guest traffic from reaching staff systems. An IDS monitors traffic and alerts the administrator about suspicious connection attempts.",
+    "question": "A company wants a device to connect two IP subnets and select a next hop for packets. Which function does it need?",
+    "choices": [
+      "A router",
+      "An IDS",
+      "A Layer 2 switch"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A router forwards IP packets between networks and selects a route or next hop.",
+      "An IDS detects suspicious activity and reports it. It is not the function that routes packets between subnets.",
+      "A Layer 2 switch forwards frames within its local network or VLAN. Routing between IP subnets requires a Layer 3 function."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare routers, switches, firewalls, and IDS or IPS",
+      "items": [
+        {
+          "label": "Switch",
+          "detail": "Forwards frames within a VLAN"
+        },
+        {
+          "label": "Router",
+          "detail": "Selects next hops between subnets"
+        },
+        {
+          "label": "Firewall",
+          "detail": "Applies allow and deny rules"
+        },
+        {
+          "label": "IDS or IPS",
+          "detail": "Alerts or blocks suspicious traffic"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose proxies, load balancers, and storage appliances",
+    "opening": "A growing business hosts an internal website, receives many customer requests, and needs shared storage for staff files. Different appliances solve each of these problems.",
+    "paragraphs": [
+      "A proxy handles requests on behalf of a client or server. A forward proxy commonly makes outbound requests for clients, which can support access controls, logging, or caching. A reverse proxy accepts requests in front of servers and can route them to backend services. The word proxy describes an intermediary role, so its exact job depends on its placement and configuration.",
+      "A load balancer distributes requests across multiple servers. It can check whether a server is healthy and stop sending it new requests when it fails a health check. Load balancing can improve capacity or availability, but it does not by itself guarantee that the application or its data remain available.",
+      "Network-attached storage (NAS) provides file access over a network. Users and systems typically access shared files through file-sharing protocols. A storage area network (SAN) provides block storage over a dedicated or shared storage network. Servers see SAN storage more like attached disks and manage their own file systems.",
+      "NAS and SAN describe different ways to provide storage, not a guarantee about speed, reliability, or security. Capacity planning, backups, access permissions, network design, and failure recovery still matter. Both can be physical or virtual services."
+    ],
+    "example": "A reverse proxy receives requests for the business website and sends them to a pool of web servers. A load balancer checks those servers and spreads requests among healthy ones. Staff access shared documents from a NAS using file sharing. A database server uses SAN block storage as a volume for its database files.",
+    "question": "A design requires several web servers to share incoming customer requests and stop sending traffic to a failed server. Which appliance function best fits?",
+    "choices": [
+      "A SAN",
+      "A load balancer",
+      "A forward proxy"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A SAN provides block storage to servers. It does not distribute web requests or check server health for that purpose.",
+      "Correct. A load balancer distributes requests and can remove an unhealthy server from service based on health checks.",
+      "A forward proxy acts on behalf of clients making outbound requests. The described service distributes incoming requests among servers."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose proxies, load balancers, and storage appliances",
+      "items": [
+        {
+          "label": "Forward proxy",
+          "detail": "Represents clients making outbound requests"
+        },
+        {
+          "label": "Reverse proxy",
+          "detail": "Receives requests before backend servers"
+        },
+        {
+          "label": "Load balancer",
+          "detail": "Spreads requests across healthy servers"
+        },
+        {
+          "label": "NAS or SAN",
+          "detail": "Provides file or block storage"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Explain VPN, QoS, TTL, and content delivery networks",
+    "opening": "A branch office connects securely to headquarters, where voice calls compete with large file transfers. Customers in distant regions also report slow website downloads. Several network functions address these separate needs.",
+    "paragraphs": [
+      "A virtual private network (VPN) creates a protected logical connection across an underlying network. VPNs often encrypt traffic and can connect two sites or a remote user's device to an organization. Encryption and authentication depend on the VPN technology and configuration; a VPN does not remove the need for access controls at the destination.",
+      "Quality of service (QoS) is a set of traffic-management methods that classify and treat selected traffic differently. A network might prioritize voice packets over bulk file transfers during congestion. QoS cannot create more link capacity, and its benefit depends on consistent configuration along the path where congestion occurs.",
+      "Time to live (TTL) is a packet field that limits how long an IP packet can continue through routers. In IPv4, routers reduce TTL as they forward a packet; when it reaches zero, a router discards it. This prevents packets caught in routing loops from circulating forever. IPv6 uses the equivalent Hop Limit field.",
+      "A content delivery network (CDN) is a distributed service that delivers content from locations closer to users. A CDN can cache eligible content at edge locations, which reduces the distance data must travel and can reduce load on the origin server. Dynamic or private content may need to go back to the origin, depending on the service and configuration."
+    ],
+    "example": "A branch router uses a site-to-site VPN to protect traffic across the public internet to headquarters. During a busy period, routers prioritize voice packets using QoS, though users may still hear problems if the link is overloaded. Each routed IPv4 packet's TTL decreases at each router to limit loops. A CDN serves cached product images from an edge location near a customer while requests for account-specific pages reach the origin service.",
+    "question": "A network administrator wants to prevent an IPv4 packet trapped in a routing loop from circulating indefinitely. Which mechanism directly limits that packet's lifetime?",
+    "choices": [
+      "Quality of service",
+      "A virtual private network",
+      "Time to live"
+    ],
+    "answer": 2,
+    "feedback": [
+      "QoS classifies or prioritizes traffic. It does not limit how many routers can forward a packet.",
+      "A VPN creates a protected logical connection. It does not set the packet's forwarding lifetime.",
+      "Correct. Routers reduce the IPv4 TTL as they forward a packet and discard it when the value reaches zero."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Explain VPN, QoS, TTL, and content delivery networks",
+      "items": [
+        {
+          "label": "VPN",
+          "detail": "Protects traffic across an underlying network"
+        },
+        {
+          "label": "QoS",
+          "detail": "Prioritizes selected traffic during congestion"
+        },
+        {
+          "label": "TTL",
+          "detail": "Expires packets caught in routing loops"
+        },
+        {
+          "label": "CDN",
+          "detail": "Caches eligible content near users"
+        }
+      ]
+    }
+  }
+]

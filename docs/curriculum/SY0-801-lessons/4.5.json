@@ -1,0 +1,155 @@
+[
+  {
+    "title": "Provision and verify identities",
+    "opening": "Provisioning creates a named user account after identity proofing confirms who requested access.",
+    "paragraphs": [
+      "Deprovisioning disables or removes it when the person leaves or the need ends; delayed removal leaves credentials usable.",
+      "Keep the identity record tied to an approved request and an accountable owner. Example: verify a new employee through an approved identity-proofing process before issuing access, then grant only the role needed and set an end date for temporary work. SAML commonly carries authentication assertions for browser SSO, LDAP provides directory access, and OAuth delegates scoped authorization. Choose factors based on risk and user context, revoke access promptly at departure, and review group membership against current job duties."
+    ],
+    "example": "A contractor needs a two-week project account. Verify the contractor through the approved sponsor and identity process, create an individual account with an end date, grant only project permissions, and disable it when the contract closes. Review sign-in and account status as evidence that access ended.",
+    "question": "A contractor needs a two-week project account. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Create one shared account for the contractor team and remove it at the contract end.",
+      "Trust the email request and skip identity proofing because the sponsor is known.",
+      "Grant the contractor the same broad access as a permanent employee, then review it later.",
+      "Verify the contractor through the approved sponsor and identity process, create an individual account with an end date, grant only project permissions, and disable it when the contract closes"
+    ],
+    "answer": 3,
+    "feedback": [
+      "This is not the best choice. Create one shared account for the contractor team and remove it at the contract end. Provisioning creates a named user account after identity proofing confirms who requested access. Deprovisioning disables or removes it when the person",
+      "This is not the best choice. Trust the email request and skip identity proofing because the sponsor is known. Provisioning creates a named user account after identity proofing confirms who requested access. Deprovisioning disables or removes it when the person",
+      "This is not the best choice. Grant the contractor the same broad access as a permanent employee, then review it later. Provisioning creates a named user account after identity proofing confirms who requested access. Deprovisioning disables or removes it when the person",
+      "Correct. Provisioning creates a named user account after identity proofing confirms who requested access. Deprovisioning disables or removes it when the person leaves or the need ends; delayed removal leaves credentials usable. Keep the identity record tied to an approved request and an accountable owner."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Provision and verify identities",
+      "items": [
+        {
+          "label": "Proofing",
+          "detail": "Confirm identity before account creation"
+        },
+        {
+          "label": "Provisioning",
+          "detail": "Grant approved access for assigned role"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare access models and account types",
+    "opening": "Role-based access assigns permissions to job functions; rule-based access evaluates conditions such as network or device state.",
+    "paragraphs": [
+      "Time-based access limits when a grant works, mandatory access applies centrally defined labels, discretionary access lets an owner share, and just-in-time access grants temporary elevation.",
+      "User accounts represent people; privileged accounts administer systems; service accounts run workloads; third-party and emergency accounts need explicit limits and monitoring.",
+      "A role can grant all payroll clerks the same baseline access. An attribute rule can also require a managed device and a matching region. The role is simpler to review, while the attribute rule depends on accurate device and location data."
+    ],
+    "example": "An analyst needs read-only payroll reports during a scheduled shift. Use a role-based read-only grant with a time condition. Do not use a global privileged account, which would grant unnecessary administrative power.",
+    "question": "An analyst needs read-only payroll reports during a scheduled shift. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Use a role-based read-only grant with a time condition",
+      "Use discretionary access because an individual owner can decide who receives the reports.",
+      "Use a global privileged account so the analyst can retrieve reports without role limitations.",
+      "Use a service account because the access is needed only during scheduled hours."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Role-based access assigns permissions to job functions; rule-based access evaluates conditions such as network or device state. Time-based access limits when a grant works, mandatory access applies centrally defined labels, discretionary access lets an owner share, and just-in-time access grants temporary elevation. User accounts represent people; privileged accounts administer systems; service accounts run workloads; third-party and emergency accounts need explicit limits and monitoring.",
+      "This is not the best choice. Use discretionary access because an individual owner can decide who receives the reports. Role-based access assigns permissions to job functions; rule-based access evaluates conditions such as network or device state. Time-based access limi",
+      "This is not the best choice. Use a global privileged account so the analyst can retrieve reports without role limitations. Role-based access assigns permissions to job functions; rule-based access evaluates conditions such as network or device state. Time-based access limi",
+      "This is not the best choice. Use a service account because the access is needed only during scheduled hours. Role-based access assigns permissions to job functions; rule-based access evaluates conditions such as network or device state. Time-based access limi"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare access models and account types",
+      "items": [
+        {
+          "label": "Role based",
+          "detail": "Assign permissions through job roles"
+        },
+        {
+          "label": "Account type",
+          "detail": "Separate user service and administrator identities"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use federation, SSO, and MFA",
+    "opening": "Federation lets an identity provider assert a verified identity to another service.",
+    "paragraphs": [
+      "SAML commonly carries browser-based enterprise authentication assertions; LDAP provides directory access; OAuth delegates scoped authorization.",
+      "SSO reuses an authenticated session across approved applications, so protect the identity provider and its sessions. MFA combines distinct factors: knowledge, possession, or inherence. A hard token, soft token, biometric, OTP, and backup code are possession or inherence mechanisms with different recovery risks."
+    ],
+    "example": "For a staff portal and SaaS application, configure the organization's identity provider to issue SAML assertions, require a passkey or authenticator factor, and restrict the application to approved groups. A revoked employee should lose access when the identity provider disables the account.",
+    "question": "For a staff portal and SaaS application, configure the organization's identity provider to issue SAML assertions, require a passkey or authenticator factor, and restrict the application to approved groups. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Use OAuth as the enterprise browser SSO assertion protocol and treat it as proof of authentication.",
+      "A revoked employee should lose access when the identity provider disables the account.",
+      "Use LDAP as the MFA factor, since directory lookup verifies possession of a device.",
+      "Allow a password-only local account as a fallback for all staff to avoid identity-provider outages."
+    ],
+    "answer": 1,
+    "feedback": [
+      "This is not the best choice. Use OAuth as the enterprise browser SSO assertion protocol and treat it as proof of authentication. Federation lets an identity provider assert a verified identity to another service. SAML commonly carries browser-based enterprise authentication asse",
+      "Correct. Federation lets an identity provider assert a verified identity to another service. SAML commonly carries browser-based enterprise authentication assertions; LDAP provides directory access; OAuth delegates scoped authorization. SSO reuses an authenticated session across approved applications, so protect the identity provider and its sessions. MFA combines distinct factors: knowledge, possession, or inherence. A hard token, soft token, biometric, OTP, and backup code are possession or inherence mechanisms with different recovery risks.",
+      "This is not the best choice. Use LDAP as the MFA factor, since directory lookup verifies possession of a device. Federation lets an identity provider assert a verified identity to another service. SAML commonly carries browser-based enterprise authentication asse",
+      "This is not the best choice. Allow a password-only local account as a fallback for all staff to avoid identity-provider outages. Federation lets an identity provider assert a verified identity to another service. SAML commonly carries browser-based enterprise authentication asse"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use federation, SSO, and MFA",
+      "items": [
+        {
+          "label": "Federation",
+          "detail": "Accept identity assertions from trusted provider"
+        },
+        {
+          "label": "SSO",
+          "detail": "Reuse one sign in across approved services"
+        },
+        {
+          "label": "MFA",
+          "detail": "Require evidence from multiple factor types"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Review permissions and credential policy",
+    "opening": "Access reviews compare assigned rights with current job duties and remove stale or excessive grants.",
+    "paragraphs": [
+      "Password policy should emphasize length, prevent reuse of compromised credentials, support password managers or passkeys, and monitor exposed credentials.",
+      "Expiration should follow risk and policy rather than force needless frequent changes. Audit account activity and report exceptions to the owner."
+    ],
+    "example": "A quarterly review finds a former project member still has write access to a shared repository. The owner confirms the project ended, removes the grant, records approval and completion, and checks the audit log for later use.",
+    "question": "A quarterly review finds a former project member still has write access to a shared repository. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Force every user to change a complex password every week, even when it is unique and uncompromised.",
+      "Keep the write grant because the employee may rejoin the project in the future.",
+      "The owner confirms the project ended, removes the grant, records approval and completion, and checks the audit log for later use.",
+      "Rely on the manager's memory and skip the access log review after removal."
+    ],
+    "answer": 2,
+    "feedback": [
+      "This is not the best choice. Force every user to change a complex password every week, even when it is unique and uncompromised. Access reviews compare assigned rights with current job duties and remove stale or excessive grants. Password policy should emphasize length, prevent ",
+      "This is not the best choice. Keep the write grant because the employee may rejoin the project in the future. Access reviews compare assigned rights with current job duties and remove stale or excessive grants. Password policy should emphasize length, prevent ",
+      "Correct. Access reviews compare assigned rights with current job duties and remove stale or excessive grants. Password policy should emphasize length, prevent reuse of compromised credentials, support password managers or passkeys, and monitor exposed credentials. Expiration should follow risk and policy rather than force needless frequent changes. Audit account activity and report exceptions to the owner.",
+      "This is not the best choice. Rely on the manager's memory and skip the access log review after removal. Access reviews compare assigned rights with current job duties and remove stale or excessive grants. Password policy should emphasize length, prevent "
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Review permissions and credential policy",
+      "items": [
+        {
+          "label": "Permissions",
+          "detail": "Remove access no longer needed"
+        },
+        {
+          "label": "Credentials",
+          "detail": "Protect secrets and enforce safe use"
+        }
+      ]
+    }
+  }
+]

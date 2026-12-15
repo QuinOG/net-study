@@ -1,0 +1,159 @@
+[
+  {
+    "title": "Hashing, salting, and obfuscation",
+    "opening": "Password databases should use a dedicated slow password hashing function with a unique random salt per account.",
+    "paragraphs": [
+      "Hashes are one-way verification values; encryption and obfuscation serve different purposes.",
+      "Example: escrow a recovery copy of an encryption key under dual control so authorized recovery remains possible without giving routine operators access. A CSR contains a public key and requested certificate details; the CA validates the request before issuing. A wildcard certificate can cover matching subdomains but expands key exposure, while a self-signed certificate is suitable only where trust is deliberately provisioned. Select key sizes and protocols from current organizational standards, and treat encoding or obfuscation as concealment, not encryption."
+    ],
+    "example": "Two customers choose the same password. Different random salts produce different stored password hashes, so matching records no longer reveal that coincidence.",
+    "visual": {
+      "kind": "compare",
+      "title": "Hashing, salting, and obfuscation",
+      "items": [
+        {
+          "label": "Hash",
+          "detail": "Create fixed digest for comparison"
+        },
+        {
+          "label": "Salt",
+          "detail": "Add unique value before password hashing"
+        },
+        {
+          "label": "Obfuscate",
+          "detail": "Make content harder to interpret"
+        }
+      ]
+    },
+    "question": "A team is replacing a database that currently stores user passwords in a reversible format. Which approach should it use for password verification?",
+    "choices": [
+      "Encrypt each password with a key stored beside the database",
+      "Hash each password with a unique salt using a password hashing function",
+      "Obfuscate the password strings with a fixed substitution",
+      "Store a plain hash of each password without a salt"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Reversible encryption exposes passwords if its key is obtained and is not the preferred verifier design.",
+      "Correct. A unique salt and a purpose-built password hashing function make precomputed attacks less useful and verification possible without storing the original.",
+      "Obfuscation is reversible concealment, not a secure password storage method.",
+      "An unsalted fast hash permits efficient precomputed and cross-account guessing."
+    ]
+  },
+  {
+    "title": "Symmetric and public key encryption",
+    "opening": "Symmetric encryption efficiently protects bulk data with a shared secret.",
+    "paragraphs": [
+      "Public-key cryptography supports key exchange and signatures.",
+      "A digest checks integrity only against a trusted expected value.",
+      "A file service can use AES-256 to protect stored data and TLS to protect transfers. An RSA key size and an AES key size do not measure equivalent strength. Check the approved algorithm and key length together. A code obfuscator can rename functions and obscure strings, but anyone who can run the program may still inspect its behavior."
+    ],
+    "example": "A secure session can use public-key techniques to establish a shared secret. Symmetric encryption then protects the much larger stream of application data.",
+    "visual": {
+      "kind": "compare",
+      "title": "Symmetric and public key encryption",
+      "items": [
+        {
+          "label": "Symmetric",
+          "detail": "Use shared secret for efficient bulk encryption"
+        },
+        {
+          "label": "Public key",
+          "detail": "Use key pair for exchange or identity"
+        }
+      ]
+    },
+    "question": "A software team publishes a trusted SHA-256 digest for an installer. An administrator downloads the installer from a mirror and wants to check whether its contents changed. What should the administrator do?",
+    "choices": [
+      "Decrypt the installer with the publisher's public key",
+      "Compare the downloaded file's digest with the trusted published digest",
+      "Encrypt the installer again with the administrator's private key",
+      "Compare the file name and size with the mirror listing"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A public key does not decrypt an ordinary published digest to verify file contents.",
+      "Correct. A matching digest supports integrity verification when the reference digest came from a trusted source.",
+      "A private key operation does not compare the file with the publisher's trusted reference.",
+      "Names and sizes can match even when file contents have been modified."
+    ]
+  },
+  {
+    "title": "Certificates and trust chains",
+    "opening": "Use authenticated encrypted transport for confidential transfers, then separately protect stored data.",
+    "paragraphs": [
+      "Choose encryption scope such as disk, volume, file, database, or record according to exposure and recovery needs.",
+      "Trust in the issuing authority does not replace a hostname check. A valid certificate for a different site still fails identity verification."
+    ],
+    "example": "A website certificate has the right name and date but lacks an intermediate certificate. The browser may be unable to connect it to a trusted root.",
+    "visual": {
+      "kind": "compare",
+      "title": "Certificates and trust chains",
+      "items": [
+        {
+          "label": "Certificate",
+          "detail": "Bind public key to verified identity"
+        },
+        {
+          "label": "Trust chain",
+          "detail": "Validate issuer links to trusted root"
+        }
+      ]
+    },
+    "question": "A service must send a multi-gigabyte confidential backup to a partner over an authenticated connection. Which design uses cryptography efficiently and establishes the partner's server identity?",
+    "choices": [
+      "Use a validated certificate to authenticate the server, then use negotiated symmetric encryption for the session",
+      "Encrypt every data block directly with the server's public key and ignore certificate validation",
+      "Hash the backup and send the digest without encrypting the data",
+      "Use a shared symmetric key but accept any certificate shown by the server"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Certificate validation establishes the server identity, while symmetric session encryption efficiently protects bulk data.",
+      "Public key cryptography is inefficient for bulk data, and skipping certificate validation permits impersonation.",
+      "A digest can reveal changes but does not keep the backup confidential or authenticate its recipient.",
+      "A shared key can encrypt data, but accepting any certificate leaves server identity unverified."
+    ]
+  },
+  {
+    "title": "Signatures, key handling, and encryption scope",
+    "opening": "PKI binds identities to public keys through a trust chain.",
+    "paragraphs": [
+      "Check issuer, hostname, validity, and revocation through CRL or OCSP.",
+      "Keep private keys protected; signatures support integrity and origin."
+    ],
+    "example": "Signing a release lets recipients verify its publisher and detect changes. Anyone with the public file can still read it unless it is encrypted separately.",
+    "visual": {
+      "kind": "compare",
+      "title": "Signatures, key handling, and encryption scope",
+      "items": [
+        {
+          "label": "Signature",
+          "detail": "Verify origin and detect signed data changes"
+        },
+        {
+          "label": "Key handling",
+          "detail": "Restrict access and rotate cryptographic keys"
+        },
+        {
+          "label": "Scope",
+          "detail": "Encrypt data where exposure requires protection"
+        }
+      ]
+    },
+    "question": "A browser warns that a web server's certificate has been revoked. The site hosts the company's payroll portal. What should the administrator do?",
+    "choices": [
+      "Proceed because the certificate is signed by a recognized authority",
+      "Disable revocation checks for the payroll portal",
+      "Stop the connection and investigate the certificate status with the service owner",
+      "Install the certificate as a trusted root on employee devices"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A valid issuer signature does not cancel a reported revocation.",
+      "Disabling the check suppresses a security signal without resolving the certificate problem.",
+      "Correct. Treat revocation as a trust failure, avoid the connection, and arrange investigation or replacement through the service owner.",
+      "Trusting the server certificate as a root would broaden trust and bypass normal chain validation."
+    ]
+  }
+]

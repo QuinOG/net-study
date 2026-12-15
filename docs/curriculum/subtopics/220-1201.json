@@ -1,0 +1,4536 @@
+[
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Battery",
+    "teaching": "partial",
+    "lesson": "Inspect and replace a failed component",
+    "question": "Wireless card replacement",
+    "note": "Shut down, unplug, isolate the battery when directed, and use ESD protection.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The Wi-Fi card replacement requires checking the whitelist and isolating battery power before handling the M.2 module."
+    }
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Keyboard/keys",
+    "teaching": "partial",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Keyboard/keys",
+    "note": "Identify the device model before ordering. The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components. Some models solder memory or storage to the board."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Random-access memory (RAM)",
+    "teaching": "covered",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Random-access memory (RAM)",
+    "note": "The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Hard disk drive (HDD)/solid-state drive (SSD)",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.1 Hard disk drive (HDD)/solid-state drive (SSD)",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Wireless cards",
+    "teaching": "covered",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Wireless cards",
+    "note": "The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Physical privacy and security components",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.1 Physical privacy and security components",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Physical privacy and security components / Biometrics",
+    "teaching": "partial",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Physical privacy and security components / Biometrics",
+    "note": "For a damaged privacy or biometric component, confirm whether the feature is a separate replaceable module or paired to the board."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Physical privacy and security components / Near-field scanner features",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.1 Physical privacy and security components / Near-field scanner features",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Wi-Fi antenna connector/placement",
+    "teaching": "partial",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Wi-Fi antenna connector/placement",
+    "note": "For a damaged privacy or biometric component, confirm whether the feature is a separate replaceable module or paired to the board. Treat NFC reader location and Wi-Fi antenna lead placement as model-specific; record routing before removal and verify the feature after reassembly."
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Camera/webcam",
+    "teaching": "partial",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "Reconnect a webcam after lid service",
+    "note": "Identify the device model before ordering. The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components. Some models solder memory or storage to the board.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Intermittent detection when the lid moves points to the webcam cable and its camera or system-board connector."
+    }
+  },
+  {
+    "id": "1.1",
+    "page": 4,
+    "topic": "Microphone",
+    "teaching": "partial",
+    "lesson": "Identify replaceable mobile parts",
+    "question": "1.1 Microphone",
+    "note": "The service manual lists approved batteries, keyboards, RAM, storage, wireless cards, cameras, microphones, and privacy components."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.2 Connection methods",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods / Universal Serial Bus (USB)/USB-C/microUSB/miniUSB",
+    "teaching": "partial",
+    "lesson": "Compare wired and wireless connections",
+    "question": "Choose a USB-C dock for a tablet",
+    "note": "USB, USB-C, microUSB, miniUSB, and Lightning differ by device and capability.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A single USB-C connection must carry video and connect Ethernet and USB peripherals, which calls for a compatible dock."
+    }
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods / Lightning",
+    "teaching": "covered",
+    "lesson": "Compare wired and wireless connections",
+    "question": "Connect a legacy Lightning accessory",
+    "note": "USB, USB-C, microUSB, miniUSB, and Lightning differ by device and capability.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The wired Lightning headset needs a USB-C-to-Lightning adapter with headset audio support."
+    }
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods / Near-field communication (NFC)",
+    "teaching": "covered",
+    "lesson": "Compare wired and wireless connections",
+    "question": "Use NFC for a close-range exchange",
+    "note": "NFC works over centimeters for tap actions.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Tapping at a few centimeters without pairing is the defining close-range NFC use."
+    }
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods / Bluetooth",
+    "teaching": "covered",
+    "lesson": "Compare wired and wireless connections",
+    "question": "1.2 Connection methods / Bluetooth",
+    "note": "Bluetooth links peripherals such as headsets."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Connection methods / Tethering/hotspot",
+    "teaching": "covered",
+    "lesson": "Compare wired and wireless connections",
+    "question": "1.2 Connection methods / Tethering/hotspot",
+    "note": "Tethering shares a phone connection by Wi-Fi hotspot or USB and may consume cellular data."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Accessories",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.2 Accessories",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Accessories / Stylus",
+    "teaching": "covered",
+    "lesson": "Match accessories to device needs",
+    "question": "1.2 Accessories / Stylus",
+    "note": "A stylus suits a compatible touch screen, while a drawing pad provides pen input to a computer."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Accessories / Headsets",
+    "teaching": "covered",
+    "lesson": "Match accessories to device needs",
+    "question": "Connect a legacy Lightning accessory",
+    "note": "A dock adds ports at a desk, while a headset needs a compatible audio connection.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The headset's Lightning connector and audio requirement determine the needed accessory."
+    }
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Accessories / Speakers",
+    "teaching": "covered",
+    "lesson": "Match accessories to device needs",
+    "question": "1.2 Accessories / Speakers",
+    "note": "Headsets combine audio output and a microphone; speakers do not."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Accessories / Webcam",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.2 Accessories / Webcam",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Docking station",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "Choose a USB-C dock for a tablet",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons.",
+    "matchReview": {
+      "direct": true,
+      "reason": "One-cable monitor, Ethernet, and keyboard connectivity calls for the USB-C docking station described."
+    }
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Port replicator",
+    "teaching": "covered",
+    "lesson": "Match accessories to device needs",
+    "question": "1.2 Port replicator",
+    "note": "A dock adds ports and can charge a device; a port replicator provides a smaller set of connections."
+  },
+  {
+    "id": "1.2",
+    "page": 4,
+    "topic": "Trackpad/drawing pad/track points",
+    "teaching": "partial",
+    "lesson": "Compare wired and wireless connections",
+    "question": "1.2 Trackpad/drawing pad/track points",
+    "note": "For large wired transfers, use a data-capable cable and account for the slower endpoint or cable capability. A drawing pad supplies pen input to a computer without a touch display; a stylus requires a compatible touch surface."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Wireless/cellular data network (enable/disable)",
+    "teaching": "partial",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "1.3 Wireless/cellular data network (enable/disable)",
+    "note": "GPS can provide location without cellular data, though live maps may need a connection. Disable mobile data if policy requires Wi-Fi-only mail sync."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Wireless/cellular data network (enable/disable) / 3G/4G/5G",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Wireless/cellular data network (enable/disable) / 3G/4G/5G",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Wireless/cellular data network (enable/disable) / Hotspot",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "Share a cellular connection",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Two untethered laptops need the phone's internet connection, so the hotspot setting is the needed feature."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Wireless/cellular data network (enable/disable) / Wi-Fi",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "Managed phone sync",
+    "note": "A phone can have a working cellular connection while its local Wi-Fi or Bluetooth link fails.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Disabling mobile data while leaving Wi-Fi enabled restricts mail sync to Wi-Fi and preserves voice service."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Wireless/cellular data network (enable/disable) / Subscriber Identity Module (SIM)/eSIM",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "Activate a carrier eSIM",
+    "note": "A SIM or eSIM associates a phone with carrier service.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A carrier activation code is used to add an eSIM profile and register the device."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "1.3 Bluetooth",
+    "note": "A phone can have a working cellular connection while its local Wi-Fi or Bluetooth link fails."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth / Enable Bluetooth",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "1.3 Bluetooth / Enable Bluetooth",
+    "note": "For Bluetooth, enable it on both devices, make the accessory discoverable, select it, enter a requested PIN, and test the function."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth / Enable pairing",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Bluetooth / Enable pairing",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth / Find a device for pairing",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Bluetooth / Find a device for pairing",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth / Enter the appropriate personal identification number (PIN) code",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "Manage synchronization and device policies",
+    "note": "For Bluetooth, enable it on both devices, make the accessory discoverable, select it, enter a requested PIN, and test the function.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The device is visible but unconnected, so pairing mode and completion of a possible PIN prompt are central."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Bluetooth / Test connectivity",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Bluetooth / Test connectivity",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Location services",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "Choose an appropriate location source",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Satellite positioning with cellular data off relies on GPS location services."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Location services / Global positioning system (GPS) services",
+    "teaching": "covered",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "Choose an appropriate location source",
+    "note": "GPS uses satellite signals; cellular location estimates use network data.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The GPS leaf is directly tested by satellite-based positioning without cellular data."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Location services / Cellular location services",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Location services / Cellular location services",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM)",
+    "teaching": "partial",
+    "lesson": "Set up cellular, Wi-Fi, and Bluetooth",
+    "question": "1.3 Mobile device management (MDM)",
+    "note": "MDM profiles can enforce corporate or BYOD policy and app access."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM) / Device configurations",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device management (MDM) / Device configurations",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM) / Device configurations / Corporate",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "1.3 Mobile device management (MDM) / Device configurations / Corporate",
+    "note": "MDM applies settings to corporate devices and enrolled BYOD phones."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM) / Device configurations / Bring your own device (BYOD)",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "1.3 Mobile device management (MDM) / Device configurations / Bring your own device (BYOD)",
+    "note": "MDM applies settings to corporate devices and enrolled BYOD phones."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM) / Policy enforcement",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device management (MDM) / Policy enforcement",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device management (MDM) / Corporate applications",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device management (MDM) / Corporate applications",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device synchronization",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Recognizing data caps",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device synchronization / Recognizing data caps",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Calendar",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "Apply mobile sync and location policy",
+    "note": "Sync can cover mail, calendar, contacts, business apps, and cloud storage.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The policy must allow calendar synchronization over Wi-Fi while managing location access."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Contacts",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "1.3 Mobile device synchronization / Contacts",
+    "note": "Sync can cover mail, calendar, contacts, business apps, and cloud storage."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Business applications",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "1.3 Mobile device synchronization / Business applications",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Business applications / Mail",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "Managed phone sync",
+    "note": "A policy can require a lock, encryption, updates, approved apps, or a managed mail profile.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Work mail synchronization is explicitly limited to Wi-Fi while cellular voice remains available."
+    }
+  },
+  {
+    "id": "1.3",
+    "page": 4,
+    "topic": "Mobile device synchronization / Business applications / Cloud storage",
+    "teaching": "covered",
+    "lesson": "Manage synchronization and device policies",
+    "question": "1.3 Mobile device synchronization / Business applications / Cloud storage",
+    "note": "Sync can cover mail, calendar, contacts, business apps, and cloud storage."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols",
+    "note": "A port identifies a service endpoint on a host. DNS commonly uses UDP 53 and may use TCP 53."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 20-21 – File Transfer Protocol (FTP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 20-21 – File Transfer Protocol (FTP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 22 – Secure Shell (SSH)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "Match common services to ports",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Encrypted Linux command-line access maps directly to SSH on TCP port 22."
+    }
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 23 – Telnet",
+    "teaching": "covered",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 23 – Telnet",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 25 – Simple Mail Transfer Protocol (SMTP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 25 – Simple Mail Transfer Protocol (SMTP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 53 – Domain Name System (DNS)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "Secure site lookup",
+    "note": "DNS commonly uses UDP 53 and may use TCP 53.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The DNS part of the query requires UDP 53; the scenario also contrasts it with HTTPS transport and port."
+    }
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 67/68 – Dynamic Host Configuration Protocol (DHCP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 67/68 – Dynamic Host Configuration Protocol (DHCP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 80 – Hypertext Transfer Protocol (HTTP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 80 – Hypertext Transfer Protocol (HTTP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 110 – Post Office Protocol 3 (POP3)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 110 – Post Office Protocol 3 (POP3)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 143 – Internet Mail Access Protocol (IMAP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 143 – Internet Mail Access Protocol (IMAP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 137-139 Network Basic Input/ Output System (NetBIOS)/ NetBIOS over TCP/IP (NetBT)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 137-139 Network Basic Input/ Output System (NetBIOS)/ NetBIOS over TCP/IP (NetBT)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 389 – Lightweight Directory",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.1 Ports and protocols / 389 – Lightweight Directory",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 443 – Hypertext Transfer Protocol Secure (HTTPS)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "Secure site lookup",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The HTTPS connection's typical TCP port 443 is explicitly required in the port pairing."
+    }
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 445 – Server Message Block (SMB)/ Common Internet File System (CIFS)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 445 – Server Message Block (SMB)/ Common Internet File System (CIFS)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "Ports and protocols / 3389 – Remote Desktop Protocol (RDP)",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "2.1 Ports and protocols / 3389 – Remote Desktop Protocol (RDP)",
+    "note": "Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389."
+  },
+  {
+    "id": "2.1",
+    "page": 5,
+    "topic": "TCP vs. UDP",
+    "teaching": "partial",
+    "lesson": "Trace connection-oriented and connectionless traffic",
+    "question": "Secure site lookup",
+    "note": "DNS commonly uses UDP 53 and may use TCP 53.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The question asks for the transport distinction: DNS typically uses UDP while HTTPS uses TCP."
+    }
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Frequencies",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Frequencies",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Frequencies / 2.4GHz",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Frequencies / 2.4GHz",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Frequencies / 5GHz",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Frequencies / 5GHz",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Frequencies / 6GHz",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Frequencies / 6GHz",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels",
+    "teaching": "partial",
+    "lesson": "Compare Wi-Fi bands, channels and standards",
+    "question": "Reduce congestion on a 2.4 GHz Wi-Fi network",
+    "note": "A wider channel can carry more data but leaves less space for neighboring networks.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Congestion and supported 5 GHz clients make channel and band selection the decision being tested."
+    }
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels / Regulations",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Channels / Regulations",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels / Channel selection",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Channels / Channel selection",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels / Channel selection / Widths",
+    "teaching": "partial",
+    "lesson": "Compare Wi-Fi bands, channels and standards",
+    "question": "Reduce congestion on a 2.4 GHz Wi-Fi network",
+    "note": "Check the local regulatory domain, client support and nearby networks before selecting a width.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Selecting a less congested 5 GHz channel with suitable width directly tests channel selection and width."
+    }
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels / Channel selection / Frequencies",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 Channels / Channel selection / Frequencies",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Channels / Channel selection / Bands",
+    "teaching": "partial",
+    "lesson": "Compare Wi-Fi bands, channels and standards",
+    "question": "Choose a Wi-Fi band for coverage",
+    "note": "Wi-Fi 7 adds features such as multi-link operation, which can use more than one band or channel link when both client and access point support it.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The stated reach-through-walls priority favors 2.4 GHz over the listed higher-frequency bands."
+    }
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Bluetooth",
+    "teaching": "covered",
+    "lesson": "Choose Bluetooth, NFC or RFID for a short link",
+    "question": "2.2 Bluetooth",
+    "note": "Bluetooth pairs nearby devices such as phones and headsets and can require a PIN."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "802.11 standards",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.2 802.11 standards",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "NFC",
+    "teaching": "covered",
+    "lesson": "Choose Bluetooth, NFC or RFID for a short link",
+    "question": "2.2 NFC",
+    "note": "NFC works at very close range for tap-to-pair or tag reading."
+  },
+  {
+    "id": "2.2",
+    "page": 5,
+    "topic": "Radio-frequency identification (RFID)",
+    "teaching": "covered",
+    "lesson": "Choose Bluetooth, NFC or RFID for a short link",
+    "question": "Match a short-range technology",
+    "note": "RFID readers identify tagged items, often without a powered tag.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A battery-free tag read within centimeters is passive RFID use."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.3 Server roles",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / DNS",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "Small office services",
+    "note": "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The mapping depends on recognizing DNS as hostname resolution alongside DHCP addressing and file sharing."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / DHCP",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "2.3 Server roles / DHCP",
+    "note": "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Fileshare",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.3 Server roles / Fileshare",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Print servers",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "2.3 Server roles / Print servers",
+    "note": "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Mail servers",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "2.3 Server roles / Mail servers",
+    "note": "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Syslog",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "Collect appliance events",
+    "note": "NTP synchronizes clocks and syslog collects event messages.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Routers and printers sending timestamped event messages need a Syslog collector."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Web servers",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "2.3 Server roles / Web servers",
+    "note": "DHCP leases network settings; DNS resolves names; file servers share folders; print servers manage queues; mail servers deliver messages; web servers return site content."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Authentication, Authorization, and Accounting (AAA)",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "Provide centralized authentication and accounting",
+    "note": "AAA combines identity verification, access decisions, and activity records.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Central authentication plus access accounting describes AAA service functions."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Database servers",
+    "teaching": "covered",
+    "lesson": "Match server roles to requests",
+    "question": "2.3 Server roles / Database servers",
+    "note": "Database servers store structured data."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Server roles / Network Time Protocol (NTP)",
+    "teaching": "partial",
+    "lesson": "Match server roles to requests",
+    "question": "Select a network service",
+    "note": "NTP synchronizes clocks and syslog collects event messages.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A shared clock for consistent log timestamps is the NTP server role."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet appliances",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.3 Internet appliances",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet appliances / Spam gateways",
+    "teaching": "covered",
+    "lesson": "Recognize network appliances and embedded systems",
+    "question": "2.3 Internet appliances / Spam gateways",
+    "note": "A spam gateway filters mail, a proxy forwards client requests, and a load balancer distributes sessions among servers."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet appliances / Unified threat management (UTM)",
+    "teaching": "covered",
+    "lesson": "Recognize network appliances and embedded systems",
+    "question": "Select a UTM security appliance",
+    "note": "A UTM appliance may combine firewalling, intrusion prevention, and filtering.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A gateway combining firewall, intrusion prevention, filtering, and VPN is a UTM appliance."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet appliances / Load balancers",
+    "teaching": "covered",
+    "lesson": "Recognize network appliances and embedded systems",
+    "question": "Recognize network appliances and embedded systems",
+    "note": "A spam gateway filters mail, a proxy forwards client requests, and a load balancer distributes sessions among servers.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Distributing requests among healthy web servers is the load balancer function."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet appliances / Proxy servers",
+    "teaching": "covered",
+    "lesson": "Recognize network appliances and embedded systems",
+    "question": "2.3 Internet appliances / Proxy servers",
+    "note": "A spam gateway filters mail, a proxy forwards client requests, and a load balancer distributes sessions among servers."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Legacy/embedded systems",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.3 Legacy/embedded systems",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Legacy/embedded systems / Supervisory control and data acquisition (SCADA)",
+    "teaching": "partial",
+    "lesson": "Match server roles to requests",
+    "question": "Identify an industrial control system",
+    "note": "SCADA and IoT devices may be embedded and have limited maintenance windows.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Industrial sensors on a legacy control network describe a SCADA or embedded environment."
+    }
+  },
+  {
+    "id": "2.3",
+    "page": 5,
+    "topic": "Internet of Things (IoT) devices",
+    "teaching": "covered",
+    "lesson": "Recognize network appliances and embedded systems",
+    "question": "2.3 Internet of Things (IoT) devices",
+    "note": "IoT cameras and sensors should have changed default credentials, supported updates, and suitable network placement."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Correct server address",
+    "note": "DNS helps a configured device find other systems by name.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The hostname resolves to the printer's wrong IPv4 address, so the DNS A record is the faulty mapping."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / A",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Correct server address",
+    "note": "A records map names to IPv4, AAAA to IPv6, CNAME aliases names, MX selects mail exchangers, and TXT carries policies such as SPF, DKIM, or DMARC data.",
+    "matchReview": {
+      "direct": true,
+      "reason": "An A record maps intranet.corp to IPv4, and the returned address conflicts with the intended server address."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / AAAA",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Read an IPv6 zone entry",
+    "note": "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Directly returning an IPv6 address requires an AAAA record rather than an alias or IPv4 record."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / Canonical Name (CNAME)",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "2.4 DNS / Canonical Name (CNAME)",
+    "note": "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / Mail exchanger (MX)",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Read a DNS mail record",
+    "note": "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Publishing the domain's receiving mail server requires an MX record."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / Text (TXT)",
+    "teaching": "covered",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Review a domain SPF policy",
+    "note": "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Mail sender authorization is published in a TXT record containing the SPF policy."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DNS / Text (TXT) / Spam management ը DomainKeys Identified Mail (DKIM)",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "2.4 DNS / Text (TXT) / Spam management ը DomainKeys Identified Mail (DKIM)",
+    "note": "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DHCP",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "2.4 DHCP",
+    "note": "DHCP supplies a network configuration."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DHCP / Leases",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "2.4 DHCP / Leases",
+    "note": "DHCP scope defines a lease pool and options."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DHCP / Reservations",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Reserve a DHCP address",
+    "note": "Exclusions keep addresses out of that pool; reservations assign predictable addresses to clients.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Keeping an address in the dynamic scope while binding it to a device MAC is a DHCP reservation."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DHCP / Scope",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "2.4 DHCP / Scope",
+    "note": "DHCP scope defines a lease pool and options."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "DHCP / Exclusions",
+    "teaching": "partial",
+    "lesson": "Read DNS records and DHCP scopes",
+    "question": "Apply a DHCP exclusion",
+    "note": "Exclusions keep addresses out of that pool; reservations assign predictable addresses to clients.",
+    "matchReview": {
+      "direct": true,
+      "reason": "An exclusion prevents DHCP from leasing the statically assigned printer address within the scope."
+    }
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "Virtual LAN [local area network] (VLAN)",
+    "teaching": "partial",
+    "lesson": "Use VLANs and VPNs for network separation and access",
+    "question": "2.4 Virtual LAN [local area network] (VLAN)",
+    "note": "A VLAN separates local traffic."
+  },
+  {
+    "id": "2.4",
+    "page": 6,
+    "topic": "Virtual private network (VPN)",
+    "teaching": "covered",
+    "lesson": "Use VLANs and VPNs for network separation and access",
+    "question": "Separate local traffic from remote access",
+    "note": "A VPN carries protected traffic across another network.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Separate broadcast domains require VLANs, while the remote worker's encrypted path requires remote-access VPN."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Routers",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "Choose an edge device",
+    "note": "The destination determines whether a frame stays on a switch or travels through a router.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Connecting a private LAN to the ISP and translating private IPv4 addresses are router functions."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Switches",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Switches",
+    "note": "Switches forward local Ethernet frames by MAC address."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Switches / Managed",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "Power two access points",
+    "note": "Managed switches add VLAN and monitoring controls; unmanaged switches provide basic connectivity.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The required managed switch needs two 802.3at PoE+ ports and a sufficient power budget."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Switches / Unmanaged",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Switches / Unmanaged",
+    "note": "Managed switches add VLAN and monitoring controls; unmanaged switches provide basic connectivity."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Access points",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Access points",
+    "note": "Access points bridge wireless clients to a wired LAN."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Patch panel",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Patch panel",
+    "note": "Patch panels organize cable runs but do not forward traffic."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Firewall",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Firewall",
+    "note": "Firewalls enforce traffic policy."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Power over Ethernet (PoE)",
+    "teaching": "covered",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "Power two access points",
+    "note": "Match PoE injector or switch output to the endpoint class and standard, and distinguish ISP handoff devices such as cable modems, DSL modems, and ONTs.",
+    "matchReview": {
+      "direct": true,
+      "reason": "802.3at PoE+ power delivery and adequate switch power budget are decisive."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Power over Ethernet (PoE) / Injectors",
+    "teaching": "covered",
+    "lesson": "Select edge devices and power options",
+    "question": "Select PoE power equipment",
+    "note": "A single injector can power one device; a PoE switch suits multiple endpoints.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The switch lacks 802.3at, so an 802.3at-compatible injector supplies PoE+ over the run."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Power over Ethernet (PoE) / Switch",
+    "teaching": "covered",
+    "lesson": "Select edge devices and power options",
+    "question": "Power two access points",
+    "note": "An IP camera may need just one cable when the switch can supply enough power.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The switch's PoE+ ports and power budget determine whether both access points can be powered."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Power over Ethernet (PoE) / PoE standards",
+    "teaching": "covered",
+    "lesson": "Select edge devices and power options",
+    "question": "Select a managed PoE switch",
+    "note": "PoE standards include 802.3af, 802.3at PoE+, and higher-power 802.3bt.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The switch must support both VLAN management and the required PoE standard for the APs."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Cable modem",
+    "teaching": "covered",
+    "lesson": "Select edge devices and power options",
+    "question": "2.5 Cable modem",
+    "note": "Cable modems, DSL modems, and optical network terminals connect to provider services."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Digital subscriber line (DSL)",
+    "teaching": "partial",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "2.5 Digital subscriber line (DSL)",
+    "note": "Match PoE injector or switch output to the endpoint class and standard, and distinguish ISP handoff devices such as cable modems, DSL modems, and ONTs."
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Optical network terminal (ONT)",
+    "teaching": "covered",
+    "lesson": "Select edge devices and power options",
+    "question": "Identify a fiber ONT",
+    "note": "Cable modems, DSL modems, and optical network terminals connect to provider services.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The fiber provider handoff device that converts the optical service for the router is an ONT."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Network interface card (NIC)",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "Identify a replacement interface",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Replacing the wired adapter changes its Ethernet NIC MAC address."
+    }
+  },
+  {
+    "id": "2.5",
+    "page": 6,
+    "topic": "Network interface card (NIC) / Physical media access control (MAC) address",
+    "teaching": "partial",
+    "lesson": "Compare routers, switches, and access points",
+    "question": "Identify a replacement interface",
+    "note": "Switches forward local Ethernet frames by MAC address.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A new hardware address after adapter replacement identifies the NIC's MAC address."
+    }
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.6 Internet Protocol (IP) addressing",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / IPv4",
+    "teaching": "covered",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "Identify a valid IPv4 host address",
+    "note": "An IPv4 address and mask identify a host and its subnet.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The /24 subnet makes 192.168.8.45 a valid host while excluding other subnets and network/broadcast addresses."
+    }
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / IPv4 / Private addresses",
+    "teaching": "covered",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / IPv4 / Private addresses",
+    "note": "For IPv4, private addresses are used internally and a public address is routable on the internet."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / IPv4 / Public addresses",
+    "teaching": "covered",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / IPv4 / Public addresses",
+    "note": "For IPv4, private addresses are used internally and a public address is routable on the internet."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / IPv6",
+    "teaching": "covered",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "Identify an IPv6 link-local address",
+    "note": "IPv6 uses 128-bit addresses and prefixes such as /64.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The fe80:: prefix identifies an IPv6 link-local address restricted to the local segment."
+    }
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / Automatic Private IP Addressing (APIPA)",
+    "teaching": "partial",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / Automatic Private IP Addressing (APIPA)",
+    "note": "APIPA 169.254.0.0/16 commonly signals DHCP failure."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / Static",
+    "teaching": "partial",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / Static",
+    "note": "Static settings require a correct address, mask, gateway, and DNS; dynamic settings come from DHCP."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / Dynamic",
+    "teaching": "partial",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / Dynamic",
+    "note": "Static settings require a correct address, mask, gateway, and DNS; dynamic settings come from DHCP."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / Subnet mask",
+    "teaching": "partial",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "2.6 Internet Protocol (IP) addressing / Subnet mask",
+    "note": "An IPv4 address and mask identify a host and its subnet."
+  },
+  {
+    "id": "2.6",
+    "page": 6,
+    "topic": "Internet Protocol (IP) addressing / Gateway",
+    "teaching": "partial",
+    "lesson": "Assign IPv4 and IPv6 settings",
+    "question": "Assign IPv4 and IPv6 settings",
+    "note": "The gateway forwards off-subnet traffic; DNS resolves names.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The stable printer lease, default route, and isolated guest network each map to the specified IP configuration elements."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.7 Internet connection types",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / Satellite",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Rural office link",
+    "note": "Satellite reaches remote sites but can add latency.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Measured availability and lower 25 ms latency make fixed wireless better for interactive voice than 90 ms satellite."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / Fiber",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "2.7 Internet connection types / Fiber",
+    "note": "Fiber uses optical cable and can provide high capacity and low latency; an ONT converts the provider handoff."
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / Cable",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Select an access technology",
+    "note": "Fiber uses optical cable and can provide high capacity and low latency; an ONT converts the provider handoff.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The DSL rate is inadequate, and measured cable upload without a restrictive cap addresses cloud backup needs."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / DSL",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "2.7 Internet connection types / DSL",
+    "note": "DSL uses telephone lines and often slows with distance."
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / Cellular",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Compare fiber, cable, DSL, cellular and satellite links",
+    "note": "Cellular and fixed wireless depend on radio coverage, signal, and plan limits.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Strong 5G coverage and low-latency video needs point to evaluating fixed cellular service and its data limits."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Internet connection types / Wireless internet service provider (WISP)",
+    "teaching": "covered",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Choose rural fixed wireless service",
+    "note": "Fiber uses an ONT and often offers high capacity; cable shares a neighborhood medium; DSL depends on copper loop distance; cellular and WISP depend on radio coverage; satellite reaches remote sites but can have higher latency.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A local fixed wireless provider for a rural branch is a WISP."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "2.7 Network types",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / LAN",
+    "teaching": "covered",
+    "lesson": "Distinguish personal, local, storage and wide area networks",
+    "question": "2.7 Network types / LAN",
+    "note": "A LAN connects devices at a home or office; a WLAN uses Wi-Fi."
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / Wide area network (WAN)",
+    "teaching": "partial",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Identify connected offices",
+    "note": "PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A provider link connecting offices in different countries is part of a WAN."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / Personal area network (PAN)",
+    "teaching": "partial",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Classify a personal area network",
+    "note": "PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Short-range Bluetooth links among a phone, watch, and earbuds form a PAN."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / Metropolitan area network (MAN)",
+    "teaching": "partial",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Classify a metropolitan network",
+    "note": "PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Provider circuits linking sites across a single metropolitan area describe a MAN."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / Storage area network (SAN)",
+    "teaching": "partial",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "Identify a storage area network",
+    "note": "PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A dedicated high-speed fabric connecting servers to storage arrays is a SAN."
+    }
+  },
+  {
+    "id": "2.7",
+    "page": 7,
+    "topic": "Network types / Wireless local area network (WLAN)",
+    "teaching": "partial",
+    "lesson": "Compare fiber, cable, DSL, cellular and satellite links",
+    "question": "2.7 Network types / Wireless local area network (WLAN)",
+    "note": "PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage."
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Crimper",
+    "teaching": "covered",
+    "lesson": "Select a tool for a cable task",
+    "question": "Choose a cable preparation tool",
+    "note": "A crimper attaches modular plugs; a punchdown tool seats wires in jacks and panels; a stripper removes cable jacket.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Attaching an RJ-45 modular plug to prepared cable requires the crimper."
+    }
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Cable stripper",
+    "teaching": "covered",
+    "lesson": "Select a tool for a cable task",
+    "question": "2.8 Cable stripper",
+    "note": "A crimper attaches modular plugs; a punchdown tool seats wires in jacks and panels; a stripper removes cable jacket."
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Wi-Fi analyzer",
+    "teaching": "covered",
+    "lesson": "Select a tool for a cable task",
+    "question": "Investigate a busy channel",
+    "note": "A Wi-Fi analyzer compares channels and signal conditions; a loopback plug tests a local interface path; a network tap exposes traffic for capture.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Nearby SSIDs and overlapping channels are revealed by a Wi-Fi analyzer for interference planning."
+    }
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Toner probe",
+    "teaching": "covered",
+    "lesson": "Select a tool for a cable task",
+    "question": "Trace an unlabeled Ethernet cable",
+    "note": "A toner and probe trace a run.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Tracing an unlabeled cable to its wall jack calls for a toner probe."
+    }
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Punchdown tool",
+    "teaching": "partial",
+    "lesson": "Select a tool for a cable task",
+    "question": "Terminate a wall jack",
+    "note": "A crimper attaches modular plugs; a punchdown tool seats wires in jacks and panels; a stripper removes cable jacket.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Seating conductors into 110-style IDC slots and trimming excess is the punchdown tool's task."
+    }
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Cable tester",
+    "teaching": "covered",
+    "lesson": "Interpret a tester or tap result",
+    "question": "Interpret a cable wire-map fault",
+    "note": "A cable tester checks the physical connection.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Pins 1 and 2 swapped on a cable tester's wire map indicate a termination miswire."
+    }
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Loopback plug",
+    "teaching": "partial",
+    "lesson": "Select a tool for a cable task",
+    "question": "2.8 Loopback plug",
+    "note": "A Wi-Fi analyzer compares channels and signal conditions; a loopback plug tests a local interface path; a network tap exposes traffic for capture."
+  },
+  {
+    "id": "2.8",
+    "page": 7,
+    "topic": "Network tap",
+    "teaching": "partial",
+    "lesson": "Select a tool for a cable task",
+    "question": "Capture traffic with a network tap",
+    "note": "A Wi-Fi analyzer compares channels and signal conditions; a loopback plug tests a local interface path; a network tap exposes traffic for capture.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A network tap copies live link traffic without placing the monitor in the forwarding path."
+    }
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.1 Types",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Liquid crystal display (LCD)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "3.1 Types / Liquid crystal display (LCD)",
+    "note": "LCD panels use liquid crystals to control light from a backlight."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Liquid crystal display (LCD) / In-plane switching (IPS)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "Color review display",
+    "note": "IPS panels usually keep color and contrast more consistent when viewed off-axis.",
+    "matchReview": {
+      "direct": true,
+      "reason": "For photo review, the stated IPS panel's wider sRGB coverage and higher resolution are the relevant display attributes."
+    }
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Liquid crystal display (LCD) / Twisted nematic (TN)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "3.1 Types / Liquid crystal display (LCD) / Twisted nematic (TN)",
+    "note": "TN panels often favor fast response at lower cost, while VA panels tend to provide stronger native contrast."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Liquid crystal display (LCD) / Vertical alignment (VA)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "3.1 Types / Liquid crystal display (LCD) / Vertical alignment (VA)",
+    "note": "TN panels often favor fast response at lower cost, while VA panels tend to provide stronger native contrast."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Organic light-emitting diode (OLED)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "Recognize display image retention",
+    "note": "OLED pixels emit their own light, so a black pixel can turn off instead of blocking a backlight.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Persistent outlines after months of static OLED content indicate uneven pixel wear or burn-in."
+    }
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Types / Mini light-emitting diode (Mini-LED)",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "3.1 Types / Mini light-emitting diode (Mini-LED)",
+    "note": "OLED pixels emit their own light, so a black pixel can turn off instead of blocking a backlight. This can produce deep blacks, but static interface elements can wear unevenly over time. Mini-LED remains an LCD design, with many small backlight zones that improve local dimming. A touch screen also needs a digitizer to detect finger or stylus input."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Touch screen/digitizer",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "3.1 Touch screen/digitizer",
+    "note": "A touch screen also needs a digitizer to detect finger or stylus input."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Inverter",
+    "teaching": "partial",
+    "lesson": "Compare panel and backlight types",
+    "question": "Identify an LCD inverter symptom",
+    "note": "A faint image under a flashlight suggests the backlight path, including an inverter on older CCFL models.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A barely visible CCFL-backed image with a normal external display points to the inverter powering the backlight."
+    }
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Attributes",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.1 Attributes",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Attributes / Pixel density",
+    "teaching": "covered",
+    "lesson": "Match resolution and refresh rate to use",
+    "question": "3.1 Attributes / Pixel density",
+    "note": "Pixel density depends on both resolution and physical screen size."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Attributes / Refresh rates",
+    "teaching": "covered",
+    "lesson": "Match resolution and refresh rate to use",
+    "question": "Trace a refresh-rate limitation",
+    "note": "Refresh rate is how many times per second the display can redraw, measured in hertz.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The 165 Hz target is unavailable through a lower-bandwidth adapter, so refresh-rate-capable signal path matters."
+    }
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Attributes / Screen resolution",
+    "teaching": "covered",
+    "lesson": "Match resolution and refresh rate to use",
+    "question": "3.1 Attributes / Screen resolution",
+    "note": "Pixel density depends on both resolution and physical screen size."
+  },
+  {
+    "id": "3.1",
+    "page": 8,
+    "topic": "Attributes / Color gamut",
+    "teaching": "covered",
+    "lesson": "Match resolution and refresh rate to use",
+    "question": "Choose a display for color-critical work",
+    "note": "Resolution, refresh rate, and color gamut describe different properties.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Matching a print workflow requires prioritizing gamut coverage of the required color space."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Network cables",
+    "note": "USB 2.0, USB 3.x, and Thunderbolt differ in data rates and supported functions. A charging-only cable may contain no data conductors. Serial DB9 remains useful for console access to some network and industrial devices. Lightning, microUSB, and miniUSB appear on older mobile equipment and accessories. Check connector shape and supported protocol before connecting."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Copper",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Copper",
+    "note": "Before terminating copper Ethernet, select the required T568A or T568B wiring standard and use the same standard at both ends for a straight-through cable."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Copper / Categories ը T568A/T568B standards",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Copper / Categories ը T568A/T568B standards",
+    "note": "Twisted-pair Ethernet uses RJ45 plugs and four wire pairs. T568A and T568B define the conductor order at the plug; a cable with different standards at its ends is a crossover, though modern ports often auto-correct it. Coaxial cable has a center conductor and shielding, and F-type connectors commonly attach it to cable internet equipment."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Copper / Coaxial",
+    "teaching": "covered",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Copper / Coaxial",
+    "note": "Coaxial cable has a center conductor and shielding, and F-type connectors commonly attach it to cable internet equipment."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Copper / Shielded twisted pair ը Direct burial",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Copper / Shielded twisted pair ը Direct burial",
+    "note": "Shielded twisted pair reduces interference when properly grounded; plenum cable is for air-handling spaces, and direct-burial cable is rated for soil."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Copper / Unshielded twisted pair",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.2 Network cables / Copper / Unshielded twisted pair",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Plenum-rated",
+    "teaching": "covered",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "Select cable for an air-handling space",
+    "note": "Shielded twisted pair reduces interference when properly grounded; plenum cable is for air-handling spaces, and direct-burial cable is rated for soil.",
+    "matchReview": {
+      "direct": true,
+      "reason": "An air-handling space above a suspended ceiling calls for plenum-rated cable."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Optical",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Optical",
+    "note": "Use the transceiver and fiber type specified by the equipment because a connector that fits can still have the wrong optical characteristics."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Optical / Single-mode",
+    "teaching": "covered",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "Choose a fiber transceiver",
+    "note": "Single-mode fiber supports longer runs with a narrow light path; multimode is common for shorter building links.",
+    "matchReview": {
+      "direct": true,
+      "reason": "An 8 km single-mode link needs a compatible single-mode transceiver rated for that distance."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Network cables / Optical / Multimode",
+    "teaching": "covered",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Network cables / Optical / Multimode",
+    "note": "Single-mode fiber supports longer runs with a narrow light path; multimode is common for shorter building links."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Peripheral cables",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Peripheral cables",
+    "note": "SATA data cables connect storage drives to a motherboard; separate power connectors supply drive power. eSATA carries a SATA data connection outside the case. Molex is an older peripheral power connector. RJ11 is commonly used for telephone lines, while RJ45 is used for Ethernet. An adapter changes connector or signal only when both endpoints support compatible standards."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Peripheral cables / USB 2.0",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Peripheral cables / USB 2.0",
+    "note": "USB 2.0, USB 3.x, and Thunderbolt differ in data rates and supported functions."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Peripheral cables / USB 3.0",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Peripheral cables / USB 3.0",
+    "note": "USB 2.0, USB 3.x, and Thunderbolt differ in data rates and supported functions."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Peripheral cables / Serial",
+    "teaching": "covered",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "Choose a console cable",
+    "note": "USB, serial, video, SATA/eSATA, and Molex serve different signals and power needs.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A DB9 console port requires a compatible serial connection, with USB-to-serial conversion if needed."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Peripheral cables / Thunderbolt",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "Check Thunderbolt compatibility",
+    "note": "USB-C is a connector shape, not a guarantee of video: the host must support DisplayPort Alt Mode or Thunderbolt, and the cable or adapter must support the required bandwidth.",
+    "matchReview": {
+      "direct": true,
+      "reason": "USB-C connector shape alone does not establish Thunderbolt capability, which the dock requires."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Video cables",
+    "note": "USB-C is a connector shape, not a guarantee of video: the host must support DisplayPort Alt Mode or Thunderbolt, and the cable or adapter must support the required bandwidth."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables / High-definition Multimedia Interface (HDMI)",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "Adapt a video output",
+    "note": "HDMI and DisplayPort carry digital video and often audio.",
+    "matchReview": {
+      "direct": true,
+      "reason": "USB-C video output and the adapter's supported HDMI mode must match the projector connection."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables / DisplayPort",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "USB-C display output",
+    "note": "HDMI and DisplayPort carry digital video and often audio.",
+    "matchReview": {
+      "direct": true,
+      "reason": "DisplayPort Alt Mode and a cable rated for 2560x1440 at 60 Hz are required for the monitor."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables / Digital Visual Interface (DVI)",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Video cables / Digital Visual Interface (DVI)",
+    "note": "DVI can carry digital video, while older VGA carries analog video."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables / Video Graphics Array (VGA)",
+    "teaching": "partial",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Video cables / Video Graphics Array (VGA)",
+    "note": "DVI can carry digital video, while older VGA carries analog video."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Video cables / USB-C",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "USB-C display output",
+    "note": "USB-C is a connector shape, not a guarantee of video: the host must support DisplayPort Alt Mode or Thunderbolt, and the cable or adapter must support the required bandwidth.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The USB-C port's DisplayPort Alt Mode supports the chosen USB-C-to-DisplayPort cable."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Hard drive cables",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.2 Hard drive cables",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Hard drive cables / Serial Advanced Technology Attachment (SATA)",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Hard drive cables / Serial Advanced Technology Attachment (SATA)",
+    "note": "USB, serial, video, SATA/eSATA, and Molex serve different signals and power needs."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Hard drive cables / External SATA (eSATA)",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "Connect an eSATA drive",
+    "note": "USB, serial, video, SATA/eSATA, and Molex serve different signals and power needs.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Connecting an external SATA drive to the computer's eSATA port calls for eSATA data cabling."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Adapters",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Adapters",
+    "note": "Identify both ends and the cable purpose before choosing an adapter; matching shape alone does not establish compatible signaling."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Connector types",
+    "note": "Coaxial cable has a center conductor and shielding, and F-type connectors commonly attach it to cable internet equipment."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / RJ11",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / RJ11",
+    "note": "RJ11 is commonly used for telephone lines, while RJ45 is used for Ethernet."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / RJ45",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / RJ45",
+    "note": "RJ11 is commonly used for telephone lines, while RJ45 is used for Ethernet."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / F-type",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "Select a coax connector",
+    "note": "Coaxial cable has a center conductor and shielding, and F-type connectors commonly attach it to cable internet equipment.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A threaded coaxial wall jack uses an F-type connector."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Straight tip (ST)",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Connector types / Straight tip (ST)",
+    "note": "ST, SC, and LC identify common fiber connector styles."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Subscriber connector (SC)",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Connector types / Subscriber connector (SC)",
+    "note": "ST, SC, and LC identify common fiber connector styles."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Lucent connector (LC)",
+    "teaching": "partial",
+    "lesson": "Recognize network and peripheral cables",
+    "question": "3.2 Connector types / Lucent connector (LC)",
+    "note": "ST, SC, and LC identify common fiber connector styles."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Punchdown block",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.2 Connector types / Punchdown block",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / MicroUSB",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / MicroUSB",
+    "note": "Lightning, microUSB, and miniUSB appear on older mobile equipment and accessories."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / MiniUSB",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / MiniUSB",
+    "note": "Lightning, microUSB, and miniUSB appear on older mobile equipment and accessories."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / USB-C",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "USB-C display output",
+    "note": "USB-C is a connector shape, not a guarantee of video: the host must support DisplayPort Alt Mode or Thunderbolt, and the cable or adapter must support the required bandwidth.",
+    "matchReview": {
+      "direct": true,
+      "reason": "USB-C with DisplayPort Alt Mode is the required connector capability for the selected video cable."
+    }
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Molex",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / Molex",
+    "note": "Molex is an older peripheral power connector."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / Lightning",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / Lightning",
+    "note": "Lightning, microUSB, and miniUSB appear on older mobile equipment and accessories."
+  },
+  {
+    "id": "3.2",
+    "page": 8,
+    "topic": "Connector types / DB9",
+    "teaching": "covered",
+    "lesson": "Match video, storage, and power connectors",
+    "question": "3.2 Connector types / DB9",
+    "note": "Serial DB9 remains useful for console access to some network and industrial devices."
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Form factors",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "3.3 Form factors",
+    "note": "Memory must match form factor, DDR generation, platform capacity, and supported speed."
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Form factors / Small Outline Dual In-line Memory Module (SODIMM)",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "Match memory form factor and generation",
+    "note": "DIMMs are the longer memory modules common in desktops and servers. SODIMMs are shorter and common in laptops and compact computers. The module notch and slot key differ by generation, so never force a module that does not seat. Check the system or motherboard manual for slot count, maximum capacity, and supported module type.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The laptop specification calls for DDR4 SODIMM and the 16 GB module stays under its 32 GB maximum."
+    }
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Form factors / Dual In-line Memory Module (DIMM)",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "Distinguish registered and unbuffered memory",
+    "note": "DIMMs are the longer memory modules common in desktops and servers. SODIMMs are shorter and common in laptops and compact computers. The module notch and slot key differ by generation, so never force a module that does not seat. Check the system or motherboard manual for slot count, maximum capacity, and supported module type.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The server requires registered ECC DIMMs, so both buffering and error-correction type must match."
+    }
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Double Data Rate (DDR) iterations",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "3.3 Double Data Rate (DDR) iterations",
+    "note": "DDR generations use different electrical signaling and physical pin layouts."
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Error-correcting code (ECC) vs. non-ECC RAM",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "Select ECC memory",
+    "note": "ECC detects and can correct certain memory errors; use it only when CPU and board support the selected ECC type.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The platform supports ECC UDIMMs and needs memory error detection, making ECC the required RAM type."
+    }
+  },
+  {
+    "id": "3.3",
+    "page": 8,
+    "topic": "Channel configurations",
+    "teaching": "partial",
+    "lesson": "Match DIMM and SODIMM to a system",
+    "question": "3.3 Channel configurations",
+    "note": "Turn off the computer and disconnect power before changing RAM. Align the keyed notch, press evenly until the retaining clips lock, then confirm the capacity and channel mode in firmware or the operating system. If the system fails POST, reseat the modules and check the manual's supported configuration."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Hard drives",
+    "teaching": "covered",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Hard drives",
+    "note": "A hard disk drive stores data on spinning magnetic platters."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Hard drives / Spindle speeds",
+    "teaching": "covered",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Hard drives / Spindle speeds",
+    "note": "Its spindle speed affects rotational delay, and moving parts make it more sensitive to shock."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Hard drives / Form factors",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Hard drives / Form factors",
+    "note": "M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Hard drives / Form factors / 2.5-inch",
+    "teaching": "covered",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Workstation drive fit",
+    "note": "Common internal sizes are 2.5 inch for laptops and compact devices and 3.5 inch for desktop systems.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A 2.5-inch SATA bay and connector accept the 2.5-inch SATA SSD without motherboard changes."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Hard drives / Form factors / 3.5-inch",
+    "teaching": "covered",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Select a high-capacity hard drive",
+    "note": "Common internal sizes are 2.5 inch for laptops and compact devices and 3.5 inch for desktop systems.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The 3.5-inch bay and 7200 RPM workload requirement constrain the replacement HDD form factor and speed."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Solid-state drives",
+    "note": "A solid-state drive stores data in flash memory and has no spinning platter."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Communications interfaces",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.4 Solid-state drives / Communications interfaces",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Communications interfaces / Non-volatile Memory Express (NVMe)",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Choose an NVMe replacement drive",
+    "note": "M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The M.2 slot accepts PCIe NVMe only, so the replacement must use that storage interface."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Communications interfaces / SATA",
+    "teaching": "covered",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Workstation drive fit",
+    "note": "SATA SSDs come in 2.5-inch and mSATA forms.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The SATA connection and 2.5-inch bay call for a compatible SATA SSD."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Communications interfaces / Peripheral Component Interconnect Express (PCIe)",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Choose an NVMe replacement drive",
+    "note": "M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol.",
+    "matchReview": {
+      "direct": true,
+      "reason": "PCIe NVMe-only slot documentation determines the required drive interface."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Communications interfaces / Serial Attached SCSI [Small Computer System Interface] (SAS)",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Solid-state drives / Communications interfaces / Serial Attached SCSI [Small Computer System Interface] (SAS)",
+    "note": "SAS appears in enterprise storage and is not interchangeable with SATA in every controller or bay."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Form factors",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Solid-state drives / Form factors",
+    "note": "M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Form factors / M.2",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Choose an NVMe replacement drive",
+    "note": "M.2 describes a card form factor, not the interface: an M.2 drive can use SATA or PCIe with NVMe, so confirm the slot supports the selected protocol.",
+    "matchReview": {
+      "direct": true,
+      "reason": "M.2 length and keying must match the documented PCIe NVMe-only slot."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Solid-state drives / Form factors / Mini-serial Advanced Technology Attachment (mSATA)",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "3.4 Solid-state drives / Form factors / Mini-serial Advanced Technology Attachment (mSATA)",
+    "note": "SATA SSDs come in 2.5-inch and mSATA forms."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Drive configurations",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.4 Drive configurations",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Drive configurations / Redundant Array of Independent Disks (RAID) 0, 1, 5, 6, 10",
+    "teaching": "partial",
+    "lesson": "Compare HDD and SSD form factors",
+    "question": "Choose parity RAID for disk fault tolerance",
+    "note": "RAID 0 has no redundancy; RAID 1 mirrors; RAID 5 tolerates one disk failure; RAID 6 tolerates two; RAID 10 combines mirrors and striping.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Four disks, parity, and surviving one disk failure point to RAID 5."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Removable storage",
+    "teaching": "partial",
+    "lesson": "Match interfaces and removable media to a workload",
+    "question": "3.4 Removable storage",
+    "note": "Removable flash drives and memory cards are convenient for transfer, but they can be lost, damaged, or worn by repeated writes. Use encryption for sensitive files and verify that the computer has the matching card reader. Optical drives read or write discs; they are useful for legacy media and distribution but offer less convenient capacity and speed than current flash storage."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Removable storage / Flash drives",
+    "teaching": "covered",
+    "lesson": "Match interfaces and removable media to a workload",
+    "question": "Choose removable media",
+    "note": "Removable flash drives and memory cards are convenient for transfer, but they can be lost, damaged, or worn by repeated writes.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A small offline file transfer between USB-equipped computers fits a removable flash drive."
+    }
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Removable storage / Memory cards",
+    "teaching": "covered",
+    "lesson": "Match interfaces and removable media to a workload",
+    "question": "3.4 Removable storage / Memory cards",
+    "note": "Removable flash drives and memory cards are convenient for transfer, but they can be lost, damaged, or worn by repeated writes."
+  },
+  {
+    "id": "3.4",
+    "page": 9,
+    "topic": "Optical drives",
+    "teaching": "covered",
+    "lesson": "Match interfaces and removable media to a workload",
+    "question": "3.4 Optical drives",
+    "note": "Optical drives read or write discs; they are useful for legacy media and distribution but offer less convenient capacity and speed than current flash storage."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard form factors",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard form factors",
+    "note": "Motherboard form factor must fit the case."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard form factors / Advanced Technology Extended (ATX)",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard form factors / Advanced Technology Extended (ATX)",
+    "note": "ATX boards are larger than microATX, while Mini-ITX uses a compact layout."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard form factors / microATX",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard form factors / microATX",
+    "note": "ATX boards are larger than microATX, while Mini-ITX uses a compact layout."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard form factors / Information Technology eXtended (ITX)",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard form factors / Information Technology eXtended (ITX)",
+    "note": "ATX boards are larger than microATX, while Mini-ITX uses a compact layout."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard connector types",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / Peripheral Component Interconnect (PCI)",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard connector types / Peripheral Component Interconnect (PCI)",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / PCIe",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "CPU and board match",
+    "note": "A PCIe x16 slot is typical for a graphics card; add-in cards also need case clearance and suitable power.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The board must provide a PCIe x16 graphics slot along with the required CPU socket and DDR5 support."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / Power connectors",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard connector types / Power connectors",
+    "note": "Check the board's power connectors, SATA and M.2 slots, fan headers, front-panel headers, and expansion slots against the build."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / SATA",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard connector types / SATA",
+    "note": "Check the board's power connectors, SATA and M.2 slots, fan headers, front-panel headers, and expansion slots against the build."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / eSATA",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard connector types / eSATA",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / Headers",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard connector types / Headers",
+    "note": "Check the board's power connectors, SATA and M.2 slots, fan headers, front-panel headers, and expansion slots against the build."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard connector types / M.2",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard connector types / M.2",
+    "note": "Check the board's power connectors, SATA and M.2 slots, fan headers, front-panel headers, and expansion slots against the build."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard compatibility",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard compatibility",
+    "note": "The CPU socket must match the motherboard, and the board firmware must support the exact processor model. Chipset and board documentation identify supported CPU generations, memory type, and features such as virtualization. A physically matching socket alone does not prove compatibility. Check the manufacturer's CPU support list and minimum BIOS version before assembly."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard compatibility / CPU socket types",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Motherboard compatibility / CPU socket types",
+    "note": "The CPU socket must match the motherboard, and the board firmware must support the exact processor model. Chipset and board documentation identify supported CPU generations, memory type, and features such as virtualization. A physically matching socket alone does not prove compatibility. Check the manufacturer's CPU support list and minimum BIOS version before assembly."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard compatibility / CPU socket types / Advanced Micro Devices, Inc. (AMD)",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard compatibility / CPU socket types / Advanced Micro Devices, Inc. (AMD)",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard compatibility / CPU socket types / Intel",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard compatibility / CPU socket types / Intel",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Motherboard compatibility / Multisocket",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Motherboard compatibility / Multisocket",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "Use UEFI boot settings",
+    "note": "UEFI settings control boot options, USB access, TPM, fan behavior, Secure Boot, passwords, and temperature monitoring.",
+    "matchReview": {
+      "direct": true,
+      "reason": "GPT system-disk boot with legacy-only firmware makes UEFI boot mode the needed setting."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot options",
+    "teaching": "covered",
+    "lesson": "Match processor and board features",
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot options",
+    "note": "UEFI settings control boot options, USB access, TPM, fan behavior, Secure Boot, passwords, and temperature monitoring."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / USB permissions",
+    "teaching": "partial",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / USB permissions",
+    "note": "BIOS or UEFI settings control boot order, USB permissions, virtualization, temperature monitoring, and security features."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Trusted Platform Module (TPM) security features",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "Protect encryption keys with TPM",
+    "note": "UEFI settings control boot options, USB access, TPM, fan behavior, Secure Boot, passwords, and temperature monitoring.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The TPM feature protects full-disk encryption keys using platform hardware."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Fan considerations",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Fan considerations",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Secure Boot",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "Plan cooling, firmware security, and expansion",
+    "note": "Enable Secure Boot when the operating system supports it.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Trusted operating-system boot requires Secure Boot, alongside virtualization support for VMs."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot password",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot password",
+    "note": "UEFI settings control boot options, USB access, TPM, fan behavior, Secure Boot, passwords, and temperature monitoring."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / BIOS password",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / BIOS password",
+    "note": "The CPU socket must match the motherboard, and the board firmware must support the exact processor model. Chipset and board documentation identify supported CPU generations, memory type, and features such as virtualization. A physically matching socket alone does not prove compatibility. Check the manufacturer's CPU support list and minimum BIOS version before assembly."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Temperature monitoring",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Temperature monitoring",
+    "note": "BIOS or UEFI settings control boot order, USB permissions, virtualization, temperature monitoring, and security features."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Virtualization support",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "Plan cooling, firmware security, and expansion",
+    "note": "For a virtual machine host, enable hardware virtualization in firmware and confirm the CPU and OS support the intended hypervisor.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Running VMs requires enabling hardware virtualization support in firmware."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Encryption",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "Protect encryption keys with TPM",
+    "note": "Do not change encryption-related TPM settings without checking recovery key and support procedures.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Platform hardware protection for full-disk encryption keys directly tests encryption support through TPM."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Encryption / TPM",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "Protect encryption keys with TPM",
+    "note": "A TPM stores or protects keys used by platform security features; some systems provide firmware TPM, while others use a discrete module.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The TPM setting provides hardware protection for encryption keys, matching the labeled leaf."
+    }
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Encryption / Hardware security module (HSM)",
+    "teaching": "partial",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Encryption / Hardware security module (HSM)",
+    "note": "A payment service that needs many servers to sign with a protected key can send signing requests to a hardware security module (HSM)."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "CPU architecture",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 CPU architecture",
+    "note": "Match x86/x64 or ARM software to CPU architecture."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "CPU architecture / x86/x64",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 CPU architecture / x86/x64",
+    "note": "Match x86/x64 or ARM software to CPU architecture."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "CPU architecture / Advanced RISC [Reduced Instruction Set Computer] Machine (ARM)",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 CPU architecture / Advanced RISC [Reduced Instruction Set Computer] Machine (ARM)",
+    "note": "Match x86/x64 or ARM software to CPU architecture."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "CPU architecture / Core configurations",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 CPU architecture / Core configurations",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Expansion cards",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Expansion cards",
+    "note": "Build compatibility includes the case, board, CPU, memory, cooler, and expansion cards."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Expansion cards / Sound card",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Expansion cards / Sound card",
+    "note": "Check PCIe slot spacing for a video, sound, capture, or network card, then verify power and driver support."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Expansion cards / Video card",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Expansion cards / Video card",
+    "note": "Check PCIe slot spacing for a video, sound, capture, or network card, then verify power and driver support."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Expansion cards / Capture card",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Expansion cards / Capture card",
+    "note": "Check PCIe slot spacing for a video, sound, capture, or network card, then verify power and driver support."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Expansion cards / Network interface card",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Expansion cards / Network interface card",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Cooling",
+    "teaching": "partial",
+    "lesson": "Match processor and board features",
+    "question": "3.5 Cooling",
+    "note": "Choose sound, video, capture, or NIC cards for the required expansion task and provide suitable cooling."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Cooling / Fans",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.5 Cooling / Fans",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Cooling / Heat sink",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Cooling / Heat sink",
+    "note": "A CPU transfers heat through thermal paste or a thermal pad to a heatsink."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Cooling / Thermal paste/pads",
+    "teaching": "partial",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Cooling / Thermal paste/pads",
+    "note": "A CPU transfers heat through thermal paste or a thermal pad to a heatsink. The cooler must fit the socket and case, and its cooling capacity must suit the processor. Mount the cooler evenly, connect its fan to the CPU_FAN header, and monitor temperature under a controlled workload. Liquid cooling also needs pump power and radiator clearance."
+  },
+  {
+    "id": "3.5",
+    "page": 9,
+    "topic": "Cooling / Liquid",
+    "teaching": "covered",
+    "lesson": "Plan cooling, firmware security, and expansion",
+    "question": "3.5 Cooling / Liquid",
+    "note": "Liquid cooling also needs pump power and radiator clearance."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Input 110–120 VAC vs. 220–240 VAC",
+    "teaching": "covered",
+    "lesson": "Calculate power and connector needs",
+    "question": "3.6 Input 110–120 VAC vs. 220–240 VAC",
+    "note": "It must accept the site's input voltage, such as 110 to 120 VAC or 220 to 240 VAC; check the label and switch where present before connection."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Output 3.3V vs. 5V vs. 12V",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.6 Output 3.3V vs. 5V vs. 12V",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "20+4 pin motherboard connector",
+    "teaching": "covered",
+    "lesson": "Calculate power and connector needs",
+    "question": "3.6 20+4 pin motherboard connector",
+    "note": "The motherboard usually uses a 20+4-pin main connector, with additional CPU and device connectors as required."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Redundant power supply",
+    "teaching": "partial",
+    "lesson": "Compare efficiency and redundant supplies",
+    "question": "3.6 Redundant power supply",
+    "note": "A redundant PSU setup uses two supplies so the system can continue if one unit fails, provided the chassis and load support that configuration. Check whether the system is rated for N+1 operation and whether one supply can carry the full load. Redundant supplies do not combine their voltage outputs or guarantee protection from a failed power circuit."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Modular power supply",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.6 Modular power supply",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Wattage rating",
+    "teaching": "partial",
+    "lesson": "Calculate power and connector needs",
+    "question": "3.6 Wattage rating",
+    "note": "A higher efficiency rating does not mean the PSU has enough wattage or the right connectors."
+  },
+  {
+    "id": "3.6",
+    "page": 9,
+    "topic": "Energy efficiency",
+    "teaching": "partial",
+    "lesson": "Compare efficiency and redundant supplies",
+    "question": "3.6 Energy efficiency",
+    "note": "An efficiency rating compares useful DC output with AC input under defined load conditions. Less wasted energy means less heat and often lower operating cost. Efficiency does not measure build quality, surge protection, connector count, or available wattage. Compare the PSU's rated output and independent protection features as well as its efficiency label."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Properly unbox device and consider set-up location",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Properly unbox device and consider set-up location",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Use appropriate drivers for a given operating system",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Use appropriate drivers for a given operating system",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Use appropriate drivers for a given operating system / Printer Control Language (PCL) vs. postscript",
+    "teaching": "partial",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Use appropriate drivers for a given operating system / Printer Control Language (PCL) vs. postscript",
+    "note": "PCL and PostScript are printer languages; choose the one supported by the device and application needs."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Firmware",
+    "teaching": "covered",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Firmware",
+    "note": "Update firmware through the vendor's approved process and record the version."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Device connectivity",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Device connectivity",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Device connectivity / USB",
+    "teaching": "covered",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Device connectivity / USB",
+    "note": "Connect by USB for one nearby computer, Ethernet for a shared wired office printer, or Wi-Fi when cabling is impractical and policy permits it."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Device connectivity / Ethernet",
+    "teaching": "covered",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Device connectivity / Ethernet",
+    "note": "Connect by USB for one nearby computer, Ethernet for a shared wired office printer, or Wi-Fi when cabling is impractical and policy permits it."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Device connectivity / Wireless",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Device connectivity / Wireless",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Public/shared devices",
+    "teaching": "partial",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "3.7 Public/shared devices",
+    "note": "A shared printer can store jobs, scan documents, and expose an administrative interface, so limit who can manage it. Use user authentication, badge release, or secure print for confidential pages. Audit logs can show who used the device. Disable unused services and change default administrator credentials according to site policy."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Public/shared devices / Printer share",
+    "teaching": "partial",
+    "lesson": "Install drivers and connect a printer",
+    "question": "Secure scan workflow",
+    "note": "Connect by USB for one nearby computer, Ethernet for a shared wired office printer, or Wi-Fi when cabling is impractical and policy permits it. A print server or operating system share can centralize access. Assign a stable network address or reservation when users and systems depend on the printer name. Print a test page to check the driver and connection.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The restricted department share and printer setup require configuring the printer share with least-privilege scan access."
+    }
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Public/shared devices / Print server",
+    "teaching": "covered",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Public/shared devices / Print server",
+    "note": "A print server or operating system share can centralize access."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Configuration settings",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Configuration settings",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Configuration settings / Duplex",
+    "teaching": "covered",
+    "lesson": "Install drivers and connect a printer",
+    "question": "Secure scan workflow",
+    "note": "Set defaults for duplex, page orientation, tray, paper size, and quality.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Double-sided default output is the duplex configuration required by the question."
+    }
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Configuration settings / Orientation",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "3.7 Configuration settings / Orientation",
+    "note": "Set duplex, orientation, tray, and print quality defaults for the actual paper and workflow."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Configuration settings / Tray settings",
+    "teaching": "partial",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Configuration settings / Tray settings",
+    "note": "Match tray settings to loaded paper to prevent misfeeds."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Configuration settings / Quality",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "3.7 Configuration settings / Quality",
+    "note": "Set duplex, orientation, tray, and print quality defaults for the actual paper and workflow."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Security",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Security",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Security / User authentication",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "Set print, scan, sharing, and security options",
+    "note": "Use user authentication, badge release, or secure print for confidential pages.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Badge-based release of confidential print jobs requires user authentication or secure print release."
+    }
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Security / Badging",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Security / Badging",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Security / Audit logs",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "3.7 Security / Audit logs",
+    "note": "Audit logs can show who used the device."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Security / Secured prints",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Security / Secured prints",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Network scan services",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.7 Network scan services",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Network scan services / Email",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "3.7 Network scan services / Email",
+    "note": "Network scanning can send files by email, SMB to a folder, or a configured cloud service."
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Network scan services / SMB",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "Secure scan-to-folder access",
+    "note": "Network scanning can send files by email, SMB to a folder, or a configured cloud service.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Authenticated SMB, least-privilege permissions, and audit logs secure network scanning to a folder."
+    }
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Network scan services / Cloud services",
+    "teaching": "covered",
+    "lesson": "Set print, scan, sharing, and security options",
+    "question": "Scan to a cloud repository",
+    "note": "Network scanning can send files by email, SMB to a folder, or a configured cloud service.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Cloud scanning requires authenticating to the approved service and choosing an access-controlled destination."
+    }
+  },
+  {
+    "id": "3.7",
+    "page": 10,
+    "topic": "Automatic document feeder (ADF)/flatbed scanner",
+    "teaching": "partial",
+    "lesson": "Install drivers and connect a printer",
+    "question": "3.7 Automatic document feeder (ADF)/flatbed scanner",
+    "note": "Use an ADF for multipage originals and a flatbed for books or delicate sheets."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Laser",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "3.8 Laser",
+    "note": "A laser printer uses a photosensitive drum to form an electrostatic image."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Laser / Maintenance: Replace toner, apply maintenance kit, calibrate, and clean",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "3.8 Laser / Maintenance: Replace toner, apply maintenance kit, calibrate, and clean",
+    "note": "A laser printer uses a photosensitive drum to form an electrostatic image. Toner particles attach to that image, transfer to paper, and pass through a fuser that uses heat and pressure to bond toner. The printer then cleans and prepares the drum for the next page. This cycle explains why a defect can repeat at a distance related to the drum or roller circumference."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Inkjet",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "3.8 Inkjet",
+    "note": "Laser printers may need toner, cleaning, calibration, or a maintenance kit; inkjets may need cartridges, printhead cleaning, rollers, feeder service, alignment, or jam removal."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Inkjet / Ink cartridge, printhead, roller, and feeder",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "3.8 Inkjet / Ink cartridge, printhead, roller, and feeder",
+    "note": "Match maintenance to the print process. Laser printers may need toner, cleaning, calibration, or a maintenance kit; inkjets may need cartridges, printhead cleaning, rollers, feeder service, alignment, or jam removal. Thermal printers need correct thermal stock and a clean heating element; impact printers use ribbons and multipart paper. Follow the model procedure and cool-down warnings before opening a device."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Inkjet / Maintenance: Clean printheads, replace cartridges, calibrate, and clear jams",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.8 Inkjet / Maintenance: Clean printheads, replace cartridges, calibrate, and clear jams",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Thermal",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "Remove thermal printer debris",
+    "note": "Thermal printers need correct thermal stock and a clean heating element; impact printers use ribbons and multipart paper.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Faint thermal output after label use calls for cleaning the thermal head and paper path by the approved method."
+    }
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Thermal / Feed assembly",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.8 Thermal / Feed assembly",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Thermal / Special thermal paper",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.8 Thermal / Special thermal paper",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Thermal / Maintenance: Replace paper, clean heating element, and remove debris",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "3.8 Thermal / Maintenance: Replace paper, clean heating element, and remove debris",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Impact",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "Restore faint impact-printer output",
+    "note": "Thermal printers need correct thermal stock and a clean heating element; impact printers use ribbons and multipart paper.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Faint impact output with an old ribbon and correct paper feed indicates ribbon replacement."
+    }
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Impact / Multipart paper",
+    "teaching": "covered",
+    "lesson": "Match inkjet, thermal, impact and 3D printers to their maintenance needs",
+    "question": "Restore faint impact-printer output",
+    "note": "Impact printers strike an inked ribbon against multipart paper; replace a worn ribbon or printhead and use the right paper thickness.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Multipart forms and a worn ribbon identify the impact printer's multipart paper supply issue."
+    }
+  },
+  {
+    "id": "3.8",
+    "page": 10,
+    "topic": "Impact / Maintenance: Replace ribbon, printhead, and paper",
+    "teaching": "partial",
+    "lesson": "Follow the laser printing cycle and replace worn parts",
+    "question": "3.8 Impact / Maintenance: Replace ribbon, printhead, and paper",
+    "note": "A laser printer uses a photosensitive drum to form an electrostatic image. Toner particles attach to that image, transfer to paper, and pass through a fuser that uses heat and pressure to bond toner. The printer then cleans and prepares the drum for the next page. This cycle explains why a defect can repeat at a distance related to the drum or roller circumference."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "4.1 Purpose of virtual machines",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines / Sandbox",
+    "teaching": "covered",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Purpose of virtual machines / Sandbox",
+    "note": "Use a sandbox or VM to isolate risky tests, but review shared folders, clipboard, USB, and network exposure."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines / Test development",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "4.1 Purpose of virtual machines / Test development",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines / Application virtualization",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Run a legacy app without a guest OS",
+    "note": "VDI presents centrally hosted desktop sessions to users, while application virtualization delivers an application environment without installing it conventionally on each endpoint.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Running the Windows-only app without a full guest OS points to application virtualization or a compatible app environment."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines / Application virtualization / Legacy software/OS",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Purpose of virtual machines / Application virtualization / Legacy software/OS",
+    "note": "A technician must run legacy software and test an unsigned driver without changing an employee laptop."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Purpose of virtual machines / Application virtualization / Cross-platform virtualization",
+    "teaching": "covered",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Run a legacy app without a guest OS",
+    "note": "Application virtualization can support legacy or cross-platform software without a conventional local installation.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A different desktop OS must run the legacy app without a guest OS, matching cross-platform application virtualization."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Requirements",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Requirements",
+    "note": "Check host virtualization support, guest compatibility, security, network, and storage requirements."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Requirements / Security",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Requirements / Security",
+    "note": "Check host virtualization support, guest compatibility, security, network, and storage requirements."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Requirements / Network",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Isolated test VM",
+    "note": "A VM presents virtual CPU, memory, storage, and network devices to a guest OS.",
+    "matchReview": {
+      "direct": true,
+      "reason": "NAT permits VM updates while avoiding a bridged presence that could discover office LAN devices."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Requirements / Storage",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Size and isolate a VM",
+    "note": "A VM presents virtual CPU, memory, storage, and network devices to a guest OS.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The sensitive VM needs reserved storage resources plus network restrictions and host access controls."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Desktop virtualization",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Desktop virtualization",
+    "note": "VDI presents centrally hosted desktop sessions to users, while application virtualization delivers an application environment without installing it conventionally on each endpoint."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Desktop virtualization / Virtual Desktop Infrastructure (VDI)",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Choose a centrally hosted desktop model",
+    "note": "VDI presents centrally hosted desktop sessions to users, while application virtualization delivers an application environment without installing it conventionally on each endpoint.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A centrally managed desktop delivered to thin clients is the VDI model."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Containers",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Distinguish containers from virtual machines",
+    "note": "A container shares the host kernel, so it is lighter than a full VM but does not provide the same separate guest operating system boundary.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Isolated app environments sharing the host kernel are containers."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Hypervisors",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "4.1 Hypervisors",
+    "note": "A hypervisor allocates host resources and separates guest execution from ordinary host processes."
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Hypervisors / Type 1",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Choose a hypervisor type",
+    "note": "A Type 1 hypervisor runs directly on hardware; a Type 2 runs as an application on a host OS and suits client labs.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A virtualization layer running directly on physical hardware is a Type 1 hypervisor."
+    }
+  },
+  {
+    "id": "4.1",
+    "page": 11,
+    "topic": "Hypervisors / Type 2",
+    "teaching": "partial",
+    "lesson": "Explain virtual machines and hypervisors",
+    "question": "Explain virtual machines and hypervisors",
+    "note": "A Type 1 hypervisor runs directly on hardware; a Type 2 runs as an application on a host OS and suits client labs.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Testing with a Type 2 VM, disabled sharing, NAT, and snapshot limits host and LAN exposure."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "4.2 Common cloud models",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Private cloud",
+    "teaching": "partial",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Common cloud models / Private cloud",
+    "note": "A private cloud is dedicated to one organization and may be hosted internally or by a provider."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Public cloud",
+    "teaching": "partial",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Common cloud models / Public cloud",
+    "note": "A public cloud uses provider-operated resources shared across customers."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Hybrid cloud",
+    "teaching": "partial",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Common cloud models / Hybrid cloud",
+    "note": "A hybrid cloud connects distinct environments, often private or on-premises systems with public cloud services."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Community cloud",
+    "teaching": "partial",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "Identify a community cloud",
+    "note": "A community cloud serves organizations with common requirements and shared governance.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A cloud environment jointly reserved for hospitals with common compliance needs is a community cloud."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Infrastructure as a service (IaaS)",
+    "teaching": "partial",
+    "lesson": "Distinguish cloud service models",
+    "question": "4.2 Common cloud models / Infrastructure as a service (IaaS)",
+    "note": "IaaS supplies virtual compute, storage, and networking; the customer generally manages guest OS, applications, and data."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Software as a service (SaaS)",
+    "teaching": "partial",
+    "lesson": "Distinguish cloud service models",
+    "question": "Hosted productivity service",
+    "note": "SaaS delivers a finished application.",
+    "matchReview": {
+      "direct": true,
+      "reason": "The provider operates and maintains hosted email while users consume the application, which is SaaS."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Common cloud models / Platform as a service (PaaS)",
+    "teaching": "partial",
+    "lesson": "Distinguish cloud service models",
+    "question": "Select a cloud service model",
+    "note": "PaaS supplies a managed runtime and development platform for customer code.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Deploying customer code while the provider manages runtime and platform describes PaaS."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics",
+    "teaching": "partial",
+    "lesson": "Distinguish cloud service models",
+    "question": "4.2 Cloud characteristics",
+    "note": "Cloud characteristics affect operations and cost."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Shared resources vs. dedicated resources",
+    "teaching": "partial",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Cloud characteristics / Shared resources vs. dedicated resources",
+    "note": "A public cloud uses provider-operated resources shared across customers. Logical tenant separation and configuration still matter; shared infrastructure does not mean shared data access."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Metered utilization",
+    "teaching": "partial",
+    "lesson": "Distinguish cloud service models",
+    "question": "Understand cloud egress charges",
+    "note": "Metered utilization can count ingress or egress; elasticity scales resources with demand; availability depends on service design and provider commitments; multitenancy shares underlying resources between customers.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A separate charge for transferred-out data is metered egress utilization."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Metered utilization / Ingress/egress",
+    "teaching": "covered",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Cloud characteristics / Metered utilization / Ingress/egress",
+    "note": "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Elasticity",
+    "teaching": "covered",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Cloud characteristics / Elasticity",
+    "note": "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Availability",
+    "teaching": "covered",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "4.2 Cloud characteristics / Availability",
+    "note": "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls."
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / File synchronization",
+    "teaching": "covered",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "Resolve cloud file-sync conflicts",
+    "note": "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Offline edits that conflict after reconnecting require synchronization conflict handling and version history."
+    }
+  },
+  {
+    "id": "4.2",
+    "page": 11,
+    "topic": "Cloud characteristics / Multitenancy",
+    "teaching": "covered",
+    "lesson": "Compare public, private, hybrid, and community clouds",
+    "question": "Recognize multitenancy",
+    "note": "Other cloud characteristics can apply across models: multitenancy serves multiple customers; metering measures utilization such as ingress/egress; elasticity changes capacity; availability describes access; file synchronization copies changes and requires conflict and access controls.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Shared infrastructure with isolated customer data and access is multitenancy."
+    }
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.1 Common symptoms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Power-on self-test (POST) beeps",
+    "teaching": "partial",
+    "lesson": "Read POST and power symptoms",
+    "question": "Interpret a POST code",
+    "note": "A workstation shuts down under load, sometimes shows a blank screen, and recorded a POST beep pattern.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A pre-video beep pattern is a POST code whose meaning comes from manufacturer documentation."
+    }
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Proprietary crash screens",
+    "teaching": "covered",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Proprietary crash screens",
+    "note": "Beeps or proprietary crash screens can narrow the fault, but codes vary by vendor."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Blank screen",
+    "teaching": "covered",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Blank screen",
+    "note": "A workstation shuts down under load, sometimes shows a blank screen, and recorded a POST beep pattern."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / No power",
+    "teaching": "covered",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / No power",
+    "note": "No power suggests checking outlet, cable, PSU switch, connectors, and front-panel path."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Sluggish performance",
+    "teaching": "covered",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Sluggish performance",
+    "note": "Sluggish performance and app crashes can have several causes; avoid assuming a single failed part."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Overheating",
+    "teaching": "covered",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Overheating",
+    "note": "Overheating, random shutdown, fan noise, burning smell, and swollen capacitors point to cooling or electrical faults."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Burning smell",
+    "teaching": "covered",
+    "lesson": "Isolate heat, memory, and board faults",
+    "question": "5.1 Common symptoms / Burning smell",
+    "note": "Burning smell, damaged components, or repeated shutdowns require stopping use and disconnecting safely."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Random shutdown",
+    "teaching": "partial",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Random shutdown",
+    "note": "Overheating, random shutdown, fan noise, burning smell, and swollen capacitors point to cooling or electrical faults."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Application crashes",
+    "teaching": "partial",
+    "lesson": "Read POST and power symptoms",
+    "question": "Troubleshoot a single-app crash",
+    "note": "An application that crashes while the operating system and other apps remain stable points first toward that app, its data, or a compatibility issue.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A crash isolated to one application after an update calls for checking compatibility and repair options."
+    }
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Unusual noise",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.1 Common symptoms / Unusual noise",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Capacitor swelling",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.1 Common symptoms / Capacitor swelling",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.1",
+    "page": 12,
+    "topic": "Common symptoms / Inaccurate system date/time",
+    "teaching": "partial",
+    "lesson": "Read POST and power symptoms",
+    "question": "5.1 Common symptoms / Inaccurate system date/time",
+    "note": "Use the exact system or board documentation to interpret POST beeps and proprietary crash codes. A date/time reset after power loss suggests checking the CMOS battery and persistence settings. A single application crash calls for recording errors and recent changes before system-wide hardware replacement. Burning smell, swollen capacitors, or unsafe electrical symptoms require stopping use and disconnecting power safely."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Light-emitting diode (LED) status indicators",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Light-emitting diode (LED) status indicators",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Grinding noises",
+    "teaching": "partial",
+    "lesson": "Read drive health and performance symptoms",
+    "question": "5.2 Common symptoms / Grinding noises",
+    "note": "Use status LEDs, noise, boot errors, SMART health, read/write time, and IOPS together. Clicking or grinding and SMART warnings raise failure risk; protect data before testing. Compare RAID tolerance: 0 none, 1 one member per mirror, 5 one member, 6 two members, and 10 one per mirror pair. Follow controller documentation for rebuilds and never treat redundancy as backup."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Clicking sounds",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Clicking sounds",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Bootable device not found",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Bootable device not found",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Data loss/corruption",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Data loss/corruption",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / RAID failure",
+    "teaching": "covered",
+    "lesson": "Read drive health and performance symptoms",
+    "question": "Assess a degraded RAID 6 array",
+    "note": "Compare RAID levels by failure tolerance: RAID 0 has none, RAID 1 mirrors, RAID 5 tolerates one disk, RAID 6 two, and RAID 10 mirrors striped pairs; keep independent backups.",
+    "matchReview": {
+      "direct": true,
+      "reason": "RAID 6 tolerates two failed members, but the four-disk array remains degraded and needs recovery."
+    }
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Self-monitoring and Reporting Technology (S.M.A.R.T.) failure",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Self-monitoring and Reporting Technology (S.M.A.R.T.) failure",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Extended read/write times",
+    "teaching": "partial",
+    "lesson": "Read drive health and performance symptoms",
+    "question": "5.2 Common symptoms / Extended read/write times",
+    "note": "S.M.A.R.T. warnings, clicking or grinding, extended reads/writes, low IOPS, missing drives, and boot errors indicate possible storage failure. A warning cannot predict exact failure time, but it requires prompt data protection."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Low performance input/output operations per second (IOPS)",
+    "teaching": "partial",
+    "lesson": "Read drive health and performance symptoms",
+    "question": "5.2 Common symptoms / Low performance input/output operations per second (IOPS)",
+    "note": "warnings, clicking or grinding, extended reads/writes, low IOPS, missing drives, and boot errors indicate possible storage failure."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Missing drives in OS",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Missing drives in OS",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Array missing",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Array missing",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.2",
+    "page": 12,
+    "topic": "Common symptoms / Audible alarms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.2 Common symptoms / Audible alarms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Incorrect input source",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Incorrect input source",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Physical cabling issues",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Physical cabling issues",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Burnt-out bulb",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Burnt-out bulb",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Fuzzy image",
+    "teaching": "covered",
+    "lesson": "Check signal path and input selection",
+    "question": "Troubleshoot a fuzzy projector image",
+    "note": "Fuzzy images can need focus or native resolution; dim output or shutdown can involve lamp, heat, or power.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A stable but fuzzy projector image after focusing calls for checking lens cleanliness, native resolution, and throw distance."
+    }
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Display burn-in",
+    "teaching": "covered",
+    "lesson": "Check signal path and input selection",
+    "question": "5.3 Common symptoms / Display burn-in",
+    "note": "Burn-in, dead pixels, flashing, and color faults suggest display or signal quality issues."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Dead pixels",
+    "teaching": "covered",
+    "lesson": "Check signal path and input selection",
+    "question": "Identify dead pixels",
+    "note": "Burn-in, dead pixels, flashing, and color faults suggest display or signal quality issues.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A fixed black dot across screens is the symptom of a dead pixel."
+    }
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Flashing screen",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Flashing screen",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Incorrect color display",
+    "teaching": "partial",
+    "lesson": "Diagnose image, color, and lamp symptoms",
+    "question": "5.3 Common symptoms / Incorrect color display",
+    "note": "Incorrect color, flashing, dead pixels, and burn-in have different causes. Test another source and cable; a defect that remains on the projector's own menu points more toward display hardware."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Audio issues",
+    "teaching": "partial",
+    "lesson": "Check signal path and input selection",
+    "question": "5.3 Common symptoms / Audio issues",
+    "note": "If the source menu also has no audio, the issue may be upstream of the display."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Dim image",
+    "teaching": "covered",
+    "lesson": "Diagnose image, color, and lamp symptoms",
+    "question": "5.3 Common symptoms / Dim image",
+    "note": "A projector image is dim and shuts off after several minutes, despite correct focus and input."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Intermittent projector shutdown",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Intermittent projector shutdown",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Sizing issues",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.3 Common symptoms / Sizing issues",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.3",
+    "page": 12,
+    "topic": "Common symptoms / Distorted image",
+    "teaching": "covered",
+    "lesson": "Diagnose image, color, and lamp symptoms",
+    "question": "5.3 Common symptoms / Distorted image",
+    "note": "Fuzzy, distorted, or wrongly sized images can involve focus, keystone, zoom, resolution, or aspect ratio."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Poor battery health",
+    "teaching": "covered",
+    "lesson": "Diagnose power, charging, and touch faults",
+    "question": "5.4 Common symptoms / Poor battery health",
+    "note": "Poor battery health causes short runtime, unexpected shutdown, or charging problems."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Swollen battery",
+    "teaching": "covered",
+    "lesson": "Diagnose power, charging, and touch faults",
+    "question": "Diagnose power, charging, and touch faults",
+    "note": "A swollen battery is hazardous: stop charging and use, do not press or puncture it, and follow approved service/disposal procedures.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A lifting screen and heat during charging indicate a swollen battery requiring stopped use and approved service."
+    }
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Broken screen",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Broken screen",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Improper charging",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Improper charging",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Poor/no connectivity",
+    "teaching": "partial",
+    "lesson": "Diagnose power, charging, and touch faults",
+    "question": "5.4 Common symptoms / Poor/no connectivity",
+    "note": "Poor battery health causes short runtime, unexpected shutdown, or charging problems. A swollen battery is hazardous: stop charging and use, do not press or puncture it, and follow approved service/disposal procedures."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Liquid damage",
+    "teaching": "covered",
+    "lesson": "Diagnose power, charging, and touch faults",
+    "question": "Respond to liquid exposure",
+    "note": "Inspect for visible damage or liquid exposure; do not force a connector.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Liquid exposure with charging failure requires disconnecting power and following liquid-damage service guidance."
+    }
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Overheating",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Overheating",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Digitizer issues",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Digitizer issues",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Physically damaged ports",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Physically damaged ports",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Malware",
+    "teaching": "covered",
+    "lesson": "Check connectivity, apps, and physical damage",
+    "question": "5.4 Common symptoms / Malware",
+    "note": "Malware, poor performance, stylus trouble, and touch calibration have separate checks."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Cursor drift/touch calibration",
+    "teaching": "partial",
+    "lesson": "Diagnose power, charging, and touch faults",
+    "question": "5.4 Common symptoms / Cursor drift/touch calibration",
+    "note": "Touch faults may arise from screen/digitizer damage, liquid, a protector, or calibration. Cursor drift, failed calibration, and stylus faults are distinct. Test settings only after ruling out physical damage."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Unable to install new applications",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Unable to install new applications",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Stylus does not work",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Stylus does not work",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.4",
+    "page": 12,
+    "topic": "Common symptoms / Degraded performance",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.4 Common symptoms / Degraded performance",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.5 Common symptoms",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Intermittent wireless connectivity",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.5 Common symptoms / Intermittent wireless connectivity",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Slow network speeds",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.5 Common symptoms / Slow network speeds",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Limited connectivity",
+    "teaching": "covered",
+    "lesson": "Separate wireless, addressing, and name failures",
+    "question": "5.5 Common symptoms / Limited connectivity",
+    "note": "A workstation reports limited connectivity, has a 169.254 address, and cannot reach its gateway; Wi-Fi is intermittent."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Jitter",
+    "teaching": "covered",
+    "lesson": "Separate wireless, addressing, and name failures",
+    "question": "Investigate choppy Wi-Fi VoIP",
+    "note": "Intermittent wireless, authentication failures, interference, latency, jitter, and VoIP quality are different evidence.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Rising Wi-Fi jitter and packet loss despite low ping latency point to interference, channel use, and signal quality."
+    }
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Poor Voice over Internet Protocol (VoIP) quality",
+    "teaching": "partial",
+    "lesson": "Separate wireless, addressing, and name failures",
+    "question": "5.5 Common symptoms / Poor Voice over Internet Protocol (VoIP) quality",
+    "note": "Intermittent wireless, authentication failures, interference, latency, jitter, and VoIP quality are different evidence."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Port flapping",
+    "teaching": "covered",
+    "lesson": "Use network tools to isolate a fault",
+    "question": "Interpret switch events",
+    "note": "Port flapping suggests unstable physical link, negotiation, or port.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Repeated link-down and link-up logs on one switch port are port flapping."
+    }
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / High latency",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "Diagnose wireless interference",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons.",
+    "matchReview": {
+      "direct": true,
+      "reason": "Crowded AP channel with wireless-only meeting latency calls for survey, channel, signal, and interference checks."
+    }
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / External interference",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.5 Common symptoms / External interference",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Authentication failures",
+    "teaching": "covered",
+    "lesson": "Use network tools to isolate a fault",
+    "question": "5.5 Common symptoms / Authentication failures",
+    "note": "Authentication failures point to credentials or policy."
+  },
+  {
+    "id": "5.5",
+    "page": 13,
+    "topic": "Common symptoms / Intermittent internet connectivity",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.5 Common symptoms / Intermittent internet connectivity",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Lines down the printed pages",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Lines down the printed pages",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Garbled print",
+    "teaching": "partial",
+    "lesson": "Trace print jobs through queue and driver",
+    "question": "Isolate garbled print output",
+    "note": "When print quality is normal on an internal test page, isolate client queues, drivers, and job settings before replacing printer hardware. If only one user is affected, check that workstation first. If all clients are affected, trace the shared queue, connection, and printer configuration; match garbled output to driver or printer-language compatibility.",
+    "matchReview": {
+      "direct": true,
+      "reason": "A clean internal page isolates garbled workstation output to client driver, printer language, or queued job settings."
+    }
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Paper jams",
+    "teaching": "partial",
+    "lesson": "Diagnose jams, quality, and connectivity",
+    "question": "5.6 Paper jams",
+    "note": "Jams, nonfeeding, and multipage misfeeds can involve paper condition, guides, rollers, tray loading, or sensors."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Faded prints",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Faded prints",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Paper not feeding",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Paper not feeding",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Multipage misfeed",
+    "teaching": "partial",
+    "lesson": "Diagnose jams, quality, and connectivity",
+    "question": "5.6 Multipage misfeed",
+    "note": "Jams, nonfeeding, and multipage misfeeds can involve paper condition, guides, rollers, tray loading, or sensors."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Multiple prints pending in queue",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Multiple prints pending in queue",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Speckling on printed pages",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Speckling on printed pages",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Double/echo images on the print",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Double/echo images on the print",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Grinding noise",
+    "teaching": "partial",
+    "lesson": "Diagnose jams, quality, and connectivity",
+    "question": "5.6 Grinding noise",
+    "note": "Grinding, finishing faults, orientation, connectivity, and frozen queues concern different subsystems. Stop unusual mechanical noise and follow service procedures; test network reachability separately from print quality."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Finishing issues",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Finishing issues",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Finishing issues / Staple jams",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Finishing issues / Staple jams",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Finishing issues / Hole punch",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Finishing issues / Hole punch",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Incorrect page orientation",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Incorrect page orientation",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Tray not recognized",
+    "teaching": "covered",
+    "lesson": "Diagnose jams, quality, and connectivity",
+    "question": "5.6 Tray not recognized",
+    "note": "A tray-not-recognized warning can mean improper seating, wrong size setting, obstructed sensor, or damaged tray."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Connectivity issues",
+    "teaching": "missing",
+    "lesson": null,
+    "question": "5.6 Connectivity issues",
+    "note": "No direct wording match in this objective. Check synonyms and related lessons."
+  },
+  {
+    "id": "5.6",
+    "page": 13,
+    "topic": "Frozen print queue",
+    "teaching": "partial",
+    "lesson": "Diagnose jams, quality, and connectivity",
+    "question": "5.6 Frozen print queue",
+    "note": "Grinding, finishing faults, orientation, connectivity, and frozen queues concern different subsystems. Stop unusual mechanical noise and follow service procedures; test network reachability separately from print quality."
+  }
+]

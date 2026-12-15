@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Trace spanning-tree loops and port roles",
+    "opening": "Users on one floor report slow, intermittent access to shared files. Switch logs show repeated topology changes, so the network technician checks for a switching loop and reviews spanning-tree status.",
+    "paragraphs": [
+      "A Layer 2 loop can make Ethernet frames circulate repeatedly. Broadcast traffic can multiply and consume link capacity, affecting many devices. Spanning Tree Protocol (STP) prevents loops by selecting a loop-free forwarding path and placing redundant paths in a blocking state.",
+      "The root bridge is the reference switch STP uses when calculating paths. Switches assign port roles based on the resulting topology. A root port leads toward the root bridge, while designated ports forward on their segment. A redundant port may be alternate or blocking, depending on the STP version.",
+      "Do not treat every blocked port as a fault. A blocked redundant path is often expected. Look for unexpected topology changes, ports switching roles, and links that do not match the documented design.",
+      "Compare switch status with the network diagram and change records. Check for an unauthorized second cable, unmanaged switch, or recent cabling change. Avoid unplugging multiple links at once because that can interrupt service and hide the original cause.",
+      "If a loop is confirmed, follow the approved procedure to isolate the specific unintended path. Verify that STP settles and affected services recover, then document the cause and corrective action."
+    ],
+    "example": "A desk switch was connected to two wall jacks, creating an unintended loop. STP logs show repeated topology changes near that desk. The technician confirms the second connection is not part of the approved design, removes that one cable under the site's process, and checks that switch topology changes stop.",
+    "question": "A switch shows one redundant uplink in a blocking state, and users have normal service. What is the best interpretation?",
+    "choices": [
+      "Every blocking port must be enabled immediately",
+      "The blocking state may be the expected STP protection against a loop",
+      "The switch has exhausted its DHCP pool"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Enabling a redundant port without understanding STP can create a loop and disrupt the network.",
+      "Correct. STP commonly blocks a redundant path to keep the active Layer 2 topology loop-free. Compare it with the design before making changes.",
+      "DHCP address exhaustion does not explain an STP port role."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Trace spanning-tree loops and port roles",
+      "items": [
+        {
+          "label": "Loop symptoms",
+          "detail": "Broadcasts multiply and links become busy"
+        },
+        {
+          "label": "STP root",
+          "detail": "Switches calculate forwarding roles from root"
+        },
+        {
+          "label": "Port role",
+          "detail": "Forwarding and blocked paths prevent loops"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check VLAN assignment and access rules",
+    "opening": "A newly installed printer can reach the gateway but cannot communicate with the print server. Other printers in the same department work. The technician checks the switch port's VLAN and the access rules on the path.",
+    "paragraphs": [
+      "A virtual local area network (VLAN) is a logical Layer 2 network. A switch access port usually assigns an endpoint to one VLAN. If the port is assigned to the wrong VLAN, the device may receive settings for a different network or lose access to intended services.",
+      "Compare the port's configured VLAN with the device record and a known working port. For a trunk link, check that the required VLAN is allowed and tagged as expected on both ends. A mismatch can prevent one VLAN from crossing between switches.",
+      "An access control list (ACL) allows or denies traffic based on defined criteria such as addresses and protocols. A host may have correct local connectivity while an ACL blocks the required server flow.",
+      "Test the narrow path that failed. Check whether the endpoint can reach its gateway, whether the server address is reachable, and whether logs show a matching deny rule. A failed ping alone may reflect a policy that blocks ping, not a complete outage.",
+      "Correct only the confirmed port, trunk, or rule. Follow change control for shared infrastructure, then verify the intended service and ensure the change does not grant broader access than required."
+    ],
+    "example": "A printer port is assigned to the guest VLAN, but the printer record calls for VLAN 40. Its address is therefore outside the print server's expected network. The technician confirms the port record, changes that single port to VLAN 40, and verifies that the printer can contact the print server.",
+    "question": "A host has the correct address and reaches its gateway, but connections to one approved server are denied. What evidence should you inspect next?",
+    "choices": [
+      "The cable category printed on an unrelated desk lead",
+      "The switch's wireless radio channel",
+      "The access rules and logs for the host-to-server traffic"
+    ],
+    "answer": 2,
+    "feedback": [
+      "An unrelated cable label does not explain a policy denial when the host already reaches its gateway.",
+      "A wired host-to-server denial is not explained by a wireless channel setting.",
+      "Correct. A rule or ACL on the path can deny a specific flow while allowing gateway access. Check the matching policy and logs."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check VLAN assignment and access rules",
+      "items": [
+        {
+          "label": "Port VLAN",
+          "detail": "Assigns endpoint to a Layer 2 segment"
+        },
+        {
+          "label": "Access rules",
+          "detail": "Control permitted paths between segments"
+        },
+        {
+          "label": "Wrong VLAN",
+          "detail": "Can provide incorrect address and reachability"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Read route tables and default routes",
+    "opening": "A branch computer can reach local printers but not a server at headquarters. Its IP settings look plausible, so the technician checks the router's route table and default route.",
+    "paragraphs": [
+      "A router uses its routing table to choose where to send packets. It selects the most specific matching destination prefix. If no more specific route matches, a default route can provide a next hop for other destinations.",
+      "A route entry includes a destination network and a next hop or outgoing interface. A missing route, incorrect next hop, or unavailable interface can prevent traffic from reaching a remote network.",
+      "Check both directions when possible. A branch router can send a request toward headquarters, but the headquarters network also needs a route back to the branch. A one-way path can make a service appear unreachable.",
+      "Compare the route table with the intended design and recent changes. A default route is not proof that every destination works. More specific routes can take precedence over it, including incorrect ones.",
+      "Use an approved route inspection command and a controlled test to validate the path. Do not add a broad route just to make the symptom disappear; confirm the correct prefix and next hop with the network owner."
+    ],
+    "example": "The branch router has a default route to its internet provider but no route for the company's headquarters subnet. The technician confirms the intended private link and route with the network plan, then requests the approved route update. A test to the server succeeds after both the forward and return paths are present.",
+    "question": "A router has a default route, but traffic to a company subnet follows an incorrect more-specific route. Which route will the router normally select?",
+    "choices": [
+      "The most specific matching route",
+      "The default route, because it is always preferred",
+      "No route can be selected when two routes exist"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Routers generally choose the longest prefix match, so an incorrect specific route can take precedence over the default.",
+      "A default route is used when no more specific route matches. It does not override a matching specific route.",
+      "A router can have many routes and selects among matching entries according to routing rules."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read route tables and default routes",
+      "items": [
+        {
+          "label": "Specific route",
+          "detail": "Most-specific prefix selects the next hop"
+        },
+        {
+          "label": "Default route",
+          "detail": "Catches destinations without a better match"
+        },
+        {
+          "label": "Next hop",
+          "detail": "Names the router or exit interface"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Find DHCP exhaustion and incorrect host addressing",
+    "opening": "Several new laptops connect to the office network but receive addresses beginning with 169.254. Existing laptops still work. The technician checks the DHCP service and the clients' network settings.",
+    "paragraphs": [
+      "Dynamic Host Configuration Protocol (DHCP) assigns network settings such as an IP address, subnet mask, default gateway, and DNS server. A client that cannot obtain a lease may self-assign an Automatic Private IP Addressing (APIPA) address in the 169.254.0.0/16 range on many systems.",
+      "A scope is the pool of addresses a DHCP server can lease to a subnet. If the pool is exhausted, new clients may fail to receive a usable lease while existing leases continue to work. Check available addresses, lease duration, exclusions, and reservations.",
+      "A host also needs a correct IP address, subnet mask, default gateway, and DNS settings. An incorrect address or mask can place it on the wrong network, while an incorrect gateway can prevent access to remote networks. A duplicate IP address means two devices use the same address and can cause intermittent or conflicting connectivity.",
+      "Compare the affected client with a known working device on the same VLAN. Check its lease, address, mask, gateway, and DNS settings. Avoid assigning a random static address, which can create a duplicate or bypass management controls.",
+      "Use the approved DHCP console or client commands to renew or inspect a lease. Confirm the DHCP server and relay path if clients cannot reach the server, then verify the resulting settings and the required service. For IPv6, compare the client's address and prefix with the router advertisement, confirm the default router, and check whether DNS settings come from router advertisements or DHCPv6 as designed. If only one host fails, check for a duplicate address or a stale neighbor entry before changing shared router settings."
+    ],
+    "example": "New laptops on VLAN 20 receive APIPA addresses, while earlier users keep working. The DHCP console shows that the VLAN 20 scope has no free leases. The administrator confirms that inactive leases can be reclaimed under policy, expands the scope only after checking the subnet plan, and verifies that a laptop receives a valid address and gateway.",
+    "question": "A new client has a 169.254 address, while a nearby client on the same VLAN has a valid lease. What should you check first?",
+    "choices": [
+      "Whether the internet router supports a faster WAN link",
+      "Whether the DHCP scope has free addresses and the client can reach its DHCP service",
+      "Whether the printer uses a static address"
+    ],
+    "answer": 1,
+    "feedback": [
+      "WAN speed does not explain why one client failed to receive local DHCP settings.",
+      "Correct. APIPA commonly indicates the client did not obtain a DHCP lease. Check pool availability and the path to the DHCP service.",
+      "A printer's static address does not usually explain a laptop's failed DHCP lease unless evidence connects the two."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Find DHCP exhaustion and incorrect host addressing",
+      "items": [
+        {
+          "label": "Pool exhaustion",
+          "detail": "No free lease remains for a client"
+        },
+        {
+          "label": "APIPA",
+          "detail": "Self-assigned address often signals DHCP failure"
+        },
+        {
+          "label": "Settings",
+          "detail": "Check mask gateway and DNS values"
+        }
+      ]
+    }
+  }
+]

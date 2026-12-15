@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Dispose of equipment and supplies correctly",
+    "opening": "Damaged batteries, electronics and consumables need the site's approved disposal route.",
+    "paragraphs": [
+      "Keep damaged items away from ordinary waste and follow facilities guidance.",
+      "Monitor temperature, dust, humidity and power alerts against site thresholds. Contact facilities or operations and use the documented response plan."
+    ],
+    "example": "A used toner cartridge goes into the manufacturer's return package so it stays out of general waste.",
+    "question": "A swollen laptop battery is warm and the user placed it in a desk drawer. The office has a designated battery collection area and a facilities contact.",
+    "choices": [
+      "Ask the user to puncture the pack so it cools faster",
+      "Stop handling and charging it",
+      "Put it in the normal trash because it is no longer usable",
+      "Carry it to the collection box immediately without checking whether that area accepts damaged packs"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Puncturing a swollen battery can cause fire or injury.",
+      "A warm, swollen pack needs the site's damaged-battery process, not routine collection.",
+      "Batteries require designated disposal.",
+      "The designated area may not accept damaged batteries. Confirm safe handling with facilities."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Dispose of equipment and supplies correctly",
+      "items": [
+        {
+          "label": "Batteries",
+          "detail": "Use approved collection points"
+        },
+        {
+          "label": "Toner",
+          "detail": "Use manufacturer return programs"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Control heat, dust, humidity, and power events",
+    "opening": "Power quality and airflow can explain intermittent faults that disappear on the repair bench.",
+    "paragraphs": [
+      "Keep damaged items away from ordinary waste and follow facilities guidance.",
+      "Monitor temperature, dust, humidity and power alerts against site thresholds. Contact facilities or operations and use the documented response plan."
+    ],
+    "example": "A closet heats up each afternoon. Clearing blocked vents restores airflow, and temperature readings confirm the improvement.",
+    "question": "A network closet temperature alert reached 35 degrees C after an HVAC outage. Humidity is normal, and the UPS reports stable input power.",
+    "choices": [
+      "Silence the sensor and wait for the next monthly inspection",
+      "Move the UPS load to a wall outlet to reduce heat",
+      "Notify facilities and the network on-call",
+      "Open the rack doors and aim a personal fan at the switches"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Silencing the alert hides an active environmental issue.",
+      "Changing power connections can undermine UPS protection and does not address the room temperature.",
+      "The rise threatens equipment. Follow the site's threshold and outage response with the responsible teams.",
+      "An improvised fan may not restore safe conditions and can introduce dust."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Control heat, dust, humidity, and power events",
+      "items": [
+        {
+          "label": "Airflow",
+          "detail": "Keep vents clear"
+        },
+        {
+          "label": "UPS",
+          "detail": "Bridge short power interruptions"
+        },
+        {
+          "label": "Surge protector",
+          "detail": "Limit voltage spikes"
+        }
+      ]
+    }
+  }
+]

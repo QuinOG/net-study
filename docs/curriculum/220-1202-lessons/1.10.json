@@ -1,0 +1,81 @@
+[
+  {
+    "title": "Choose a deployment method",
+    "opening": "Choose application deployment by scale, bandwidth, privilege, and supportability.",
+    "paragraphs": [
+      "A signed vendor package or approved app store is suitable for a user install; managed deployment can stage packages, target groups, and report status.",
+      "Imaging can include standard software but increases image maintenance. Remote deployment may require elevated rights and a trusted management channel. Check OS version, architecture, dependencies, license, disk space, and rollback plan. Pilot a small group before broad rollout, especially over constrained links. For example, if an application install fails because its licensed service plan is absent, verify the assigned entitlement and device eligibility before retrying. If a staged rollout causes a launch failure, pause the ring, use the documented rollback package or restore point, and verify the prior version opens before resuming deployment."
+    ],
+    "example": "One designer needs a licensed drawing tool. The company portal can target that user without adding it to every computer image.",
+    "visual": {
+      "kind": "compare",
+      "title": "Choose a deployment method",
+      "items": [
+        {
+          "label": "Local installer",
+          "detail": "Set up one workstation"
+        },
+        {
+          "label": "Managed deployment",
+          "detail": "Roll out to a device group"
+        }
+      ]
+    },
+    "question": "Remote laptops have limited bandwidth. The organization uses a management platform that supports staged cached packages. How should a large app be deployed?",
+    "choices": [
+      "Ask every user to download it simultaneously",
+      "Stage the approved package through management with caching and a pilot ring",
+      "Send the installer as an email attachment",
+      "Disable endpoint security to speed installation"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Simultaneous downloads compete for limited bandwidth and create support variability.",
+      "Correct. Staged, cached managed deployment controls bandwidth and provides status; pilot first to catch compatibility problems.",
+      "Not the best choice. Email attachments are difficult to verify, distribute, and maintain at scale.",
+      "Not the best choice. Disabling endpoint security weakens protection and does not solve network capacity planning."
+    ]
+  },
+  {
+    "title": "Check device, network, and business impact",
+    "opening": "Before deployment, verify publisher and package integrity, supported OS and architecture, dependencies, storage, license assignment, and user impact.",
+    "paragraphs": [
+      "A managed installer can run in user or system context; select the least privilege that meets the install requirement.",
+      "Schedule large downloads outside peak use or use local caching. Confirm rollback and uninstall behavior, then monitor install results and application launch. Do not treat a successful installer exit code as proof the app works for the user.",
+      "Before a rollout, compare available seats with the number of assigned users or devices. A successful installation can still fail activation. Record the working version and test rollback with saved user data before expanding the pilot."
+    ],
+    "example": "A pilot group discovers that a new application requires more disk space than the oldest laptops have. The team frees space before rollout.",
+    "visual": {
+      "kind": "compare",
+      "title": "Check device, network, and business impact",
+      "items": [
+        {
+          "label": "Device",
+          "detail": "Check available storage"
+        },
+        {
+          "label": "Network",
+          "detail": "Estimate download demand"
+        },
+        {
+          "label": "Business",
+          "detail": "Schedule around critical work"
+        }
+      ]
+    },
+    "question": "An approved application installs successfully on a pilot device but fails to launch because a required runtime is absent. What should the deployment owner do before broad rollout?",
+    "choices": [
+      "Add and validate the documented runtime dependency",
+      "Deploy immediately because the installer returned success",
+      "Grant all users local administrator rights",
+      "Replace the package with an unverified download"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate the dependency and app launch on the pilot before widening deployment.",
+      "Not the best choice. Installer success does not prove the application's runtime requirements are satisfied.",
+      "Not the best choice. Broad admin rights exceed the need and create a security exposure.",
+      "Not the best choice. An unverified package breaks the approved source and integrity controls."
+    ]
+  }
+]

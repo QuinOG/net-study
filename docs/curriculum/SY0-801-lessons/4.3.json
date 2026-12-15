@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Find issues with scans and reviews",
+    "opening": "Use methods suited to the asset: authenticated/unauthenticated scans find exposed services and known flaws; IPAM establishes address ownership and unmanaged ranges; CSPM evaluates cloud configuration; source review finds defects before deployment.",
+    "paragraphs": [
+      "Define scope, credentials, timing, and safe rates.",
+      "Keep authorization and rules of engagement clear, especially in production. Map findings to assets and owners, preserve output, and distinguish identification from remediation."
+    ],
+    "example": "A scan reports an outdated public web framework. Check asset and package manifest, confirm running version, compare vendor advisory, and use IPAM to find sibling hosts. CSPM separately identifies public storage; assign that configuration issue to its owner.",
+    "question": "A cloud account has unknown public resources and an incomplete active-IP list. Which identification methods address both?",
+    "choices": [
+      "Use IPAM/address discovery for address ownership and CSPM for cloud exposure and configuration.",
+      "Run source analysis on one web app; it inventories all cloud resources and addresses.",
+      "Scan one known server only; cloud control-plane settings are outside vulnerability identification.",
+      "Use last year's pen test as a current inventory and avoid scans."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. IPAM improves address visibility; CSPM assesses cloud control-plane posture.",
+      "Source review identifies code defects, not infrastructure or address ownership.",
+      "A single host scan misses unknown resources and cloud configuration exposures.",
+      "A prior test is limited by date and scope and cannot replace current inventory."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Find issues with scans and reviews",
+      "items": [
+        {
+          "label": "Scan",
+          "detail": "Identify known technical weaknesses"
+        },
+        {
+          "label": "Review",
+          "detail": "Check settings and evidence in context"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Prioritize by severity and business context",
+    "opening": "Prioritize beyond base severity.",
+    "paragraphs": [
+      "Consider exploitability, active exploitation, exposure, service/data criticality, controls, users, and effort. CVSS is an input, not a complete business decision.",
+      "Group duplicates carefully, check affected versions, and reduce exposure while durable fixes are prepared when exploitation is active."
+    ],
+    "example": "Findings include a critical issue on isolated test VM, a high issue with public exploit on customer API, and medium issue on internal regulated-data server. Validate controls and likely prioritize API, then data server; document why lab VM is lower.",
+    "question": "A flaw rates critical on a powered-off lab image; a high-severity flaw with a public exploit affects a customer server. Which generally comes first?",
+    "choices": [
+      "The customer-facing issue after version validation, because exposure and known exploitability increase immediate risk.",
+      "The lab image solely because critical outranks high regardless of reachability.",
+      "Neither until next cycle because scores must not be adjusted by context.",
+      "The lab image because powered-off assets need no inventory validation."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate applicability, then weigh exposure and active exploitability with impact.",
+      "Severity alone omits exposure; still track the lab asset, but prioritize immediate reachable risk.",
+      "Business context and threat activity matter; waiting leaves risk unmanaged.",
+      "Powered-off status does not prove irrelevance; confirm it, while addressing reachable risk promptly."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Prioritize by severity and business context",
+      "items": [
+        {
+          "label": "Severity",
+          "detail": "Estimate technical weakness magnitude"
+        },
+        {
+          "label": "Context",
+          "detail": "Adjust priority for asset importance"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose and document remediation",
+    "opening": "Remediation removes or reduces the condition: patch, upgrade, replace unsupported components, correct configuration, remove exposure, or apply a documented compensating control temporarily.",
+    "paragraphs": [
+      "Match action to assets and dependencies.",
+      "Ticket the finding, assets, rationale, owner, action, date, approval, and verification. Exceptions need approver, controls, expiry, and reassessment. Do not mark mitigation as completed remediation."
+    ],
+    "example": "Two API nodes need a fixed library. Test vendor version in staging, validate health/integration, snapshot config, schedule rolling update, and prepare rollback. A temporary WAF rule limits vulnerable requests; ticket distinguishes mitigation from patch completion.",
+    "question": "A vulnerable production component cannot be patched until a dependent app passes compatibility testing. What interim plan is strongest?",
+    "choices": [
+      "Apply scoped mitigation, document owner/deadline, test dependency in staging, and schedule supported fix with rollback.",
+      "Close the finding once a firewall rule is added, without expiry or validation.",
+      "Install an unverified third-party patch directly in production.",
+      "Leave it unchanged and record no exception because dependency complicates work."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Scoped mitigation reduces near-term exposure while preserving a tested durable fix path.",
+      "Mitigation does not remove the flaw; validate, assign, and expire the exception.",
+      "Unverified production software may cause outages or introduce vulnerabilities.",
+      "A dependency is a constraint to manage; record residual risk and approved controls."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose and document remediation",
+      "items": [
+        {
+          "label": "Correction",
+          "detail": "Remove root cause or reduce exposure"
+        },
+        {
+          "label": "Record",
+          "detail": "Assign owner deadline and verification"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Verify fixes and report results",
+    "opening": "Verify that every affected asset is fixed.",
+    "paragraphs": [
+      "Re-scan with suitable authenticated checks, inspect deployed versions/configuration, and safely test the original condition. Verify compensating controls if no permanent fix exists. A successful deployment job is not proof.",
+      "Report states clearly: open, mitigated, remediated/verified, accepted, or false positive with evidence. Internal reporting serves owners and risk leaders; external disclosure follows authorization and responsible-disclosure policy."
+    ],
+    "example": "After patching three nodes, authenticated version checks confirm two. An autoscaling image still launches the old package. Keep ticket open until image template is corrected and a new node passes the check; record identifiers and evidence.",
+    "question": "Deployment reports success, but a follow-up scan finds one vulnerable autoscaling node. What should the analyst do?",
+    "choices": [
+      "Keep the finding open, trace the node to its image/rollout source, correct it, and verify a newly created node.",
+      "Close the finding based on deployment status and suppress future alerts.",
+      "Publish the flaw externally before checking disclosure policy.",
+      "Reboot repeatedly until the scan stops, without preserving evidence."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The node proves remediation incomplete; fix the replacement source and verify scope.",
+      "Deployment status is not verification; suppression hides valid exposure.",
+      "External disclosure requires authorization and responsible-disclosure process.",
+      "Reboots do not fix the image source and can disrupt service; preserve evidence."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Verify fixes and report results",
+      "items": [
+        {
+          "label": "Retest",
+          "detail": "Confirm weakness no longer reproduces"
+        },
+        {
+          "label": "Report",
+          "detail": "State evidence status and remaining risk"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "title": "Threat sources and intelligence",
+    "opening": "Threat intelligence can come from internal telemetry, vendor advisories, and external feeds.",
+    "paragraphs": [
+      "Assess freshness and reliability and track threat lifecycle from discovery through exploitation and mitigation.",
+      "Example: an advisory may move from initial report, validation, analysis, response, to lessons learned; confirm the source and affected versions before action. A vulnerability record might list a CVE, severity score, exploit status, and affected product. A high CVSS score is not automatically the top priority if the asset is isolated, while a moderate issue on an internet-facing critical service may have greater likelihood and impact.",
+      "A threat can move from preparation through initial access to persistence and impact. A vulnerable application, an unpatched operating system and a misconfigured account each give defenders a different fix. Track which stage the evidence supports before estimating the damage."
+    ],
+    "example": "A vendor alert describes a product the company retired. Inventory records help the analyst rule it out before opening hundreds of unnecessary tickets.",
+    "visual": {
+      "kind": "compare",
+      "title": "Threat sources and intelligence",
+      "items": [
+        {
+          "label": "Source",
+          "detail": "Identify actor capability and access"
+        },
+        {
+          "label": "Intelligence",
+          "detail": "Use timely evidence to guide defense"
+        }
+      ]
+    },
+    "question": "A threat bulletin reports active exploitation of a flaw in an internet-facing payment server. The same flaw exists on an isolated lab host. Which triage action best uses the available threat context?",
+    "choices": [
+      "Prioritize the exposed payment server using exploitation, exposure, and business impact",
+      "Assign both systems the same priority because the vulnerability identifier matches",
+      "Wait for proof of compromise before creating remediation work",
+      "Treat the bulletin as confirmation that the payment server is already breached"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Active exploitation, internet exposure, and payment impact make the production server a higher immediate concern; the lab host still needs assessment.",
+      "A shared flaw does not mean equal exposure or business impact.",
+      "Remediation can be prioritized from credible threat and risk evidence before compromise is confirmed.",
+      "Threat intelligence about exploitation is not proof that this organization's host was compromised."
+    ]
+  },
+  {
+    "title": "Likelihood and impact",
+    "opening": "Likelihood describes plausibility; impact describes consequence.",
+    "paragraphs": [
+      "CVSS gives technical severity, while CVE identifies a disclosed vulnerability.",
+      "Neither alone sets business priority."
+    ],
+    "example": "A brief outage might be tolerable on a training site and serious on a payment system. The likelihood can be identical while the business impact differs.",
+    "visual": {
+      "kind": "compare",
+      "title": "Likelihood and impact",
+      "items": [
+        {
+          "label": "Likelihood",
+          "detail": "How often could the event occur"
+        },
+        {
+          "label": "Impact",
+          "detail": "How much harm would it cause"
+        }
+      ]
+    },
+    "question": "An incident report lists a CVE identifier for a software flaw. A manager asks whether the identifier alone proves the flaw is exploitable in the company's environment. What is the accurate response?",
+    "choices": [
+      "Yes, the identifier proves the vulnerable component is installed and reachable",
+      "No, the identifier names a known vulnerability; exposure and applicability need assessment",
+      "Yes, a CVE is a severity score assigned to each affected asset",
+      "No, CVE identifiers are used only for confirmed breaches"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A CVE does not establish which products or versions the company runs or whether they are reachable.",
+      "Correct. CVE identifies a publicly known vulnerability; inventory, configuration, exposure, and exploit conditions determine local applicability.",
+      "A CVE identifier is not an asset-specific severity score.",
+      "CVE records describe vulnerabilities, not only incidents with confirmed compromise."
+    ]
+  },
+  {
+    "title": "Vulnerability records and scoring",
+    "opening": "A useful vulnerability record links finding or CVE, affected version and asset, severity, owner, status, and remediation.",
+    "paragraphs": [
+      "Validate applicability before treating a score as local risk.",
+      "Use the identifier to find affected versions and vendor guidance. Use the score as one input when deciding which systems to address first."
+    ],
+    "example": "A CVE identifies a particular flaw. A CVSS score describes technical severity, so two different CVEs can carry the same score.",
+    "visual": {
+      "kind": "compare",
+      "title": "Vulnerability records and scoring",
+      "items": [
+        {
+          "label": "Record",
+          "detail": "Track weakness affected asset and owner"
+        },
+        {
+          "label": "Score",
+          "detail": "Rate severity using consistent method"
+        }
+      ]
+    },
+    "question": "A scanner rates a flaw on an isolated test device as critical. A different flaw is rated moderate on an exposed service that handles emergency dispatch. How should the risk owner set remediation priority?",
+    "choices": [
+      "Sort only by scanner severity and remediate the critical finding first",
+      "Compare likelihood and business impact in context, including exposure and service criticality",
+      "Use device replacement cost as the only priority measure",
+      "Defer both until a threat actor appears in the network logs"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Scanner severity is useful input, but it does not capture each asset's exposure and business impact.",
+      "Correct. Contextual risk assessment can place the exposed dispatch service first even when its scanner rating is lower.",
+      "Replacement cost alone does not measure likelihood or operational harm.",
+      "Waiting for evidence of an attack ignores preventive vulnerability management."
+    ]
+  },
+  {
+    "title": "Prioritize by risk and exposure",
+    "opening": "Prioritize by exposure, asset criticality, likely impact, exploitation evidence, and mitigations as well as severity.",
+    "paragraphs": [
+      "Record the rationale and reassess when conditions change.",
+      "An isolated system may hold irreplaceable records. Weigh business impact alongside exposure and the effectiveness of existing controls."
+    ],
+    "example": "A public service with confirmed exploitation may need attention before a higher-scoring issue on an isolated test machine. Exposure changes priority.",
+    "visual": {
+      "kind": "compare",
+      "title": "Prioritize by risk and exposure",
+      "items": [
+        {
+          "label": "Risk",
+          "detail": "Combine severity with business consequence"
+        },
+        {
+          "label": "Exposure",
+          "detail": "Raise urgency for reachable weaknesses"
+        }
+      ]
+    },
+    "question": "A trusted threat feed reports a campaign targeting a product used by the company. The asset inventory shows several instances, including one public service and two internal systems. What should the vulnerability team do next?",
+    "choices": [
+      "Confirm affected versions and exposure, then reprioritize and track mitigations",
+      "Assume each listed instance has been compromised and shut down all systems",
+      "Ignore the campaign until the vendor publishes a new product version",
+      "Close the finding because threat feeds can contain false positives"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Validate applicability and exposure, then use the campaign information to update risk priorities and mitigation tracking.",
+      "A campaign report is not proof of compromise; indiscriminate shutdown may create unnecessary disruption.",
+      "A mitigation or patch may already exist, and waiting for a new product version can leave known exposure untreated.",
+      "Feeds should be evaluated for relevance and corroboration, not dismissed categorically."
+    ]
+  }
+]

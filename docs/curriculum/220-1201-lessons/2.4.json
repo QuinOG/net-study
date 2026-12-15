@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Read DNS records and DHCP scopes",
+    "opening": "DHCP supplies a network configuration. DNS helps a configured device find other systems by name.",
+    "paragraphs": [
+      "DNS A maps a name to IPv4; AAAA maps to IPv6; CNAME aliases a name; MX identifies mail exchangers; TXT carries verification and mail controls such as SPF, DKIM, and DMARC. DHCP scope defines a lease pool and options.",
+      "Exclusions keep addresses out of that pool; reservations assign predictable addresses to clients. A reservation does not update stale DNS automatically.",
+      "For example, a TXT record at a domain may publish SPF policy, while DKIM publishes a selector-specific public key and DMARC states how receivers should handle authentication alignment failures. Check the record name and value against the intended domain; a valid-looking TXT string at the wrong name will not authenticate mail.",
+      "A records map names to IPv4, AAAA to IPv6, CNAME aliases names, MX selects mail exchangers, and TXT carries policies such as SPF, DKIM, or DMARC data. DHCP scopes define lease ranges; exclusions reserve addresses outside dynamic assignment, and reservations associate a client with a predictable lease. VLANs separate local broadcast domains; VPNs provide protected remote or site links.",
+      "An MX record identifies a domain mail exchanger. A DHCP exclusion prevents a statically assigned address from being leased to another client; a reservation instead associates a lease with a particular client identifier."
+    ],
+    "example": "VLANs divide local broadcast domains; VPNs encrypt connections across an outside network.",
+    "visual": {
+      "kind": "compare",
+      "title": "Read DNS records and DHCP scopes",
+      "items": [
+        {
+          "label": "A record",
+          "detail": "Maps names to IPv4"
+        },
+        {
+          "label": "MX record",
+          "detail": "Names the receiving mail server"
+        },
+        {
+          "label": "DHCP scope",
+          "detail": "Defines the address pool"
+        }
+      ]
+    },
+    "question": "A workstation receives the wrong internal server address from DNS. Its DHCP lease is valid. Which record should the administrator inspect first?",
+    "choices": [
+      "The host's A or AAAA record",
+      "The mail exchanger record",
+      "The DHCP exclusion list only",
+      "The wireless channel width"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An A record maps a hostname to IPv4, and an AAAA record maps it to IPv6; either can explain a wrong server address.",
+      "An MX record identifies mail servers and does not resolve the workstation's web or host address.",
+      "The valid DHCP lease makes the exclusion list an unlikely cause of a wrong DNS answer.",
+      "Wireless channel width affects radio performance, not the DNS address returned for a name."
+    ]
+  },
+  {
+    "title": "Use VLANs and VPNs for network separation and access",
+    "opening": "A VLAN separates local traffic. A VPN carries protected traffic across another network.",
+    "paragraphs": [
+      "A VLAN groups switch ports into a logical LAN. Managed switches assign access ports and carry VLANs on trunks. VLANs separate broadcasts but do not encrypt traffic.",
+      "Routing or a Layer 3 switch enables inter-VLAN communication; access rules can restrict it. A remote access VPN connects a user device, while a site-to-site VPN joins gateways through an encrypted tunnel."
+    ],
+    "example": "VPN authentication still controls access. Internal DNS settings may be needed to resolve private names.",
+    "visual": {
+      "kind": "compare",
+      "title": "Use VLANs and VPNs for network separation and access",
+      "items": [
+        {
+          "label": "VLAN",
+          "detail": "Separates local broadcast domains"
+        },
+        {
+          "label": "VPN",
+          "detail": "Protects traffic across an untrusted network"
+        }
+      ]
+    },
+    "question": "Guest devices must not reach staff devices, but staff need a secure connection to an internal resource while remote. Which concepts fit?",
+    "choices": [
+      "One shared subnet and port forwarding for every guest",
+      "Separate VLANs for local segmentation and a VPN for remote access",
+      "DNS MX records and a DHCP exclusion",
+      "NFC pairing and a public proxy"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A shared subnet does not isolate guests, and port forwarding exposes selected services rather than providing secure staff remote access.",
+      "Correct. VLANs separate local guest and staff traffic, while a VPN gives remote staff a protected path to internal resources.",
+      "MX records and DHCP exclusions do not segment guest devices or provide remote encrypted access.",
+      "NFC is short-range, and a public proxy does not establish a protected connection to internal resources."
+    ]
+  }
+]

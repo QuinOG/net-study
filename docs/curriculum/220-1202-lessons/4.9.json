@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Choose a remote access method for the task",
+    "opening": "Choose the approved remote tool and session mode that fit the task.",
+    "paragraphs": [
+      "Confirm the user's identity, explain what support can see or control and obtain consent.",
+      "Limit session permissions, file transfer and unattended access to what the task requires. Stop if the user lacks privacy or identity cannot be verified."
+    ],
+    "example": "A user wants help locating a setting while watching the technician. A shared assistance session keeps the user's desktop visible.",
+    "question": "A remote employee asks for help with a USB headset. The approved support tool can share the screen without control, and the employee has a private office.",
+    "choices": [
+      "Use the approved screen-share session",
+      "Ask the employee to install a consumer remote tool from a search ad",
+      "Request their account password to sign in remotely",
+      "Start a session while they are on a customer call and use unattended access"
+    ],
+    "answer": 0,
+    "feedback": [
+      "The approved view-only mode fits the task and allows informed consent.",
+      "An unapproved tool may expose the session and device.",
+      "Support staff must not collect user passwords.",
+      "The user should control timing and consent; unattended access is unnecessary here."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose a remote access method for the task",
+      "items": [
+        {
+          "label": "RDP",
+          "detail": "Use a remote desktop"
+        },
+        {
+          "label": "SSH",
+          "detail": "Work in a remote shell"
+        },
+        {
+          "label": "Remote assistance",
+          "detail": "Share the current session"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Verify identity, consent, and secure session settings",
+    "opening": "Verify who requested help and what they agreed to share. End remote access as soon as the task is complete.",
+    "paragraphs": [
+      "Confirm the user's identity, explain what support can see or control and obtain consent.",
+      "Limit session permissions, file transfer and unattended access to what the task requires. Stop if the user lacks privacy or identity cannot be verified."
+    ],
+    "example": "Before taking control, support confirms the ticket and asks permission. The user watches the change and sees the session disconnect.",
+    "question": "An employee joins a remote session from a hotel lobby. The screen shows customer records, and the support tool is set to allow file transfer and unattended reconnect.",
+    "choices": [
+      "Continue and send a diagnostic bundle to your desktop",
+      "Pause the session",
+      "Hide the ticket window and continue with all session features enabled",
+      "Ask a nearby colleague to confirm the employee's identity"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The public setting and broad session features increase exposure.",
+      "Resume only when the user has privacy and identity is verified; limit session capabilities to the task.",
+      "Hiding one window does not protect other visible customer data or limit transfers.",
+      "A nearby stranger is not an approved identity check."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Verify identity, consent, and secure session settings",
+      "items": [
+        {
+          "label": "Identity",
+          "detail": "Verify the requester"
+        },
+        {
+          "label": "Consent",
+          "detail": "Confirm permission to connect"
+        },
+        {
+          "label": "Session",
+          "detail": "Disconnect when finished"
+        }
+      ]
+    }
+  }
+]

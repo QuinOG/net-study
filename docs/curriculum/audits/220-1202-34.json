@@ -1,0 +1,170 @@
+[
+  {
+    "id": "3.1",
+    "taught": [
+      "Troubleshoot Windows problems: Read boot, crash, and performance symptoms; Use logs and tools to isolate system faults."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Read boot, crash, and performance symptoms",
+      "Use logs and tools to isolate system faults"
+    ]
+  },
+  {
+    "id": "3.2",
+    "taught": [
+      "Troubleshoot mobile OS and app issues: Diagnose app, update, and battery faults; Check connectivity and device settings."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Diagnose app, update, and battery faults",
+      "Check connectivity and device settings"
+    ]
+  },
+  {
+    "id": "3.3",
+    "taught": [
+      "Troubleshoot mobile security issues: Recognize unsafe apps and device modifications; Contain suspicious traffic and data exposure."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize unsafe apps and device modifications",
+      "Contain suspicious traffic and data exposure"
+    ]
+  },
+  {
+    "id": "3.4",
+    "taught": [
+      "Troubleshoot PC security issues: Recognize malware and browser symptoms; Contain the device and restore trusted operation."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize malware and browser symptoms",
+      "Contain the device and restore trusted operation"
+    ]
+  },
+  {
+    "id": "4.1",
+    "taught": [
+      "Document and manage support work: Write clear ticket notes and severity; Track assets, changes, and knowledge records."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Write clear ticket notes and severity",
+      "Track assets, changes, and knowledge records"
+    ]
+  },
+  {
+    "id": "4.2",
+    "taught": [
+      "Manage a change: Document impact, risk and approvals; Schedule the work and plan a rollback."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Document impact, risk and approvals",
+      "Schedule the work and plan a rollback"
+    ]
+  },
+  {
+    "id": "4.3",
+    "taught": [
+      "Back up and restore a workstation: Compare full, incremental and differential backups; Restore a file and verify the result."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare full, incremental and differential backups",
+      "Restore a file and verify the result"
+    ]
+  },
+  {
+    "id": "4.4",
+    "taught": [
+      "Apply workplace safety procedures: Use ESD and electrical safety controls; Plan lifting, fire, and protective equipment."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Use ESD and electrical safety controls",
+      "Plan lifting, fire, and protective equipment"
+    ]
+  },
+  {
+    "id": "4.5",
+    "taught": [
+      "Manage environmental and power conditions: Dispose of equipment and supplies correctly; Control heat, dust, humidity, and power events."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Dispose of equipment and supplies correctly",
+      "Control heat, dust, humidity, and power events"
+    ]
+  },
+  {
+    "id": "4.6",
+    "taught": [
+      "Protect customer information and respect licenses: Handle private data and prohibited content; Check software licenses and preserve incident records."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Handle private data and prohibited content",
+      "Check software licenses and preserve incident records"
+    ]
+  },
+  {
+    "id": "4.7",
+    "taught": [
+      "Follow professional communication practices: Set expectations and explain technical work; Protect privacy and adapt communication to the user."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set expectations and explain technical work",
+      "Protect privacy and adapt communication to the user"
+    ]
+  },
+  {
+    "id": "4.8",
+    "taught": [
+      "Use scripting safely: Recognize script types and automation tasks; Review script effects before running."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize script types and automation tasks",
+      "Review script effects before running"
+    ]
+  },
+  {
+    "id": "4.9",
+    "taught": [
+      "Use remote access tools securely: Choose a remote access method for the task; Verify identity, consent, and secure session settings."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Choose a remote access method for the task",
+      "Verify identity, consent, and secure session settings"
+    ]
+  },
+  {
+    "id": "4.10",
+    "taught": [
+      "Use AI tools responsibly: Check AI output for accuracy and bias; Protect private data and follow usage policy."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Check AI output for accuracy and bias",
+      "Protect private data and follow usage policy"
+    ]
+  }
+]

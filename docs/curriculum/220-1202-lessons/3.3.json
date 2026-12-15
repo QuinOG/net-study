@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Recognize unsafe apps and device modifications",
+    "opening": "Treat unexpected installs, permissions, traffic and device modifications as security evidence.",
+    "paragraphs": [
+      "Record what changed and when, and follow the organization's mobile incident process.",
+      "Do not grant new permissions or erase a device to investigate. Preserve alert details and let the security team direct containment and recovery."
+    ],
+    "example": "A company tablet runs apps from an unknown store. The administrator checks device compliance before restoring access to work files.",
+    "question": "A user installed an APK sent in a text message. Since then, the phone shows a new accessibility service and an unfamiliar app has used 1.4 GB of mobile data overnight.",
+    "choices": [
+      "Open the app and grant its requested permissions to see whether usage stops",
+      "Record the app name, installation source, permissions, and data-use times",
+      "Uninstall the app and erase the phone before notifying anyone",
+      "Tell the user to keep using the phone on Wi-Fi while investigating later"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Granting permissions could expose more data and does not verify the app.",
+      "The unexpected source, accessibility access, and data spike are concrete indicators. Preserve those details and follow incident handling.",
+      "Erasing the phone can destroy evidence and skips the required incident route.",
+      "Wi-Fi does not contain a potentially compromised device or stop other access."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize unsafe apps and device modifications",
+      "items": [
+        {
+          "label": "Unknown app",
+          "detail": "Review source and permissions"
+        },
+        {
+          "label": "Rooted device",
+          "detail": "Check for bypassed platform controls"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Contain suspicious traffic and data exposure",
+    "opening": "Unexpected data transfers need prompt containment. Preserve the information the response team needs to investigate.",
+    "paragraphs": [
+      "Record what changed and when, and follow the organization's mobile incident process.",
+      "Do not grant new permissions or erase a device to investigate. Preserve alert details and let the security team direct containment and recovery."
+    ],
+    "example": "A phone starts uploading data while idle. IT restricts its corporate access and checks which app generated the traffic.",
+    "question": "A managed phone generates repeated connections to a domain flagged by the company filter. The user is traveling and needs the device for a client call in an hour.",
+    "choices": [
+      "Ask the user to delete browser history and continue working",
+      "Block all mobile data on the carrier account without notifying the incident team",
+      "Capture the alert and device identifiers",
+      "Disable the security filter so the user can finish the call"
+    ],
+    "answer": 2,
+    "feedback": [
+      "History deletion removes useful context and does not stop the connections.",
+      "A unilateral carrier change can disrupt service and bypass incident coordination.",
+      "The alert warrants prompt escalation. Security can direct containment while support maintains a safe way to reach the user.",
+      "Disabling the filter removes the control that detected the traffic."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Contain suspicious traffic and data exposure",
+      "items": [
+        {
+          "label": "Contain",
+          "detail": "Disconnect suspicious devices"
+        },
+        {
+          "label": "Escalate",
+          "detail": "Report possible data exposure"
+        }
+      ]
+    }
+  }
+]

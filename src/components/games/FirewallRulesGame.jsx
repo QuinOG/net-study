@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useContext, useRef, useCallback } from 'react';
-import { FiShield, FiCheck, FiX, FiArrowRight, FiPlus } from 'react-icons/fi';
+import {
+  FiArrowDown, FiArrowRight, FiArrowUp, FiCheck, FiPlus, FiRotateCcw, FiX,
+} from 'react-icons/fi';
 import '../../styles/games/FirewallRulesGame.css';
 import { UserContext } from '../../context/UserContext';
 import GameModeSelectScreen from '../ui/GameModeSelectScreen';
@@ -9,131 +11,178 @@ import SoundManager from '../../utils/SoundManager';
 import {
   PracticePlay, PracticeStatus, PracticeChip, PracticeQuestion, PracticeFeedback,
 } from '../ui/practice/PracticePlay';
-import { useNavigate } from '../../router';
+import { MAX_RULES, scorePolicy, validateRule } from './firewall/policy';
+import { getScenarioPool } from './firewall/scenarios';
+import { createRoundDeck } from './roundDeck';
+import { formatObjectives } from './objectives';
+
+const DIFFICULTIES = [
+  { id: 'easy', label: 'Easy', timeLimit: 180, scenarios: 3 },
+  { id: 'medium', label: 'Medium', timeLimit: 240, scenarios: 4 },
+  { id: 'hard', label: 'Hard', timeLimit: 300, scenarios: 5 },
+];
+
+const DIFFICULTY_LEVELS = Object.fromEntries(
+  DIFFICULTIES.map(level => [level.id.toUpperCase(), level]),
+);
+
+const EMPTY_DRAFT = {
+  action: '',
+  protocol: '',
+  port: '',
+  source: '',
+  destination: '',
+};
+
+const formatService = (protocol, port) => {
+  const proto = String(protocol || 'any').toUpperCase();
+  return port ? `${proto} ${port}` : proto;
+};
+
+const formatMatch = (ruleIndex) => (ruleIndex < 0 ? 'Default deny' : `Rule #${ruleIndex + 1}`);
 
 function FirewallRulesGame() {
   const { addXP, recordGameResult } = useContext(UserContext);
   const hasRecordedResultRef = useRef(false);
+  const decksRef = useRef({
+    configure: createRoundDeck(),
+    analyze: createRoundDeck(),
+  });
+  const promptRef = useRef(null);
+
   const [startTime, setStartTime] = useState(null);
   const [lastEarnedXP, setLastEarnedXP] = useState(0);
-  const navigate = useNavigate();
+  const [isNewRecord, setIsNewRecord] = useState(false);
   const [gameState, setGameState] = useState('setup'); // 'setup', 'playing', 'results'
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
-  const [selectedMode, setSelectedMode] = useState(null);
-  const [currentScenario, setCurrentScenario] = useState(null);
-  const [userRules, setUserRules] = useState([]);
-  const [score, setScore] = useState(0);
-  const [scenarioIndex, setScenarioIndex] = useState(0);
+  const [selectedMode, setSelectedMode] = useState(null); // 'configure' (timed) | 'analyze' (practice)
   const [scenarios, setScenarios] = useState([]);
+  const [scenarioIndex, setScenarioIndex] = useState(0);
+  const [userRules, setUserRules] = useState([]);
+  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [formError, setFormError] = useState('');
+  const [currentEvaluation, setCurrentEvaluation] = useState(null);
+  const [score, setScore] = useState(0);
   const [results, setResults] = useState([]);
   const [timeLeft, setTimeLeft] = useState(0);
   const [timerActive, setTimerActive] = useState(false);
-  
-  // Game statistics
+
   const [gameStats, setGameStats] = useState({
     bestScore: 0,
     gamesPlayed: 0,
     scenariosCompleted: 0,
-    successRate: '0%'
+    successRate: '0%',
   });
 
-  // Game modes for firewall rules
-  const gameModes = [
-    {
-      id: 'configure',
-      title: 'Configure Firewall',
-      description: 'Create firewall rules to secure networks based on requirements',
-      icon: <FiShield />,
-    },
-    {
-      id: 'analyze',
-      title: 'Analyze Traffic',
-      description: 'Analyze which traffic would be allowed or blocked by firewall rules',
-      icon: <FiShield />,
-    }
-  ];
+  const currentScenario = scenarios[scenarioIndex] || null;
+  const isTimedMode = selectedMode === 'configure';
 
-  // Difficulty levels
-  const difficulties = [
-    { id: 'easy', label: 'Easy', timeLimit: 180, scenarios: 3 },
-    { id: 'medium', label: 'Medium', timeLimit: 240, scenarios: 4 },
-    { id: 'hard', label: 'Hard', timeLimit: 300, scenarios: 5 }
-  ];
-
-  const difficultyLevels = Object.fromEntries(
-    difficulties.map(level => [level.id.toUpperCase(), level])
-  );
-
-  // Select game mode
   const handleModeSelect = (modeId) => {
     SoundManager.play('click');
     if (modeId === 'time-attack') {
-      // Time attack mode
       setSelectedMode('configure');
     } else if (modeId === 'practice') {
-      // Practice mode
       setSelectedMode('analyze');
     } else {
       setSelectedMode(modeId);
     }
   };
 
-  // Select difficulty
-  const handleDifficultySelect = (difficulty) => {
-    SoundManager.play('click');
-    setSelectedDifficulty(difficulty);
-    
-    // Generate scenarios based on mode and difficulty
-    const generatedScenarios = generateScenarios(selectedMode, difficulty);
-    setScenarios(generatedScenarios);
-    
-    // Start the game
+  const startRound = (mode, difficulty) => {
+    const level = DIFFICULTIES.find(d => d.id === difficulty) || DIFFICULTIES[0];
+    const pool = getScenarioPool(mode, level.id);
+    const drawn = decksRef.current[mode].draw(pool, level.scenarios);
+
     hasRecordedResultRef.current = false;
-    setLastEarnedXP(0);
-    setStartTime(Date.now());
-    setGameState('playing');
+    setSelectedDifficulty(level.id);
+    setScenarios(drawn);
     setScenarioIndex(0);
+    setUserRules((drawn[0]?.startingRules || []).map(rule => ({ ...rule })));
+    setDraft(EMPTY_DRAFT);
+    setFormError('');
+    setCurrentEvaluation(null);
     setScore(0);
     setResults([]);
-    setCurrentScenario(generatedScenarios[0]);
-    setUserRules([]);
-    
-    // Set timer based on difficulty
-    const difficultySettings = difficulties.find(d => d.id === difficulty);
-    setTimeLeft(difficultySettings.timeLimit);
-    setTimerActive(true);
+    setLastEarnedXP(0);
+    setIsNewRecord(false);
+    setStartTime(Date.now());
+    setGameState('playing');
+    setTimeLeft(level.timeLimit);
+    setTimerActive(mode === 'configure');
   };
 
-  // Generate dummy scenarios (in a real app, these would come from a database)
-  const generateScenarios = (mode, difficulty) => {
-    // This is a placeholder for demo purposes
-    // In a real app, you would have a database of scenarios or generate them dynamically
-    return Array(difficulties.find(d => d.id === difficulty).scenarios).fill().map((_, i) => ({
-      id: i,
-      title: `Scenario ${i + 1}`,
-      description: `This is a ${difficulty} level scenario for the ${mode} mode.`,
-      networkDiagram: null, // In a real app, this would be a network diagram
-      requirements: [
-        'Allow HTTP traffic on port 80',
-        'Block all incoming traffic on port 22 except from network 192.168.1.0/24',
-        'Allow all outgoing traffic'
-      ],
-      expectedRules: [
-        { action: 'allow', protocol: 'tcp', port: '80', source: 'any', destination: 'any' },
-        { action: 'deny', protocol: 'tcp', port: '22', source: '!192.168.1.0/24', destination: 'any' },
-        { action: 'allow', protocol: 'any', port: 'any', source: 'any', destination: 'any', direction: 'outbound' }
-      ]
-    }));
+  const handleDifficultySelect = (difficulty) => {
+    SoundManager.play('click');
+    startRound(selectedMode || 'configure', difficulty);
   };
 
-  // Add a new rule
-  const addRule = (rule) => {
-    setUserRules(prev => [...prev, rule]);
+  const handleDraftChange = (field, value) => {
+    setFormError('');
+    setDraft((prev) => {
+      const next = { ...prev, [field]: value };
+      if (field === 'protocol' && (value === 'icmp' || value === 'any')) {
+        next.port = 'any';
+      } else if (field === 'protocol' && prev.port === 'any') {
+        next.port = '';
+      }
+      return next;
+    });
   };
 
-  // Remove a rule
+  const handleAddRule = (event) => {
+    event?.preventDefault();
+    if (currentEvaluation) return;
+
+    if (userRules.length >= MAX_RULES) {
+      setFormError(`Use at most ${MAX_RULES} rules in one policy.`);
+      return;
+    }
+
+    const usesPorts = draft.protocol === 'tcp' || draft.protocol === 'udp';
+    const candidate = {
+      action: draft.action,
+      protocol: draft.protocol,
+      port: usesPorts ? (draft.port.trim() || 'any') : 'any',
+      source: draft.source.trim() || 'any',
+      destination: draft.destination.trim() || 'any',
+    };
+
+    const error = validateRule(candidate);
+    if (error) {
+      setFormError(error);
+      return;
+    }
+
+    SoundManager.play('click');
+    setUserRules(prev => [...prev, candidate]);
+    setDraft(EMPTY_DRAFT);
+    setFormError('');
+  };
+
+  const moveRule = (index, delta) => {
+    if (currentEvaluation) return;
+    const target = index + delta;
+    if (target < 0 || target >= userRules.length) return;
+    SoundManager.play('click');
+    setUserRules((prev) => {
+      const copy = [...prev];
+      [copy[index], copy[target]] = [copy[target], copy[index]];
+      return copy;
+    });
+  };
+
   const removeRule = (index) => {
+    if (currentEvaluation) return;
+    SoundManager.play('click');
     setUserRules(prev => prev.filter((_, i) => i !== index));
+    setFormError('');
+  };
+
+  const resetScenarioRules = () => {
+    if (currentEvaluation || !currentScenario) return;
+    SoundManager.play('click');
+    setUserRules((currentScenario.startingRules || []).map(rule => ({ ...rule })));
+    setFormError('');
   };
 
   const finishGame = useCallback((finalScore, finalResults) => {
@@ -146,16 +195,28 @@ function FirewallRulesGame() {
       selectedDifficulty === 'easy' ? 10 :
       selectedDifficulty === 'medium' ? 20 : 30;
     const scenarioCount = scenarios.length || 1;
-    const averageScore = finalScore / scenarioCount;
+    const averageScore = Math.round(finalScore / scenarioCount);
     const earnedXP = Math.round((averageScore * difficultyMultiplier) / 10);
     setLastEarnedXP(earnedXP);
     const durationMs = startTime ? Date.now() - startTime : 0;
-    const completedPerfect = finalResults.filter(r => r.scenarioScore >= 100).length;
+    const completedPerfect = finalResults.filter(r => r.scenarioScore === 100).length;
+
+    setGameStats((prev) => {
+      const nextBest = Math.max(prev.bestScore, averageScore);
+      const nextCompleted = prev.scenariosCompleted + finalResults.length;
+      setIsNewRecord(averageScore > prev.bestScore && averageScore > 0);
+      return {
+        bestScore: nextBest,
+        gamesPlayed: prev.gamesPlayed + 1,
+        scenariosCompleted: nextCompleted,
+        successRate: `${averageScore}%`,
+      };
+    });
 
     if (recordGameResult) {
       recordGameResult({
         gameSlug: 'firewall-rules',
-        score: Math.round(averageScore),
+        score: averageScore,
         correct: completedPerfect,
         total: scenarios.length,
         durationMs,
@@ -167,36 +228,60 @@ function FirewallRulesGame() {
     }
   }, [selectedDifficulty, scenarios.length, startTime, recordGameResult, addXP]);
 
-  // Submit solutions
   const handleSubmit = () => {
-    SoundManager.play('click');
+    if (!currentScenario || currentEvaluation) return;
+    const evaluation = scorePolicy(userRules, currentScenario);
+    SoundManager.play(evaluation.score === 100 ? 'correct' : 'incorrect');
 
-    // Evaluate solution (simplified scoring for demo)
-    // In a real app, this would do a more sophisticated comparison
-    const correctRuleCount = Math.min(userRules.length, currentScenario.expectedRules.length);
-    const scenarioScore = Math.round((correctRuleCount / currentScenario.expectedRules.length) * 100);
-    const nextScore = score + scenarioScore;
-    const nextResults = [...results, {
+    const entry = {
+      scenarioId: currentScenario.id,
       scenarioTitle: currentScenario.title,
-      scenarioScore,
+      scenarioScore: evaluation.score,
+      evaluation,
       userRules,
-      expectedRules: currentScenario.expectedRules
-    }];
+    };
 
-    setResults(nextResults);
-    setScore(nextScore);
-
-    // Move to next scenario or show results
-    if (scenarioIndex < scenarios.length - 1) {
-      setScenarioIndex(prev => prev + 1);
-      setCurrentScenario(scenarios[scenarioIndex + 1]);
-      setUserRules([]);
-    } else {
-      finishGame(nextScore, nextResults);
-    }
+    setCurrentEvaluation(evaluation);
+    setResults(prev => [...prev, entry]);
+    setScore(prev => prev + evaluation.score);
   };
 
-  // Timer effect
+  const handleNextScenario = useCallback(() => {
+    if (!currentEvaluation) return;
+    SoundManager.play('click');
+
+    if (scenarioIndex < scenarios.length - 1) {
+      const nextIndex = scenarioIndex + 1;
+      setScenarioIndex(nextIndex);
+      setUserRules((scenarios[nextIndex]?.startingRules || []).map(rule => ({ ...rule })));
+      setDraft(EMPTY_DRAFT);
+      setFormError('');
+      setCurrentEvaluation(null);
+      requestAnimationFrame(() => {
+        if (promptRef.current) {
+          promptRef.current.tabIndex = -1;
+          promptRef.current.focus({ preventScroll: true });
+        }
+      });
+    } else {
+      finishGame(score, results);
+    }
+  }, [currentEvaluation, scenarioIndex, scenarios, score, results, finishGame]);
+
+  useEffect(() => {
+    if (gameState !== 'playing' || !currentEvaluation) return undefined;
+    const onKeyDown = (event) => {
+      const tag = event.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'summary') return;
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        handleNextScenario();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [gameState, currentEvaluation, handleNextScenario]);
+
   useEffect(() => {
     let timer;
     if (timerActive && timeLeft > 0) {
@@ -204,24 +289,24 @@ function FirewallRulesGame() {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (timerActive && timeLeft === 0) {
-      const totalFromResults = results.reduce((acc, result) => acc + result.scenarioScore, 0);
-      finishGame(totalFromResults, results);
+      finishGame(score, results);
     }
 
     return () => clearTimeout(timer);
-  }, [timerActive, timeLeft, results, finishGame]);
+  }, [timerActive, timeLeft, score, results, finishGame]);
 
-  // Reset game
   const resetGame = () => {
     SoundManager.play('click');
     setGameState('setup');
     setSelectedMode(null);
     setSelectedDifficulty(null);
-    setCurrentScenario(null);
-    setUserRules([]);
-    setScore(0);
-    setScenarioIndex(0);
     setScenarios([]);
+    setScenarioIndex(0);
+    setUserRules([]);
+    setDraft(EMPTY_DRAFT);
+    setFormError('');
+    setCurrentEvaluation(null);
+    setScore(0);
     setResults([]);
     setTimeLeft(0);
     setTimerActive(false);
@@ -232,13 +317,13 @@ function FirewallRulesGame() {
       <DifficultySelectScreen
         topic="Firewall rules"
         gameStats={gameStats}
-        difficultyLevels={difficultyLevels}
+        difficultyLevels={DIFFICULTY_LEVELS}
         onSelectDifficulty={(difficulty) => handleDifficultySelect(difficulty.toLowerCase())}
         onBackClick={() => setSelectedMode(null)}
       />
     ) : (
       <GameModeSelectScreen
-        practiceDescription="Analyze firewall rules in a timed round."
+        practiceDescription="Audit and repair existing firewall policies at your own pace."
         topic="Firewall rules"
         gameStats={gameStats}
         onTimeAttackSelect={() => handleModeSelect('time-attack')}
@@ -248,29 +333,29 @@ function FirewallRulesGame() {
   }
 
   if (gameState === 'results') {
+    const scenarioCount = scenarios.length || 1;
+    const averageScore = Math.round(score / scenarioCount);
+    const perfectCount = results.filter(r => r.scenarioScore === 100).length;
     return (
       <GameEndScreen
         gameTitle="Firewall Rules Game"
-        score={Math.round(score / scenarios.length)}
-        bestScore={100} // Using 100 as best score (perfect percentage)
+        score={averageScore}
+        bestScore={Math.max(gameStats.bestScore, averageScore)}
         xpEarned={lastEarnedXP}
-        correctAnswers={Math.round(score / scenarios.length)}
-        totalAttempts={100} // Using 100 as total attempts (percentage)
-        bestStreak={1} // This game doesn't track streaks, set to 1
-        isNewHighScore={score / scenarios.length === 100} // Perfect score is new high score
-        onPlayAgain={() => handleDifficultySelect(selectedDifficulty)}
+        correctAnswers={perfectCount}
+        totalAttempts={scenarios.length}
+        bestStreak={1}
+        isNewHighScore={isNewRecord}
+        onPlayAgain={() => startRound(selectedMode, selectedDifficulty)}
         onBackToMenu={resetGame}
       />
     );
   }
 
-  const level = difficulties.find(d => d.id === selectedDifficulty) || difficulties[0];
-  const lastResult = results[results.length - 1];
-  const lastMatched = lastResult
-    ? Math.min(lastResult.userRules.length, lastResult.expectedRules.length)
-    : 0;
+  const level = DIFFICULTIES.find(d => d.id === selectedDifficulty) || DIFFICULTIES[0];
   const isLast = scenarioIndex >= scenarios.length - 1;
-  const ruleColumns = ['Action', 'Protocol', 'Port', 'Source', 'Destination'];
+  const usesPorts = draft.protocol === '' || draft.protocol === 'tcp' || draft.protocol === 'udp';
+  const passedFlows = currentEvaluation ? currentEvaluation.flows.filter(f => f.ok).length : 0;
 
   return (
     <PracticePlay
@@ -278,161 +363,324 @@ function FirewallRulesGame() {
       label="Firewall rules challenge"
       status={(
         <PracticeStatus
-          isTimeAttack
-          modeLabel={`${selectedMode === 'analyze' ? 'Practice' : 'Time attack'} · ${level.label}`}
-          timeRemaining={timeLeft}
+          isTimeAttack={isTimedMode}
+          modeLabel={`${selectedMode === 'analyze' ? 'Audit practice' : 'Configure timed'} · ${level.label}`}
+          timeRemaining={isTimedMode ? timeLeft : undefined}
           timeLimit={level.timeLimit}
         >
           <PracticeChip tone="muted">Scenario {scenarioIndex + 1} of {scenarios.length}</PracticeChip>
           <PracticeChip>
-            {score} points
+            {Math.round(score / Math.max(results.length, 1))}% avg
           </PracticeChip>
         </PracticeStatus>
       )}
       footer={(
         <PracticeFeedback
-          state={lastResult ? (lastResult.scenarioScore >= 100 ? 'correct' : 'incorrect') : 'idle'}
-          idleText="Add a rule for each requirement, then submit."
-          icon={lastResult && (
-            <span className="pp-feedback__badge">{lastResult.scenarioScore >= 100 ? <FiCheck /> : <FiX />}</span>
+          state={currentEvaluation ? (currentEvaluation.score === 100 ? 'correct' : 'incorrect') : 'idle'}
+          idleText={selectedMode === 'analyze'
+            ? 'Review the starting rules, fix order or scope, then submit to test traffic.'
+            : 'Rules match top to bottom with an implicit default deny. Add rules, then submit.'}
+          icon={currentEvaluation && (
+            <span className="pp-feedback__badge">
+              {currentEvaluation.score === 100 ? <FiCheck /> : <FiX />}
+            </span>
           )}
-          announce={false}
-          meta={lastResult && `${lastResult.scenarioTitle} · ${lastResult.scenarioScore}% · Scored by rule count only`}
+          meta={currentEvaluation && `${currentScenario?.title} · ${formatObjectives(currentScenario?.objectives || [])}`}
+          onNext={currentEvaluation ? handleNextScenario : undefined}
+          nextLabel={isLast ? 'See results' : 'Next scenario'}
         >
-          {lastResult && (lastResult.scenarioScore >= 100
-            ? <>Complete. You added <strong>{lastResult.userRules.length} rules</strong> for {lastResult.expectedRules.length} requirements.</>
-            : <>You added <em>{lastMatched} of {lastResult.expectedRules.length} rules</em>. Each requirement needs <strong>its own rule</strong>.</>)}
+          {currentEvaluation && (currentEvaluation.score === 100 ? (
+            <>
+              <strong>Score: 100%.</strong> Every required flow passed and all unwanted traffic stayed blocked.
+              {' '}{currentScenario?.lesson}
+            </>
+          ) : (
+            <>
+              <strong>Score: {currentEvaluation.score}%</strong> ({passedFlows} of {currentEvaluation.flows.length} checks passed).
+              {currentEvaluation.blockedRequired > 0 && ` ${currentEvaluation.blockedRequired} required blocked.`}
+              {currentEvaluation.allowedUnwanted > 0 && ` ${currentEvaluation.allowedUnwanted} unwanted allowed.`}
+              {' '}{currentScenario?.lesson}
+            </>
+          ))}
         </PracticeFeedback>
       )}
     >
       {currentScenario && (
         <PracticeQuestion
-          label={currentScenario.title}
-          prompt="Write rules that meet every requirement"
+          label={`${currentScenario.title} · ${formatObjectives(currentScenario.objectives)}`}
+          prompt={selectedMode === 'analyze'
+            ? 'Audit and fix the firewall policy'
+            : 'Build a least-privilege firewall policy'}
+          promptRef={promptRef}
           size="md"
         >
-          <p className="fw-play__brief">{currentScenario.description}</p>
+          <p className="fw-play__brief">{currentScenario.brief}</p>
 
-          {currentScenario.networkDiagram && (
-            <figure className="fw-play__diagram">
-              <img src={currentScenario.networkDiagram} alt="Network diagram for this scenario" />
-            </figure>
-          )}
+          <section className="fw-play__panel" aria-labelledby="fw-hosts">
+            <h2 id="fw-hosts" className="fw-play__heading">Network addresses</h2>
+            <dl className="fw-play__hosts">
+              {currentScenario.hosts.map(([name, address]) => (
+                <div key={name} className="fw-play__host">
+                  <dt>{name}</dt>
+                  <dd><code>{address}</code></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
           <section className="fw-play__panel" aria-labelledby="fw-requirements">
-            <h2 id="fw-requirements" className="fw-play__heading">Requirements</h2>
+            <h2 id="fw-requirements" className="fw-play__heading">Policy requirements</h2>
             <ol className="fw-play__reqs">
               {currentScenario.requirements.map((req, index) => (
-                <li key={index}><span className="fw-play__num" aria-hidden="true">{index + 1}</span>{req}</li>
+                <li key={req}>
+                  <span className="fw-play__num" aria-hidden="true">{index + 1}</span>
+                  <span>{req}</span>
+                </li>
               ))}
             </ol>
           </section>
 
           <section className="fw-play__panel" aria-labelledby="fw-rules">
-            <h2 id="fw-rules" className="fw-play__heading">
-              Your rules <span className="fw-play__count">{userRules.length}</span>
-            </h2>
-            {userRules.length === 0 ? (
-              <p className="fw-play__empty">No rules yet. Add one below.</p>
-            ) : (
-              <table className="fw-play__table">
-                <thead>
-                  <tr>
-                    {ruleColumns.map(col => <th key={col} scope="col">{col}</th>)}
-                    <th scope="col"><span className="pp-sr">Remove</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {userRules.map((rule, index) => (
-                    <tr key={index}>
+            <div className="fw-play__panel-head">
+              <h2 id="fw-rules" className="fw-play__heading">
+                Active policy <span className="fw-play__count">{userRules.length}/{MAX_RULES}</span>
+              </h2>
+              {!currentEvaluation && (userRules.length > 0 || (currentScenario.startingRules?.length > 0)) && (
+                <button
+                  type="button"
+                  className="fw-play__reset"
+                  onClick={resetScenarioRules}
+                >
+                  <FiRotateCcw aria-hidden="true" />
+                  {selectedMode === 'analyze' ? 'Reset starting rules' : 'Clear rules'}
+                </button>
+              )}
+            </div>
+            <p className="fw-play__order-note">
+              Evaluated top to bottom. The first matching rule decides; unmatched traffic hits default deny.
+            </p>
+            <table className="fw-play__table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Protocol</th>
+                  <th scope="col">Port</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Destination</th>
+                  <th scope="col"><span className="pp-sr">Rule controls</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {userRules.map((rule, index) => {
+                  const isUnused = currentEvaluation?.unusedRules?.includes(index);
+                  return (
+                    <tr key={`${index}-${rule.action}-${rule.protocol}-${rule.source}-${rule.destination}-${rule.port}`} className={isUnused ? 'is-unused' : undefined}>
+                      <td data-label="Order">{index + 1}</td>
                       <td data-label="Action">
                         <span className={`fw-play__action ${rule.action === 'deny' ? 'is-deny' : 'is-allow'}`}>
-                          {rule.action || 'none'}
+                          {rule.action}
                         </span>
+                        {isUnused && <span className="fw-play__unused-tag">Unused</span>}
                       </td>
-                      <td data-label="Protocol">{rule.protocol || 'none'}</td>
+                      <td data-label="Protocol">{rule.protocol.toUpperCase()}</td>
                       <td data-label="Port">{rule.port}</td>
                       <td data-label="Source">{rule.source}</td>
                       <td data-label="Destination">{rule.destination}</td>
-                      <td className="fw-play__remove-cell">
-                        <button
-                          type="button"
-                          className="fw-play__remove"
-                          onClick={() => removeRule(index)}
-                          aria-label={`Remove rule ${index + 1}`}
-                        >
-                          <FiX aria-hidden="true" />
-                        </button>
+                      <td className="fw-play__controls-cell">
+                        <div className="fw-play__controls">
+                          <button
+                            type="button"
+                            className="fw-play__icon-btn"
+                            onClick={() => moveRule(index, -1)}
+                            disabled={Boolean(currentEvaluation) || index === 0}
+                            aria-label={`Move rule ${index + 1} up`}
+                          >
+                            <FiArrowUp aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            className="fw-play__icon-btn"
+                            onClick={() => moveRule(index, 1)}
+                            disabled={Boolean(currentEvaluation) || index === userRules.length - 1}
+                            aria-label={`Move rule ${index + 1} down`}
+                          >
+                            <FiArrowDown aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            className="fw-play__remove"
+                            onClick={() => removeRule(index)}
+                            disabled={Boolean(currentEvaluation)}
+                            aria-label={`Remove rule ${index + 1}`}
+                          >
+                            <FiX aria-hidden="true" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+                  );
+                })}
+                <tr className="fw-play__default-row">
+                  <td data-label="Order">Default</td>
+                  <td data-label="Action">
+                    <span className="fw-play__action is-deny">Deny</span>
+                  </td>
+                  <td data-label="Protocol">ANY</td>
+                  <td data-label="Port">any</td>
+                  <td data-label="Source">any</td>
+                  <td data-label="Destination">any</td>
+                  <td className="fw-play__controls-cell">
+                    <span className="fw-play__implicit">Implicit</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </section>
 
-          <section className="fw-play__panel fw-play__panel--form" aria-labelledby="fw-add">
-            <h2 id="fw-add" className="fw-play__heading">Add a rule</h2>
-            <div className="fw-play__fields">
-              <label className="fw-play__field">
-                <span>Action</span>
-                <select id="action" defaultValue="">
-                  <option value="" disabled>Choose</option>
-                  <option value="allow">Allow</option>
-                  <option value="deny">Deny</option>
-                </select>
-              </label>
-              <label className="fw-play__field">
-                <span>Protocol</span>
-                <select id="protocol" defaultValue="">
-                  <option value="" disabled>Choose</option>
-                  <option value="tcp">TCP</option>
-                  <option value="udp">UDP</option>
-                  <option value="icmp">ICMP</option>
-                  <option value="any">Any</option>
-                </select>
-              </label>
-              <label className="fw-play__field">
-                <span>Port</span>
-                <input type="text" id="port" placeholder="80, 443, any" autoComplete="off" />
-              </label>
-              <label className="fw-play__field">
-                <span>Source</span>
-                <input type="text" id="source" placeholder="192.168.1.0/24, any" autoComplete="off" />
-              </label>
-              <label className="fw-play__field">
-                <span>Destination</span>
-                <input type="text" id="destination" placeholder="any" autoComplete="off" />
-              </label>
-            </div>
+          {!currentEvaluation && (
+            <section className="fw-play__panel fw-play__panel--form" aria-labelledby="fw-add">
+              <h2 id="fw-add" className="fw-play__heading">Add a rule</h2>
+              <form onSubmit={handleAddRule} noValidate>
+                <div className="fw-play__fields">
+                  <label className="fw-play__field">
+                    <span>Action</span>
+                    <select
+                      id="action"
+                      value={draft.action}
+                      onChange={e => handleDraftChange('action', e.target.value)}
+                    >
+                      <option value="" disabled>Choose</option>
+                      <option value="allow">Allow</option>
+                      <option value="deny">Deny</option>
+                    </select>
+                  </label>
+                  <label className="fw-play__field">
+                    <span>Protocol</span>
+                    <select
+                      id="protocol"
+                      value={draft.protocol}
+                      onChange={e => handleDraftChange('protocol', e.target.value)}
+                    >
+                      <option value="" disabled>Choose</option>
+                      <option value="tcp">TCP</option>
+                      <option value="udp">UDP</option>
+                      <option value="icmp">ICMP</option>
+                      <option value="any">Any</option>
+                    </select>
+                  </label>
+                  <label className="fw-play__field">
+                    <span>Port</span>
+                    <input
+                      type="text"
+                      id="port"
+                      value={usesPorts ? draft.port : 'any'}
+                      disabled={!usesPorts}
+                      onChange={e => handleDraftChange('port', e.target.value)}
+                      placeholder="443, 80,443, any"
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="fw-play__field">
+                    <span>Source</span>
+                    <input
+                      type="text"
+                      id="source"
+                      value={draft.source}
+                      onChange={e => handleDraftChange('source', e.target.value)}
+                      placeholder="10.10.1.0/24, any"
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="fw-play__field">
+                    <span>Destination</span>
+                    <input
+                      type="text"
+                      id="destination"
+                      value={draft.destination}
+                      onChange={e => handleDraftChange('destination', e.target.value)}
+                      placeholder="10.10.50.10, any"
+                      autoComplete="off"
+                    />
+                  </label>
+                </div>
+                {formError && (
+                  <p className="fw-play__error" role="alert">{formError}</p>
+                )}
+                <button type="submit" className="fw-play__add">
+                  <FiPlus aria-hidden="true" /> Add rule
+                </button>
+              </form>
+            </section>
+          )}
+
+          {currentEvaluation && (
+            <section className="fw-play__panel fw-play__panel--eval" aria-labelledby="fw-eval">
+              <h2 id="fw-eval" className="fw-play__heading">
+                Traffic test results
+                <span className="fw-play__count">{passedFlows}/{currentEvaluation.flows.length}</span>
+              </h2>
+              {currentEvaluation.unusedRules.length > 0 && (
+                <p className="fw-play__warn">
+                  Shadowed or unused {currentEvaluation.unusedRules.length === 1 ? 'rule' : 'rules'}:
+                  {' '}
+                  {currentEvaluation.unusedRules.map(i => `#${i + 1}`).join(', ')}.
+                  {' '}Check whether an earlier rule already matches the same traffic.
+                </p>
+              )}
+              <ul className="fw-play__flows">
+                {currentEvaluation.flows.map((flow, index) => (
+                  <li key={`${flow.name}-${index}`} className={`fw-play__flow ${flow.ok ? 'is-pass' : 'is-fail'}`}>
+                    <div className="fw-play__flow-head">
+                      <span className="fw-play__flow-status" aria-label={flow.ok ? 'Passed' : 'Failed'}>
+                        {flow.ok ? <FiCheck aria-hidden="true" /> : <FiX aria-hidden="true" />}
+                      </span>
+                      <strong className="fw-play__flow-name">{flow.name}</strong>
+                      <code className="fw-play__flow-tuple">
+                        {flow.source} -&gt; {flow.destination} ({formatService(flow.protocol, flow.port)})
+                      </code>
+                    </div>
+                    <div className="fw-play__flow-meta">
+                      <span>Expected: <b>{flow.expect}</b></span>
+                      <span>Actual: <b>{flow.action}</b> ({formatMatch(flow.ruleIndex)})</span>
+                    </div>
+                    <p className="fw-play__flow-why">{flow.why}</p>
+                  </li>
+                ))}
+              </ul>
+
+              {currentEvaluation.score < 100 && (
+                <details className="fw-play__ref">
+                  <summary>View reference policy</summary>
+                  <ol className="fw-play__ref-list">
+                    {currentScenario.reference.map((rule, index) => (
+                      <li key={index}>
+                        <code>
+                          {rule.action.toUpperCase()} {rule.protocol.toUpperCase()} {rule.source} -&gt; {rule.destination} port {rule.port}
+                        </code>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </section>
+          )}
+
+          {!currentEvaluation && (
             <button
               type="button"
-              className="fw-play__add"
-              onClick={() => addRule({
-                action: document.getElementById('action').value,
-                protocol: document.getElementById('protocol').value,
-                port: document.getElementById('port').value || 'any',
-                source: document.getElementById('source').value || 'any',
-                destination: document.getElementById('destination').value || 'any'
-              })}
+              className="fw-play__submit"
+              onClick={handleSubmit}
+              disabled={userRules.length === 0}
             >
-              <FiPlus aria-hidden="true" /> Add rule
+              Submit policy
+              <FiArrowRight aria-hidden="true" />
             </button>
-          </section>
-
-          <button
-            type="button"
-            className="fw-play__submit"
-            onClick={handleSubmit}
-            disabled={userRules.length === 0}
-          >
-            {isLast ? 'Submit and finish' : 'Submit and next scenario'}
-            <FiArrowRight aria-hidden="true" />
-          </button>
+          )}
         </PracticeQuestion>
       )}
     </PracticePlay>
   );
 }
 
-export default FirewallRulesGame; 
+export default FirewallRulesGame;

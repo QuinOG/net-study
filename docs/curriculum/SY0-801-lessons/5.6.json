@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Match training to role and risk",
+    "opening": "Training can be onboarding, ongoing, targeted, or corrective.",
+    "paragraphs": [
+      "Match it to role and observed risk.",
+      "Finance staff benefit from payment verification practice. Support staff need identity verification examples that reflect their actual help desk decisions."
+    ],
+    "example": "Payroll staff practice calling a known number to verify payment changes.",
+    "question": "Accounts payable staff accepted a fraudulent request to change bank details. Which training should follow?",
+    "choices": [
+      "Targeted payment-change verification",
+      "Generic course without examples",
+      "Firewall training for engineers",
+      "One-time welcome video"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use baseline onboarding for organization-wide duties, recurring refreshers for durable habits, targeted instruction for a role-specific threat, and corrective coaching after an observed gap.",
+      "A general refresher misses the failed approval step.",
+      "Network engineers do not approve bank changes.",
+      "Existing staff need to rehearse the verification step."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Match training to role and risk",
+      "items": [
+        {
+          "label": "Role",
+          "detail": "Teach tasks relevant to job duties"
+        },
+        {
+          "label": "Risk",
+          "detail": "Focus practice on likely harmful mistakes"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose a useful delivery method",
+    "opening": "Delivery can use an LMS, portal, group session, or individual coaching.",
+    "paragraphs": [
+      "Choose by access and evidence needs.",
+      "Use a brief reminder for a familiar rule and guided rehearsal for a multi-step task. Make the delivery method accessible to the intended staff."
+    ],
+    "example": "Staff complete a short module asynchronously and consult a reference page.",
+    "question": "A company must train staff across six time zones within a week and produce completion records. Which method scales best?",
+    "choices": [
+      "Asynchronous trackable LMS module",
+      "One local live meeting",
+      "Untracked poster",
+      "Individual session for everyone"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Choose delivery based on audience, access, complexity, practice needs, and evidence.",
+      "One meeting excludes some shifts.",
+      "A poster cannot show individual completion.",
+      "Individual sessions consume scarce instructor time."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose a useful delivery method",
+      "items": [
+        {
+          "label": "Audience",
+          "detail": "Fit format to learner access and role"
+        },
+        {
+          "label": "Practice",
+          "detail": "Use exercises for observable skills"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Teach reporting and safe handling",
+    "opening": "Awareness teaches staff to pause, report through approved channels, and follow security guidance.",
+    "paragraphs": [
+      "Give staff one clear reporting channel and explain what information to include. Prompt reporting is useful even when the employee is unsure.",
+      "Keep sensitive records inside approved systems. A ticket can reference a protected file without copying private data into a wider audience."
+    ],
+    "example": "The employee reports the message using the mail client's security button and waits.",
+    "question": "An employee receives an unexpected invoice attachment from an unfamiliar sender. What first action should the awareness program recommend?",
+    "choices": [
+      "Report without opening the attachment",
+      "Forward it to coworkers",
+      "Reply asking for proof",
+      "Upload to public scanner"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Teach a repeatable response: pause, avoid opening or forwarding suspicious content, use the approved reporting button or help-desk route, preserve the original message when possible, and wait for security guidance.",
+      "Forwarding spreads the suspicious file.",
+      "A reply goes back to the unverified sender.",
+      "A public upload may expose sensitive invoice data."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Teach reporting and safe handling",
+      "items": [
+        {
+          "label": "Report",
+          "detail": "Give learners a clear escalation route"
+        },
+        {
+          "label": "Handle",
+          "detail": "Practice protecting sensitive information"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Measure behavior and improve training",
+    "opening": "Useful metrics measure desired behavior and help teams improve training where gaps remain.",
+    "paragraphs": [
+      "Course completion measures participation. A change in reporting speed or error frequency measures behavior.",
+      "Compare similar groups over consistent periods. Higher report counts can mean better recognition, so examine report quality alongside volume."
+    ],
+    "example": "The team compares median reporting time before and after a targeted lesson.",
+    "question": "The goal of a phishing exercise is faster reporting. Which measure should the team compare across exercises?",
+    "choices": [
+      "Median time from delivery to employee report",
+      "Number of slides",
+      "Company headcount",
+      "Number of reminders"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Choose a metric that reflects the intended behavior, define its numerator, denominator, time window, and data source, then compare comparable groups or periods.",
+      "Slide count measures training volume.",
+      "Headcount does not capture response speed.",
+      "Reminder count measures outreach."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Measure behavior and improve training",
+      "items": [
+        {
+          "label": "Measure",
+          "detail": "Track reporting and risky actions"
+        },
+        {
+          "label": "Improve",
+          "detail": "Adjust lessons using observed outcomes"
+        }
+      ]
+    }
+  }
+]

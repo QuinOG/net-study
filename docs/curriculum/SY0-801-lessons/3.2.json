@@ -1,0 +1,151 @@
+[
+  {
+    "title": "Place assets in security zones",
+    "opening": "A security zone groups systems with similar trust and access needs.",
+    "paragraphs": [
+      "Put public systems in a screened subnet or DMZ, internal databases in a restricted zone, and management interfaces on a dedicated administration network. Example: a full-tunnel VPN routes all client traffic through the organization, while split tunneling sends only selected work traffic through it; choose based on monitoring and bandwidth policy. SSE can combine secure web gateway, cloud access security broker, and zero-trust network access; select components based on web, SaaS, and private-app needs. Diverse vendors or implementations can reduce common-mode failure, but require staff able to maintain them.",
+      "Review zone rules and logs. Remove unused paths and document exceptions. Device diversity can reduce the chance that one flaw affects every system, but increases support and integration needs."
+    ],
+    "example": "For a public web server and payroll database, permit only the required application query from the DMZ. Require administrators to use a managed jump host and block internet and workstation access to the database.",
+    "question": "A public web server, payroll database, and management interface must be placed to contain a web server compromise. Which layout is best?",
+    "choices": [
+      "Place all three on an internet-facing subnet and use strong passwords.",
+      "Web in a DMZ, database in a restricted zone with one application flow, management on an admin network.",
+      "Put the database beside user workstations and block only internet ingress.",
+      "Put web and database in one unrestricted zone, but isolate management."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Place all three on an internet-facing subnet and use strong passwords. This does not satisfy the scenario because it ignores a required security or business constraint. A security zone groups systems with similar trust and access needs. Put public systems in a screened subnet or DMZ, internal databases in a restricted zone, and management interfaces on a dedicated administration network.",
+      "Correct. For a public web server and payroll database, permit only the required application query from the DMZ. Require administrators to use a managed jump host and block internet and workstation access to the database.",
+      "Not the best choice. Put the database beside user workstations and block only internet ingress. This does not satisfy the scenario because it ignores a required security or business constraint. A security zone groups systems with similar trust and access needs. Put public systems in a screened subnet or DMZ, internal databases in a restricted zone, and management interfaces on a dedicated administration network.",
+      "Not the best choice. Put web and database in one unrestricted zone, but isolate management. This does not satisfy the scenario because it ignores a required security or business constraint. A security zone groups systems with similar trust and access needs. Put public systems in a screened subnet or DMZ, internal databases in a restricted zone, and management interfaces on a dedicated administration network."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Place assets in security zones",
+      "items": [
+        {
+          "label": "Zone",
+          "detail": "Group assets by trust and sensitivity"
+        },
+        {
+          "label": "Boundary",
+          "detail": "Control traffic crossing between zones"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply Zero Trust checks",
+    "opening": "Zero Trust evaluates each request using identity, device, application, and context.",
+    "paragraphs": [
+      "Authentication establishes who the user is. It does not prove that a device is managed or healthy, or authorize every application.",
+      "Application access control grants only requested applications and actions. Use least privilege and re-evaluate access when risk changes. A VPN protects a network path but does not replace device checks or application authorization."
+    ],
+    "example": "If a consultant passes MFA but the laptop misses updates, block finance access and allow only a restricted update service. Recheck health before granting the finance role.",
+    "question": "A consultant passes MFA from a managed laptop that missed required updates. What should policy do?",
+    "choices": [
+      "Grant full network access because MFA proves the device is safe.",
+      "Skip device checks because the laptop is company-owned.",
+      "Check device inventory and health, allow restricted remediation, then authorize only the finance role.",
+      "Permanently deny remote access because a missed update proves malicious intent."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Not the best choice. Grant full network access because MFA proves the device is safe. This does not satisfy the scenario because it ignores a required security or business constraint. Zero Trust evaluates each request using identity, device, application, and context. Authentication establishes who the user is. It does not prove that a device is managed or healthy, or authorize every application.",
+      "Not the best choice. Skip device checks because the laptop is company-owned. This does not satisfy the scenario because it ignores a required security or business constraint. Zero Trust evaluates each request using identity, device, application, and context. Authentication establishes who the user is. It does not prove that a device is managed or healthy, or authorize every application.",
+      "Correct. If a consultant passes MFA but the laptop misses updates, block finance access and allow only a restricted update service. Recheck health before granting the finance role.",
+      "Not the best choice. Permanently deny remote access because a missed update proves malicious intent. This does not satisfy the scenario because it ignores a required security or business constraint. Zero Trust evaluates each request using identity, device, application, and context. Authentication establishes who the user is. It does not prove that a device is managed or healthy, or authorize every application."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply Zero Trust checks",
+      "items": [
+        {
+          "label": "Every request",
+          "detail": "Verify identity device and context"
+        },
+        {
+          "label": "Narrow access",
+          "detail": "Grant only required resources"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Control remote and service access",
+    "opening": "A VPN creates an encrypted tunnel over an untrusted network, but users still need authentication and authorization.",
+    "paragraphs": [
+      "Remote access should expose only required services. Broad routes can expand what an endpoint can reach.",
+      "SFTP or an approved transfer method protects files in transit when configured with authenticated keys or certificates. End-to-end encrypted messaging limits who can read message contents. Security Service Edge (SSE) can apply cloud-delivered access controls, but identity policy remains essential.",
+      "A security service edge can combine a secure web gateway for browsing, a cloud access security broker for SaaS data policies and Zero Trust network access for private apps. A remote office gains consistent policy but depends on connectivity to the service. Test what users can reach during an outage."
+    ],
+    "example": "For an outage, provide administrators a separately protected console path. Give a partner a dedicated transfer account and directory, disable interactive shell access, verify file integrity, and review logs.",
+    "question": "A carrier outage prevents firewall administration. A partner needs secure file exchange. What design best meets both needs?",
+    "choices": [
+      "Expose the console and file server to the internet with long passwords.",
+      "Give the partner an administrator VPN account.",
+      "Use encrypted messaging as the only way to administer during an outage.",
+      "Protect a separate out-of-band console path and give the partner a restricted transfer account."
+    ],
+    "answer": 3,
+    "feedback": [
+      "Not the best choice. Expose the console and file server to the internet with long passwords. This does not satisfy the scenario because it ignores a required security or business constraint. A VPN creates an encrypted tunnel over an untrusted network, but users still need authentication and authorization. Remote access should expose only required services. Broad routes can expand what an endpoint can reach.",
+      "Not the best choice. Give the partner an administrator VPN account. This does not satisfy the scenario because it ignores a required security or business constraint. A VPN creates an encrypted tunnel over an untrusted network, but users still need authentication and authorization. Remote access should expose only required services. Broad routes can expand what an endpoint can reach.",
+      "Not the best choice. Use encrypted messaging as the only way to administer during an outage. This does not satisfy the scenario because it ignores a required security or business constraint. A VPN creates an encrypted tunnel over an untrusted network, but users still need authentication and authorization. Remote access should expose only required services. Broad routes can expand what an endpoint can reach.",
+      "Correct. For an outage, provide administrators a separately protected console path. Give a partner a dedicated transfer account and directory, disable interactive shell access, verify file integrity, and review logs."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Control remote and service access",
+      "items": [
+        {
+          "label": "Remote access",
+          "detail": "Require protected verified connection"
+        },
+        {
+          "label": "Service identity",
+          "detail": "Limit machine account permissions"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Manage identities and failure modes",
+    "opening": "A Group Managed Service Account (gMSA) lets supported domain services obtain and rotate credentials without administrators distributing a shared password.",
+    "paragraphs": [
+      "Restrict its rights and the hosts that may use it.",
+      "Plan for identity service failure. Systems should fail in a way that protects data and limits access. Define tested emergency access with oversight instead of silently allowing unrestricted access."
+    ],
+    "example": "Replace a shared administrator credential with a restricted gMSA where supported. Remove stale memberships and test application behavior if identity services fail.",
+    "question": "Twelve servers use one permanent domain administrator password, and former project admins retain access. What is the best remediation?",
+    "choices": [
+      "Use a restricted gMSA, remove excess rights and stale memberships, and test a controlled failure path.",
+      "Rotate the shared password monthly and retain all memberships for emergencies.",
+      "Disable identity services so applications use local administrators during outages.",
+      "Create a domain administrator account for each server and leave old access unchanged."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Replace a shared administrator credential with a restricted gMSA where supported. Remove stale memberships and test application behavior if identity services fail.",
+      "Not the best choice. Rotate the shared password monthly and retain all memberships for emergencies. This does not satisfy the scenario because it ignores a required security or business constraint. A Group Managed Service Account (gMSA) lets supported domain services obtain and rotate credentials without administrators distributing a shared password. Restrict its rights and the hosts that may use it.",
+      "Not the best choice. Disable identity services so applications use local administrators during outages. This does not satisfy the scenario because it ignores a required security or business constraint. A Group Managed Service Account (gMSA) lets supported domain services obtain and rotate credentials without administrators distributing a shared password. Restrict its rights and the hosts that may use it.",
+      "Not the best choice. Create a domain administrator account for each server and leave old access unchanged. This does not satisfy the scenario because it ignores a required security or business constraint. A Group Managed Service Account (gMSA) lets supported domain services obtain and rotate credentials without administrators distributing a shared password. Restrict its rights and the hosts that may use it."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Manage identities and failure modes",
+      "items": [
+        {
+          "label": "Lifecycle",
+          "detail": "Create review suspend and remove accounts"
+        },
+        {
+          "label": "Failure",
+          "detail": "Define safe behavior when checks fail"
+        }
+      ]
+    }
+  }
+]

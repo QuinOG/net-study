@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Assign IPv4 and IPv6 settings",
+    "opening": "Two devices can share a cable and still need a router if their addresses belong to different subnets.",
+    "paragraphs": [
+      "An IPv4 address and mask identify a host and its subnet. The gateway forwards off-subnet traffic; DNS resolves names. For example, 192.168.10.25/24 belongs to 192.168.10.0/24, so gateway 192.168.10.1 is local.",
+      "IPv6 uses 128-bit addresses and prefixes such as /64. Hosts can use SLAAC, DHCPv6, or manual settings.",
+      "For example, 192.168.10.25/24 and 192.168.10.90/24 are on the same subnet, but 192.168.11.25/24 is not. A /64 IPv6 prefix similarly identifies the local network portion; compare prefixes and avoid treating a link-local fe80 address as an internet-routable gateway.",
+      "For IPv4, private addresses are used internally and a public address is routable on the internet. APIPA 169.254.0.0/16 commonly signals DHCP failure. Static settings require a correct address, mask, gateway, and DNS; dynamic settings come from DHCP. IPv6 may use SLAAC or DHCPv6. Keep guest clients separated from trusted LAN devices with router or VLAN policy.",
+      "IPv6 addresses beginning fe80:: are link-local and are not routed beyond the local segment. Guest isolation requires network separation and access rules that permit internet access while blocking private LAN resources; a separate SSID alone is not sufficient."
+    ],
+    "example": "Addresses beginning fe80 are link-local. Check address, prefix, gateway, and DNS together to diagnose partial connectivity.",
+    "visual": {
+      "kind": "compare",
+      "title": "Assign IPv4 and IPv6 settings",
+      "items": [
+        {
+          "label": "IPv4",
+          "detail": "32 bits with a subnet mask"
+        },
+        {
+          "label": "IPv6",
+          "detail": "128 bits with a prefix length"
+        }
+      ]
+    },
+    "question": "A small office printer needs a stable address, clients need a default route, and visitors must be isolated. Which setup meets these needs?",
+    "choices": [
+      "Use a DHCP reservation for the printer, set the router as gateway, and place guests on an isolated network",
+      "Give every device the same static address and use the printer as gateway",
+      "Disable DHCP and bridge guest Wi-Fi to the staff LAN",
+      "Set DNS to the printer address and forward all inbound ports"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A reservation keeps the printer's address stable, the router supplies the default route, and an isolated guest network separates visitors.",
+      "Duplicate static addresses cause conflicts, and a printer should not serve as the office default gateway.",
+      "Disabling DHCP complicates client addressing, while bridging guests to staff removes the required isolation.",
+      "DNS should point to a DNS resolver, not the printer; forwarding all inbound ports exposes services unnecessarily."
+    ]
+  },
+  {
+    "title": "Configure wireless, wired, and guest access",
+    "opening": "A guest needs internet access without a route to staff devices.",
+    "paragraphs": [
+      "Connect wired clients to switch ports and configure wireless clients with the right SSID and authentication. DHCP settings must match each subnet.",
+      "Keep trusted computers and printers on the private LAN. Guest Wi-Fi should permit internet access while blocking private devices; a separate SSID alone does not guarantee isolation."
+    ],
+    "example": "Use WPA2 or WPA3, change default administrator credentials, and disable unused remote access. Test that guests cannot reach a printer while trusted users can.",
+    "visual": {
+      "kind": "compare",
+      "title": "Configure wireless, wired, and guest access",
+      "items": [
+        {
+          "label": "Wired",
+          "detail": "Check link and VLAN"
+        },
+        {
+          "label": "Wireless",
+          "detail": "Match SSID and authentication"
+        },
+        {
+          "label": "Guest",
+          "detail": "Allow internet but isolate private resources"
+        }
+      ]
+    },
+    "question": "A laptop has a valid address and gateway but cannot resolve any website names. Which setting should be checked?",
+    "choices": [
+      "Monitor refresh rate",
+      "DNS server configuration",
+      "Bluetooth pairing PIN",
+      "Printer duplex setting"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Monitor refresh rate affects display behavior and cannot resolve website names.",
+      "Correct. With a valid address and gateway, checking the configured DNS server targets the name-resolution failure.",
+      "A Bluetooth PIN applies to peripheral pairing and is unrelated to website name resolution.",
+      "Printer duplex controls affect printing and have no role in resolving hostnames."
+    ]
+  }
+]

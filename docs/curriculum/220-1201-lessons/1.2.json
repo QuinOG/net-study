@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Compare wired and wireless connections",
+    "opening": "A cable can provide power without carrying the data or video your device needs.",
+    "paragraphs": [
+      "USB, USB-C, microUSB, miniUSB, and Lightning differ by device and capability. Connector shape alone does not prove video, data rate, or charging support. Bluetooth links peripherals such as headsets.",
+      "NFC works over centimeters for tap actions. RFID identifies tagged objects.",
+      "USB generations share connector shapes but not necessarily data rates or features. A USB 2.0 device on a USB 3.x port still communicates at the device's supported rate; a USB-C port may provide charging or video only when both endpoints support those functions. Match the task to the documented capability, not the connector alone.",
+      "Use a dock when one attachment must provide several ports; use a port replicator when the device relies on its matching connector. Check host video support, data rate, charging, and the accessory ports rather than choosing from connector shape alone. NFC is a tap-range exchange; Bluetooth supports paired nearby peripherals; tethering shares a phone network connection.",
+      "For large wired transfers, use a data-capable cable and account for the slower endpoint or cable capability. A drawing pad supplies pen input to a computer without a touch display; a stylus requires a compatible touch surface.",
+      "Lightning, Micro-USB and USB-C describe different physical connections. A Lightning accessory needs a compatible port or supported adapter. A USB-C cable that charges a phone might carry only USB 2.0 data. Check the cable rating and both devices before promising video output or fast transfers."
+    ],
+    "example": "Tethering shares a phone connection by Wi-Fi hotspot or USB and may consume cellular data. Choose the link for the task: Bluetooth for audio, USB for a wired transfer, Wi-Fi for local network access.",
+    "visual": {
+      "kind": "compare",
+      "title": "Connection reach",
+      "items": [
+        {
+          "label": "USB-C dock",
+          "detail": "Video, Ethernet, and power"
+        },
+        {
+          "label": "Bluetooth",
+          "detail": "Nearby audio accessories"
+        },
+        {
+          "label": "NFC",
+          "detail": "Tap-based short exchange"
+        }
+      ]
+    },
+    "question": "A tablet must drive a 4K monitor and wired Ethernet at a desk. Which accessory is the best fit?",
+    "choices": [
+      "A Bluetooth headset with a USB charging cable",
+      "An NFC tag paired with a passive stylus",
+      "A compatible USB-C dock with video output and Ethernet",
+      "A cellular SIM adapter with no display output"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A headset and charging cable provide neither the required monitor output nor Ethernet connectivity.",
+      "NFC and a passive stylus cannot provide video output or wired network access.",
+      "Correct. A compatible USB-C dock can provide the display output and Ethernet connection the tablet needs.",
+      "A SIM adapter without display output cannot connect the tablet to the monitor."
+    ]
+  },
+  {
+    "title": "Match accessories to device needs",
+    "opening": "Start with the task. A dock adds ports at a desk, while a headset needs a compatible audio connection.",
+    "paragraphs": [
+      "A dock adds ports and can charge a device; a port replicator provides a smaller set of connections. Confirm video output and power delivery support.",
+      "A stylus suits a compatible touch screen, while a drawing pad provides pen input to a computer. Trackpads and track points control the pointer."
+    ],
+    "example": "Headsets combine audio output and a microphone; speakers do not. A tablet needing a monitor and Ethernet needs a compatible dock with both interfaces and enough display resolution.",
+    "visual": {
+      "kind": "compare",
+      "title": "Pick the link",
+      "items": [
+        {
+          "label": "Display",
+          "detail": "Check video output support"
+        },
+        {
+          "label": "Network",
+          "detail": "Use dock Ethernet"
+        },
+        {
+          "label": "Accessory",
+          "detail": "Match stylus or headset"
+        }
+      ]
+    },
+    "question": "A user needs to transfer a small contact card by tapping two nearby phones. Which technology fits?",
+    "choices": [
+      "Wi-Fi 6E",
+      "USB-C video alternate mode",
+      "Cellular tethering",
+      "NFC"
+    ],
+    "answer": 3,
+    "feedback": [
+      "Wi-Fi 6E connects devices to a network, but it is not the near-field tap technology requested.",
+      "USB-C alternate mode carries wired video and does not transfer a contact card between nearby phones.",
+      "Cellular tethering shares an internet connection and is not a tap-to-transfer feature.",
+      "Correct. NFC supports short-range exchanges when two phones are tapped together."
+    ]
+  }
+]

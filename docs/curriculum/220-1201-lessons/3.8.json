@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Follow the laser printing cycle and replace worn parts",
+    "opening": "A laser printer uses a photosensitive drum to form an electrostatic image. Toner particles attach to that image, transfer to paper, and pass through a fuser that uses heat and pressure to bond toner. The printer then cleans and prepares the drum for the next page. This cycle explains why a defect can repeat at a distance related to the drum or roller circumference.",
+    "paragraphs": [
+      "Replace toner when the printer reports it is low or output fades consistently. A maintenance kit may include rollers, separation pads, or a fuser at the rated page count. Clean accessible areas and calibrate as the service guide directs. Repeated smears or toner that rubs off can point to a fuser problem; repeated lines may point to a drum or contamination.",
+      "Use the printer's page count and service message to identify the required maintenance kit. Follow the service procedure to replace parts, clear debris, calibrate, and print a test page. Repeated marks at regular intervals can help identify the roller or drum that carries the defect.",
+      "Match maintenance to the print process. Laser printers may need toner, cleaning, calibration, or a maintenance kit; inkjets may need cartridges, printhead cleaning, rollers, feeder service, alignment, or jam removal. Thermal printers need correct thermal stock and a clean heating element; impact printers use ribbons and multipart paper. Follow the model procedure and cool-down warnings before opening a device."
+    ],
+    "example": "Let hot components cool and follow the service manual before opening a laser printer. For example, a page with loose toner after printing suggests the fuser is not bonding toner properly. Replacing ink cannot solve the issue because laser printers use toner powder, not liquid ink.",
+    "visual": {
+      "kind": "compare",
+      "title": "Printer maintenance",
+      "items": [
+        {
+          "label": "Thermal",
+          "detail": "Clean printhead; check paper"
+        },
+        {
+          "label": "Laser",
+          "detail": "Inspect drum and fuser"
+        },
+        {
+          "label": "Inkjet",
+          "detail": "Clean or align nozzles"
+        }
+      ]
+    },
+    "question": "A laser printer's toner rubs off the page immediately after printing. Which component is a likely cause?",
+    "choices": [
+      "The fuser assembly that bonds toner to paper",
+      "The thermal printer feed assembly",
+      "The impact printer ribbon",
+      "The inkjet cartridge"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The fuser applies heat and pressure to bond toner; a failed fuser can leave it loose.",
+      "A thermal feed assembly is used in a different printer type.",
+      "An impact ribbon does not affect laser toner.",
+      "Laser printers do not use liquid ink cartridges."
+    ]
+  },
+  {
+    "title": "Match inkjet, thermal, impact and 3D printers to their maintenance needs",
+    "opening": "Inkjet printers spray liquid ink through small nozzles. Clean or align the printhead when colors have gaps or are misaligned, and inspect cartridges, rollers, and feeders when pages do not feed. Repeated cleaning uses ink, so check cartridge levels and run the manufacturer's diagnostic before replacing parts.",
+    "paragraphs": [
+      "Thermal printers use heat-sensitive paper and a heating element. Use the correct paper orientation, clean the printhead, and clear debris from the feed path. Impact printers strike an inked ribbon against multipart paper; replace a worn ribbon or printhead and use the right paper thickness. Neither printer uses an inkjet cartridge or laser toner.",
+      "Identify the printing process before replacing consumables. Inkjet uses liquid ink, thermal uses heat-sensitive paper, impact uses a ribbon and strikes paper, and laser uses toner and a fuser. Match the symptom to that mechanism, then follow the manufacturer's cleaning and replacement instructions."
+    ],
+    "example": "A 3D printer builds an object layer by layer from filament or resin. Maintenance depends on its process, but can include clearing a nozzle, checking bed level, cleaning motion rails, and replacing worn feed components. Follow material and equipment safety instructions. For faint thermal receipts, check paper orientation and clean the heating element before replacing unrelated parts.",
+    "visual": {
+      "kind": "compare",
+      "title": "Laser print cycle",
+      "items": [
+        {
+          "label": "Drum",
+          "detail": "Forms electrostatic image"
+        },
+        {
+          "label": "Toner",
+          "detail": "Transfers image to paper"
+        },
+        {
+          "label": "Fuser",
+          "detail": "Bonds toner with heat"
+        }
+      ]
+    },
+    "question": "An impact printer's multipart forms print faintly even though the paper feeds correctly. What should be checked first?",
+    "choices": [
+      "The ribbon condition and printhead condition",
+      "The thermal paper orientation",
+      "The laser fuser temperature",
+      "The inkjet nozzle alignment"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Impact printers strike an inked ribbon, so a worn ribbon or printhead can cause faint output.",
+      "Thermal paper is not used by an impact printer.",
+      "A laser fuser is unrelated to impact printing.",
+      "Inkjet nozzles are not part of an impact printer."
+    ]
+  }
+]

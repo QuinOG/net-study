@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Compare full, incremental and differential backups",
+    "opening": "Full backups provide a base; incremental and differential sets depend on that base in different ways.",
+    "paragraphs": [
+      "Check job status, recovery point and retention before restoring.",
+      "Restore to a safe location when possible. Verify file contents, permissions and owner approval before replacing or distributing recovered data."
+    ],
+    "example": "After a Sunday full backup and three daily incrementals, a Wednesday restore requires the full copy and all three later sets.",
+    "question": "A user deleted a proposal folder on Tuesday. The last successful backups were a full backup on Sunday and an incremental on Monday. A manual backup on Tuesday failed. Which sequence restores the latest recoverable version for verification?",
+    "choices": [
+      "Restore Sunday's full backup alone to a separate location",
+      "Restore Sunday's full backup, then apply Monday's incremental at the same recovery location",
+      "Restore Monday's incremental alone to a separate location",
+      "Restore Sunday's full backup, then apply Tuesday's failed backup"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Sunday alone misses changes saved after that backup.",
+      "Monday's incremental contains only the changes since Sunday's full backup. Apply it over the restored base in a separate location and verify the folder before replacing any live files.",
+      "An incremental does not contain the full base data.",
+      "The failed job cannot be assumed to contain a usable recovery point."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare full, incremental and differential backups",
+      "items": [
+        {
+          "label": "Full",
+          "detail": "All selected data"
+        },
+        {
+          "label": "Incremental",
+          "detail": "Changes since the last backup"
+        },
+        {
+          "label": "Differential",
+          "detail": "Changes since the last full backup"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Restore a file and verify the result",
+    "opening": "Choose a backup made before the problem began. Recover the file somewhere safe so you can compare versions.",
+    "paragraphs": [
+      "Check job status, recovery point and retention before restoring.",
+      "Restore to a safe location when possible. Verify file contents, permissions and owner approval before replacing or distributing recovered data."
+    ],
+    "example": "A user needs yesterday's spreadsheet. Restoring to a separate folder lets them confirm the totals before overwriting today's version.",
+    "question": "A single spreadsheet was restored from last night's backup to a quarantine folder. The owner confirms the filename but has not checked formulas or permissions.",
+    "choices": [
+      "Copy it over the live file and close the request",
+      "Ask the owner to compare key totals and formulas, inspect access permissions",
+      "Rename the quarantine copy 'final' and email it to the whole department",
+      "Delete the original live file before opening the restored copy"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Filename alone does not verify content or access controls.",
+      "Check content and permissions before replacing the live file.",
+      "Broad distribution may expose the spreadsheet and does not validate it.",
+      "Deleting the live copy before validation removes a recovery option."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Restore a file and verify the result",
+      "items": [
+        {
+          "label": "Version",
+          "detail": "Choose the right date"
+        },
+        {
+          "label": "Restore",
+          "detail": "Use a separate location"
+        },
+        {
+          "label": "Verify",
+          "detail": "Open and check the file"
+        }
+      ]
+    }
+  }
+]

@@ -69,3 +69,10 @@
 @media (prefers-reduced-motion: reduce) {
   .nq-setup .nq-mode__card:hover { transform: none; }
 }
+.nq-setup .nq-services { text-align: center; margin-top: 20px; }
+.nq-services nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.nq-services a { padding: 12px 16px; border-radius: 16px; font-weight: 700; color: var(--nqs-ink); }
+.nq-services a[aria-current] { background: var(--nqs-green); color: white; text-decoration: none; }
+.nq-services a:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
+.nq-services p { color: var(--nqs-ink-2); margin: 10px 0 0; }
+.nq-setup .nq-services + .nq-mode__choices { margin-top: 24px; }

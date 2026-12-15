@@ -1,4 +1,7 @@
-export const LESSON_MODULES = [
+import { COURSES, LESSON_MODULES } from './networkCourse';
+export { COURSES, LESSON_MODULES };
+
+export const EXTRA_MODULES = [
   {
     id: '1',
     slug: 'module1',
@@ -32,7 +35,7 @@ export const LESSON_MODULES = [
         duration: '25-30 min',
         difficulty: 'Beginner',
         xpReward: 100,
-        relatedGame: { slug: 'protocol', label: 'Protocol Matcher' },
+        relatedGame: { slug: 'protocol', label: 'Ports & Protocols · Protocol decisions' },
         path: '/dashboard/learning/module/1/lesson/2',
       },
     ],
@@ -57,7 +60,7 @@ export const LESSON_MODULES = [
         duration: '30-35 min',
         difficulty: 'Intermediate',
         xpReward: 150,
-        relatedGame: { slug: 'port', label: 'Port Number Game' },
+        relatedGame: { slug: 'port', label: 'Ports & Protocols · Port numbers' },
         path: '/dashboard/learning/module/2/lesson/1',
       },
       {
@@ -83,7 +86,7 @@ export const LESSON_MODULES = [
         duration: '35-40 min',
         difficulty: 'Intermediate',
         xpReward: 150,
-        relatedGame: { slug: 'protocol', label: 'Protocol Matcher' },
+        relatedGame: { slug: 'protocol', label: 'Ports & Protocols · Protocol decisions' },
         path: '/dashboard/learning/module/2/lesson/3',
       },
       {
@@ -116,20 +119,23 @@ export const LESSON_MODULES = [
   },
 ];
 
+export const EXTRA_LESSONS = EXTRA_MODULES.flatMap(mod => mod.lessons);
+// Network+ only. COURSES holds the lessons of every course.
 export const ALL_LESSONS = LESSON_MODULES.flatMap((mod) => mod.lessons);
 
+const LESSON_LISTS = [...COURSES.map((course) => course.lessons), EXTRA_LESSONS];
+
+const isLesson = (moduleId, lessonId) => (lesson) =>
+  lesson.moduleId === String(moduleId) && lesson.id === String(lessonId);
+
 export function findLesson(moduleId, lessonId) {
-  return ALL_LESSONS.find(
-    (lesson) => lesson.moduleId === String(moduleId) && lesson.id === String(lessonId)
-  ) || null;
+  return LESSON_LISTS.flat().find(isLesson(moduleId, lessonId)) || null;
 }
 
 export function getNextLesson(moduleId, lessonId) {
-  const index = ALL_LESSONS.findIndex(
-    (lesson) => lesson.moduleId === String(moduleId) && lesson.id === String(lessonId)
-  );
-  if (index === -1 || index + 1 >= ALL_LESSONS.length) return null;
-  return ALL_LESSONS[index + 1];
+  // Stay inside the lesson's own course, or inside the extra labs.
+  const list = LESSON_LISTS.find((lessons) => lessons.some(isLesson(moduleId, lessonId)));
+  return list?.[list.findIndex(isLesson(moduleId, lessonId)) + 1] || null;
 }
 
 export function getCompletedLessonKeys(userId) {

@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Train and monitor compliance",
+    "opening": "Compliance programs assign role-relevant training and keep completion records and acknowledgements.",
+    "paragraphs": [
+      "Training tells staff how to meet an obligation. Monitoring checks whether the required behavior occurs in actual work.",
+      "Use a sample of completed records to identify missed steps. Track corrective actions and retest after the process changes."
+    ],
+    "example": "The compliance lead checks course records and follows up on missing completions.",
+    "question": "An auditor asks whether every contractor completed mandatory privacy training and acknowledged the policy. Which evidence answers both questions?",
+    "choices": [
+      "Completion records and required acknowledgements",
+      "Course link distribution only",
+      "Manager memory estimates",
+      "Republish policy only"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Compliance duties become operational through assigned owners, written procedures, role-based training, monitoring, evidence retention, and escalation.",
+      "Delivery proves an invitation was sent.",
+      "Estimates cannot identify which contractors missed training.",
+      "Publishing a policy does not prove anyone completed a course."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Train and monitor compliance",
+      "items": [
+        {
+          "label": "Training",
+          "detail": "Teach duties tied to applicable requirements"
+        },
+        {
+          "label": "Monitoring",
+          "detail": "Check evidence that controls operate"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Protect privacy rights and choices",
+    "opening": "Controllers determine processing purposes.",
+    "paragraphs": [
+      "Processors act on documented instructions.",
+      "Collect only what the stated purpose requires. Where a right applies, verify the requester before releasing or correcting personal records."
+    ],
+    "example": "The controller corrects the address and directs its processor to honor the opt-out.",
+    "question": "An organization receives a valid marketing opt-out. A service provider sends the campaigns on its behalf. What should the controller do?",
+    "choices": [
+      "Handle the request under applicable rules and instruct processor",
+      "Ignore opt-out because data exists",
+      "Make processor solely responsible",
+      "Delete every record"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Collect and use personal information for defined, disclosed purposes and limit access and retention to what is needed.",
+      "Holding a record does not override a valid opt-out.",
+      "The controller still directs how data is used.",
+      "An opt-out concerns marketing use and may require retaining a suppression record."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect privacy rights and choices",
+      "items": [
+        {
+          "label": "Transparency",
+          "detail": "Explain collection and purpose clearly"
+        },
+        {
+          "label": "Choice",
+          "detail": "Honor valid consent and preference settings"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Follow legal holds and retention duties",
+    "opening": "A legal hold preserves scoped records and pauses normal deletion until authorized release.",
+    "paragraphs": [
+      "A retention schedule sets the normal disposal date. A legal hold suspends routine disposal for records within its scope.",
+      "Identify relevant custodians and storage locations. Resume normal handling only after the appropriate authority releases the hold."
+    ],
+    "example": "The administrator pauses deletion for named mailboxes and records the exception.",
+    "question": "A legal hold covers three mailboxes scheduled for deletion tonight. Which action protects the relevant records?",
+    "choices": [
+      "Preserve covered records and coordinate with counsel",
+      "Delete and restore if asked",
+      "Stop all deletion permanently",
+      "Copy messages to personal mailbox"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A legal hold identifies custodians, systems, date ranges, and record types that must be preserved.",
+      "Deletion can lose metadata or records before restoration.",
+      "The hold has a defined scope and duration.",
+      "A personal copy loses organizational custody controls."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Follow legal holds and retention duties",
+      "items": [
+        {
+          "label": "Legal hold",
+          "detail": "Preserve relevant records from deletion"
+        },
+        {
+          "label": "Retention",
+          "detail": "Dispose when required period ends"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Assess consequences and report gaps",
+    "opening": "Noncompliance can bring legal, financial, contractual, reputational, or licensing consequences.",
+    "paragraphs": [
+      "A compliance gap may affect contracts, operations or regulatory obligations. Document which requirement applies and what evidence is missing.",
+      "Assign a responsible owner and a target date. Closing the issue requires evidence that the corrective action works."
+    ],
+    "example": "The compliance manager reports the gap, assigns completion follow-up, and checks updated records.",
+    "question": "A compliance review finds missing employee acknowledgements after a policy update. How should the owner address the finding?",
+    "choices": [
+      "Preserve evidence, assess scope, report, and remediate",
+      "Backdate acknowledgements",
+      "Ignore the gap without complaints",
+      "Publish employee names"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A compliance gap can trigger regulatory penalties, contractual remedies, litigation exposure, licensing action, financial loss, or reputational harm.",
+      "Backdating creates unreliable evidence.",
+      "A requirement applies even without a complaint.",
+      "Public naming exposes personal information and leaves the gap open."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Assess consequences and report gaps",
+      "items": [
+        {
+          "label": "Exposure",
+          "detail": "Connect control failure to business harm"
+        },
+        {
+          "label": "Reporting",
+          "detail": "Record owner evidence and due date"
+        }
+      ]
+    }
+  }
+]

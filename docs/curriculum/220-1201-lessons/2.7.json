@@ -1,0 +1,94 @@
+[
+  {
+    "title": "Compare fiber, cable, DSL, cellular and satellite links",
+    "opening": "The best connection depends on what reaches the building and how sensitive the application is to delay.",
+    "paragraphs": [
+      "Fiber uses optical cable and can provide high capacity and low latency; an ONT converts the provider handoff. Cable uses a shared neighborhood medium. DSL uses telephone lines and often slows with distance.",
+      "Cellular and fixed wireless depend on radio coverage, signal, and plan limits. Satellite reaches remote sites but can add latency.",
+      "Compare service by availability, bandwidth, latency, and physical path. Fiber uses an ONT and often offers high capacity; cable shares a neighborhood medium; DSL depends on copper loop distance; cellular and WISP depend on radio coverage; satellite reaches remote sites but can have higher latency. PAN connects personal devices, LAN/WLAN covers local sites, MAN spans a metro area, WAN spans regions, and SAN connects storage.",
+      "Choose broadband by local availability and measured upload/download capacity, latency, reliability, and data terms. A MAN connects sites across a metropolitan area; a SAN provides storage connectivity, while PAN, LAN/WLAN, and WAN describe other scopes or functions."
+    ],
+    "example": "Choose by availability, capacity, latency, reliability, cost, and data limits. Interactive calls are sensitive to delay.",
+    "visual": {
+      "kind": "compare",
+      "title": "Compare fiber, cable, DSL, cellular and satellite links",
+      "items": [
+        {
+          "label": "Fiber",
+          "detail": "Light over glass"
+        },
+        {
+          "label": "DSL",
+          "detail": "Existing telephone copper"
+        },
+        {
+          "label": "Cellular",
+          "detail": "Mobile carrier coverage"
+        },
+        {
+          "label": "Satellite",
+          "detail": "Coverage beyond wired service"
+        }
+      ]
+    },
+    "question": "A rural office has no cable or fiber, strong 5G coverage, and needs low latency for video calls. Which primary connection should it evaluate first?",
+    "choices": [
+      "Satellite service without checking latency",
+      "Dial-up because it uses a dedicated pair",
+      "Fixed 5G cellular service with measured signal and data limits",
+      "NFC because it works without an ISP"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Satellite service can have high latency, so it should not be selected without checking whether it meets video call needs.",
+      "Dial-up is slow and has high latency, making it a poor fit for video calls.",
+      "Correct. Fixed 5G uses the available coverage; measuring signal and data limits confirms whether it suits the office.",
+      "NFC has only very short range and does not provide an ISP connection."
+    ]
+  },
+  {
+    "title": "Distinguish personal, local, storage and wide area networks",
+    "opening": "A network name can describe its reach or its job. A SAN serves storage even inside one room.",
+    "paragraphs": [
+      "A PAN connects a person's nearby devices. A LAN connects devices at a home or office; a WLAN uses Wi-Fi.",
+      "A MAN spans a metropolitan area and a WAN joins distant networks. A SAN gives servers block-level access to shared storage, unlike a file server that presents folders."
+    ],
+    "example": "Network labels describe scope or function; fiber, cable, DSL, cellular, and satellite describe access links. Verify actual coverage at a site.",
+    "visual": {
+      "kind": "compare",
+      "title": "Distinguish personal, local, storage and wide area networks",
+      "items": [
+        {
+          "label": "PAN",
+          "detail": "One person's devices"
+        },
+        {
+          "label": "LAN",
+          "detail": "Local site"
+        },
+        {
+          "label": "SAN",
+          "detail": "Block storage traffic"
+        },
+        {
+          "label": "WAN",
+          "detail": "Links distant sites"
+        }
+      ]
+    },
+    "question": "A company connects its branch offices across cities. Which network type describes that inter-site network?",
+    "choices": [
+      "PAN",
+      "SAN",
+      "Single VLAN",
+      "WAN"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A PAN connects an individual's nearby devices, not offices across cities.",
+      "A SAN connects storage systems and is not the general inter-office network described.",
+      "A single VLAN is a local logical segment, not the wide-area link between branches.",
+      "Correct. A WAN connects networks across geographically separated locations."
+    ]
+  }
+]

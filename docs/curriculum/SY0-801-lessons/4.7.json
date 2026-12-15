@@ -1,0 +1,158 @@
+[
+  {
+    "title": "Prepare roles, playbooks, and exercises",
+    "opening": "Preparation establishes response roles, contact paths, playbooks, and the authority to act.",
+    "paragraphs": [
+      "Training familiarizes responders with their duties; tabletop exercises walk through decisions, while simulations test procedures under more realistic conditions.",
+      "Test and update playbooks after exercises so responders know escalation, evidence preservation, and recovery steps before an incident occurs. Example: preserve relevant mail and logs under legal hold before routine deletion, and consult legal/e-discovery staff before collection scope changes. A typical response proceeds from preparation and identification to analysis, containment, eradication, recovery, notification, and lessons learned, while urgent containment may overlap investigation. Escalate according to severity, preserve custody, and document notification decisions and deadlines."
+    ],
+    "example": "A tabletop for ransomware assigns incident lead, IT containment, legal, and communications roles. The team finds that after-hours contacts are stale, updates the call tree, and schedules a simulation to verify the fix.",
+    "question": "A tabletop for ransomware assigns incident lead, IT containment, legal, and communications roles. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Wait for a real incident to identify response roles and confirm who can isolate systems.",
+      "Run a tabletop once, but do not update the contact list or procedures when gaps appear.",
+      "Treat a simulation as a replacement for training and documented playbooks.",
+      "The team finds that after-hours contacts are stale, updates the call tree, and schedules a simulation to verify the fix."
+    ],
+    "answer": 3,
+    "feedback": [
+      "This is not the best choice. Wait for a real incident to identify response roles and confirm who can isolate systems. Preparation establishes response roles, contact paths, playbooks, and the authority to act. Training familiarizes responders with their duties; tablet",
+      "This is not the best choice. Run a tabletop once, but do not update the contact list or procedures when gaps appear. Preparation establishes response roles, contact paths, playbooks, and the authority to act. Training familiarizes responders with their duties; tablet",
+      "This is not the best choice. Treat a simulation as a replacement for training and documented playbooks. Preparation establishes response roles, contact paths, playbooks, and the authority to act. Training familiarizes responders with their duties; tablet",
+      "Correct. Preparation establishes response roles, contact paths, playbooks, and the authority to act. Training familiarizes responders with their duties; tabletop exercises walk through decisions, while simulations test procedures under more realistic conditions. Test and update playbooks after exercises so responders know escalation, evidence preservation, and recovery steps before an incident occurs."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Prepare roles, playbooks, and exercises",
+      "items": [
+        {
+          "label": "Roles",
+          "detail": "Assign decision and response responsibilities"
+        },
+        {
+          "label": "Playbook",
+          "detail": "Document repeatable response steps"
+        },
+        {
+          "label": "Exercise",
+          "detail": "Practice coordination with realistic scenarios"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Identify and investigate incidents",
+    "opening": "Identification combines detection, internal and external advisories, and threat hunting to decide whether suspicious activity is an incident.",
+    "paragraphs": [
+      "Investigation preserves relevant evidence and uses digital forensics to build a timeline.",
+      "Chain of custody records each transfer; preservation prevents routine systems from overwriting evidence. E-discovery may require legal coordination when records could be relevant to litigation."
+    ],
+    "example": "An external advisory reports abuse of a remote-access product. Analysts compare the affected version with asset inventory, examine authentication events, preserve relevant logs, and document who collected each artifact before drawing a conclusion.",
+    "question": "An external advisory reports abuse of a remote-access product. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Analysts compare the affected version with asset inventory, examine authentication events, preserve relevant logs, and document who collected each artifact before drawing a conclusion.",
+      "Declare an incident solely from the advisory without checking whether affected assets are present.",
+      "Analyze the only copy of a log and omit who collected or transferred it.",
+      "Wait for certainty before preserving evidence, allowing routine retention to overwrite relevant logs."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Identification combines detection, internal and external advisories, and threat hunting to decide whether suspicious activity is an incident. Investigation preserves relevant evidence and uses digital forensics to build a timeline. Chain of custody records each transfer; preservation prevents routine systems from overwriting evidence. E-discovery may require legal coordination when records could be relevant to litigation.",
+      "This is not the best choice. Declare an incident solely from the advisory without checking whether affected assets are present. Identification combines detection, internal and external advisories, and threat hunting to decide whether suspicious activity is an incident. Investig",
+      "This is not the best choice. Analyze the only copy of a log and omit who collected or transferred it. Identification combines detection, internal and external advisories, and threat hunting to decide whether suspicious activity is an incident. Investig",
+      "This is not the best choice. Wait for certainty before preserving evidence, allowing routine retention to overwrite relevant logs. Identification combines detection, internal and external advisories, and threat hunting to decide whether suspicious activity is an incident. Investig"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Identify and investigate incidents",
+      "items": [
+        {
+          "label": "Triage",
+          "detail": "Confirm signal and determine scope"
+        },
+        {
+          "label": "Investigation",
+          "detail": "Build timeline from reliable evidence"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Contain, eradicate, and restore",
+    "opening": "Containment limits spread, often by isolating a device or quarantining an account while preserving evidence.",
+    "paragraphs": [
+      "Eradication removes the cause, such as malicious persistence or exposed credentials.",
+      "Recovery restores clean services, validates them, and monitors for recurrence. Negotiation may arise in extortion incidents, but does not replace incident command, legal advice, or restoration planning."
+    ],
+    "example": "For a malware-infected workstation, isolate it from the network, preserve forensic data, remove the malware and reset exposed credentials, then restore from a known-clean image. Verify endpoint health and monitor for the same indicators before reconnecting it.",
+    "question": "For a malware-infected workstation, isolate it from the network, preserve forensic data, remove the malware and reset exposed credentials, then restore from a known-clean image. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Reconnect the workstation as soon as malware is removed, without checking persistence or monitoring.",
+      "Verify endpoint health and monitor for the same indicators before reconnecting it.",
+      "Wipe the device immediately before preserving evidence or recording its state.",
+      "Restore from the most recent backup without verifying that it predates infection."
+    ],
+    "answer": 1,
+    "feedback": [
+      "This is not the best choice. Reconnect the workstation as soon as malware is removed, without checking persistence or monitoring. Containment limits spread, often by isolating a device or quarantining an account while preserving evidence. Eradication removes the cause, such as ma",
+      "Correct. Containment limits spread, often by isolating a device or quarantining an account while preserving evidence. Eradication removes the cause, such as malicious persistence or exposed credentials. Recovery restores clean services, validates them, and monitors for recurrence. Negotiation may arise in extortion incidents, but does not replace incident command, legal advice, or restoration planning.",
+      "This is not the best choice. Wipe the device immediately before preserving evidence or recording its state. Containment limits spread, often by isolating a device or quarantining an account while preserving evidence. Eradication removes the cause, such as ma",
+      "This is not the best choice. Restore from the most recent backup without verifying that it predates infection. Containment limits spread, often by isolating a device or quarantining an account while preserving evidence. Eradication removes the cause, such as ma"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Contain, eradicate, and restore",
+      "items": [
+        {
+          "label": "Contain",
+          "detail": "Limit spread while preserving evidence"
+        },
+        {
+          "label": "Eradicate",
+          "detail": "Remove cause and persistence"
+        },
+        {
+          "label": "Restore",
+          "detail": "Return validated services to operation"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Notify stakeholders and record lessons",
+    "opening": "Notification plans identify who must be informed, when, and through which approved channel.",
+    "paragraphs": [
+      "Stakeholders may include executives, customers, regulators, and law enforcement; mandatory reporting depends on applicable duties and facts.",
+      "A post-incident report records timeline, impact, response decisions, and evidence. Root-cause analysis and lessons learned should produce owned corrective actions, not blame or unsupported conclusions."
+    ],
+    "example": "After confirming unauthorized access to customer data, the incident lead works with legal and privacy teams to determine required notices, informs internal executives through the response plan, and records deadlines. The post-incident review assigns an owner to improve alert coverage.",
+    "question": "After confirming unauthorized access to customer data, the incident lead works with legal and privacy teams to determine required notices, informs internal executives through the response plan, and records deadlines. Which control or investigative step is best supported by the evidence?",
+    "choices": [
+      "Notify every customer immediately before confirming impact or coordinating the required message.",
+      "Close the incident after service restoration without documenting root cause or corrective actions.",
+      "The post-incident review assigns an owner to improve alert coverage.",
+      "Send evidence to law enforcement without following the organization's legal and custody process."
+    ],
+    "answer": 2,
+    "feedback": [
+      "This is not the best choice. Notify every customer immediately before confirming impact or coordinating the required message. Notification plans identify who must be informed, when, and through which approved channel. Stakeholders may include executives, customers, regulators",
+      "This is not the best choice. Close the incident after service restoration without documenting root cause or corrective actions. Notification plans identify who must be informed, when, and through which approved channel. Stakeholders may include executives, customers, regulators",
+      "Correct. Notification plans identify who must be informed, when, and through which approved channel. Stakeholders may include executives, customers, regulators, and law enforcement; mandatory reporting depends on applicable duties and facts. A post-incident report records timeline, impact, response decisions, and evidence. Root-cause analysis and lessons learned should produce owned corrective actions, not blame or unsupported conclusions.",
+      "This is not the best choice. Send evidence to law enforcement without following the organization's legal and custody process. Notification plans identify who must be informed, when, and through which approved channel. Stakeholders may include executives, customers, regulators"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Notify stakeholders and record lessons",
+      "items": [
+        {
+          "label": "Notification",
+          "detail": "Share timely facts with responsible parties"
+        },
+        {
+          "label": "Lessons",
+          "detail": "Turn findings into assigned improvements"
+        }
+      ]
+    }
+  }
+]

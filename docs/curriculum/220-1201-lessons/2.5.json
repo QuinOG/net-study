@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Compare routers, switches, and access points",
+    "opening": "The destination determines whether a frame stays on a switch or travels through a router.",
+    "paragraphs": [
+      "Switches forward local Ethernet frames by MAC address. Managed switches add VLAN and monitoring controls; unmanaged switches provide basic connectivity. Routers move packets between IP networks.",
+      "Access points bridge wireless clients to a wired LAN. Patch panels organize cable runs but do not forward traffic. Firewalls enforce traffic policy.",
+      "A router forwards between networks, a switch connects local wired devices, and an access point bridges wireless clients. Managed switches can configure VLANs; unmanaged switches cannot. Patch panels organize cable runs but do not switch traffic. Match PoE injector or switch output to the endpoint class and standard, and distinguish ISP handoff devices such as cable modems, DSL modems, and ONTs.",
+      "A router connects separate networks and commonly performs NAT at the internet edge. If an endpoint requires more PoE power than a switch supplies, use a compatible injector or switch that meets the required 802.3 power standard."
+    ],
+    "example": "PoE switches or injectors carry power and data over Ethernet. Two access points needing 802.3at require two PoE+ ports and adequate total power budget.",
+    "visual": {
+      "kind": "compare",
+      "title": "Compare routers, switches, and access points",
+      "items": [
+        {
+          "label": "Switch",
+          "detail": "Forwards frames within a LAN"
+        },
+        {
+          "label": "Router",
+          "detail": "Connects IP networks"
+        },
+        {
+          "label": "Access point",
+          "detail": "Bridges wireless clients onto the LAN"
+        }
+      ]
+    },
+    "question": "Two ceiling access points need Ethernet connectivity and power. The switch supports the required PoE standard. What is the simplest design?",
+    "choices": [
+      "Use a patch panel as the power source",
+      "Connect both access points to a router console port",
+      "Connect each access point to a PoE switch port",
+      "Add a cable modem between each access point and switch"
+    ],
+    "answer": 2,
+    "feedback": [
+      "A patch panel organizes cabling but does not supply PoE power to the access points.",
+      "A router console port is for device management, not Ethernet client connectivity and PoE delivery.",
+      "Correct. The supported PoE switch ports provide both Ethernet connectivity and power to each access point.",
+      "A cable modem provides an ISP link and is unnecessary between access points and the LAN switch."
+    ]
+  },
+  {
+    "title": "Select edge devices and power options",
+    "opening": "An IP camera may need just one cable when the switch can supply enough power.",
+    "paragraphs": [
+      "Cable modems, DSL modems, and optical network terminals connect to provider services. An ONT terminates fiber.",
+      "A router connects the provider handoff to the customer LAN, and a firewall filters traffic. PoE standards include 802.3af, 802.3at PoE+, and higher-power 802.3bt."
+    ],
+    "example": "Verify endpoint compatibility, each port limit, and total switch budget. A single injector can power one device; a PoE switch suits multiple endpoints.",
+    "visual": {
+      "kind": "compare",
+      "title": "Select edge devices and power options",
+      "items": [
+        {
+          "label": "ONT",
+          "detail": "Terminates the fiber connection"
+        },
+        {
+          "label": "PoE switch",
+          "detail": "Sends data and power together"
+        },
+        {
+          "label": "Injector",
+          "detail": "Adds power to an Ethernet link"
+        }
+      ]
+    },
+    "question": "Office computers on the same LAN need more wired ports. Which device should be added?",
+    "choices": [
+      "A cable modem",
+      "An optical network terminal",
+      "A wireless repeater",
+      "An Ethernet switch"
+    ],
+    "answer": 3,
+    "feedback": [
+      "A cable modem connects to a cable ISP and does not add LAN switch ports for computers.",
+      "An optical network terminal converts a fiber ISP connection and does not expand local Ethernet ports.",
+      "A wireless repeater extends wireless coverage, not the number of wired LAN ports.",
+      "Correct. An Ethernet switch adds ports and forwards traffic between devices on the LAN."
+    ]
+  }
+]

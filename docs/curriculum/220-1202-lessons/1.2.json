@@ -1,0 +1,81 @@
+[
+  {
+    "title": "Choose boot and installation methods",
+    "opening": "Select a boot source that matches the deployment.",
+    "paragraphs": [
+      "USB and internal recovery partitions suit hands-on repair; network or internet boot can support managed remote installation; a multiboot disk holds more than one OS.",
+      "A clean install replaces the existing OS, while an upgrade attempts to retain applications and settings. Image deployment applies a known build across devices; zero-touch automates enrollment and setup; repair installation replaces damaged OS components. Confirm firmware boot mode, drivers, license, and backup before starting. Example: A zero-touch rollout enrolls an approved laptop after its first network sign-in; a separate recovery partition can restore vendor tools, while a repair install replaces damaged OS files and aims to retain user apps. Older MBR disks have a 2 TB practical size limit and four primary partition entries, so confirm constraints before layout changes.",
+      "For a multiboot workstation, each installed OS needs its own space and a boot entry. A recovery partition holds repair tools. An unattended installation reads predetermined answers, while zero-touch provisioning can also enroll the device and apply its assigned settings."
+    ],
+    "example": "A lab has 30 empty PCs and a deployment server. PXE lets each PC load the installer over Ethernet without a USB drive.",
+    "visual": {
+      "kind": "compare",
+      "title": "Choose boot and installation methods",
+      "items": [
+        {
+          "label": "USB",
+          "detail": "Boot local install media"
+        },
+        {
+          "label": "PXE",
+          "detail": "Boot from a network server"
+        }
+      ]
+    },
+    "question": "A technician must deploy the same tested Windows image to 30 managed laptops on the office LAN. Which method best fits?",
+    "choices": [
+      "Run a clean install from DVDs one laptop at a time",
+      "Use network image deployment with the approved image",
+      "Start each laptop from its recovery partition",
+      "Upgrade each laptop manually over the internet"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. This is slow and produces inconsistent configuration across the fleet.",
+      "Correct. A network image provides a repeatable build across many devices. Validate the image and target hardware first.",
+      "Not the best choice. Recovery partitions restore manufacturer-specific states and may not contain the organization's tested build.",
+      "Not the best choice. Manual upgrades do not provide the same controlled, consistent deployment as the approved image."
+    ]
+  },
+  {
+    "title": "Plan partitions, drivers, and upgrade checks",
+    "opening": "Installation planning links boot method, partition layout, drive format, and compatibility.",
+    "paragraphs": [
+      "UEFI systems normally boot from GPT; legacy BIOS commonly uses MBR, which has partition and disk-size constraints.",
+      "Back up files and preferences, check application and driver support, confirm hardware requirements, and obtain third-party drivers before a clean install. A feature update is different from a clean install and remains constrained by the product lifecycle. After installation, verify activation, device drivers, updates, and user data."
+    ],
+    "example": "Setup cannot see an SSD that firmware detects. Loading the correct storage controller driver makes the target disk appear.",
+    "visual": {
+      "kind": "compare",
+      "title": "Plan partitions, drivers, and upgrade checks",
+      "items": [
+        {
+          "label": "Partition",
+          "detail": "Choose the target volume"
+        },
+        {
+          "label": "Driver",
+          "detail": "Make the storage controller visible"
+        },
+        {
+          "label": "Backup",
+          "detail": "Keep a recovery copy"
+        }
+      ]
+    },
+    "question": "A UEFI laptop needs a clean install on a new 2 TB disk. Which plan avoids a boot-layout mismatch and protects user data?",
+    "choices": [
+      "Back up user data, install in UEFI mode using GPT",
+      "Create an MBR disk and disable UEFI without checking requirements",
+      "Format the disk before copying the user profile",
+      "Use a recovery image from a different hardware model"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. This matches the firmware boot mode and modern disk layout, preserves the data first, and accounts for drivers.",
+      "Not the best choice. Changing firmware mode without checking the supported configuration can prevent boot and reduces the disk layout's capabilities.",
+      "Not the best choice. Formatting first destroys the source data and is not a backup.",
+      "Not the best choice. A mismatched image can lack storage, chipset, or network drivers and may not support the hardware."
+    ]
+  }
+]

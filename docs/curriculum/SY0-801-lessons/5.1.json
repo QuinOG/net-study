@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Distinguish policies, standards, and guidelines",
+    "opening": "A policy sets direction.",
+    "paragraphs": [
+      "Standards add mandatory measurable requirements, while guidelines offer flexible advice.",
+      "A policy sets a mandatory outcome. A standard gives a measurable requirement, while a guideline recommends one way to meet it."
+    ],
+    "example": "The screen locks after ten minutes when an employee leaves it idle.",
+    "question": "An auditor needs one mandatory timeout for every workstation. Which document should specify that screens lock after ten idle minutes?",
+    "choices": [
+      "A standard specifying a 10-minute lock",
+      "A guideline suggesting frequent locks",
+      "A procedure describing setting steps",
+      "A recovery plan for outages"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A policy states management intent and scope.",
+      "A guideline is optional.",
+      "A procedure shows how to configure a device.",
+      "A recovery plan covers service restoration."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Distinguish policies, standards, and guidelines",
+      "items": [
+        {
+          "label": "Policy",
+          "detail": "State required organizational direction"
+        },
+        {
+          "label": "Standard",
+          "detail": "Set mandatory measurable requirements"
+        },
+        {
+          "label": "Guideline",
+          "detail": "Offer recommended flexible practices"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use procedures and runbooks consistently",
+    "opening": "Procedures and runbooks give staff repeatable steps, checks, and escalation paths.",
+    "paragraphs": [
+      "A procedure describes how to carry out a task. A runbook usually narrows that procedure to a particular system or event.",
+      "Include prerequisites, expected results and stop conditions. If a check fails, the operator should know when to escalate."
+    ],
+    "example": "An analyst disables the identity, revokes sessions, checks access, and records completion.",
+    "question": "A new technician must disable a leaver's access and confirm that sessions end. Which reference gives the steps in order?",
+    "choices": [
+      "An account deactivation runbook",
+      "The acceptable use policy",
+      "The account security standard",
+      "The security architecture reference"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A procedure or standard operating procedure (SOP) describes an approved recurring process; a runbook is an operational checklist for a specific event, often with commands, expected results, decision points, and escalation contacts.",
+      "Acceptable use governs user conduct.",
+      "A standard sets the required outcome.",
+      "Architecture diagrams describe components and connections."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use procedures and runbooks consistently",
+      "items": [
+        {
+          "label": "Procedure",
+          "detail": "Give ordered steps for recurring work"
+        },
+        {
+          "label": "Runbook",
+          "detail": "Guide operators through service conditions"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Connect plans to business needs",
+    "opening": "Business continuity sustains essential processes.",
+    "paragraphs": [
+      "Disaster recovery restores technology and facilities.",
+      "Business impact analysis identifies which services must return first. A recovery plan should reflect those priorities and the dependencies needed to meet them."
+    ],
+    "example": "A clinic routes calls to a backup office, then restores its primary scheduling system.",
+    "question": "During an outage a clinic moves bookings to another site. Later IT rebuilds the scheduling service. Which pair describes the two plans in order?",
+    "choices": [
+      "Continuity sustains work; recovery restores systems",
+      "Two disaster recovery plans",
+      "Incident response and an SOP",
+      "A baseline and a guideline"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Business impact analysis identifies critical services, dependencies, acceptable downtime, and data-loss tolerance.",
+      "The first plan keeps appointments running while IT works.",
+      "Incident handling alone does not define alternate business operations.",
+      "A baseline and a guideline do not assign recovery tasks."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Connect plans to business needs",
+      "items": [
+        {
+          "label": "Business goal",
+          "detail": "Tie security work to service priorities"
+        },
+        {
+          "label": "Plan",
+          "detail": "Assign actions owners and measures"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Keep artifacts current and approved",
+    "opening": "Artifacts need owners, review, approval, version control, and one clear current copy.",
+    "paragraphs": [
+      "Give each document an owner, approval date and review schedule. Major system or regulatory changes can justify an earlier review.",
+      "Publish the approved version where staff work and retire superseded copies. Retain the change history for later review."
+    ],
+    "example": "The system owner validates commands, approves the revision, and retires the old version.",
+    "question": "A new payroll system makes the existing support instructions obsolete. How should the team release the replacement?",
+    "choices": [
+      "Validate, approve, publish, retire old copy",
+      "Edit the live copy without review",
+      "Keep both copies active",
+      "Delete the procedure"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Assign an accountable owner, review cadence, version, approval record, and controlled publication location to each artifact.",
+      "An unreviewed edit can introduce errors across shifts.",
+      "Conflicting versions leave staff guessing which to use.",
+      "Staff still need approved operating steps."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Keep artifacts current and approved",
+      "items": [
+        {
+          "label": "Version",
+          "detail": "Track edits and effective dates"
+        },
+        {
+          "label": "Approval",
+          "detail": "Record accountable review before release"
+        }
+      ]
+    }
+  }
+]

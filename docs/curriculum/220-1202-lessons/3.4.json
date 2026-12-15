@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Recognize malware and browser symptoms",
+    "opening": "Browser redirects, missing files and endpoint alerts can indicate compromise.",
+    "paragraphs": [
+      "Capture alert names, timestamps and affected resources without opening suspicious files.",
+      "Follow endpoint isolation and evidence-preservation procedures. Restore a device only after security authorization, then verify protection and the user's required work."
+    ],
+    "example": "A browser opens an unfamiliar search page at every launch. Support checks extensions and managed settings before resetting the profile.",
+    "question": "A Windows laptop has redirected search results, an antivirus alert for a browser extension, and a user report that a project folder disappeared after a pop-up download.",
+    "choices": [
+      "Disconnect the laptop from network access per incident procedure",
+      "Delete the browser profile and empty Recycle Bin to clear the infection",
+      "Run an unapproved cleanup utility downloaded from a search result",
+      "Tell the user to sign in to webmail from the laptop to check if accounts work"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Multiple indicators and missing files warrant containment and incident escalation before cleanup.",
+      "Deleting profiles or files can remove evidence and may worsen data loss.",
+      "An unapproved tool could add risk and alter evidence.",
+      "Using the suspected device for account access could expose credentials."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize malware and browser symptoms",
+      "items": [
+        {
+          "label": "Redirects",
+          "detail": "Inspect browser settings"
+        },
+        {
+          "label": "Unexpected ads",
+          "detail": "Review recent extensions"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Contain the device and restore trusted operation",
+    "opening": "A clean browser window does not prove the problem is gone. Check whether the unwanted behavior returns after a restart.",
+    "paragraphs": [
+      "Capture alert names, timestamps and affected resources without opening suspicious files.",
+      "Follow endpoint isolation and evidence-preservation procedures. Restore a device only after security authorization, then verify protection and the user's required work."
+    ],
+    "example": "An unwanted program returns after restart. Support isolates the machine and restores a trusted image under the incident procedure.",
+    "question": "A workstation is isolated after an endpoint alert. Security confirms the disk image is preserved and authorizes reimaging. The employee needs access to payroll before noon.",
+    "choices": [
+      "Reconnect the old image to the network to copy the payroll files",
+      "Reimage from the approved source",
+      "Copy the entire old profile to the new installation before scanning",
+      "Close the alert because the reimage completed"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The old image remains suspect, so reconnecting it risks reinfection.",
+      "This follows the authorization and checks both trusted operation and the user's required access.",
+      "A full profile restore could reintroduce malicious files or settings.",
+      "Completion alone does not confirm protection or payroll access."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Contain the device and restore trusted operation",
+      "items": [
+        {
+          "label": "Isolate",
+          "detail": "Stop network exposure"
+        },
+        {
+          "label": "Restore",
+          "detail": "Use trusted recovery media"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Recognize network and peripheral cables",
+    "opening": "Twisted-pair Ethernet uses RJ45 plugs and four wire pairs. T568A and T568B define the conductor order at the plug; a cable with different standards at its ends is a crossover, though modern ports often auto-correct it. Coaxial cable has a center conductor and shielding, and F-type connectors commonly attach it to cable internet equipment.",
+    "paragraphs": [
+      "Fiber carries light and resists electrical interference. Single-mode fiber supports longer runs with a narrow light path; multimode is common for shorter building links. ST, SC, and LC identify common fiber connector styles. Use the transceiver and fiber type specified by the equipment because a connector that fits can still have the wrong optical characteristics.",
+      "Before terminating copper Ethernet, select the required T568A or T568B wiring standard and use the same standard at both ends for a straight-through cable. Punch down conductors in order and test the cable map. For fiber, clean connectors and match the optic, connector polish, and single-mode or multimode type.",
+      "Connector cues narrow the choice: RJ11 is narrower than RJ45, F-type has a threaded coax coupling, and LC fiber connectors are smaller than SC. Identify both ends and the cable purpose before choosing an adapter; matching shape alone does not establish compatible signaling.",
+      "Match the connector and cable to the signal and environment. T568A or T568B at both ends makes a straight-through copper Ethernet cable. Shielded twisted pair reduces interference when properly grounded; plenum cable is for air-handling spaces, and direct-burial cable is rated for soil. Fiber ST/SC/LC connectors differ physically; single-mode suits longer links, multimode shorter premises links. USB, serial, video, SATA/eSATA, and Molex serve different signals and power needs.",
+      "For storage, SATA data and SATA power are separate connections, while eSATA carries an external SATA data connection. A video adapter must support the source signal, destination signal, resolution, and refresh rate; a passive adapter works only when the source provides a compatible alternate mode. USB-C or matching connector shapes alone do not guarantee protocol support.",
+      "Check fiber type, wavelength and speed at both ends before comparing connectors. Green APC ends have an angled polish. Blue UPC ends have a different mating surface. Even with matching connector bodies, mixing the polishes causes loss and can damage the faces."
+    ],
+    "example": "Cable jackets matter in building spaces. Plenum-rated cable is designed for air-handling spaces and limits smoke and flame spread. Direct-burial cable is built for outdoor underground exposure. Shielded twisted pair can help in electrically noisy areas when grounding is done correctly. A cable certifier can check wire map and performance; a toner probe helps locate a cable.",
+    "visual": {
+      "kind": "parts",
+      "title": "USB-C video path",
+      "items": [
+        {
+          "label": "Laptop port",
+          "detail": "Must support DisplayPort Alt Mode"
+        },
+        {
+          "label": "Cable",
+          "detail": "Match supported video mode"
+        },
+        {
+          "label": "Monitor input",
+          "detail": "Use DisplayPort connector"
+        }
+      ]
+    },
+    "question": "A technician must connect a network switch to an optical fiber run that spans several kilometers. Which fiber type is the appropriate starting choice?",
+    "choices": [
+      "Single-mode fiber with compatible optics",
+      "Multimode fiber with any connector",
+      "Unshielded twisted pair with an RJ11 plug",
+      "Coaxial cable with an F-type connector"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Single-mode fiber is designed for longer optical runs, but the transceivers and connector must also match.",
+      "Multimode is generally used for shorter runs and connector compatibility alone is insufficient.",
+      "RJ11 is a telephone connector and twisted pair does not meet this optical run requirement.",
+      "F-type coax is not an optical Ethernet link."
+    ]
+  },
+  {
+    "title": "Match video, storage, and power connectors",
+    "opening": "HDMI and DisplayPort carry digital video and often audio. DVI can carry digital video, while older VGA carries analog video. USB-C is a connector shape, not a guarantee of video: the host must support DisplayPort Alt Mode or Thunderbolt, and the cable or adapter must support the required bandwidth. For example, confirm the laptop supports DisplayPort Alt Mode before buying a USB-C to DisplayPort cable.",
+    "paragraphs": [
+      "USB 2.0, USB 3.x, and Thunderbolt differ in data rates and supported functions. A charging-only cable may contain no data conductors. Serial DB9 remains useful for console access to some network and industrial devices. Lightning, microUSB, and miniUSB appear on older mobile equipment and accessories. Check connector shape and supported protocol before connecting.",
+      "Connector shape does not establish protocol support. USB-C may carry USB data, charging, DisplayPort Alt Mode, or Thunderbolt depending on the device and cable. SATA data and power are separate connections, and an adapter cannot convert an unsupported signal into a compatible one."
+    ],
+    "example": "SATA data cables connect storage drives to a motherboard; separate power connectors supply drive power. eSATA carries a SATA data connection outside the case. Molex is an older peripheral power connector. RJ11 is commonly used for telephone lines, while RJ45 is used for Ethernet. An adapter changes connector or signal only when both endpoints support compatible standards.",
+    "visual": {
+      "kind": "compare",
+      "title": "Ethernet cable",
+      "items": [
+        {
+          "label": "Cat 5e",
+          "detail": "Supports Gigabit Ethernet"
+        },
+        {
+          "label": "RJ-45",
+          "detail": "Connects common copper LAN"
+        },
+        {
+          "label": "Distance",
+          "detail": "Stay within channel limits"
+        }
+      ]
+    },
+    "question": "A laptop USB-C port supports DisplayPort Alt Mode. What must be verified to connect a 4K monitor at 60 Hz?",
+    "choices": [
+      "That the cable or adapter and monitor support the required DisplayPort mode and bandwidth",
+      "That the cable supports charging only",
+      "That the laptop has an RJ45 port",
+      "That an HDMI-to-VGA adapter is used"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Video support and bandwidth depend on the host, adapter or cable, and display.",
+      "Charging-only cables do not carry video.",
+      "An Ethernet port has no bearing on video output.",
+      "VGA is analog and does not provide the stated DisplayPort connection."
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Change requests and ownership",
+    "opening": "A change request identifies owner, purpose, stakeholders, approvals, scope, and implementation steps.",
+    "paragraphs": [
+      "A CAB reviews significant changes; service owners confirm business consequences.",
+      "Example: a standard operating procedure records the approved steps, owner, evidence, and exception path; version control identifies who changed it and when. If a change updates an allow list, test both intended access and denied access. Choose fail-forward only when the new state is safe and recoverable; otherwise use the tested backout plan, including dependent service restarts and stakeholder notice."
+    ],
+    "example": "A request to change a billing server needs a named owner. The owner explains the business need and accepts responsibility for checking the outcome.",
+    "visual": {
+      "kind": "compare",
+      "title": "Change requests and ownership",
+      "items": [
+        {
+          "label": "Request",
+          "detail": "Describe reason scope and affected systems"
+        },
+        {
+          "label": "Ownership",
+          "detail": "Assign accountable implementer and approver"
+        }
+      ]
+    },
+    "question": "A network engineer requests a firewall rule change for a payment service. The change could affect checkout traffic. Who should coordinate business impact and authorize the service risk?",
+    "choices": [
+      "The engineer who wrote the proposed rule",
+      "The on-call analyst who first reads the request",
+      "The accountable owner of the affected payment service",
+      "The vendor that supplied the firewall appliance"
+    ],
+    "answer": 2,
+    "feedback": [
+      "The engineer can provide technical detail but may not own the service impact decision.",
+      "The on-call analyst can triage the request, but triage does not establish service ownership.",
+      "Correct. The accountable service owner can assess business impact and coordinate the decision with change control.",
+      "The vendor supports the product but does not own the company's payment service risk."
+    ]
+  },
+  {
+    "title": "Impact, dependencies, and test results",
+    "opening": "Impact analysis checks dependencies, downtime, restart needs, legacy systems, allow/deny lists, and test evidence.",
+    "paragraphs": [
+      "A lab pass does not prove production dependencies work.",
+      "A test record should name the expected outcome and what actually happened. A green status without the test scope can hide a missed dependency."
+    ],
+    "example": "A login service passes its own tests but breaks a payroll integration. A dependency test would have exercised the entire sign-in path.",
+    "visual": {
+      "kind": "compare",
+      "title": "Impact, dependencies, and test results",
+      "items": [
+        {
+          "label": "Dependencies",
+          "detail": "Map services that rely on change"
+        },
+        {
+          "label": "Test result",
+          "detail": "Use evidence to judge expected behavior"
+        }
+      ]
+    },
+    "question": "A firewall change passed a lab test. The asset map shows that a legacy billing application also depends on the port being changed. What should the reviewer do before approving deployment?",
+    "choices": [
+      "Review the dependency and test the billing flow under the proposed rule",
+      "Treat the lab result as sufficient because production is unchanged",
+      "Ask the billing team to report an outage after deployment",
+      "Remove the dependency from the map to keep the change scoped"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Dependency analysis identifies an affected service that the lab test may not represent; validate that flow before approval.",
+      "A lab test may not include the legacy dependency, so its result alone is insufficient.",
+      "Waiting for an outage turns a known dependency risk into avoidable impact.",
+      "Removing a real dependency hides relevant change impact instead of resolving it."
+    ]
+  },
+  {
+    "title": "Approval and maintenance windows",
+    "opening": "Obtain required approval before implementation.",
+    "paragraphs": [
+      "Choose a maintenance window that avoids critical business processing and ensures staff can verify recovery.",
+      "Emergency changes still need accountability. Record the expedited decision and arrange a follow-up review under the emergency process."
+    ],
+    "example": "An approved update can still interrupt month-end reporting. The maintenance window defines when work may start and who needs advance notice.",
+    "visual": {
+      "kind": "compare",
+      "title": "Approval and maintenance windows",
+      "items": [
+        {
+          "label": "Authorization",
+          "detail": "Approve scope before implementation"
+        },
+        {
+          "label": "Timing",
+          "detail": "Schedule disruption during agreed window"
+        }
+      ]
+    },
+    "question": "A database patch is approved, but the proposed window overlaps the company's month-end close. Which scheduling decision best controls operational risk?",
+    "choices": [
+      "Install during close because the patch has already been approved",
+      "Choose an approved window after checking service owners and business activity",
+      "Ask the database team to skip stakeholder notification",
+      "Defer all patching until the next annual review"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Approval does not mean every time is suitable; month-end work may raise outage impact.",
+      "Correct. Coordinate an authorized window that accounts for service dependencies and critical business activity.",
+      "Skipping notification prevents affected owners from preparing or raising conflicts.",
+      "A known scheduling conflict calls for a safer window, not an indefinite delay."
+    ]
+  },
+  {
+    "title": "Backout plans and change records",
+    "opening": "Define rollback triggers, known-good settings, owners, and recovery checks.",
+    "paragraphs": [
+      "Some changes must fail forward when rollback would corrupt data.",
+      "Update diagrams, procedures, and version-controlled records."
+    ],
+    "example": "If checkout errors exceed the agreed limit, the team restores the previous configuration and records the result. A rollback trigger removes guesswork during an outage.",
+    "visual": {
+      "kind": "compare",
+      "title": "Backout plans and change records",
+      "items": [
+        {
+          "label": "Rollback",
+          "detail": "Define a tested return path"
+        },
+        {
+          "label": "Audit trail",
+          "detail": "Record actions outcomes and approvals"
+        }
+      ]
+    },
+    "question": "After a firewall update, checkout errors rise and monitoring confirms the new rule blocks a required payment connection. What is the best immediate change response?",
+    "choices": [
+      "Make additional unreviewed rule edits until checkout recovers",
+      "Use the documented backout, verify service recovery, and record the result",
+      "Leave the change active while collecting a full day's metrics",
+      "Delete the change ticket because the deployment failed"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Further unreviewed changes can add uncertainty while the service is impaired.",
+      "Correct. The backout plan restores the known configuration; verify recovery and preserve the change outcome in the record.",
+      "Continuing a confirmed harmful change increases the outage instead of containing it.",
+      "The failed change and response are important records for accountability and future review."
+    ]
+  }
+]

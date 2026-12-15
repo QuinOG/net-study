@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Compare site-to-site and client VPNs",
+    "opening": "A company links two offices and also supports employees who work from home.",
+    "paragraphs": [
+      "A site-to-site virtual private network (VPN) connects networks through VPN gateways. Devices at each site can use the tunnel without each user starting a separate client connection.",
+      "A client-to-site VPN connects an individual remote device to the organization's network. The client authenticates and establishes a tunnel to a VPN gateway.",
+      "A clientless VPN provides access through a browser or portal without a full VPN client. It often limits access to selected applications. Choose based on whether the remote endpoint is a whole network, a managed client device, or browser-based access."
+    ],
+    "example": "Two offices use gateways for a site-to-site tunnel. A remote engineer uses a client VPN to connect a laptop to approved internal networks.",
+    "question": "Which VPN type is designed to connect two office networks through their gateways?",
+    "choices": [
+      "Site-to-site VPN",
+      "Client-to-site VPN",
+      "Clientless VPN"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Site-to-site VPN gateways connect the networks at each location.",
+      "Client-to-site VPN connects an individual remote device.",
+      "Clientless VPN offers browser or portal access, commonly to selected apps."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare site-to-site and client VPNs",
+      "items": [
+        {
+          "label": "Site-to-site",
+          "detail": "Connects networks through VPN gateways"
+        },
+        {
+          "label": "Client VPN",
+          "detail": "Connects one remote device to organization"
+        },
+        {
+          "label": "Endpoint",
+          "detail": "Gateway or client establishes the tunnel"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose split or full tunneling",
+    "opening": "A remote worker needs access to company applications while also using public internet services.",
+    "paragraphs": [
+      "With split tunneling, selected traffic such as company subnet traffic uses the VPN. Other traffic goes directly through the user's local internet connection.",
+      "With full tunneling, the client's traffic goes through the organization's VPN gateway. This can let the organization inspect or filter more traffic, but it requires gateway capacity and can add latency.",
+      "Traffic sent outside a split tunnel does not receive the organization's VPN routing and inspection. Apply the organization's security policy and consider which destinations need central controls."
+    ],
+    "example": "A split-tunnel profile sends 10.20.0.0/16 company traffic over the VPN while ordinary web browsing uses the employee's local connection.",
+    "question": "Which tunnel choice routes company and ordinary internet traffic through the organization's gateway?",
+    "choices": [
+      "Split tunnel",
+      "Full tunnel",
+      "Neither tunnel type"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Split tunneling sends only selected traffic through the VPN; other traffic uses the local connection.",
+      "Correct. A full tunnel sends the client's traffic through the organization.",
+      "A configured client VPN can route traffic according to split or full tunnel policy."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose split or full tunneling",
+      "items": [
+        {
+          "label": "Split tunnel",
+          "detail": "Sends selected traffic through VPN"
+        },
+        {
+          "label": "Full tunnel",
+          "detail": "Sends client traffic through organization"
+        },
+        {
+          "label": "Tradeoff",
+          "detail": "Balance central inspection with local breakout"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare SSH, GUI, API, and console access",
+    "opening": "An administrator must inspect a switch and then automate the same check across many devices.",
+    "paragraphs": [
+      "Secure Shell (SSH) provides encrypted command-line access to a device. A graphical user interface (GUI) provides interactive visual controls, often through a browser.",
+      "An application programming interface (API) allows software to send structured requests and can support repeatable automation. Protect API credentials and restrict permissions to the required tasks.",
+      "A console connection uses a local console port, often through a serial or USB adapter. It can provide access when the device's normal IP management path is unavailable, but it requires physical or console-server access."
+    ],
+    "example": "A technician connects to a switch console to recover management access, then uses SSH for routine administration. An approved script uses the device API to collect interface status from a fleet.",
+    "question": "Which access method can reach a router when its IP network path is down, if the technician has local or console-server access?",
+    "choices": [
+      "A GUI over the failed IP path",
+      "A console connection",
+      "An API request over the failed IP path"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A GUI still depends on an IP path if it connects over the network.",
+      "Correct. Console access uses a direct local or console-server connection rather than the normal IP route.",
+      "An API request over the unavailable path cannot reach the router."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare SSH, GUI, API, and console access",
+      "items": [
+        {
+          "label": "SSH",
+          "detail": "Encrypts remote command-line sessions"
+        },
+        {
+          "label": "GUI",
+          "detail": "Offers interactive graphical controls"
+        },
+        {
+          "label": "API",
+          "detail": "Allows scripted structured requests"
+        },
+        {
+          "label": "Console",
+          "detail": "Provides direct local device access"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select jump hosts and in-band or out-of-band management",
+    "opening": "A router is unreachable through its production interface, but a secured management network remains available.",
+    "paragraphs": [
+      "A jump host, or jump box, is a controlled system administrators connect through before reaching devices in a restricted network. It can centralize authentication and logging, but access to it and its target paths must be protected.",
+      "In-band management uses the production network. It is convenient, but production routing or switching failures can also block management access.",
+      "Out-of-band management uses a separate path, such as a dedicated management network or console server. It can preserve access during production outages, but needs its own secure connectivity and maintenance."
+    ],
+    "example": "An administrator reaches a jump host over an approved VPN. The production route to a router is down, so an on-site technician uses the separate console server to access its console port.",
+    "question": "Which approach gives access that does not depend on a failed production route?",
+    "choices": [
+      "Use the production network through a GUI.",
+      "Use a jump host that reaches the router only through the failed production route.",
+      "Use an out-of-band console server on the separate management network."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Changing the interface to a GUI does not bypass the failed production route.",
+      "A jump host is useful for controlled access, but it cannot reach a target through an unavailable path.",
+      "Correct. The separate management path and console connection do not rely on production routing."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select jump hosts and in-band or out-of-band management",
+      "items": [
+        {
+          "label": "Jump host",
+          "detail": "Controls entry to restricted management networks"
+        },
+        {
+          "label": "In-band",
+          "detail": "Uses the production network for administration"
+        },
+        {
+          "label": "Out-of-band",
+          "detail": "Uses a separate management path"
+        }
+      ]
+    }
+  }
+]

@@ -1,84 +1,43 @@
 import React from 'react';
-import { FiFolder, FiGlobe, FiMail, FiServer, FiTerminal } from 'react-icons/fi';
-import { PORT_DATA, QUESTION_TYPES } from '../../../constants/gameConstants';
+import {
+  FiClock, FiDatabase, FiFileText, FiFolder, FiGlobe, FiMail, FiServer, FiTerminal, FiUsers,
+} from 'react-icons/fi';
+import { PORT_DATA } from '../../../constants/gameConstants';
+import { QUESTION_KINDS } from './portQuestions';
 
-// What each service in PORT_DATA does. `does` completes "It ..." and "..., which ...".
-// `portDetail` keeps the port fact accurate where the service has more than one port.
-export const SERVICE_NOTES = {
-  FTP: { does: 'moves files between hosts', portDetail: ' for file data', icon: 'folder' },
-  SSH: { does: 'runs encrypted remote sessions', icon: 'lock' },
-  Telnet: { does: 'runs remote sessions in plain text, with no encryption', icon: 'terminal' },
-  SMTP: { does: 'sends email between mail servers', icon: 'mail' },
-  DNS: { does: 'turns domain names into IP addresses', icon: 'globe' },
-  DHCP: { does: 'hands out IP addresses to devices', portDetail: ' on the server side', icon: 'server' },
-};
+const getPortLabel = (port) => [PORT_DATA[port].transport, port].filter(Boolean).join(' ');
 
-const FALLBACK_NOTE = { does: 'is a common network service', icon: 'server' };
-
-export const getServiceNote = (protocol) => SERVICE_NOTES[protocol] || FALLBACK_NOTE;
-
-export const getPortForProtocol = (protocol) =>
-  Object.keys(PORT_DATA).find((port) => PORT_DATA[port].protocol === protocol);
-
-export const getProtocolForPort = (port) => PORT_DATA[port]?.protocol;
-
-/** The protocol a question teaches: the right answer's service. */
-export const getQuestionProtocol = (question) =>
-  question.type === QUESTION_TYPES.PORT ? question.protocol : question.correctAnswer;
-
-export const getQuestionPort = (question) =>
-  question.type === QUESTION_TYPES.PORT ? question.correctAnswer : question.port;
+const getPortsForProtocol = (protocol) =>
+  Object.keys(PORT_DATA).filter((port) => PORT_DATA[port].protocol === protocol);
 
 /** The value paired with an answer option, shown on the tile after answering. */
-export const getOptionPair = (question, option) =>
-  question.type === QUESTION_TYPES.PORT ? getProtocolForPort(option) : getPortForProtocol(option);
+export const getOptionPair = (question, option) => {
+  if (question.type !== QUESTION_KINDS.PROTOCOL) return PORT_DATA[option]?.protocol;
+  if (option === question.correctAnswer) return `Port ${question.port}`;
+  const ports = getPortsForProtocol(option);
+  return `Port${ports.length > 1 ? 's' : ''} ${ports.join(', ')}`;
+};
 
-/**
- * Teaching copy for an answered question. Returns React nodes so the wrong fact
- * reads in coral (<em>) and the right fact in green (<strong>).
- */
+/** Rationale for an answered question: the wrong fact in coral (<em>), the right one in green. */
 export function getTeachingCopy(question, selected, isCorrect) {
-  const protocol = getQuestionProtocol(question);
-  const port = getQuestionPort(question);
-  const note = getServiceNote(protocol);
+  const { port, protocol, type } = question;
+  const { context, family } = PORT_DATA[port];
+  const answer = <><strong>{getPortLabel(port)} is {protocol}.</strong> {context}</>;
+  if (isCorrect) return answer;
 
-  if (isCorrect) {
-    return (
-      <>
-        <strong>Port {port} is {protocol}.</strong> It {note.does}.
-      </>
-    );
+  if (type === QUESTION_KINDS.PROTOCOL) {
+    return <><em>{selected} uses {getPortsForProtocol(selected).map(getPortLabel).join(' and ')}.</em> {answer}</>;
   }
 
-  if (question.type === QUESTION_TYPES.PORT) {
-    const pickedProtocol = getProtocolForPort(selected);
-    return (
-      <>
-        <em>Port {selected} is {pickedProtocol}.</em> {protocol} {note.does}. It uses{' '}
-        <strong>port {port}</strong>{note.portDetail || ''}.
-      </>
-    );
-  }
-
-  const pickedPort = getPortForProtocol(selected);
+  const picked = PORT_DATA[selected];
   return (
     <>
-      <em>{selected} uses port {pickedPort}.</em> Port {port} is <strong>{protocol}</strong>, which{' '}
-      {note.does}.
+      <em>{getPortLabel(selected)} is {picked.protocol}.</em>{' '}
+      {/* The label alone does not explain a mix-up between two ports of one service. */}
+      {picked.family === family && `${picked.context} `}
+      {answer}
     </>
   );
-}
-
-/** Plain-text version for tests and screen reader summaries. */
-export function getTeachingText(question, selected, isCorrect) {
-  const protocol = getQuestionProtocol(question);
-  const port = getQuestionPort(question);
-  const note = getServiceNote(protocol);
-  if (isCorrect) return `Port ${port} is ${protocol}. It ${note.does}.`;
-  if (question.type === QUESTION_TYPES.PORT) {
-    return `Port ${selected} is ${getProtocolForPort(selected)}. ${protocol} ${note.does}. It uses port ${port}${note.portDetail || ''}.`;
-  }
-  return `${selected} uses port ${getPortForProtocol(selected)}. Port ${port} is ${protocol}, which ${note.does}.`;
 }
 
 /** B1's brass lock, used for encrypted services. */
@@ -112,19 +71,25 @@ function LockArt() {
   );
 }
 
-const ICONS = {
-  folder: FiFolder,
-  terminal: FiTerminal,
-  mail: FiMail,
-  globe: FiGlobe,
-  server: FiServer,
+const CATEGORY_ICONS = {
+  'File Transfer': FiFolder,
+  'File and Printer Sharing': FiFolder,
+  'Remote Access': FiTerminal,
+  Email: FiMail,
+  'Name Resolution': FiGlobe,
+  Web: FiGlobe,
+  'Time Synchronization': FiClock,
+  'Directory Services': FiUsers,
+  Logging: FiFileText,
+  Database: FiDatabase,
 };
 
+const ENCRYPTED = /SSH|TLS|HTTPS|FTPS|LDAPS|IMAPS|POP3S/;
+
 /** Icon for the service the feedback teaches. */
-export function ServiceIcon({ protocol }) {
-  const { icon } = getServiceNote(protocol);
-  if (icon === 'lock') return <LockArt />;
-  const Icon = ICONS[icon] || FiServer;
+export function ServiceIcon({ protocol, category }) {
+  if (ENCRYPTED.test(protocol)) return <LockArt />;
+  const Icon = CATEGORY_ICONS[category] || FiServer;
   return (
     <span className="pp-feedback__badge" aria-hidden="true">
       <Icon />

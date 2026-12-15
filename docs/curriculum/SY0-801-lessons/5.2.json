@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Identify assets, owners, and risks",
+    "opening": "Risk entries connect assets, business owners, adverse events, and consequences.",
+    "paragraphs": [
+      "Describe a risk as an event affecting a particular asset and business outcome. A list of equipment alone does not explain the possible loss.",
+      "The asset owner understands its business value. The risk owner has responsibility for managing the identified exposure."
+    ],
+    "example": "The payroll manager owns the risk that a lost laptop exposes tax records.",
+    "question": "Payroll staff carry laptops containing tax files. The payroll manager owns the risk of loss. Which entry identifies the asset, owner and consequence?",
+    "choices": [
+      "Laptop and tax records; payroll owner; loss exposes data",
+      "Tax law; security team; payroll is important",
+      "Encryption; laptop; staff travel",
+      "Payroll manager; laptop; all breaches"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A risk register entry links an asset or process to a threat event, vulnerability or condition, consequence, owner, existing controls, and status.",
+      "This assigns the wrong owner and omits the event.",
+      "Encryption is a safeguard, not the exposed asset.",
+      "The entry confuses the asset with its owner and omits the specific consequence."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Identify assets, owners, and risks",
+      "items": [
+        {
+          "label": "Asset",
+          "detail": "Record what supports business operations"
+        },
+        {
+          "label": "Risk",
+          "detail": "Link threat weakness and consequence"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Estimate likelihood and impact",
+    "opening": "Risk estimates consider likelihood, impact, exposure, and current controls in context.",
+    "paragraphs": [
+      "A qualitative assessment ranks risks using defined categories. A quantitative assessment estimates losses in numerical terms.",
+      "For annual loss expectancy, multiply the estimated loss per event by its expected annual frequency. One event every four years means a frequency of 0.25."
+    ],
+    "example": "The team compares probability and business consequence before ranking findings.",
+    "question": "A disconnected kiosk has a high severity finding. An exposed payment service has a lower score but confirmed active abuse. Which prioritization makes sense?",
+    "choices": [
+      "Assess context and prioritize payment service",
+      "Choose the largest scanner score alone",
+      "Fix the easiest kiosk issue first",
+      "Treat both as equal"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Estimate likelihood using exposure, threat activity, exploitable conditions, and control effectiveness; estimate impact across confidentiality, integrity, availability, safety, legal duties, and operations.",
+      "Severity alone misses exposure and actual abuse.",
+      "Ease of repair does not measure potential loss.",
+      "The services differ in exposure and business impact."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Estimate likelihood and impact",
+      "items": [
+        {
+          "label": "Likelihood",
+          "detail": "Estimate chance during defined period"
+        },
+        {
+          "label": "Impact",
+          "detail": "Estimate consequence to business services"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select treatment and record residual risk",
+    "opening": "Mitigation lowers risk but leaves possible residual risk.",
+    "paragraphs": [
+      "Authorized owners record acceptance.",
+      "Avoidance stops the risky activity. Mitigation reduces exposure, transfer shifts some financial consequences and acceptance records a decision to retain risk."
+    ],
+    "example": "The owner records remaining exposure until the planned server replacement.",
+    "question": "A temporary safeguard reduces exposure until a server is replaced. The remaining risk is within tolerance. What should the team do before continuing operations?",
+    "choices": [
+      "Record residual risk and obtain authorized acceptance",
+      "Shut down the entire business process",
+      "Transfer all risk to firewall vendor",
+      "Mark risk eliminated"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Treatment options include mitigation through controls, transfer or sharing through contracts or insurance, avoidance by ending the activity, and acceptance by an authorized risk owner.",
+      "A full shutdown exceeds the stated tolerance requirement.",
+      "A supplier cannot assume every business consequence.",
+      "The safeguard reduced exposure but some risk remains."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select treatment and record residual risk",
+      "items": [
+        {
+          "label": "Treatment",
+          "detail": "Avoid reduce transfer or accept exposure"
+        },
+        {
+          "label": "Residual",
+          "detail": "Record remaining risk after controls"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Review risk with business stakeholders",
+    "opening": "Risk decisions affect operations, legal duties, customers, and budgets.",
+    "paragraphs": [
+      "Use business consequences when presenting risk. Downtime during payroll processing is easier to evaluate than an unexplained technical score.",
+      "Record the decision maker, action owner, deadline and review trigger. A changing environment can invalidate an earlier acceptance."
+    ],
+    "example": "The product owner consults privacy staff before the authorized owner decides.",
+    "question": "Blocking external file sharing would disrupt a major contract. Who should weigh that cost against the exposure and accept any remaining risk?",
+    "choices": [
+      "Authorized risk owner with affected stakeholders",
+      "Security analyst alone",
+      "Software vendor",
+      "Auditor"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Review the register with owners who can explain business impact and accept or fund treatment.",
+      "An analyst estimates exposure but may lack authority to accept it.",
+      "The supplier cannot decide the customer's tolerance.",
+      "Auditors evaluate decisions independently."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Review risk with business stakeholders",
+      "items": [
+        {
+          "label": "Business context",
+          "detail": "Explain service impact in plain terms"
+        },
+        {
+          "label": "Decision",
+          "detail": "Record acceptance owner and review date"
+        }
+      ]
+    }
+  }
+]

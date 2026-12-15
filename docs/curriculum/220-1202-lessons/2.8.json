@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Set lock, encryption, and update controls",
+    "opening": "Mobile hardening uses encryption, PIN or biometric-backed locks, failed-login limits, and timely OS/app updates.",
+    "paragraphs": [
+      "MDM profiles enforce policy; endpoint protection and content filtering add defenses.",
+      "Locator, backup, and remote-wipe features support incident response for lost devices. A managed phone is missing at an airport. Mark it lost in MDM, lock it, revoke sessions, and remotely wipe corporate data when recovery is unlikely or policy requires it."
+    ],
+    "example": "A tablet contains appointment details. A short lock timeout limits exposure if the employee puts it down in a public area.",
+    "question": "A managed phone with company email is lost and recovery is uncertain. Which response best limits access to company data and preserves an incident record?",
+    "choices": [
+      "Apply the MDM lock or wipe policy, revoke sessions, and log the actions",
+      "Log the loss and wait for the next device check-in before revoking sessions",
+      "Reset the email password, record the reset, and leave the device enrolled without a lock",
+      "Remove the phone from inventory and document the asset write-off"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Following MDM policy to lock or wipe the lost phone, revoking its sessions, and documenting actions helps protect company email and record the response.",
+      "Waiting leaves company email and data exposed while recovery remains uncertain. Use MDM controls and revoke active sessions promptly.",
+      "A password reset may leave active sessions valid and locally stored mail accessible on the unlocked device.",
+      "Removing the inventory record does not lock the phone or invalidate its active tokens, leaving company email accessible."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set lock, encryption, and update controls",
+      "items": [
+        {
+          "label": "Passcode",
+          "detail": "Restrict interactive access"
+        },
+        {
+          "label": "Encryption",
+          "detail": "Protect stored files"
+        },
+        {
+          "label": "Updates",
+          "detail": "Fix known defects"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Manage lost devices and approved applications",
+    "opening": "Corporate-owned devices may enforce a full profile; BYOD policies should define which business data MDM can manage or wipe.",
+    "paragraphs": [
+      "Revoke tokens and remove work profiles when enrollment ends.",
+      "Check policy and backups before a wipe, then verify business data no longer syncs. When an employee leaves with a BYOD phone, retire the work profile, revoke enterprise tokens, and confirm company mail and files are inaccessible while preserving personal data."
+    ],
+    "example": "A missing managed phone comes online. IT sends a remote lock and follows the organization's lost-device process.",
+    "question": "A BYOD phone is leaving company management. What is the appropriate action?",
+    "choices": [
+      "Remove its managed work profile",
+      "Factory-reset the whole phone without checking policy",
+      "Leave the corporate mail token active until an audit",
+      "Forward work email to the employeeâ€™s personal account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Removing the managed work profile deletes company-managed access and data while leaving the employee?s personal phone data intact under BYOD policy.",
+      "A full factory reset can erase personal data and exceeds the requested removal of company management unless policy specifically requires it.",
+      "Leaving the corporate token active preserves access after the phone leaves management, allowing company email to remain exposed.",
+      "Forwarding work email to a personal account moves company data outside managed controls and does not remove the device?s existing access."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Manage lost devices and approved applications",
+      "items": [
+        {
+          "label": "Remote lock",
+          "detail": "Block access after loss"
+        },
+        {
+          "label": "Managed apps",
+          "detail": "Limit installations to approved software"
+        }
+      ]
+    }
+  }
+]

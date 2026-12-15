@@ -15,6 +15,8 @@ import {
   PracticePlay, PracticeStatus, PracticeChip, PracticeTools,
   PracticeQuestion, PracticeChoices, PracticeFeedback,
 } from '../ui/practice/PracticePlay';
+import acronymCases from './acronymCases.json';
+import { createRoundDeck, shuffle } from './roundDeck';
 import '../../styles/games/TechAcronymQuiz.css';
 
 // Organize acronyms by category
@@ -65,95 +67,71 @@ const DEFAULT_STATS = {
   correctAnswers: 0
 };
 
-// Dictionary of tech acronyms with variants and categories
-const ACRONYM_DATA = {
-  // Networking category
-  "HTTP": {
-    correct: "Hypertext Transfer Protocol",
-    category: ACRONYM_CATEGORIES.NETWORKING,
-    variants: ["Hypertext Transfer Protocol", "Hypertext Terminal Protocol", "High Transfer Text Protocol", "Hypertext Transmission Protocol"],
-    hint: "Used for transmitting web pages"
-  },
-  "TCP": {
-    correct: "Transmission Control Protocol",
-    category: ACRONYM_CATEGORIES.NETWORKING,
-    variants: ["Transmission Control Protocol", "Transport Control Protocol", "Transfer Control Protocol", "Timeout Control Protocol"],
-    hint: "Connection-oriented protocol that guarantees delivery"
-  },
-  "IP": {
-    correct: "Internet Protocol",
-    category: ACRONYM_CATEGORIES.NETWORKING,
-    variants: ["Internet Protocol", "Interface Protocol", "Information Protocol", "Internet Packet"],
-    hint: "Fundamental protocol for routing packets on the internet"
-  },
-  "DNS": {
-    correct: "Domain Name System",
-    category: ACRONYM_CATEGORIES.NETWORKING,
-    variants: ["Domain Name System", "Domain Name Server", "Digital Name Service", "Directory Naming System"],
-    hint: "Translates domain names to IP addresses"
-  },
-  "DHCP": {
-    correct: "Dynamic Host Configuration Protocol",
-    category: ACRONYM_CATEGORIES.NETWORKING,
-    variants: ["Dynamic Host Configuration Protocol", "Direct Host Control Protocol", "Dynamic Hub Configuration Protocol", "Device Host Configuration Process"],
-    hint: "Automatically assigns IP addresses to devices"
-  },
-  
-  // Hardware category
-  "CPU": {
-    correct: "Central Processing Unit",
-    category: ACRONYM_CATEGORIES.HARDWARE,
-    variants: ["Central Processing Unit", "Core Processing Unit", "Central Processor Unit", "Computer Processing Unit"],
-    hint: "The 'brain' of a computer"
-  },
-  "RAM": {
-    correct: "Random Access Memory",
-    category: ACRONYM_CATEGORIES.HARDWARE,
-    variants: ["Random Access Memory", "Rapid Access Memory", "Read Access Memory", "Runtime Addressable Memory"],
-    hint: "Temporary memory that loses data when powered off"
-  },
-  "GPU": {
-    correct: "Graphics Processing Unit",
-    category: ACRONYM_CATEGORIES.HARDWARE,
-    variants: ["Graphics Processing Unit", "Graphical Processing Unit", "Graphics Processor Unit", "General Processing Unit"],
-    hint: "Specialized for displaying images and video"
-  },
-  
-  // Security category
-  "VPN": {
-    correct: "Virtual Private Network",
-    category: ACRONYM_CATEGORIES.SECURITY,
-    variants: ["Virtual Private Network", "Virtual Public Network", "Virtual Protected Network", "Variable Private Network"],
-    hint: "Creates a secure tunnel for your internet traffic"
-  },
-  "SSL": {
-    correct: "Secure Sockets Layer",
-    category: ACRONYM_CATEGORIES.SECURITY,
-    variants: ["Secure Sockets Layer", "Secure Socket Link", "System Socket Layer", "Safe Sockets Layer"],
-    hint: "Encryption protocol for secure web browsing"
-  },
-  "2FA": {
-    correct: "Two-Factor Authentication",
-    category: ACRONYM_CATEGORIES.SECURITY,
-    variants: ["Two-Factor Authentication", "Two-Form Authentication", "Two-Field Authentication", "Dual Factor Authorization"],
-    hint: "Requires two different types of verification"
-  }
+const OPTION_COUNT = 4;
+
+const ensureSentence = (text) => {
+  if (!text) return '';
+  return /[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`;
 };
+
+export function buildAcronymQuestion(item, cases = acronymCases, random = Math.random) {
+  if (!item) return null;
+  const sameCategory = cases.filter(
+    (candidate) => candidate.category === item.category && candidate.id !== item.id,
+  );
+  const distractors = shuffle(sameCategory, random)
+    .slice(0, OPTION_COUNT - 1)
+    .map((candidate) => candidate.id);
+
+  if (distractors.length < OPTION_COUNT - 1) {
+    const used = new Set([item.id, ...distractors]);
+    const fallback = shuffle(
+      cases.filter((candidate) => !used.has(candidate.id)),
+      random,
+    ).slice(0, OPTION_COUNT - 1 - distractors.length);
+    distractors.push(...fallback.map((candidate) => candidate.id));
+  }
+
+  return {
+    ...item,
+    options: shuffle([item.id, ...distractors], random),
+  };
+}
+
+export function createAcronymQuestionSource(cases = acronymCases, random = Math.random) {
+  const deck = createRoundDeck(random);
+
+  return (category = null) => {
+    const pool = category
+      ? cases.filter((item) => item.category === category)
+      : cases;
+    if (!pool.length) return null;
+    const [picked] = deck.draw(pool, 1);
+    return buildAcronymQuestion(picked, cases, random);
+  };
+}
+
+const CASES_BY_ID = new Map(acronymCases.map((item) => [item.id, item]));
 
 function TechAcronymQuiz() {
   const { addXP, recordGameResult, user } = useContext(UserContext);
   const timerRef = useRef(null);
   const advanceTimeoutRef = useRef(null);
+  const endTimeoutRef = useRef(null);
+  const toastTimeoutRef = useRef(null);
   const advanceRef = useRef(null);
   const handleAnswerClickRef = useRef(null);
+  const endGameRef = useRef(null);
+  const handleTimeOutRef = useRef(null);
   const hasEndedRef = useRef(false);
+  const [drawQuestion] = useState(() => createAcronymQuestionSource(acronymCases));
   const [confirmingQuit, setConfirmingQuit] = useState(false);
-  
+
   // Get current user ID for localStorage key
   const getUserKey = () => {
     return user?.id || user?.guestId || 'guest';
   };
-  
+
   // Game state
   const [gameStarted, setGameStarted] = useState(false);
   const [gameMode, setGameMode] = useState(null);
@@ -163,10 +141,10 @@ function TechAcronymQuiz() {
   const [showCategorySelect, setShowCategorySelect] = useState(false);
   const [showDifficultySelect, setShowDifficultySelect] = useState(false);
   const [showGameOver, setShowGameOver] = useState(false);
-  
+
   // Quiz state
-  const [currentAcronym, setCurrentAcronym] = useState(null);
-  const [options, setOptions] = useState([]);
+  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [categoryRevealed, setCategoryRevealed] = useState(false);
   const [score, setScore] = useState(0);
   const [timeRemaining, setTimeRemaining] = useState(15);
   const [currentStreak, setCurrentStreak] = useState(0);
@@ -185,20 +163,14 @@ function TechAcronymQuiz() {
   const [incorrectAnswers, setIncorrectAnswers] = useState(0);
   const [questionsAnswered, setQuestionsAnswered] = useState(0);
   const [startTime, setStartTime] = useState(null);
-  
+
   // Load saved game stats from localStorage with user-specific key
   const [gameStats, setGameStats] = useState(() => {
     const userKey = getUserKey();
     const savedStats = localStorage.getItem(`acronymQuizStats_${userKey}`);
-    return savedStats ? JSON.parse(savedStats) : {
-      bestScore: 0,
-      bestStreak: 0,
-      gamesPlayed: 0,
-      totalAttempts: 0,
-      correctAnswers: 0
-    };
+    return savedStats ? JSON.parse(savedStats) : { ...DEFAULT_STATS };
   });
-  
+
   // Update gameStats in localStorage when user changes
   useEffect(() => {
     if (user) {
@@ -207,20 +179,13 @@ function TechAcronymQuiz() {
       if (savedStats) {
         setGameStats(JSON.parse(savedStats));
       } else {
-        // Initialize stats for this user if they don't exist
-        const initialStats = {
-          bestScore: 0,
-          bestStreak: 0,
-          gamesPlayed: 0,
-          totalAttempts: 0,
-          correctAnswers: 0
-        };
+        const initialStats = { ...DEFAULT_STATS };
         localStorage.setItem(`acronymQuizStats_${userKey}`, JSON.stringify(initialStats));
         setGameStats(initialStats);
       }
     }
   }, [user]);
-  
+
   // Save gameStats to localStorage when they change
   useEffect(() => {
     if (user) {
@@ -228,26 +193,21 @@ function TechAcronymQuiz() {
       localStorage.setItem(`acronymQuizStats_${userKey}`, JSON.stringify(gameStats));
     }
   }, [gameStats, user]);
-  
-  // Initial loading of game stats from localStorage or API 
+
+  // Initial loading of game stats from localStorage or API
   useEffect(() => {
     const loadGameData = async () => {
       try {
-        // Get user-specific key for localStorage
         const userKey = getUserKey();
-        
-        // Load game stats from localStorage
         const savedStats = localStorage.getItem(`acronymQuizStats_${userKey}`);
-        
+
         if (savedStats) {
           setGameStats(JSON.parse(savedStats));
         } else {
-          // If no saved stats found, initialize with defaults
           setGameStats(DEFAULT_STATS);
           localStorage.setItem(`acronymQuizStats_${userKey}`, JSON.stringify(DEFAULT_STATS));
         }
-        
-        // Get game ID from API if needed for future features
+
         const gamesResponse = await getAllGames();
         const gamesList = gamesResponse?.data?.data?.games || gamesResponse?.data?.data || [];
         const techAcronymGame = Array.isArray(gamesList)
@@ -257,62 +217,40 @@ function TechAcronymQuiz() {
         if (techAcronymGame) {
           setGameId(techAcronymGame.id || techAcronymGame._id);
         }
-        
-        setLoading(false);
       } catch (error) {
         console.error('Error loading game data:', error);
-        setLoading(false);
       }
     };
-    
+
     loadGameData();
   }, []);
 
   // Timer effect for time attack mode
   useEffect(() => {
-    if (gameStarted && gameMode === GAME_MODES.TIME_ATTACK && timeRemaining > 0) {
+    if (gameStarted && !showGameOver && gameMode === GAME_MODES.TIME_ATTACK && timeRemaining > 0) {
       timerRef.current = setInterval(() => {
         setTimeRemaining(prev => {
           if (prev <= 1) {
             clearInterval(timerRef.current);
-            handleTimeOut();
+            handleTimeOutRef.current?.();
             return 0;
           }
           return prev - 1;
         });
       }, 1000);
     }
-    
+
     return () => {
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
     };
-  }, [gameStarted, gameMode, timeRemaining]);
+  }, [gameStarted, showGameOver, gameMode, timeRemaining]);
 
-  // Generate a question based on selected category
-  const generateQuestion = () => {
-    // Filter acronyms by category if one is selected
-    const acronyms = Object.keys(ACRONYM_DATA).filter(acronym => 
-      !selectedCategory || ACRONYM_DATA[acronym].category === selectedCategory
-    );
-    
-    if (acronyms.length === 0) return null;
-    
-    // Select a random acronym
-    const randomAcronym = acronyms[Math.floor(Math.random() * acronyms.length)];
-    
-    // Generate options
-    const correctAnswer = ACRONYM_DATA[randomAcronym].correct;
-    let allOptions = [...ACRONYM_DATA[randomAcronym].variants];
-    
-    // Shuffle options
-    allOptions.sort(() => Math.random() - 0.5);
-    
-    setCurrentAcronym(randomAcronym);
-    setOptions(allOptions);
-    
-    return randomAcronym;
+  // Generate a question based on selected category without replacement
+  const generateQuestion = (category = selectedCategory) => {
+    setCategoryRevealed(false);
+    return drawQuestion(category);
   };
 
   // Add state for enhanced HUD notifications
@@ -323,15 +261,15 @@ function TechAcronymQuiz() {
   const [answerStartTime, setAnswerStartTime] = useState(null);
   const [showStreakReward, setShowStreakReward] = useState(false);
   const [streakReward, setStreakReward] = useState('');
-  const [showBonusMessage, setShowBonusMessage] = useState(false);
-  const [bonusMessage, setBonusMessage] = useState('');
+  const [showBonusMessage] = useState(false);
+  const [bonusMessage] = useState('');
   const [scoreAnimation, setScoreAnimation] = useState(false);
   const [streakAnimation, setStreakAnimation] = useState(false);
-  
+
   // Streak milestones with higher thresholds to reduce spam
   const streakMilestones = [10, 20, 30, 50, 100];
   const [achievedMilestones, setAchievedMilestones] = useState([]);
-  
+
   // Initialize the game
   const initializeGame = (mode, diff, cat = null) => {
     hasEndedRef.current = false;
@@ -346,83 +284,89 @@ function TechAcronymQuiz() {
     setShowGameOver(false);
     clearTimeout(advanceTimeoutRef.current);
     advanceTimeoutRef.current = null;
+    clearTimeout(endTimeoutRef.current);
+    endTimeoutRef.current = null;
     setResult(null);
     setAnswerCooldown(false);
-    
+
     // Reset game state
-    setCurrentAcronym(generateQuestion());
+    setCurrentQuestion(generateQuestion(cat));
     setScore(0);
     setCorrectAnswers(0);
     setIncorrectAnswers(0);
     setQuestionsAnswered(0);
     setCurrentStreak(0);
     setCombo(1);
-    
+    setAchievedMilestones([]);
+
     // Set initial time based on difficulty
     setTimeRemaining(DIFFICULTY_LEVELS[diff].timeLimit);
     setStartTime(Date.now());
-    
+
     // Reset power-ups
     setPowerUps({
       timeFreeze: 2,
       categoryReveal: 2,
       skipQuestion: 1
     });
-    
+
     // Track answer start time for speed bonuses
     setAnswerStartTime(Date.now());
-    
+
     // Play start sound
     SoundManager.play('gameStart');
   };
 
   // Handle power-up usage
   const handlePowerUp = (type) => {
-    if (powerUps[type] <= 0) return;
-    
+    if (powerUps[type] <= 0 || answerCooldown || !currentQuestion) return;
+    if (type === 'timeFreeze' && gameMode !== GAME_MODES.TIME_ATTACK) return;
+    if (type === 'categoryReveal' && categoryRevealed) return;
+
     // Update power-up count
     setPowerUps(prev => ({
       ...prev,
       [type]: prev[type] - 1
     }));
-    
+
     // Apply power-up effect
     switch (type) {
       case 'timeFreeze':
-        // Add 5 seconds to the timer
         setTimeRemaining(prev => prev + 5);
         SoundManager.play('powerup');
         break;
       case 'categoryReveal':
-        // Show the category
+        setCategoryRevealed(true);
         setFeedback({
           show: true,
           isCorrect: true,
-          message: `Category: ${ACRONYM_DATA[currentAcronym].category}`
+          message: `Category: ${currentQuestion.category}`
         });
-        setTimeout(() => {
+        clearTimeout(toastTimeoutRef.current);
+        toastTimeoutRef.current = setTimeout(() => {
           setFeedback({ show: false, isCorrect: false, message: '' });
         }, 2000);
         SoundManager.play('powerup');
         break;
       case 'skipQuestion':
-        // Skip the current question
-        setCurrentAcronym(generateQuestion());
+        setAnswerStartTime(Date.now());
+        setCurrentQuestion(generateQuestion());
         SoundManager.play('powerup');
         break;
       default:
         break;
     }
   };
-  
+
   // End the game and update stats
   const endGame = async () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
     clearTimeout(advanceTimeoutRef.current);
     advanceTimeoutRef.current = null;
+    clearTimeout(endTimeoutRef.current);
+    endTimeoutRef.current = null;
 
-    // Clear any existing timer using the correct reference
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -438,7 +382,6 @@ function TechAcronymQuiz() {
       bestStreak: Math.max(gameStats.bestStreak, currentStreak)
     };
 
-    // Store updated game stats with user-specific key
     setGameStats(updatedStats);
     const userKey = getUserKey();
     localStorage.setItem(`acronymQuizStats_${userKey}`, JSON.stringify(updatedStats));
@@ -461,202 +404,193 @@ function TechAcronymQuiz() {
         await addXP(xpEarned);
       }
     } catch (error) {
-      console.error("Error in XP award process:", error);
+      console.error('Error in XP award process:', error);
     }
 
-    // Set game over
     setShowGameOver(true);
-
-    // Play game over sound
     SoundManager.play('gameOver');
   };
+  endGameRef.current = endGame;
 
   // Handle time out
   const handleTimeOut = () => {
-    // Increment questions answered counter
     setQuestionsAnswered(prev => prev + 1);
-    
-    // Reveal the answer in the footer while the round ends
+
     clearTimeout(advanceTimeoutRef.current);
     advanceTimeoutRef.current = null;
     setAnswerCooldown(true);
-    setResult({
-      acronym: currentAcronym,
+    setResult(currentQuestion ? {
+      id: currentQuestion.id,
+      expansion: currentQuestion.expansion,
+      hint: currentQuestion.hint,
       selected: null,
-      correct: currentAcronym && ACRONYM_DATA[currentAcronym] ? ACRONYM_DATA[currentAcronym].correct : null,
+      selectedExpansion: null,
       isCorrect: false,
       timedOut: true,
       points: 0,
-    });
-    
-    // Increment incorrect answers
+    } : null);
+
     setIncorrectAnswers(prev => prev + 1);
-    
-    // End the game after showing feedback briefly
-    setTimeout(async () => {
-      await endGame();
+
+    clearTimeout(endTimeoutRef.current);
+    endTimeoutRef.current = setTimeout(() => {
+      endGameRef.current?.();
     }, 2000);
   };
+  handleTimeOutRef.current = handleTimeOut;
 
   // Handle answer selection with enhanced feedback
   const handleAnswerClick = (selectedAnswer) => {
-    if (answerCooldown || !currentAcronym) return;
-    
-    // Set cooldown to prevent double-clicking
+    if (answerCooldown || !currentQuestion) return;
+
     setAnswerCooldown(true);
-    
-    // Calculate time taken to answer
+
     const endTime = Date.now();
     const timeTaken = endTime - (answerStartTime || endTime);
-    
-    // Calculate speed bonus (only for very fast answers under 1.5 seconds)
+
     const calculatedSpeedBonus = timeTaken < 1500 ? Math.round((1500 - timeTaken) / 30) : 0;
     setSpeedBonus(calculatedSpeedBonus);
-    
-    // Only show speed bonus notification for significant bonuses (>=20)
+
     if (calculatedSpeedBonus >= 20) {
       setShowSpeedBonus(true);
       setTimeout(() => setShowSpeedBonus(false), 2000);
     }
-    
-    // Increment questions answered counter
+
     setQuestionsAnswered(prev => prev + 1);
-    
-    // Check if correct
-    const isCorrect = selectedAnswer === ACRONYM_DATA[currentAcronym].correct;
-    
+
+    const isCorrect = selectedAnswer === currentQuestion.id;
+    let exhaustedClock = false;
+
     if (isCorrect) {
-      // Correct answer
       const basePoints = 10;
       const difficultyMultiplier = DIFFICULTY_LEVELS[difficulty].multiplier;
       const timeBonusMultiplier = timeRemaining / DIFFICULTY_LEVELS[difficulty].timeLimit;
       const comboMultiplier = combo;
-      
-      // Calculate points with speed bonus
+
       const earnedPoints = Math.round((basePoints * difficultyMultiplier * timeBonusMultiplier * comboMultiplier) + calculatedSpeedBonus);
-      
-      // Update score and streak
+
       setScore(prev => prev + earnedPoints);
       setScoreAnimation(true);
       setTimeout(() => setScoreAnimation(false), 1000);
-      
+
       const newStreak = currentStreak + 1;
       setCurrentStreak(newStreak);
       setStreakAnimation(true);
       setTimeout(() => setStreakAnimation(false), 1000);
-      
+
       setCorrectAnswers(prev => prev + 1);
-      
-      // Update best streak immediately if needed
+
       if (newStreak > gameStats.bestStreak) {
         const updatedStats = {
           ...gameStats,
           bestStreak: newStreak
         };
         setGameStats(updatedStats);
-        
-        // Save to localStorage
         localStorage.setItem(`acronymQuizStats_${getUserKey()}`, JSON.stringify(updatedStats));
       }
-      
-      // Update combo (max 2.0)
+
       const newCombo = Math.min(combo + 0.1, 2.0);
       setCombo(newCombo);
-      
-      // Show combo message only at significant milestones
+
       if (newStreak === 5 || newStreak === 10 || newStreak % 10 === 0) {
         setComboMessage(`${newStreak}x Streak! ${newCombo.toFixed(1)}x Points`);
         setShowComboMessage(true);
         setTimeout(() => setShowComboMessage(false), 2000);
       }
-      
-      // Check for streak milestones
+
       if (streakMilestones.includes(newStreak) && !achievedMilestones.includes(newStreak)) {
-        // Add to achieved milestones
         setAchievedMilestones(prev => [...prev, newStreak]);
-        
-        // Generate reward based on streak milestone
+
         let reward = '';
         if (newStreak >= 30) {
           reward = 'Extra Time for All Questions!';
-          setPowerUps(prev => ({...prev, timeFreeze: prev.timeFreeze + 1}));
+          setPowerUps(prev => ({ ...prev, timeFreeze: prev.timeFreeze + 1 }));
         } else if (newStreak >= 20) {
           reward = 'Skip Question Power-up';
-          setPowerUps(prev => ({...prev, skipQuestion: prev.skipQuestion + 1}));
+          setPowerUps(prev => ({ ...prev, skipQuestion: prev.skipQuestion + 1 }));
         } else {
           reward = 'Category Hint Power-up';
-          setPowerUps(prev => ({...prev, categoryReveal: prev.categoryReveal + 1}));
+          setPowerUps(prev => ({ ...prev, categoryReveal: prev.categoryReveal + 1 }));
         }
-        
-        // Show streak reward message
+
         setStreakReward(reward);
         setShowStreakReward(true);
         setTimeout(() => setShowStreakReward(false), 3000);
       }
-      
-      // Add time for correct answer in time attack mode
+
       if (gameMode === GAME_MODES.TIME_ATTACK) {
         setTimeRemaining(prev => prev + 2);
       }
-      
-      // Show feedback
+
       setResult({
-        acronym: currentAcronym,
+        id: currentQuestion.id,
+        expansion: currentQuestion.expansion,
+        hint: currentQuestion.hint,
         selected: selectedAnswer,
-        correct: ACRONYM_DATA[currentAcronym].correct,
+        selectedExpansion: currentQuestion.expansion,
         isCorrect: true,
         points: earnedPoints,
         timeDelta: gameMode === GAME_MODES.TIME_ATTACK ? 2 : 0,
       });
-      
-      // Play sound
+
       SoundManager.play('correct');
     } else {
-      // Incorrect answer
       setCurrentStreak(0);
       setCombo(1);
       setIncorrectAnswers(prev => prev + 1);
-      
-      // Subtract time for incorrect answer in time attack mode
+
       const timePenalty = gameMode === GAME_MODES.TIME_ATTACK ? DIFFICULTY_LEVELS[difficulty].timePenalty : 0;
       if (timePenalty > 0) {
+        exhaustedClock = timeRemaining <= timePenalty;
         setTimeRemaining(prev => Math.max(prev - timePenalty, 0));
       }
-      
-      // Show feedback
+
       setResult({
-        acronym: currentAcronym,
+        id: currentQuestion.id,
+        expansion: currentQuestion.expansion,
+        hint: currentQuestion.hint,
         selected: selectedAnswer,
-        correct: ACRONYM_DATA[currentAcronym].correct,
+        selectedExpansion: CASES_BY_ID.get(selectedAnswer)?.expansion || null,
         isCorrect: false,
+        timedOut: exhaustedClock,
         points: 0,
         timeDelta: -timePenalty,
       });
-      
-      // Play sound
+
       SoundManager.play('incorrect');
     }
-    
-    // Generate new question after delay. Next skips the wait.
+
+    // Time attack auto-advances; practice waits for manual Next or Enter.
     clearTimeout(advanceTimeoutRef.current);
-    advanceTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1500);
+    advanceTimeoutRef.current = null;
+    if (exhaustedClock) {
+      clearTimeout(endTimeoutRef.current);
+      endTimeoutRef.current = setTimeout(() => endGameRef.current?.(), 1500);
+    } else if (gameMode === GAME_MODES.TIME_ATTACK) {
+      advanceTimeoutRef.current = setTimeout(() => advanceRef.current?.(), 1500);
+    }
   };
   handleAnswerClickRef.current = handleAnswerClick;
 
-  // Moves to the next question. Runs from the auto-advance timer, the Next button or Enter.
+  // Moves to the next question. Runs from the auto-advance timer, the Next button, or Enter.
   const advance = () => {
     if (hasEndedRef.current) return;
     clearTimeout(advanceTimeoutRef.current);
     advanceTimeoutRef.current = null;
     setResult(null);
-    // Speed bonus timing starts when the next question appears.
     setAnswerStartTime(Date.now());
-    setCurrentAcronym(generateQuestion());
+    setCurrentQuestion(generateQuestion());
     setAnswerCooldown(false);
   };
   advanceRef.current = advance;
 
-  useEffect(() => () => clearTimeout(advanceTimeoutRef.current), []);
+  useEffect(() => () => {
+    clearTimeout(advanceTimeoutRef.current);
+    clearTimeout(endTimeoutRef.current);
+    clearTimeout(toastTimeoutRef.current);
+  }, []);
+
+  const options = currentQuestion?.options || [];
 
   useEffect(() => {
     if (!gameStarted || showGameOver) return undefined;
@@ -669,7 +603,7 @@ function TechAcronymQuiz() {
           e.preventDefault();
           handleAnswerClickRef.current?.(options[idx]);
         }
-      } else if (e.key === 'Enter' && answerCooldown && advanceTimeoutRef.current && tag !== 'button' && tag !== 'a') {
+      } else if (e.key === 'Enter' && answerCooldown && result && !result.timedOut && tag !== 'button' && tag !== 'a') {
         // A focused button already handles Enter itself.
         e.preventDefault();
         advanceRef.current?.();
@@ -677,12 +611,14 @@ function TechAcronymQuiz() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [gameStarted, showGameOver, options, answerCooldown]);
-  
+  }, [gameStarted, showGameOver, options, answerCooldown, result]);
+
   // Reset game and go back to menu
   const goBackToMenu = () => {
     clearTimeout(advanceTimeoutRef.current);
     advanceTimeoutRef.current = null;
+    clearTimeout(endTimeoutRef.current);
+    endTimeoutRef.current = null;
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -693,19 +629,11 @@ function TechAcronymQuiz() {
     setGameStarted(false);
     setShowModeSelect(true);
     setShowGameOver(false);
-    setCurrentAcronym(null);
+    setCurrentQuestion(null);
     scrollToTop();
   };
 
-  // Update the timeUp function
-  const timeUp = async () => {
-    setTimeRemaining(0);
-    await endGame();
-  };
-
-  const [loading, setLoading] = useState(true);
-  const [showStats, setShowStats] = useState(false);
-  const [topicsProgress, setTopicsProgress] = useState([]);
+  const [topicsProgress] = useState([]);
 
   const setupTopic = 'Tech acronyms';
 
@@ -732,10 +660,11 @@ function TechAcronymQuiz() {
 
   if (!gameStarted && !showGameOver && showCategorySelect) {
     const categories = [
-      [null, 'All categories', 'Mix of networking, hardware, and security acronyms.'],
+      [null, 'All categories', 'Mix of networking, hardware, software, and security scenarios.'],
       [ACRONYM_CATEGORIES.NETWORKING, 'Networking', 'Focus on protocols, services, and networking terminology.'],
-      [ACRONYM_CATEGORIES.HARDWARE, 'Hardware', 'Computer components and hardware-related terminology.'],
-      [ACRONYM_CATEGORIES.SECURITY, 'Security', 'Cybersecurity terms and technologies.'],
+      [ACRONYM_CATEGORIES.HARDWARE, 'Hardware', 'Computer components, storage, and hardware interfaces.'],
+      [ACRONYM_CATEGORIES.SOFTWARE, 'Software', 'Operating systems, interfaces, cloud models, and development tools.'],
+      [ACRONYM_CATEGORIES.SECURITY, 'Security', 'Cybersecurity controls, encryption, and authentication terms.'],
     ];
     return (
       <PracticeSetupFrame topic={setupTopic} gameStats={gameStats} screen="category" labelledBy="acronym-category-title">
@@ -767,7 +696,7 @@ function TechAcronymQuiz() {
                   scrollToTop();
                 }}
               >
-                <strong>{label}</strong>
+                <strong>{label}</strong>{' '}
                 <span>{description}</span>
               </button>
             </li>
@@ -822,9 +751,8 @@ function TechAcronymQuiz() {
   const isTimeAttack = gameMode === GAME_MODES.TIME_ATTACK;
   const level = DIFFICULTY_LEVELS[difficulty];
   const potentialXp = score > 0 ? Math.max(10, Math.floor(score / 10)) : 0;
-  const entry = currentAcronym ? ACRONYM_DATA[currentAcronym] : null;
-  const shownResult = result && result.acronym === currentAcronym ? result : null;
-  const resultEntry = result ? ACRONYM_DATA[result.acronym] : null;
+  const shownResult = result && currentQuestion && result.id === currentQuestion.id ? result : null;
+  const showCategoryHint = Boolean(currentQuestion && (level.showHints || categoryRevealed));
 
   const resultMeta = (r) => {
     if (r.timedOut) return 'Time is up. Ending the round.';
@@ -899,16 +827,16 @@ function TechAcronymQuiz() {
       tools={(
         <PracticeTools
           items={[
-            { id: 'timeFreeze', label: '+5s', icon: FiClock, count: powerUps.timeFreeze, title: 'Add 5 seconds', disabled: powerUps.timeFreeze <= 0 || answerCooldown, onClick: () => handlePowerUp('timeFreeze') },
-            { id: 'categoryReveal', label: 'Category', icon: FiTarget, count: powerUps.categoryReveal, title: 'Show the acronym category', disabled: powerUps.categoryReveal <= 0 || answerCooldown, onClick: () => handlePowerUp('categoryReveal') },
-            { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, count: powerUps.skipQuestion, title: 'Skip this acronym', disabled: powerUps.skipQuestion <= 0 || answerCooldown, onClick: () => handlePowerUp('skipQuestion') },
+            { id: 'timeFreeze', label: '+5s', icon: FiClock, count: powerUps.timeFreeze, title: 'Add 5 seconds', disabled: !isTimeAttack || powerUps.timeFreeze <= 0 || answerCooldown, onClick: () => handlePowerUp('timeFreeze') },
+            { id: 'categoryReveal', label: 'Category', icon: FiTarget, count: powerUps.categoryReveal, title: 'Show the acronym category', disabled: powerUps.categoryReveal <= 0 || answerCooldown || categoryRevealed, onClick: () => handlePowerUp('categoryReveal') },
+            { id: 'skipQuestion', label: 'Skip', icon: FiSkipForward, count: powerUps.skipQuestion, title: 'Skip this scenario', disabled: powerUps.skipQuestion <= 0 || answerCooldown, onClick: () => handlePowerUp('skipQuestion') },
           ]}
         />
       )}
       footer={(
         <PracticeFeedback
           state={result ? (result.isCorrect ? 'correct' : 'incorrect') : 'idle'}
-          idleText={`Pick what ${currentAcronym || 'it'} stands for. Keys 1 to ${options.length || 4} work too.`}
+          idleText={`Pick the matching acronym. Keys 1 to ${options.length || 4} work too.`}
           announce={false}
           icon={result && (
             <span className="pp-feedback__badge pp-feedback__badge--small" aria-hidden="true">
@@ -925,27 +853,33 @@ function TechAcronymQuiz() {
               ) : (
                 <b className="acro-play__verdict is-wrong">{result.timedOut ? "Time's up." : 'Incorrect.'}</b>
               )}{' '}
-              {!result.isCorrect && result.selected && <><em>{result.selected}</em> is not it. </>}
-              {result.correct && <>{result.acronym} stands for <strong>{result.correct}</strong>. </>}
-              {resultEntry?.hint && <span className="acro-play__why">{resultEntry.hint}.</span>}
+              {!result.isCorrect && result.selected && (
+                <>
+                  <em>{result.selected}</em>
+                  {result.selectedExpansion ? ` (${result.selectedExpansion})` : ''} is not it.{' '}
+                </>
+              )}
+              <strong>{result.id}</strong> stands for <strong>{result.expansion}</strong>.{' '}
+              {result.hint && <span className="acro-play__why">{ensureSentence(result.hint)}</span>}
             </p>
           )}
         </PracticeFeedback>
       )}
     >
-      {entry ? (
+      {currentQuestion ? (
         <PracticeQuestion
-          label="What does it stand for?"
-          prompt={currentAcronym}
+          label="Pick the matching acronym"
+          prompt={currentQuestion.question}
+          size="md"
           shake={Boolean(shownResult && !shownResult.isCorrect)}
-          hint={level.showHints ? entry.hint : null}
+          hint={showCategoryHint ? `Category: ${currentQuestion.category}` : null}
         >
           <PracticeChoices
             options={options}
             onSelect={handleAnswerClick}
             disabled={answerCooldown}
             selected={shownResult?.selected ?? null}
-            correct={shownResult ? shownResult.correct : null}
+            correct={shownResult ? shownResult.id : null}
             renderStatus={(option, state) => {
               if (state === 'right') return option === shownResult.selected ? 'Correct · Your answer' : 'Correct answer';
               if (state === 'wrong') return 'Wrong · Your answer';

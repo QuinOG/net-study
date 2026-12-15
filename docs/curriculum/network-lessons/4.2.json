@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Recognize denial of service and switching attacks",
+    "opening": "Users report that a public service is suddenly unreachable. Network staff see a sharp rise in traffic and unusual changes in switch behavior.",
+    "paragraphs": [
+      "A denial-of-service (DoS) event overwhelms a service or link so legitimate users cannot use it. A distributed denial-of-service (DDoS) event sends traffic from many sources, which can make filtering harder.",
+      "Compare current traffic with a baseline. Check whether volume, connection rates, source distribution, or a specific service changed. Correlate those signs with server health and provider reports before labeling an event.",
+      "Switching attacks target local network behavior. MAC flooding attempts to overwhelm a switch's learned address table; the resulting flooding can expose traffic beyond its intended destination or degrade service. VLAN hopping attempts to cross a VLAN boundary, undermining segmentation and exposing systems in another segment. Monitor for unusual address-table changes, unexpected broadcast traffic, and traffic appearing in the wrong VLAN. Compare alerts with approved topology and change records, then have network staff verify port security, trunk settings, and VLAN assignments.",
+      "Follow the incident plan. Preserve relevant logs, notify the network security team, and use approved provider or firewall protections. Do not make broad changes that could disrupt other services without authorization."
+    ],
+    "example": "A public web service has a sudden traffic increase from many networks while its application health checks fail. The team records timestamps and flow summaries, contacts its DDoS provider, and applies the service's approved mitigation profile.",
+    "question": "A branch switch reports a port security violation and users on that port lose connectivity. What is the best initial response?",
+    "choices": [
+      "Record the port and alert details, then follow the switch incident procedure",
+      "Disable security checks across the entire switch",
+      "Assume the internet provider is experiencing a DDoS event"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The alert is localized evidence that should be preserved and handled through the approved procedure.",
+      "Disabling controls broadly can expose other ports and is not a safe first response.",
+      "A port security alert alone does not show an internet-facing denial of service."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize denial of service and switching attacks",
+      "items": [
+        {
+          "label": "DoS",
+          "detail": "One source overwhelms a service or link"
+        },
+        {
+          "label": "DDoS",
+          "detail": "Many sources amplify the traffic flood"
+        },
+        {
+          "label": "Switching attacks",
+          "detail": "Abuse local network forwarding behavior"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Identify ARP and DNS spoofing or poisoning",
+    "opening": "A workstation connects to an unexpected local device after users report certificate warnings for an internal website. The support team checks address resolution and name service records.",
+    "paragraphs": [
+      "Address Resolution Protocol (ARP) maps an IPv4 address on a local network to a link-layer address. ARP spoofing sends false mapping claims, which can redirect local traffic or disrupt communication.",
+      "Domain Name System (DNS) translates names such as a company host name into records that clients use to find services. DNS spoofing or poisoning supplies false name data so a client may contact the wrong address.",
+      "Warning signs include an unexpected change in a known device's ARP mapping, DNS answers that differ from approved records, or users reaching an unfamiliar destination. Confirm findings against trusted network records and a known-good resolver.",
+      "Report suspected tampering and preserve relevant logs. Administrators can use protections such as DHCP snooping with Dynamic ARP Inspection where supported, secure DNS administration, restricted resolver access, and monitoring for unexpected changes."
+    ],
+    "example": "Several clients resolve the internal payroll name to an unfamiliar address. The administrator compares the answer with the authoritative DNS record, captures the affected clients and times, and escalates before users enter credentials.",
+    "question": "A user reports that an internal service name resolves to an address absent from the approved DNS record. What should the technician do first?",
+    "choices": [
+      "Tell the user to accept any certificate warning and continue",
+      "Verify the result using the approved resolver and report the mismatch",
+      "Change the user's local hosts file to the unfamiliar address"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Continuing could expose the user's credentials to an incorrect destination.",
+      "Correct. Verify the name data against a trusted source and report the discrepancy.",
+      "Adding an unverified mapping would preserve the suspicious destination rather than investigate it."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Identify ARP and DNS spoofing or poisoning",
+      "items": [
+        {
+          "label": "ARP spoofing",
+          "detail": "Falsifies local IP-to-MAC mappings"
+        },
+        {
+          "label": "DNS poisoning",
+          "detail": "Injects false name-to-address answers"
+        },
+        {
+          "label": "Impact",
+          "detail": "Traffic can be redirected or intercepted"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Detect rogue DHCP, access points, and evil twins",
+    "opening": "A laptop receives an unfamiliar gateway address at a conference room, and staff see two wireless networks with nearly identical names.",
+    "paragraphs": [
+      "Dynamic Host Configuration Protocol (DHCP) provides clients with settings such as an IP address, gateway, and DNS resolver. A rogue DHCP server can hand out incorrect settings and redirect or interrupt client traffic.",
+      "A rogue access point is an unauthorized wireless access point connected to or near an organization's network. An evil twin imitates a legitimate wireless network name to attract users. Similar names alone are a warning, not proof; confirm against the approved access point inventory.",
+      "Compare the client's DHCP server and gateway with the expected configuration. Check wireless access point identifiers and location against managed controller records. Ask whether a planned change or temporary event could explain the device.",
+      "Report confirmed or suspected unauthorized equipment. Network staff can locate and contain it under policy, review affected devices, and restore approved settings. Users should avoid connecting to uncertain networks and report unexpected sign-in prompts."
+    ],
+    "example": "The help desk sees that several room laptops received leases from an unlisted DHCP server. It records affected device names and times, asks users to disconnect from the room network, and alerts the network team to inspect the managed inventory.",
+    "question": "A visitor sees two conference Wi-Fi names that differ by one character. What is the safest choice?",
+    "choices": [
+      "Connect to whichever network has the stronger signal",
+      "Confirm the exact approved network name with the event host before connecting",
+      "Try both networks and keep the one that loads a sign-in page"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Signal strength does not establish that an access point is legitimate.",
+      "Correct. Confirm the expected network through a trusted channel before connecting.",
+      "A convincing sign-in page does not prove the network is authorized."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Detect rogue DHCP, access points, and evil twins",
+      "items": [
+        {
+          "label": "Rogue DHCP",
+          "detail": "Hands clients incorrect network settings"
+        },
+        {
+          "label": "Rogue AP",
+          "detail": "Adds an unauthorized wireless entry point"
+        },
+        {
+          "label": "Evil twin",
+          "detail": "Imitates a trusted SSID to lure users"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Recognize on-path, social engineering, and malware risks",
+    "opening": "An employee receives an urgent call asking for a password reset, then notices a browser certificate warning while working from a public hotspot.",
+    "paragraphs": [
+      "An on-path attacker positions themselves between communicating systems and may observe or alter traffic. Secure encryption and certificate validation help protect connections, but users should report unexpected certificate warnings rather than bypass them.",
+      "Social engineering uses deception to persuade a person to reveal information or perform an action. Phishing messages, dumpster diving for discarded information, shoulder surfing, and tailgating through a controlled entrance are examples. Requests that create urgency, ask for secrets, or bypass normal approval need independent verification through a known contact method.",
+      "Malware is software that performs unwanted actions, such as stealing data or disrupting a device. Unexpected pop-ups, security alerts, unusual network activity, or files changed without approval can be signs, but one symptom alone may have other causes.",
+      "Follow the organization's reporting process. Do not forward suspicious links or enter credentials. If policy calls for isolation, disconnect the affected device from the network and contact security staff without deleting evidence."
+    ],
+    "example": "An employee reports the urgent password call and certificate warning without entering credentials. The service desk verifies the caller through the company directory, alerts security, and follows the incident plan for the laptop.",
+    "question": "A caller claiming to be IT asks an employee to read out a one-time login code. What should the employee do?",
+    "choices": [
+      "Share the code because the caller knows the employee's name",
+      "Decline and verify the request using the published service desk contact",
+      "Send the code to a coworker to ask whether it looks genuine"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Knowing a name does not prove identity, and a one-time code can authorize account access.",
+      "Correct. Use a trusted contact route and report the unusual request.",
+      "Codes are secrets and should not be passed to another person for informal review."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Recognize on-path, social engineering, and malware risks",
+      "items": [
+        {
+          "label": "On-path",
+          "detail": "Interposes between communicating systems"
+        },
+        {
+          "label": "Social engineering",
+          "detail": "Tricks people into unsafe actions"
+        },
+        {
+          "label": "Malware",
+          "detail": "Runs harmful code on a device"
+        }
+      ]
+    }
+  }
+]

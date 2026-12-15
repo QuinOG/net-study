@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import LessonLab, { LESSON_LABS } from './LessonLab';
-import { ALL_LESSONS } from '../../../data/lessonCatalog';
+import { EXTRA_LESSONS } from '../../../data/lessonCatalog';
 import { bestPath } from './RouteCostLab';
 
 beforeEach(() => {
@@ -20,7 +20,7 @@ function renderLab(key) {
 }
 
 test('every catalog lesson has a lab and unknown keys render nothing', () => {
-  ALL_LESSONS.forEach((lesson) => expect(LESSON_LABS[lesson.key]).toBeTypeOf('function'));
+  EXTRA_LESSONS.forEach((lesson) => expect(LESSON_LABS[lesson.key]).toBeTypeOf('function'));
   const { container } = render(<LessonLab lessonKey="missing" />);
   expect(container).toBeEmptyDOMElement();
 });

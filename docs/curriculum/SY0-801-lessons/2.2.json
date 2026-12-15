@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Common actor types",
+    "opening": "Actors include organized crime, terrorists, unskilled attackers, hacktivists, insiders, accidental users, competitors, and state-sponsored groups.",
+    "paragraphs": [
+      "Evidence rarely supports certainty from one clue.",
+      "Example: a compromised vendor account shows an external access path, but the account owner or attacker identity is not established by that fact. Repeated theft of customer records for resale supports a financial motive hypothesis; infer motive from evidence such as targeting and behavior, and report attribution with confidence rather than treating capability or origin as proof."
+    ],
+    "example": "An employee who already has access and an outside criminal may target the same records. Their starting access and likely opportunities differ.",
+    "visual": {
+      "kind": "compare",
+      "title": "Common actor types",
+      "items": [
+        {
+          "label": "Insider",
+          "detail": "Already has some organizational access"
+        },
+        {
+          "label": "External actor",
+          "detail": "Seeks entry from outside the organization"
+        }
+      ]
+    },
+    "question": "An employee account was used to alter a colleague's records after a workplace dispute. Logs show the account's activity, but the employee says the account was shared. What is the soundest attribution approach?",
+    "choices": [
+      "Attribute the activity to a foreign group based on the time of day",
+      "Treat the account name as conclusive proof of the individual operator",
+      "Preserve evidence and assess access, device, and corroborating activity before attribution",
+      "Classify the event as organized crime because records were changed"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Time of day alone does not establish geographic origin or actor identity.",
+      "A shared account weakens direct attribution from the account name alone.",
+      "Correct. Preserve evidence and correlate account, device, and other records before drawing conclusions about the actor.",
+      "The type of action alone does not establish organized crime or motive."
+    ]
+  },
+  {
+    "title": "Resources and capability",
+    "opening": "Resources, funding, access, sophistication, and time shape capability.",
+    "paragraphs": [
+      "Expensive infrastructure or persistence suggests capacity, but does not prove identity or sponsorship.",
+      "Capability describes what an actor can do. Intent describes what the actor wants to achieve. Evidence about one does not establish the other."
+    ],
+    "example": "A long campaign across several regions suggests sustained resources. It does not by itself identify a government sponsor.",
+    "visual": {
+      "kind": "compare",
+      "title": "Resources and capability",
+      "items": [
+        {
+          "label": "Resources",
+          "detail": "Measure funding tools and available staff"
+        },
+        {
+          "label": "Capability",
+          "detail": "Assess skills needed to carry out attack"
+        }
+      ]
+    },
+    "question": "An intrusion used custom tooling, several compromised servers, and months of access to a research network. Which actor attribute can investigators reasonably assess from this evidence?",
+    "choices": [
+      "The actor's exact legal identity",
+      "The actor's likely resources and operational capability",
+      "The actor's political motive with certainty",
+      "The actor's country based only on the hosting providers"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Technical evidence may support attribution but does not establish an exact legal identity by itself.",
+      "Correct. Sustained access and custom infrastructure can inform an assessment of capability and resources, with uncertainty recorded.",
+      "Capability evidence does not prove a specific motive.",
+      "Hosting locations can be misleading and do not alone establish an actor's country."
+    ]
+  },
+  {
+    "title": "Financial, political, and personal motives",
+    "opening": "Possible motives include financial gain, extortion, espionage, intellectual-property theft, ideology, political influence, notoriety, curiosity, revenge, and causing fear.",
+    "paragraphs": [
+      "Claims require corroboration.",
+      "An insider may act for payment, revenge or personal convenience. Employment alone tells you about access, not motive."
+    ],
+    "example": "A demand for payment suggests financial motivation. A public statement accompanying a defacement may point to an ideological motive instead.",
+    "visual": {
+      "kind": "compare",
+      "title": "Financial, political, and personal motives",
+      "items": [
+        {
+          "label": "Financial",
+          "detail": "Seek money or valuable information"
+        },
+        {
+          "label": "Political",
+          "detail": "Influence policy or public perception"
+        },
+        {
+          "label": "Personal",
+          "detail": "Pursue grievance status or access"
+        }
+      ]
+    },
+    "question": "An intruder encrypts a company's files and leaves a demand for cryptocurrency. Investigators need to state a likely motive in an initial report. Which wording is best supported?",
+    "choices": [
+      "The observed demand is consistent with a financial motive, pending further evidence",
+      "The intrusion is politically motivated because it affected a corporation",
+      "The actor's personal identity is known from the payment demand",
+      "The incident proves the actor is a state-sponsored group"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The ransom demand supports a provisional financial-motive assessment, but attribution and motive require corroboration.",
+      "The target being a corporation does not establish political intent.",
+      "A payment address does not by itself identify the person operating it.",
+      "Ransomware activity alone does not prove state sponsorship."
+    ]
+  },
+  {
+    "title": "Use context to assess likely intent",
+    "opening": "Infer intent from corroborated target, timing, behavior, access, impact, and communications.",
+    "paragraphs": [
+      "Report observed facts separately from hypotheses and retain alternative explanations.",
+      "Record the evidence supporting a conclusion and what might contradict it. A shared tool or network address alone gives weak attribution."
+    ],
+    "example": "A suspicious transfer during a scheduled migration may be expected. Check the change record and data owner before attributing intent.",
+    "visual": {
+      "kind": "compare",
+      "title": "Use context to assess likely intent",
+      "items": [
+        {
+          "label": "Context",
+          "detail": "Combine target timing and actor capability"
+        },
+        {
+          "label": "Assessment",
+          "detail": "Treat motive as evidence based estimate"
+        }
+      ]
+    },
+    "question": "A malware family previously linked to several unrelated campaigns appears on a workstation. What is the most defensible interpretation for the incident report?",
+    "choices": [
+      "The malware name proves the same actor conducted this incident",
+      "The tool is one indicator; assess it alongside behavior, infrastructure, and context",
+      "The workstation user must have installed the malware intentionally",
+      "The malware's prior attribution proves the current incident's motive"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Tools can be reused, copied, or misattributed; a name alone does not prove the operator.",
+      "Correct. Treat the tool as one clue and seek corroboration from behavior, infrastructure, and incident context.",
+      "Presence of malware does not show that the user installed it knowingly.",
+      "Past attribution of a tool does not establish the current actor or motive."
+    ]
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "title": "Redundancy and recovery sites",
+    "opening": "A hot site has systems and connectivity ready for rapid operation but costs more to maintain.",
+    "paragraphs": [
+      "A warm site has some equipment and needs setup. A cold site provides space and utilities but requires substantial provisioning. Example: a UPS bridges a short outage and conditions power, while a generator supports longer outages after startup; redundant power supplies help only if feeds are independent. Load balancing spreads requests across healthy instances, autoscaling adds capacity as demand rises, and multicloud redundancy can reduce provider dependency while increasing operational complexity. Parallel processing runs live work in both environments for comparison; a simulation models an event without serving live production traffic.",
+      "Recovery needs compatible compute, storage, network configuration, procedures, software, keys, and vendor support. Platform differences can delay restoration; test dependencies.",
+      "Two power supplies still fail together if both depend on one circuit. Separate feeds reduce that risk. A surge protector limits voltage spikes. A UPS keeps equipment running while the generator starts. Test the transfer under load."
+    ],
+    "example": "A warm site can meet a four-hour target if capacity, replication, staffing, and runbooks are tested. Put it outside the hazard zone with independent power and network routes.",
+    "question": "A dispatch service must recover within four hours. A hot duplicate site is unaffordable. Which choice fits?",
+    "choices": [
+      "Choose a cold site in the same floodplain because it costs less.",
+      "Use a separate warm site with verified capacity, replicated data, independent utilities, and a tested activation plan.",
+      "Rent a hot site with shared regional power and untested dependencies.",
+      "Keep no alternate site and rely on backups to restore service."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. Choose a cold site in the same floodplain because it costs less. This does not satisfy the scenario because it ignores a required security or business constraint. A hot site has systems and connectivity ready for rapid operation but costs more to maintain. A warm site has some equipment and needs setup. A cold site provides space and utilities but requires substantial provisioning.",
+      "Correct. A warm site can meet a four-hour target if capacity, replication, staffing, and runbooks are tested. Put it outside the hazard zone with independent power and network routes.",
+      "Not the best choice. Rent a hot site with shared regional power and untested dependencies. This does not satisfy the scenario because it ignores a required security or business constraint. A hot site has systems and connectivity ready for rapid operation but costs more to maintain. A warm site has some equipment and needs setup. A cold site provides space and utilities but requires substantial provisioning.",
+      "Not the best choice. Keep no alternate site and rely on backups to restore service. This does not satisfy the scenario because it ignores a required security or business constraint. A hot site has systems and connectivity ready for rapid operation but costs more to maintain. A warm site has some equipment and needs setup. A cold site provides space and utilities but requires substantial provisioning."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Redundancy and recovery sites",
+      "items": [
+        {
+          "label": "Redundancy",
+          "detail": "Keep alternate components ready for failure"
+        },
+        {
+          "label": "Recovery site",
+          "detail": "Prepare location for restored operations"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Backups, retention, and restoration tests",
+    "opening": "A backup plan defines scope, frequency, retention, and restoration testing.",
+    "paragraphs": [
+      "Include required data, configurations, and dependencies. Retention must meet operational and compliance needs without keeping sensitive copies indefinitely.",
+      "A successful backup job does not prove data can be restored. Restore systems in isolation, check integrity and application behavior, and record duration. Test keys and dependencies too."
+    ],
+    "example": "Keep a protected immutable copy outside production administration. Set retention with the data owner and regularly restore the database and application dependencies against recovery targets.",
+    "question": "Ransomware encrypted a clinic database and its connected backup share. Which change most improves recovery?",
+    "choices": [
+      "Back up more often but keep the share writable by the same administrators.",
+      "Keep every backup forever on the same network.",
+      "Keep an immutable copy isolated from production administration, protect credentials separately, and test full restoration.",
+      "Trust the job success message and skip restore tests."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Not the best choice. Back up more often but keep the share writable by the same administrators. This does not satisfy the scenario because it ignores a required security or business constraint. A backup plan defines scope, frequency, retention, and restoration testing. Include required data, configurations, and dependencies. Retention must meet operational and compliance needs without keeping sensitive copies indefinitely.",
+      "Not the best choice. Keep every backup forever on the same network. This does not satisfy the scenario because it ignores a required security or business constraint. A backup plan defines scope, frequency, retention, and restoration testing. Include required data, configurations, and dependencies. Retention must meet operational and compliance needs without keeping sensitive copies indefinitely.",
+      "Correct. Keep a protected immutable copy outside production administration. Set retention with the data owner and regularly restore the database and application dependencies against recovery targets.",
+      "Not the best choice. Trust the job success message and skip restore tests. This does not satisfy the scenario because it ignores a required security or business constraint. A backup plan defines scope, frequency, retention, and restoration testing. Include required data, configurations, and dependencies. Retention must meet operational and compliance needs without keeping sensitive copies indefinitely."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Backups, retention, and restoration tests",
+      "items": [
+        {
+          "label": "Retention",
+          "detail": "Keep copies for required recovery period"
+        },
+        {
+          "label": "Restore test",
+          "detail": "Prove backup data can be recovered"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Failover and continuity exercises",
+    "opening": "Failover testing checks whether a standby takes over when a primary fails.",
+    "paragraphs": [
+      "Clustering can preserve service across node failures, but shared storage, configuration, identity, and network dependencies may remain single points of failure.",
+      "Business continuity keeps essential functions operating. Disaster recovery restores technology and data. Technical failover can succeed while staff lack procedures, communications, vendor access, or authority."
+    ],
+    "example": "Test failover with configuration recovery and application validation, not only traffic switching. Compare the alternate to an approved baseline, validate a transaction end to end, and exercise communications and workarounds.",
+    "question": "A retailer's cluster fails over, but both nodes use the same corrupted configuration. Which exercise tests recovery?",
+    "choices": [
+      "Discuss switching nodes without inspecting configuration or procedures.",
+      "Add another node and assume its configuration is correct.",
+      "Run both nodes in parallel indefinitely and skip recovery exercises.",
+      "Controlled failover with configuration restoration, transaction validation, dependency checks, and business communications."
+    ],
+    "answer": 3,
+    "feedback": [
+      "Not the best choice. Discuss switching nodes without inspecting configuration or procedures. This does not satisfy the scenario because it ignores a required security or business constraint. Failover testing checks whether a standby takes over when a primary fails. Clustering can preserve service across node failures, but shared storage, configuration, identity, and network dependencies may remain single points of failure.",
+      "Not the best choice. Add another node and assume its configuration is correct. This does not satisfy the scenario because it ignores a required security or business constraint. Failover testing checks whether a standby takes over when a primary fails. Clustering can preserve service across node failures, but shared storage, configuration, identity, and network dependencies may remain single points of failure.",
+      "Not the best choice. Run both nodes in parallel indefinitely and skip recovery exercises. This does not satisfy the scenario because it ignores a required security or business constraint. Failover testing checks whether a standby takes over when a primary fails. Clustering can preserve service across node failures, but shared storage, configuration, identity, and network dependencies may remain single points of failure.",
+      "Correct. Test failover with configuration recovery and application validation, not only traffic switching. Compare the alternate to an approved baseline, validate a transaction end to end, and exercise communications and workarounds."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Failover and continuity exercises",
+      "items": [
+        {
+          "label": "Failover",
+          "detail": "Move service to alternate capacity"
+        },
+        {
+          "label": "Exercise",
+          "detail": "Practice roles before a real outage"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Set recovery metrics and capacity",
+    "opening": "Recovery Time Objective (RTO) is the maximum acceptable time to restore service.",
+    "paragraphs": [
+      "A six-hour RTO is a target, not a prediction. A nine-hour drill shows a gap in capacity, procedures, or both.",
+      "Mean Time to Repair (MTTR) measures average repair time. Mean Time Between Failures (MTBF) estimates operating time between failures. These help plan capacity but do not replace RTO and RPO.",
+      "A load balancer sends traffic to healthy instances. Autoscaling adds capacity as demand grows. A second cloud helps during a provider outage only if it has usable data, credentials and a tested traffic path. Replicated storage can copy an accidental deletion, so keep recoverable versions too."
+    ],
+    "example": "Increase recovery-point frequency or use suitable replication, then improve capacity and procedures until drills finish within six hours. Include compute, network, storage, staff, and dependencies.",
+    "question": "A service has a six-hour RTO and 20-minute RPO. Backups are hourly and a restore drill takes nine hours. What is the best plan?",
+    "choices": [
+      "Create usable recovery points at least every 20 minutes and increase tested capacity until restoration meets six hours.",
+      "Keep hourly backups and buy a faster server because RTO is the only metric.",
+      "Set RPO to six hours and report MTTR as maximum data loss.",
+      "Add storage but do not test restoration again."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Increase recovery-point frequency or use suitable replication, then improve capacity and procedures until drills finish within six hours. Include compute, network, storage, staff, and dependencies.",
+      "Not the best choice. Keep hourly backups and buy a faster server because RTO is the only metric. This does not satisfy the scenario because it ignores a required security or business constraint. Recovery Time Objective (RTO) is the maximum acceptable time to restore service. A six-hour RTO is a target, not a prediction. A nine-hour drill shows a gap in capacity, procedures, or both.",
+      "Not the best choice. Set RPO to six hours and report MTTR as maximum data loss. This does not satisfy the scenario because it ignores a required security or business constraint. Recovery Time Objective (RTO) is the maximum acceptable time to restore service. A six-hour RTO is a target, not a prediction. A nine-hour drill shows a gap in capacity, procedures, or both.",
+      "Not the best choice. Add storage but do not test restoration again. This does not satisfy the scenario because it ignores a required security or business constraint. Recovery Time Objective (RTO) is the maximum acceptable time to restore service. A six-hour RTO is a target, not a prediction. A nine-hour drill shows a gap in capacity, procedures, or both."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set recovery metrics and capacity",
+      "items": [
+        {
+          "label": "RTO",
+          "detail": "Set maximum acceptable service restoration time"
+        },
+        {
+          "label": "RPO",
+          "detail": "Set maximum acceptable data loss interval"
+        },
+        {
+          "label": "Capacity",
+          "detail": "Size resources for recovery demand"
+        }
+      ]
+    }
+  }
+]

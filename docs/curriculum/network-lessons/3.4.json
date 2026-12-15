@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Configure DHCP scopes, reservations, and relays",
+    "opening": "A laptop joins a new office subnet but receives no network settings.",
+    "paragraphs": [
+      "Dynamic Host Configuration Protocol (DHCP) leases addresses and settings to clients. A scope defines addresses for a subnet; exclusions keep selected addresses from being leased, and a reservation associates a client identifier with a chosen address.",
+      "Lease time controls how long a client can use an address before renewal. DHCP options can provide a default gateway, DNS resolver, and domain name. Check that the scope has free addresses and supplies correct options.",
+      "A DHCP relay forwards client broadcasts to a server on another network. Routers do not normally forward local DHCP broadcasts by default, so a remote server needs a relay or helper configured for the client subnet."
+    ],
+    "example": "Clients in VLAN 30 use a DHCP scope for that subnet. A relay on the router forwards requests to the central DHCP server, whose options provide the VLAN's gateway and DNS server.",
+    "question": "A DHCP server is on another subnet. What lets clients reach it when their broadcast cannot cross the router?",
+    "choices": [
+      "A DHCP relay configured on the client subnet's router",
+      "A longer DNS record",
+      "A wireless heat map"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A relay forwards the client's DHCP request to a server on another network.",
+      "DNS records resolve names and do not forward DHCP broadcasts.",
+      "A heat map measures wireless coverage and does not relay DHCP."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Configure DHCP scopes, reservations, and relays",
+      "items": [
+        {
+          "label": "Scope",
+          "detail": "Defines lease pool for a subnet"
+        },
+        {
+          "label": "Reservation",
+          "detail": "Maps a client identifier to an address"
+        },
+        {
+          "label": "Relay",
+          "detail": "Forwards DHCP requests across subnets"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use SLAAC for IPv6 addressing",
+    "opening": "A new IPv6 client connects to a subnet and forms an address without asking an administrator for a manual assignment.",
+    "paragraphs": [
+      "Stateless Address Autoconfiguration (SLAAC) lets an IPv6 host form an address using network information advertised by a router. This reduces the need to assign each host address manually.",
+      "SLAAC concerns IPv6 address configuration. DHCPv6 can provide additional or different configuration, depending on the network design. A network can use router advertisements and DHCPv6 together for separate purposes.",
+      "When troubleshooting, check that router advertisements reach the client and contain the expected prefix. Also verify that the client has the required gateway and name-resolution settings; do not assume address formation configures every service."
+    ],
+    "example": "A router advertises prefix 2001:db8:30::/64. A laptop uses SLAAC to form an IPv6 address from that prefix, then learns the default router from the advertisement.",
+    "question": "What information does SLAAC primarily help an IPv6 host configure?",
+    "choices": [
+      "Its IPv6 address using router-advertised network information",
+      "An IPv4 DHCP reservation",
+      "The DNS server's authoritative zone contents"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. SLAAC lets a host form an IPv6 address based on router advertisements.",
+      "SLAAC is an IPv6 method, not an IPv4 DHCP reservation mechanism.",
+      "DNS zone contents are managed on DNS servers and are not configured by SLAAC."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use SLAAC for IPv6 addressing",
+      "items": [
+        {
+          "label": "Router advertisement",
+          "detail": "Provides IPv6 prefix and network settings"
+        },
+        {
+          "label": "Host address",
+          "detail": "Combines prefix with an interface identifier"
+        },
+        {
+          "label": "DHCPv6",
+          "detail": "Can supply additional managed configuration"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Read DNS records, zones, and secure DNS options",
+    "opening": "A client can reach a server by IP address but cannot open its service by name.",
+    "paragraphs": [
+      "The Domain Name System (DNS) resolves names. A records map names to IPv4 addresses, AAAA records to IPv6 addresses, CNAME records point to another canonical name, MX records identify mail exchangers, TXT holds text data, NS identifies name servers, and PTR supports reverse lookup.",
+      "A zone contains records for part of the namespace. Forward lookup resolves a name; reverse lookup maps an address to a name. An authoritative server holds zone data. A recursive resolver finds answers for clients and may cache results. Primary servers are writable sources; secondary servers keep copied zone data.",
+      "DNS Security Extensions (DNSSEC) add signatures used to validate DNS data. DNS over HTTPS (DoH) and DNS over TLS (DoT) encrypt transport between a client and resolver, but encryption alone does not establish that every answer is correct. A hosts file can override DNS for a local system."
+    ],
+    "example": "For app.example, the resolver returns an A record with the IPv4 address. If the service has IPv6, an AAAA record may also be returned. A PTR lookup performs the reverse mapping for an address.",
+    "question": "Which DNS record maps a host name to an IPv6 address?",
+    "choices": [
+      "MX",
+      "AAAA",
+      "PTR"
+    ],
+    "answer": 1,
+    "feedback": [
+      "MX identifies mail exchangers for a domain.",
+      "Correct. An AAAA record maps a name to an IPv6 address.",
+      "PTR supports reverse lookup from an address to a name."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read DNS records, zones, and secure DNS options",
+      "items": [
+        {
+          "label": "A record",
+          "detail": "Maps a name to IPv4"
+        },
+        {
+          "label": "AAAA record",
+          "detail": "Maps a name to IPv6"
+        },
+        {
+          "label": "MX or NS",
+          "detail": "Identifies mail exchangers or name servers"
+        },
+        {
+          "label": "DNSSEC",
+          "detail": "Validates signed DNS response data"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Select time services and VPN tunnel behavior",
+    "opening": "Remote staff can reach internal services, but event logs disagree about when an outage began.",
+    "paragraphs": [
+      "Network Time Protocol (NTP) synchronizes clocks over IP networks. Precision Time Protocol (PTP) can provide precise synchronization, often on local networks with hardware support. Network Time Security (NTS) adds authentication and protection for NTP.",
+      "Correct time helps correlate logs and supports certificates and scheduled tasks. Check the configured time source, its reachability, and clock offset when timestamps disagree.",
+      "A site-to-site VPN joins networks through VPN gateways. A client-to-site VPN connects a remote device. Split tunneling sends selected traffic through the VPN; full tunneling sends the client's traffic through the organization. Full tunnels can support central inspection but need enough capacity."
+    ],
+    "example": "A remote employee's VPN uses a full tunnel, so web and company traffic pass through the company's gateway. Routers use NTP from an approved time source, allowing their logs to be compared during an incident.",
+    "question": "What is the defining behavior of a full-tunnel client VPN?",
+    "choices": [
+      "Only company subnet traffic uses the VPN.",
+      "No user traffic uses the VPN after login.",
+      "The client's traffic is routed through the organization's VPN gateway."
+    ],
+    "answer": 2,
+    "feedback": [
+      "That describes split tunneling when only selected organization traffic uses the tunnel.",
+      "That is not a functioning full-tunnel VPN.",
+      "Correct. A full tunnel routes the client's traffic through the organization, subject to the VPN design."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Select time services and VPN tunnel behavior",
+      "items": [
+        {
+          "label": "NTP",
+          "detail": "Synchronizes clocks across IP networks"
+        },
+        {
+          "label": "PTP",
+          "detail": "Provides precise timing on supported local networks"
+        },
+        {
+          "label": "VPN tunnel",
+          "detail": "Protects traffic between tunnel endpoints"
+        }
+      ]
+    }
+  }
+]

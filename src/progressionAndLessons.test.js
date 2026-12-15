@@ -1,7 +1,7 @@
 import { describe, expect, test, beforeEach } from 'vitest';
 import { applyGameResultToStats, clearGuestData, createGuestUser, defaultUserStats, getGuestUser } from './utils/GuestUser';
 import { getLevelProgress, getRankTitle } from './utils/progression';
-import { ALL_LESSONS, findLesson, getNextLesson } from './data/lessonCatalog';
+import { EXTRA_LESSONS, findLesson, getNextLesson } from './data/lessonCatalog';
 import { parseQuizQuestions } from './components/ui/LessonDetail';
 import { computeDailyQuests, computeDomainMastery, getWeeklyActivityStrip } from './utils/gamification';
 
@@ -47,8 +47,8 @@ describe('progression and guest storage', () => {
 });
 
 describe('lesson catalog and quiz parser', () => {
-  test('catalog has 7 shipped lessons and valid next-lesson transitions', () => {
-    expect(ALL_LESSONS).toHaveLength(7);
+  test('extra catalog has 7 shipped lessons and valid next-lesson transitions', () => {
+    expect(EXTRA_LESSONS).toHaveLength(7);
     expect(findLesson('2', '1')?.title).toBe('VLANs Fundamentals');
     expect(getNextLesson('1', '2')?.key).toBe('module2_lesson1');
     expect(getNextLesson('2', '5')).toBeNull();

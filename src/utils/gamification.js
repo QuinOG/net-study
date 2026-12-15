@@ -1,4 +1,5 @@
 import { formatNumber } from './progression';
+import { ALL_LESSONS } from '../data/lessonCatalog';
 
 export const CAREER_GOAL_KEY = 'nq-career-goal';
 
@@ -29,7 +30,7 @@ export const CAREER_GOALS = [
     label: 'CS Fundamentals',
     shortLabel: 'CS Foundations',
     why: 'Connect theory to live packet flow, routing behavior, and network terminology.',
-    focusSlugs: ['protocol', 'acronym', 'subnet', 'network-topology'],
+    focusSlugs: ['port', 'protocol', 'acronym', 'subnet', 'network-topology'],
   },
 ];
 
@@ -55,9 +56,14 @@ export function getCareerGoal(goalId) {
   return CAREER_GOALS.find((g) => g.id === goalId) || CAREER_GOALS[0];
 }
 
+const courseKeys = (...objectives) => ALL_LESSONS
+  .filter(lesson => objectives.includes(lesson.networkObjective))
+  .map(lesson => lesson.key);
+
 export const SKILL_DOMAINS = [
   {
     id: 'ports',
+    courseKeys: courseKeys('1.4', '3.4'),
     title: 'Services & Ports',
     slug: 'port',
     lessonKeys: ['module2_lesson1'],
@@ -65,6 +71,7 @@ export const SKILL_DOMAINS = [
   },
   {
     id: 'protocols',
+    courseKeys: courseKeys('1.1', '2.1', '2.2'),
     title: 'Protocols & Layers',
     slug: 'protocol',
     lessonKeys: ['module1_lesson2', 'module2_lesson3', 'module2_lesson4'],
@@ -72,6 +79,7 @@ export const SKILL_DOMAINS = [
   },
   {
     id: 'subnetting',
+    courseKeys: courseKeys('1.7', '5.3'),
     title: 'IP & Subnetting',
     slug: 'subnet',
     lessonKeys: ['module2_lesson2', 'module2_lesson5'],
@@ -79,6 +87,7 @@ export const SKILL_DOMAINS = [
   },
   {
     id: 'terminology',
+    courseKeys: courseKeys('1.2', '1.3', '1.5', '1.8'),
     title: 'Terminology',
     slug: 'acronym',
     lessonKeys: ['module1_lesson1'],
@@ -86,6 +95,7 @@ export const SKILL_DOMAINS = [
   },
   {
     id: 'operations',
+    courseKeys: courseKeys('5.5'),
     title: 'CLI Operations',
     slug: 'command',
     lessonKeys: [],
@@ -93,6 +103,7 @@ export const SKILL_DOMAINS = [
   },
   {
     id: 'security',
+    courseKeys: courseKeys('4.1', '4.2', '4.3'),
     title: 'Architecture & Security',
     slug: 'firewall-rules',
     lessonKeys: [],
@@ -112,8 +123,16 @@ export function computeDomainMastery(bestScoreReader, completedLessonKeys = new 
     const score = Number(bestScoreReader(domain.slug)) || 0;
     const scoreRatio = Math.min(1, score / domain.targetScore);
     const hasLessons = domain.lessonKeys.length > 0;
-    const doneLessons = domain.lessonKeys.filter((k) => completedLessonKeys.has(k)).length;
-    const lessonRatio = hasLessons ? doneLessons / domain.lessonKeys.length : scoreRatio;
+    // Keep earned lab credit when the new course becomes the default path.
+    const countDone = keys => keys.filter(k => completedLessonKeys.has(k)).length;
+    const labCount = countDone(domain.lessonKeys);
+    const courseCount = countDone(domain.courseKeys);
+    const courseRatio = courseCount / domain.courseKeys.length;
+    const labRatio = hasLessons ? labCount / domain.lessonKeys.length : 0;
+    const lessonRatio = Math.max(courseRatio, hasLessons ? labRatio : scoreRatio);
+    const progress = courseRatio > labRatio
+      ? [courseCount, domain.courseKeys.length]
+      : [labCount, domain.lessonKeys.length];
 
     const percent = Math.round((scoreRatio * 0.65 + lessonRatio * 0.35) * 100);
     const tier = masteryTier(percent);
@@ -124,7 +143,7 @@ export function computeDomainMastery(bestScoreReader, completedLessonKeys = new 
       percent,
       tier: tier.label,
       tone: tier.tone,
-      detail: score > 0 ? `Best ${formatNumber(score)}` : doneLessons > 0 ? `${doneLessons}/${domain.lessonKeys.length} lessons` : 'Start drill',
+      detail: score > 0 ? `Best ${formatNumber(score)}` : progress[0] > 0 ? `${progress.join('/')} lessons` : 'Start drill',
     };
   });
 }

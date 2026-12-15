@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Manage browser components and updates",
+    "opening": "Install browsers and extensions only from trusted vendor sources; verify hashes when supplied.",
+    "paragraphs": [
+      "Patch browsers promptly, remove untrusted extensions, and review permissions because add-ons can read browsing data.",
+      "Password managers support unique credentials. Check the hostname and valid certificate before entering secrets. A chat message links an extension requesting access to every site. Reject the link and verify publisher, need, and approval through the managed browser store."
+    ],
+    "example": "A browser slows after an extension update. Support disables that extension and repeats the same page load to check the result.",
+    "question": "A message promotes an extension with access to every website. What should the user do?",
+    "choices": [
+      "Do not use the message link",
+      "Install it and rely on private mode to limit its access",
+      "Disable browser updates to preserve compatibility",
+      "Trust it because its store reviews are positive"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Avoiding the message link prevents installation from an unverified promotion; browser extensions can receive broad site access, so evaluate them through trusted sources and policy.",
+      "Private browsing does not restrict an extension?s granted website permissions, so installing from the message still gives it the access requested.",
+      "Disabling browser updates leaves known vulnerabilities unpatched and does not make an extension safer or more compatible.",
+      "Positive store reviews do not verify the sender?s link or prove that an extension?s broad permissions are appropriate."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Manage browser components and updates",
+      "items": [
+        {
+          "label": "Extensions",
+          "detail": "Remove untrusted add-ons"
+        },
+        {
+          "label": "Updates",
+          "detail": "Keep browser fixes current"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Set download, privacy, and connection controls",
+    "opening": "Browser settings include pop-up blocking, cache clearing, private mode, sync controls, proxy, and Secure DNS.",
+    "paragraphs": [
+      "Private mode limits local history but does not provide anonymity.",
+      "A valid certificate binds a secure connection to a hostname; warnings may signal interception or a wrong destination and should not be bypassed casually. A bank site shows a certificate name mismatch. Stop, verify the hostname and system date, and contact the bank through a known channel before signing in."
+    ],
+    "example": "An internal portal shows an expired certificate. Staff report the warning and wait for renewal before sending credentials.",
+    "question": "A site warns about its certificate just before requesting credentials. What should the user do?",
+    "choices": [
+      "Stop",
+      "Bypass the warning because the bank logo looks correct",
+      "Use private browsing and enter the password there",
+      "Clear the cache and assume the warning is harmless"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A certificate warning means the site identity or secure connection cannot be trusted; stop before entering credentials and verify through a known channel.",
+      "A familiar bank logo does not authenticate the connection, and bypassing the warning could send the password to an impostor.",
+      "Private browsing changes local browsing history behavior; it does not fix a certificate problem or protect credentials sent over an untrusted connection.",
+      "Clearing the cache does not validate the site certificate, so the warning remains a reason to stop and verify."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Set download, privacy, and connection controls",
+      "items": [
+        {
+          "label": "Downloads",
+          "detail": "Check source and reputation"
+        },
+        {
+          "label": "Cookies",
+          "detail": "Limit cross-site tracking"
+        },
+        {
+          "label": "TLS",
+          "detail": "Investigate certificate warnings"
+        }
+      ]
+    }
+  }
+]

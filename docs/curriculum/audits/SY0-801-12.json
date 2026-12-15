@@ -1,0 +1,260 @@
+[
+  {
+    "id": "1.1",
+    "taught": [
+      "CIA, AAA, non-repudiation, defense in depth, Zero Trust, least privilege, control categories and control types."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Confidentiality, integrity, and availability",
+      "Identity checks and access decisions",
+      "Layered defense and least privilege",
+      "Control categories and purposes"
+    ],
+    "previousReview": {
+      "instruction": [
+        "No detailed treatment of non-repudiation evidence, Zero Trust signals, or the distinction between deterrent, directive, compensating, and corrective controls.",
+        "The lessons do not systematically teach how one safeguard can have multiple control categories or types."
+      ],
+      "practice": [
+        "No detailed treatment of non-repudiation evidence, Zero Trust signals, or the distinction between deterrent, directive, compensating, and corrective controls.; The lessons do not systematically teach how one safeguard can have multiple control categories or types.."
+      ]
+    },
+    "practiceEvidence": [
+      "Preserve evidence of an approved action",
+      "Classify a compensating safeguard",
+      "Verify a Zero Trust access decision",
+      "Identify overlapping control purposes"
+    ]
+  },
+  {
+    "id": "1.2",
+    "taught": [
+      "Change ownership, CAB and approvals, stakeholder impact, dependencies, testing, maintenance windows, downtime and restarts, legacy applications, backout and fail-forward decisions, procedures, diagrams, and version control."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Change requests and ownership",
+      "Impact, dependencies, and test results",
+      "Approval and maintenance windows",
+      "Backout plans and change records"
+    ],
+    "previousReview": {
+      "instruction": [
+        "SOP and version-control practices receive little explanation.",
+        "Fail-forward conditions and technical implications such as allow/deny lists and service restarts need fuller examples."
+      ],
+      "practice": [
+        "SOP and version-control practices receive little explanation.; Fail-forward conditions and technical implications such as allow/deny lists and service restarts need fuller examples.."
+      ]
+    },
+    "practiceEvidence": [
+      "Maintain a controlled operating procedure",
+      "Choose a safe change recovery path",
+      "Restart a service after a controlled change",
+      "Choose a fail-forward decision"
+    ]
+  },
+  {
+    "id": "1.3",
+    "taught": [
+      "Password hashing and salts, symmetric and public-key cryptography, encryption scope, secure transport, digests, signatures, certificates, and revocation checks."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Hashing, salting, and obfuscation",
+      "Symmetric and public key encryption",
+      "Certificates and trust chains",
+      "Signatures, key handling, and encryption scope"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Limited coverage of key escrow, CSR generation, wildcard and self-signed certificates, key lengths, named algorithms and protocols, and obfuscation tools."
+      ],
+      "practice": [
+        "Limited coverage of key escrow, CSR generation, wildcard and self-signed certificates, key lengths, named algorithms and protocols, and obfuscation tools.."
+      ]
+    },
+    "practiceEvidence": [
+      "Handle a certificate signing request",
+      "Protect recoverable encryption keys",
+      "Check certificate name scope",
+      "Select a sound encryption protocol"
+    ]
+  },
+  {
+    "id": "2.1",
+    "taught": [
+      "Threat feeds and intelligence, threat lifecycle, likelihood and impact, CVE and CVSS, vulnerability records, contextual risk prioritization."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Threat sources and intelligence",
+      "Likelihood and impact",
+      "Vulnerability records and scoring",
+      "Prioritize by risk and exposure"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Threat lifecycle stages and vulnerability type taxonomy need more explicit instruction."
+      ],
+      "practice": [
+        "Threat lifecycle stages and vulnerability type taxonomy need more explicit instruction.."
+      ]
+    },
+    "practiceEvidence": [
+      "Separate a vulnerability from an exploit",
+      "Use vulnerability records to guide remediation",
+      "Follow the threat intelligence lifecycle",
+      "Classify a vulnerability type"
+    ]
+  },
+  {
+    "id": "2.2",
+    "taught": [
+      "Actor categories, internal and external origins, resources, funding, capability, and financial, political, ideological, espionage, extortion, curiosity, revenge, notoriety, and other motives."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Common actor types",
+      "Resources and capability",
+      "Financial, political, and personal motives",
+      "Use context to assess likely intent"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The broad actor and motive lists are introduced but not each category in depth.",
+        "The difference between actor attribution and motive inference needs more examples."
+      ],
+      "practice": [
+        "The broad actor and motive lists are introduced but not each category in depth.; The difference between actor attribution and motive inference needs more examples.."
+      ]
+    },
+    "practiceEvidence": [
+      "Infer motive without overclaiming attribution",
+      "Assess insider access and intent",
+      "Separate actor evidence from motive",
+      "Assess a suspected insider action"
+    ]
+  },
+  {
+    "id": "2.3",
+    "taught": [
+      "Message, image, attachment, browser, network, remote access, endpoint, supply-chain, external media, human, IoT, OT, physical, and signal-based vectors with defensive verification and access controls."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Messages, attachments, and browser content",
+      "Network and remote access paths",
+      "People, devices, and physical access",
+      "Third-party and supply chain exposure"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Limited detail for RCS, collaboration tools, QR/CAPTCHA and embedded content, browser extensions and tokens, session keys, living-off-the-land tools, biometrics, watering holes, signal-based vectors, and OT."
+      ],
+      "practice": [
+        "Limited detail for RCS, collaboration tools, QR/CAPTCHA and embedded content, browser extensions and tokens, session keys, living-off-the-land tools, biometrics, watering holes, signal-based vectors, and OT.."
+      ]
+    },
+    "practiceEvidence": [
+      "Reduce supply-chain exposure",
+      "Respond to a session-token theft path",
+      "Verify a QR code destination",
+      "Control a sensitive OT signal path",
+      "Interpret a biometric threshold change"
+    ]
+  },
+  {
+    "id": "2.4",
+    "taught": [
+      "Unsupported, obsolete, unpatched, unmanaged assets; exposed ports and applications; race conditions; malicious updates; hardcoded secrets; exception handling; OS and virtualization; zero-days; cryptographic flaws; stale credentials; rogue devices; shadow IT; wireless, identity, mobile, AI, misconfiguration, public repositories, and object storage."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Unsupported and unmanaged assets",
+      "Exposed services and applications",
+      "Code, credentials, and configuration flaws",
+      "Cloud, mobile, and AI-related exposure"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Several specific vulnerability classes are named but not deeply taught, including TOC/TOU, unsafe exception handling, zero-day response, cryptographic weaknesses, virtualization, and identity-provider flaws."
+      ],
+      "practice": [
+        "Several specific vulnerability classes are named but not deeply taught, including TOC/TOU, unsafe exception handling, zero-day response, cryptographic weaknesses, virtualization, and identity-provider flaws.."
+      ]
+    },
+    "practiceEvidence": [
+      "Limit an exposed cloud service",
+      "Secure an AI tool's data path",
+      "Handle a zero-day disclosure",
+      "Respond to unsafe exception handling",
+      "Locate the failed isolation boundary"
+    ]
+  },
+  {
+    "id": "2.5",
+    "taught": [
+      "Malware, physical, network, social engineering, application, and credential attack indicators; IOCs and cross-source correlation."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Malware and physical warning signs",
+      "Network and social engineering indicators",
+      "Application and credential attack signs",
+      "Correlate indicators of compromise"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Attack families are summarized, but malware and application attack behaviors are not differentiated in depth.",
+        "The indicators list lacks detailed interpretation guidance for hashes, domains, log manipulation, plaintext strings, and resource consumption."
+      ],
+      "practice": [
+        "Attack families are summarized, but malware and application attack behaviors are not differentiated in depth.; The indicators list lacks detailed interpretation guidance for hashes, domains, log manipulation, plaintext strings, and resource consumption.."
+      ]
+    },
+    "practiceEvidence": [
+      "Distinguish credential abuse indicators",
+      "Correlate a physical access indicator",
+      "Interpret a file hash indicator",
+      "Investigate possible log tampering"
+    ]
+  },
+  {
+    "id": "2.6",
+    "taught": [
+      "Model manipulation and poisoning, prompt injection and jailbreaking, unsafe outputs and code execution, privacy, data loss, bias, explainability, hallucinations, evasion, session hijacking, and ethical review."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Model and training data manipulation",
+      "Prompt injection and unsafe outputs",
+      "Privacy, bias, and explainability",
+      "Limit access and validate AI results"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Evasion, data loss, session hijacking, and code-execution risks need fuller explanation; poisoning and manipulation need clearer distinctions."
+      ],
+      "practice": [
+        "Evasion, data loss, session hijacking, and code-execution risks need fuller explanation; poisoning and manipulation need clearer distinctions.."
+      ]
+    },
+    "practiceEvidence": [
+      "Prevent unsafe AI tool execution",
+      "Detect training-data poisoning",
+      "Reduce AI session hijacking risk",
+      "Distinguish poisoning from prompt injection"
+    ]
+  }
+]

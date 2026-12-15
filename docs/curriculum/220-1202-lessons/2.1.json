@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Match physical controls to threats",
+    "opening": "Physical controls protect rooms and equipment; logical controls govern identities, privileges, and information.",
+    "paragraphs": [
+      "Badges restrict entry, visitor logs support accountability, and cameras record activity.",
+      "Pair layered controls to the threat rather than treating observation as prevention. A server room uses badge entry, an escort log, and locked racks; the camera provides review evidence but does not replace access restriction."
+    ],
+    "example": "An office wants to know who enters the equipment room. Individual badge records provide information a shared keypad code cannot.",
+    "question": "A contractor needs one folder for two days. Which access design is best?",
+    "choices": [
+      "Create a named account with MFA, folder-only rights, and an expiry date",
+      "Give the contractor the shared administrator password",
+      "Add the account to domain admins",
+      "Copy the files to a public share"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A named MFA account limited to the requested folder and set to expire gives the contractor only the two days of access needed, with actions tied to one person.",
+      "A shared administrator password exposes every admin privilege and prevents reliable attribution for the contractor?s folder work.",
+      "Domain administrator rights let the contractor change systems and other users? access, far beyond the single folder requested.",
+      "A public share exposes the files beyond the contractor and provides no two-day access limit."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Match physical controls to threats",
+      "items": [
+        {
+          "label": "Badge reader",
+          "detail": "Limit entry by identity"
+        },
+        {
+          "label": "Cable lock",
+          "detail": "Deter device theft"
+        },
+        {
+          "label": "Privacy filter",
+          "detail": "Limit side views"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Apply least privilege, MFA, and identity controls",
+    "opening": "Least privilege gives only task-required access, while MFA combines independent proof of identity.",
+    "paragraphs": [
+      "Named accounts support accountability; groups make role-based permissions manageable.",
+      "Revoke or expire temporary access when the work ends. For a two-day project, create a named account, require MFA, grant access through a project group, and set an expiration that support can verify."
+    ],
+    "example": "A payroll clerk can read pay reports but cannot change salaries. A separate approval role handles adjustments.",
+    "question": "Which measure provides individual, temporary access to a sensitive folder?",
+    "choices": [
+      "Use a named MFA-protected account in a limited group with an expiry",
+      "Share a team account and rotate its password next month",
+      "Grant full-drive access but rely on the user to avoid other folders",
+      "Disable MFA because access lasts only two days"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A named account identifies the user, MFA adds a second proof of identity, and a limited group plus expiry restricts access to the folder and time required.",
+      "A team account hides which person used the folder, and waiting a month to rotate its password leaves access in place after the task ends.",
+      "Full-drive access violates least privilege because the user can reach unrelated data instead of only the sensitive folder.",
+      "MFA still protects the account during a short project; disabling it removes an identity check without reducing the account?s access."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Apply least privilege, MFA, and identity controls",
+      "items": [
+        {
+          "label": "Named account",
+          "detail": "Trace access to one person"
+        },
+        {
+          "label": "MFA",
+          "detail": "Require a second factor"
+        },
+        {
+          "label": "Expiry",
+          "detail": "Remove temporary access"
+        }
+      ]
+    }
+  }
+]

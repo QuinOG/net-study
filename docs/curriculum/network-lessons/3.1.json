@@ -1,0 +1,163 @@
+[
+  {
+    "title": "Read physical, logical, and rack diagrams",
+    "opening": "A technician arrives to replace a failed switch and needs to find it and identify its links.",
+    "paragraphs": [
+      "A physical diagram shows device locations and cable paths. A rack diagram shows equipment positions and connections in a cabinet.",
+      "A logical diagram shows network relationships. Layer 1 diagrams emphasize physical links, Layer 2 diagrams can show switches and VLANs, and Layer 3 diagrams show IP networks and routers.",
+      "Cable maps identify both cable ends. Check diagram dates and confirm changes against the installed network before relying on a drawing."
+    ],
+    "example": "A rack diagram locates SW-14 at rack 2, unit 18. The cable map shows its uplink to router R-1. The Layer 2 diagram shows VLANs 10 and 20 on that link.",
+    "question": "Which record helps locate a switch's position inside a cabinet?",
+    "choices": [
+      "A rack diagram",
+      "An IP address plan",
+      "A wireless heat map"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A rack diagram records equipment positions in a rack.",
+      "An IP address plan records network addressing, not rack placement.",
+      "A heat map records wireless signal coverage, not rack placement."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Read physical, logical, and rack diagrams",
+      "items": [
+        {
+          "label": "Physical",
+          "detail": "Shows locations and cable paths"
+        },
+        {
+          "label": "Rack",
+          "detail": "Shows equipment positions in cabinet"
+        },
+        {
+          "label": "Logical",
+          "detail": "Shows addressing and network relationships"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Maintain inventory, IPAM, and wireless heat maps",
+    "opening": "A new access point is installed, and staff report weak signal in one meeting room.",
+    "paragraphs": [
+      "An asset inventory tracks hardware, software, licenses, location, warranty, and support details. These records help staff identify equipment and plan replacement.",
+      "IP address management, or IPAM, tracks address ranges, assignments, and reservations. It helps prevent duplicate assignments and shows which addresses are available.",
+      "A service-level agreement, or SLA, records agreed service targets and responsibilities between a provider and customer or between teams. Check that the measured service and reporting period match the SLA terms.",
+      "A wireless survey or heat map records measured signal coverage. It can show weak areas, but the result depends on where and how measurements were taken."
+    ],
+    "example": "Record the access point's model, serial number, location, firmware, and warranty in inventory. Update its management address in IPAM and add a dated heat map after measuring the meeting room.",
+    "question": "Which record should the technician update to show the new access point's assigned management address?",
+    "choices": [
+      "A rack airflow plan",
+      "IPAM",
+      "The DHCP lease time policy"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A rack plan describes equipment placement or airflow, not address assignments.",
+      "Correct. IPAM tracks assigned addresses and related subnet information.",
+      "Lease time policy controls how long clients retain DHCP addresses. It does not record this device's management address."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Maintain inventory, IPAM, and wireless heat maps",
+      "items": [
+        {
+          "label": "Inventory",
+          "detail": "Tracks assets, location, and lifecycle"
+        },
+        {
+          "label": "IPAM",
+          "detail": "Records address ranges and assignments"
+        },
+        {
+          "label": "Heat map",
+          "detail": "Shows wireless signal coverage areas"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Track lifecycle, patches, and decommissioning",
+    "opening": "A firewall vendor announces that an older model will soon stop receiving security updates.",
+    "paragraphs": [
+      "Lifecycle management tracks a product through deployment, maintenance, and retirement. End-of-life means the product has reached the end of its lifecycle; end-of-support means the supplier no longer provides some or all support.",
+      "Track operating system and firmware versions, patches, bug fixes, licenses, warranty, and support dates. Plan updates and record the versions installed so administrators can compare equipment against approved requirements.",
+      "Decommissioning removes an asset from service in a controlled way. Remove access and credentials, update inventory and diagrams, recover licenses when allowed, and erase storage according to policy."
+    ],
+    "example": "The inventory shows that a firewall's support ends in six months. The team schedules a supported replacement, backs up its configuration, removes the retired unit from monitoring, and securely erases its storage.",
+    "question": "What does end-of-support tell an administrator?",
+    "choices": [
+      "The product is guaranteed to keep receiving security patches.",
+      "The device must be powered off immediately in every environment.",
+      "The supplier has stopped providing some or all support, so the organization must assess its risk and replacement plan."
+    ],
+    "answer": 2,
+    "feedback": [
+      "End-of-support does not guarantee future updates. Support availability has ended or narrowed.",
+      "The organization should assess risk and plan action. The label alone does not dictate immediate shutdown in every context.",
+      "Correct. End-of-support affects maintenance and risk planning, including patch availability."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Track lifecycle, patches, and decommissioning",
+      "items": [
+        {
+          "label": "Lifecycle",
+          "detail": "Plan deployment through retirement"
+        },
+        {
+          "label": "Patches",
+          "detail": "Apply fixes before exposure grows"
+        },
+        {
+          "label": "Decommission",
+          "detail": "Remove access and dispose of data safely"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use change and configuration management",
+    "opening": "An approved switch replacement will move several connections and load a saved configuration.",
+    "paragraphs": [
+      "Change management tracks a request, reason, scope, risk, approval, schedule, implementation steps, rollback plan, and outcome. A record makes work reviewable and helps coordinate affected teams.",
+      "Configuration management records the production configuration, a backup, and an approved baseline or golden configuration. Compare live settings with the baseline to detect drift or unauthorized changes.",
+      "After implementation, record what changed and test the affected service. If the change fails, follow the rollback plan and document the result."
+    ],
+    "example": "The change ticket names the replacement switch, maintenance window, saved configuration, port tests, and rollback steps. The technician closes it with actual results and updates the configuration backup.",
+    "question": "What is the main purpose of keeping a golden configuration?",
+    "choices": [
+      "To provide an approved reference for comparing or restoring device settings.",
+      "To replace the need for backups and change approvals.",
+      "To record wireless signal strength in each room."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A baseline gives administrators an approved configuration reference.",
+      "A baseline complements backups and change control. It does not replace them.",
+      "Wireless signal measurements belong in a survey or heat map."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use change and configuration management",
+      "items": [
+        {
+          "label": "Change record",
+          "detail": "Captures scope, risk, and rollback"
+        },
+        {
+          "label": "Approval",
+          "detail": "Confirms timing and affected teams"
+        },
+        {
+          "label": "Configuration",
+          "detail": "Tracks intended and deployed settings"
+        }
+      ]
+    }
+  }
+]

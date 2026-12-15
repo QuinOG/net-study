@@ -1,0 +1,347 @@
+[
+  {
+    "id": "1.1",
+    "taught": [
+      "Battery, keyboard/keys, RAM, HDD/SSD, wireless cards, biometric and NFC privacy components, antenna placement, camera, microphone.",
+      "Safe replacement steps.",
+      "Use plastic tools near lithium-ion cells. Stop if a battery is swollen."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Identify replaceable mobile parts",
+      "Inspect and replace a failed component"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Hands-on replacement steps for every part are not covered; examples emphasize wireless cards and battery safety."
+      ],
+      "practice": [
+        "Scenario practice now includes diagnosing a confirmed digitizer fault and safely responding to a swollen battery. Model-specific disassembly sequences and replacement of other assemblies still need practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Troubleshoot a laptop touch failure",
+      "Handle a swollen laptop battery safely",
+      "Diagnose a failed mobile component",
+      "Handle a swollen battery safely",
+      "Reconnect a webcam after lid service",
+      "Identify wireless antenna leads"
+    ],
+    "scopeNotes": [
+      "Part removal and battery isolation sequences depend on the device service manual."
+    ]
+  },
+  {
+    "id": "1.2",
+    "taught": [
+      "USB types, Lightning, NFC, Bluetooth, tethering/hotspot.",
+      "Stylus, headset, speaker, webcam, dock, port replicator, trackpad, drawing pad, track point.",
+      "A stylus suits a compatible touch screen, while a drawing pad provides pen input to a computer. Trackpads and track points control the pointer."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare wired and wireless connections",
+      "Match accessories to device needs"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Lightning and legacy USB capabilities are named but not compared by version or pinout."
+      ],
+      "practice": [
+        "Scenario practice now covers high-volume wired transfer and drawing input. Lightning and legacy USB capability comparisons, connector identification, and selection among the full range of listed accessories still need practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose a USB-C dock for a tablet",
+      "Use NFC for a close-range exchange",
+      "Choose a wired accessory connection",
+      "Select an input accessory",
+      "Connect a legacy Lightning accessory",
+      "Use USB OTG with a phone"
+    ],
+    "scopeNotes": [
+      "Accessory support and pin assignments vary by device and adapter."
+    ]
+  },
+  {
+    "id": "1.3",
+    "taught": [
+      "3G/4G/5G, SIM/eSIM, cellular/Wi-Fi, hotspot.",
+      "Bluetooth pairing/PIN, GPS/location, MDM, corporate/BYOD, calendar/contacts/mail/storage sync and data caps.",
+      "Sync can cover mail, calendar, contacts, business apps, and cloud storage. Large transfers can exceed cellular data caps, so set Wi-Fi-only sync where appropriate."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set up cellular, Wi-Fi, and Bluetooth",
+      "Manage synchronization and device policies"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "Scenario practice now covers Bluetooth code verification and GPS use without cellular data. Hotspot configuration, synchronization and data-cap choices, and broader MDM or BYOD policy cases still need practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Activate a carrier eSIM",
+      "Apply mobile sync and location policy",
+      "Pair a managed Bluetooth accessory",
+      "Choose an appropriate location source",
+      "Separate personal and managed data",
+      "Control mobile data use",
+      "Share a cellular connection"
+    ]
+  },
+  {
+    "id": "2.1",
+    "taught": [
+      "TCP versus UDP.",
+      "FTP 20-21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, RDP 3389.",
+      "DNS uses UDP or TCP. Port numbers can be changed, so confirm the actual service listener and firewall rule."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Trace connection-oriented and connectionless traffic",
+      "Match common services to ports"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Port and protocol recognition is taught; additional mixed transport-and-service troubleshooting drills would strengthen retrieval practice."
+      ],
+      "practice": [
+        "Scenario practice now covers FTP and DNS service identification. Mixed TCP/UDP recognition and retrieval across the remaining listed services and ports still need broader practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Identify the service on TCP port 3389",
+      "Choose transport for real-time voice",
+      "Identify a file transfer service",
+      "Recognize name service traffic"
+    ]
+  },
+  {
+    "id": "2.2",
+    "taught": [
+      "2.4/5/6 GHz, channel width/selection and regulation.",
+      "Bluetooth, 802.11n/ac/ax, NFC, RFID.",
+      "RFID readers identify tagged items, often without a powered tag. Choose Bluetooth for peripheral data, NFC for deliberate close-proximity actions, and RFID for inventory."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare Wi-Fi bands, channels and standards",
+      "Choose Bluetooth, NFC or RFID for a short link"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Wi-Fi 7 features and regional channel tables are not detailed."
+      ],
+      "practice": [
+        "Scenario practice now covers band selection for reach and passive RFID identification. Regional channel rules, channel widths, 802.11 standards, and additional Bluetooth/NFC/RFID comparisons still need applied practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Reduce congestion on a 2.4 GHz Wi-Fi network",
+      "Troubleshoot a missing 6 GHz SSID",
+      "Choose a Wi-Fi band for coverage",
+      "Match a short-range technology",
+      "Track inventory with RFID",
+      "Select a channel plan"
+    ],
+    "scopeNotes": [
+      "Regional channel and transmit power tables depend on the deployment location."
+    ]
+  },
+  {
+    "id": "2.3",
+    "taught": [
+      "DNS, DHCP, file/print/mail/web, syslog, AAA, database, NTP.",
+      "Spam gateway, UTM, load balancer, proxy, SCADA, IoT.",
+      "SCADA systems monitor or control industrial processes, so changes require coordination with operations and careful access control. IoT cameras and sensors should have changed default credentials, supported updates, and suitable network placement."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match server roles to requests",
+      "Recognize network appliances and embedded systems"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson does not cover every hands-on variant in this objective; dedicated applied practice remains useful."
+      ],
+      "practice": [
+        "Scenario practice now covers NTP and forward proxy roles. Syslog, database, spam gateway, UTM, AAA, and IoT appliance selection still need additional cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Provide centralized authentication and accounting",
+      "Identify an industrial control system",
+      "Select a network service",
+      "Choose an appliance for web access",
+      "Select a UTM security appliance",
+      "Collect appliance events"
+    ]
+  },
+  {
+    "id": "2.4",
+    "taught": [
+      "DNS A/AAAA/CNAME/MX/TXT, SPF/DKIM/DMARC.",
+      "DHCP lease/reservation/scope/exclusion, VLAN, VPN.",
+      "Routing or a Layer 3 switch enables inter-VLAN communication; access rules can restrict it. A remote access VPN connects a user device, while a site-to-site VPN joins gateways through an encrypted tunnel."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Read DNS records and DHCP scopes",
+      "Use VLANs and VPNs for network separation and access"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Mail authentication record syntax and validation procedures need a dedicated exercise."
+      ],
+      "practice": [
+        "Scenario practice now covers MX record purpose and DHCP exclusions. AAAA, CNAME, DKIM/DMARC, reservations, scopes, VLANs, and VPN configuration still need additional record-reading and configuration cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Review a domain SPF policy",
+      "Reserve a DHCP address",
+      "Read a DNS mail record",
+      "Apply a DHCP exclusion",
+      "Distinguish DKIM from DMARC",
+      "Read an IPv6 zone entry",
+      "Separate local traffic from remote access"
+    ],
+    "scopeNotes": [
+      "Publishing mail authentication records and validating signed mail require a configured test domain."
+    ]
+  },
+  {
+    "id": "2.5",
+    "taught": [
+      "Router, managed/unmanaged switch, AP, patch panel, firewall, NIC.",
+      "PoE switch/injector and 802.3af/at/bt.",
+      "A router connects the provider handoff to the customer LAN, and a firewall filters traffic. PoE standards include 802.3af, 802.3at PoE+, and higher-power 802.3bt."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare routers, switches, and access points",
+      "Select edge devices and power options"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson does not cover every hands-on variant in this objective; dedicated applied practice remains useful."
+      ],
+      "practice": [
+        "Scenario practice now covers router/NAT roles and PoE+ injector selection. Firewall and NIC/MAC roles, managed versus unmanaged switching, and higher PoE class selection still need additional cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Select a managed PoE switch",
+      "Identify a fiber ONT",
+      "Choose an edge device",
+      "Select PoE power equipment",
+      "Manage a PoE power budget",
+      "Identify a replacement interface"
+    ]
+  },
+  {
+    "id": "2.6",
+    "taught": [
+      "IPv4/IPv6, mask/prefix, gateway, DNS, reservation, SLAAC, DHCPv6.",
+      "Wired, wireless, guest separation.",
+      "Keep trusted computers and printers on the private LAN. Guest Wi-Fi should permit internet access while blocking private devices; a separate SSID alone does not guarantee isolation."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Assign IPv4 and IPv6 settings",
+      "Configure wireless, wired, and guest access"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Subnet calculation drills and extensive IPv6 address planning are limited."
+      ],
+      "practice": [
+        "Scenario practice now covers IPv6 link-local addressing and guest isolation. Public versus private addressing, static versus dynamic configuration, subnetting, DHCPv6, and SLAAC still need more configuration scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Troubleshoot an APIPA address",
+      "Identify a valid IPv4 host address",
+      "Identify an IPv6 link-local address",
+      "Isolate guest wireless clients",
+      "Choose IPv6 address assignment",
+      "Place a public address"
+    ]
+  },
+  {
+    "id": "2.7",
+    "taught": [
+      "Fiber/ONT, cable, DSL, cellular, fixed wireless, satellite.",
+      "PAN, LAN, WLAN, MAN, WAN, SAN.",
+      "A MAN spans a metropolitan area and a WAN joins distant networks. A SAN gives servers block-level access to shared storage, unlike a file server that presents folders."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare fiber, cable, DSL, cellular and satellite links",
+      "Distinguish personal, local, storage and wide area networks"
+    ],
+    "previousReview": {
+      "instruction": [
+        "The lesson does not cover every hands-on variant in this objective; dedicated applied practice remains useful."
+      ],
+      "practice": [
+        "Scenario practice now covers choosing cable service from measured needs and classifying a metropolitan network. Comparative performance tradeoffs across all access types and distinguishing PAN, LAN/WLAN, SAN, and WAN still need scenarios."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose rural fixed wireless service",
+      "Identify a storage area network",
+      "Select an access technology",
+      "Classify a metropolitan network",
+      "Classify a personal area network",
+      "Identify connected offices"
+    ]
+  },
+  {
+    "id": "2.8",
+    "taught": [
+      "Crimper, punchdown, stripper, toner/probe, tester, certifier, loopback, tap, multimeter.",
+      "Open, short, miswire, wiremap and certification.",
+      "Cable category describes tested performance, not just wire order: a correct wiremap can still fail a category performance test. A packet tap can reveal source, destination, protocol, timing, and packet loss; encrypted application payload remains unreadable without authorized decryption keys."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Select a tool for a cable task",
+      "Interpret a tester or tap result"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Cable category thresholds and full packet capture interpretation are not taught."
+      ],
+      "practice": [
+        "Scenario practice now covers crimper use and the difference between wiremap and certification. Punchdown, stripper, Wi-Fi analyzer, loopback, tap, and varied tester-result interpretation still need applied practice."
+      ]
+    },
+    "practiceEvidence": [
+      "Trace an unlabeled Ethernet cable",
+      "Interpret a cable wire-map fault",
+      "Choose a cable preparation tool",
+      "Distinguish wiremap from certification",
+      "Capture traffic with a network tap",
+      "Terminate a wall jack",
+      "Investigate a busy channel",
+      "Interpret a local loopback pass"
+    ],
+    "scopeNotes": [
+      "Hands-on packet capture and cable certification require lab equipment."
+    ]
+  }
+]

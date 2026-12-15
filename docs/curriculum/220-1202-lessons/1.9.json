@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Navigate files and permissions in a shell",
+    "opening": "Linux desktop work often combines a graphical environment with shell tools.",
+    "paragraphs": [
+      "pwd prints the current directory; ls lists entries; cp copies; mv moves or renames; rm removes; find locates by criteria; grep searches text.",
+      "Permissions use read, write, and execute bits for owner, group, and others. chmod changes mode; chown changes ownership and may require elevated privileges. Use ls -l to inspect owner and mode before modifying access. Quote paths containing spaces. For example, grep can find a named error in an application log, find can locate files by name, chown changes ownership, and chmod changes access bits. Install software through the distribution's trusted package manager; mount only the intended filesystem, and use fsck on an unmounted filesystem according to distribution guidance. Use sudo only for the specific administrative action."
+    ],
+    "example": "A script exists but will not start directly. The owner checks the execute bit with ls -l before changing any permissions.",
+    "visual": {
+      "kind": "compare",
+      "title": "Navigate files and permissions in a shell",
+      "items": [
+        {
+          "label": "pwd",
+          "detail": "Show the current directory"
+        },
+        {
+          "label": "ls -l",
+          "detail": "Inspect owners and permissions"
+        },
+        {
+          "label": "chmod",
+          "detail": "Change permission bits"
+        }
+      ]
+    },
+    "question": "A file at /srv/reports/q1.csv must be copied into the current user's Documents directory without changing the source. Which command is appropriate?",
+    "choices": [
+      "mv /srv/reports/q1.csv ~/Documents/",
+      "cp /srv/reports/q1.csv ~/Documents/",
+      "rm /srv/reports/q1.csv",
+      "chmod 777 /srv/reports/q1.csv"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. mv relocates the source, so it does not leave the original in place.",
+      "Correct. cp creates a copy in Documents while preserving the source file.",
+      "Not the best choice. rm deletes the source.",
+      "Not the best choice. chmod changes access permissions and exposes the file without making a copy."
+    ]
+  },
+  {
+    "title": "Manage packages and system settings",
+    "opening": "Linux permissions are evaluated for the owner, group, and others; the most specific matching identity class applies.",
+    "paragraphs": [
+      "chmod can use symbolic forms such as u+x or octal modes; avoid 777 because it grants everyone full access.",
+      "chown changes owner and group. Package managers install signed packages and resolve dependencies; use the distribution's supported manager rather than downloading arbitrary installers. mount attaches a filesystem to a directory, and fsck checks supported filesystems when unmounted. Use sudo only for a justified administrative operation.",
+      "Debian and Ubuntu commonly use apt, while Fedora uses dnf. Choose a package from a trusted repository and inspect its dependencies. If a disk is visible but files are missing from the expected path, check the mount point before assuming corruption."
+    ],
+    "example": "An Ubuntu workstation needs a supported package. The administrator uses apt with the approved repository so dependencies are installed too.",
+    "visual": {
+      "kind": "compare",
+      "title": "Manage packages and system settings",
+      "items": [
+        {
+          "label": "apt",
+          "detail": "Manage Debian packages"
+        },
+        {
+          "label": "dnf",
+          "detail": "Manage Fedora packages"
+        },
+        {
+          "label": "systemctl",
+          "detail": "Inspect services"
+        }
+      ]
+    },
+    "question": "A script is owned by the user, but ls -l shows -rw-r--r--. The user needs to run it, while other permissions should stay unchanged. Which command is least broad?",
+    "choices": [
+      "chmod 777 deploy.sh",
+      "chmod u+x deploy.sh",
+      "chown root deploy.sh",
+      "rm deploy.sh"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. 777 grants write and execute access to everyone, far beyond the requirement.",
+      "Correct. u+x adds execute permission only for the owner and preserves the other permission bits.",
+      "Not the best choice. Changing ownership does not add execute permission and may remove needed control.",
+      "Not the best choice. Deleting the script does not make it runnable."
+    ]
+  }
+]

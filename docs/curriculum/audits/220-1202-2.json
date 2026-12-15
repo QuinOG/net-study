@@ -1,0 +1,145 @@
+[
+  {
+    "id": "2.1",
+    "taught": [
+      "Physical controls protect rooms and equipment; logical controls govern identities, privileges, and information. Badges restrict entry, visitor logs support accountability, and cameras record activity. Pair layered controls to the threat rather than treating observation as prevention.",
+      "Least privilege gives only task-required access, while MFA combines independent proof of identity. Named accounts support accountability; groups make role-based permissions manageable. Revoke or expire temporary access when the work ends."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Match physical controls to threats",
+      "Apply least privilege, MFA, and identity controls"
+    ]
+  },
+  {
+    "id": "2.2",
+    "taught": [
+      "Defender Antivirus needs active protection and current definitions. Windows Firewall filters traffic by application, port, direction, and network profile. Keep standard accounts for daily use and encrypt devices that hold sensitive data. Change only the control implicated by evidence.",
+      "Standard users, role groups, NTFS permissions, and encryption protect different layers. BitLocker protects stored data if a device is lost; retain recovery material in the approved escrow. Antivirus definitions and firewall protections should stay current and enabled."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set antivirus, firewall, and account controls",
+      "Apply permissions and device encryption"
+    ]
+  },
+  {
+    "id": "2.3",
+    "taught": [
+      "WPA2 and WPA3 are protocol generations; Personal uses a shared passphrase, while Enterprise uses 802.1X/EAP with an authentication backend such as RADIUS. WPA3-Personal uses SAE to resist offline guessing. Enterprise mode supports individual credentials and centralized revocation.",
+      "Select authentication by network scale and client support. Enterprise mode depends on 802.1X infrastructure; Personal mode suits a small network using a shared secret. Prefer WPA3 where clients support it; hiding an SSID does not encrypt traffic or stop discovery."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare WPA2 and WPA3 protections",
+      "Choose personal or enterprise authentication"
+    ]
+  },
+  {
+    "id": "2.4",
+    "taught": [
+      "Fake security alerts, altered files, redirects, and unexpected behavior can indicate malware but require verification. When compromise is likely, isolate the host, document symptoms and recent changes, and avoid interacting with suspicious prompts. Containment limits spread while preserving useful evidence.",
+      "Classify behavior before remediation: ransomware can encrypt files, adware may inject pop-ups, and browser hijackers redirect traffic. Quarantine, use updated trusted scanners, and consider Safe Mode or a preinstallation environment when the normal OS is compromised."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Recognize malware behavior and infection paths",
+      "Contain, scan, and recover an affected device"
+    ]
+  },
+  {
+    "id": "2.5",
+    "taught": [
+      "Phishing imitates trusted services to steal credentials or deliver malware. Check sender domains, unexpected attachments, urgency, and link destinations. Phone and text impersonation use the same social-engineering tactics. Verify through known contact details, not details supplied by the suspicious message.",
+      "Requests for passwords, MFA codes, or policy exceptions require independent verification. Use directory-listed numbers and bookmarked sites. Report suspicious contact and retain evidence under procedure. A familiar name or ticket number alone does not authenticate a caller."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Identify phishing and impersonation attempts",
+      "Verify requests and report suspicious contact"
+    ]
+  },
+  {
+    "id": "2.6",
+    "taught": [
+      "Follow an ordered removal process: investigate and verify, quarantine, disable System Restore on Windows Home during cleanup, remediate, update anti-malware, scan and remove, then reimage if needed. Afterward update protection, schedule scans, re-enable System Restore, create a clean point, and educate the user.",
+      "Clean with trusted tools only when integrity can be restored. Reimage or reinstall when infection persists or trust cannot be re-established. Back up only approved clean data, patch the rebuilt system, scan restored files, verify behavior, and reconnect after checks pass."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Isolate the device and plan a safe recovery",
+      "Verify recovery and explain prevention to the user"
+    ]
+  },
+  {
+    "id": "2.7",
+    "taught": [
+      "Workstation hardening combines encryption, current patches, unique passwords, standard accounts, screen locks, and restricted permissions. Disable guest access, AutoRun, and unused services. Apply failed-login limits and logon restrictions according to policy; change default firmware credentials where applicable.",
+      "Users should lock or log off when away, protect laptops and PII, and use password managers. Account expiration and login-time controls should reflect business policy. Technical controls reduce dependence on perfect user behavior; report lost devices promptly to revoke sessions."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Secure accounts, data, and physical access",
+      "Choose safe habits for daily device use"
+    ]
+  },
+  {
+    "id": "2.8",
+    "taught": [
+      "Mobile hardening uses encryption, PIN or biometric-backed locks, failed-login limits, and timely OS/app updates. MDM profiles enforce policy; endpoint protection and content filtering add defenses. Locator, backup, and remote-wipe features support incident response for lost devices.",
+      "Corporate-owned devices may enforce a full profile; BYOD policies should define which business data MDM can manage or wipe. Revoke tokens and remove work profiles when enrollment ends. Check policy and backups before a wipe, then verify business data no longer syncs."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Set lock, encryption, and update controls",
+      "Manage lost devices and approved applications"
+    ]
+  },
+  {
+    "id": "2.9",
+    "taught": [
+      "Standard formatting usually changes filesystem structures but leaves recoverable data. Use an approved sanitization method suited to the media and reuse plan; validate completion. Degaussing affects magnetic storage and is generally unsuitable for SSD flash. Record custody and disposal evidence.",
+      "If media cannot be reliably sanitized or reuse is prohibited, use approved physical destruction. Shredding, drilling, degaussing magnetic media, or controlled incineration may apply. Track chain of custody, vendor certification, recycling, and environmental requirements."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Compare erasure, sanitization and destruction",
+      "Record custody and disposal evidence"
+    ]
+  },
+  {
+    "id": "2.10",
+    "taught": [
+      "Harden routers by replacing default credentials, applying vendor firmware updates, restricting management access, and securing physical placement. Disable UPnP and unused services when unnecessary. Filtering should answer a defined need; avoid internet-facing administration and unnecessary port forwarding.",
+      "Use WPA2-AES or WPA3 according to client support, a unique passphrase, and isolated guest access. Disable unused firewall ports; forward only a documented service port. SSID broadcast settings are not encryption. A screened subnet can isolate exposed services from the internal LAN."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Harden router administration and placement",
+      "Set wireless encryption, guest access, and firewall rules"
+    ]
+  },
+  {
+    "id": "2.11",
+    "taught": [
+      "Install browsers and extensions only from trusted vendor sources; verify hashes when supplied. Patch browsers promptly, remove untrusted extensions, and review permissions because add-ons can read browsing data. Password managers support unique credentials. Check the hostname and valid certificate before entering secrets.",
+      "Browser settings include pop-up blocking, cache clearing, private mode, sync controls, proxy, and Secure DNS. Private mode limits local history but does not provide anonymity. A valid certificate binds a secure connection to a hostname; warnings may signal interception or a wrong destination and should not be bypassed casually."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Manage browser components and updates",
+      "Set download, privacy, and connection controls"
+    ]
+  }
+]

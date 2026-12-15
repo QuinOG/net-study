@@ -1,0 +1,78 @@
+/* Course practice questions on the learning paths page. Colors come from .nq-paths. */
+
+.nq-coursecheck {
+  --nqc-wrong: #a63a22;
+  border-block: 1px solid var(--nqp-line);
+}
+:root[data-theme="dark"] .nq-coursecheck { --nqc-wrong: #ffab96; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .nq-coursecheck { --nqc-wrong: #ffab96; }
+}
+
+/* Disclosure. The title button covers the whole head, like the domain rows. */
+.nq-coursecheck__head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
+.nq-coursecheck .nq-coursecheck__head h2 { font-size: 25px; letter-spacing: -.045em; }
+.nq-coursecheck .nq-coursecheck__head p { margin-top: 5px; font-size: 15px; }
+.nq-coursecheck__toggle { text-align: left; letter-spacing: inherit; }
+.nq-coursecheck__toggle::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.nq-coursecheck .nq-coursecheck__toggle:focus-visible { outline: 0; box-shadow: none; }
+.nq-coursecheck__toggle:focus-visible::after { outline: 3px solid var(--nqp-focus); outline-offset: -3px; }
+.nq-coursecheck__head:hover .nq-coursecheck__toggle { color: var(--nqp-green); }
+.nq-coursecheck__chevron { display: grid; color: var(--nqp-soft); }
+.nq-coursecheck__chevron .nq-dash__icon { transition: transform .18s; }
+.nq-coursecheck__head:has([aria-expanded="true"]) .nq-coursecheck__chevron .nq-dash__icon { transform: rotate(90deg); }
+
+.nq-coursecheck__panel { max-width: 760px; padding-bottom: 32px; }
+.nq-coursecheck .nq-coursecheck__note { margin-bottom: 24px; font-size: 14.5px; }
+
+/* Question numbers */
+.nq-coursecheck__jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.nq-coursecheck .nq-coursecheck__jump button { width: 36px; height: 36px; border: 1.5px solid var(--nqp-line-2); border-radius: 10px; color: var(--nqp-muted); font: 600 13px/1 var(--nqp-mono); }
+.nq-coursecheck .nq-coursecheck__jump button:hover { background: var(--nqp-mint-row); }
+.nq-coursecheck .nq-coursecheck__jump .is-answered { border-color: var(--nqp-mint); background: var(--nqp-mint); color: var(--nqp-green); }
+.nq-coursecheck .nq-coursecheck__jump [aria-current] { border-color: var(--nqp-green); color: var(--nqp-ink); }
+
+/* Question */
+.nq-coursecheck fieldset { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.nq-coursecheck legend { width: 100%; margin-bottom: 18px; padding: 0; color: var(--nqp-ink); font: 700 19px/1.45 var(--nqp-text); overflow-wrap: anywhere; }
+.nq-coursecheck__count { display: block; margin-bottom: 6px; color: var(--nqp-green); font-size: 13.5px; }
+.nq-coursecheck :is(legend, h3):focus { outline: 0; box-shadow: none; }
+.nq-coursecheck :is(legend, h3):focus-visible { outline: 3px solid var(--nqp-focus); box-shadow: none; outline-offset: 6px; border-radius: 4px; }
+.nq-coursecheck__option { position: relative; display: flex; gap: 12px; min-height: 48px; padding: 12px 14px; border: 1.5px solid var(--nqp-line-2); border-radius: 12px; line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; transition: background-color .18s, border-color .18s; }
+.nq-coursecheck__option > span:last-child { min-width: 0; }
+.nq-coursecheck__option:hover { background: var(--nqp-mint-row); }
+.nq-coursecheck__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nq-coursecheck__option:has(input:checked) { border-color: var(--nqp-green); background: var(--nqp-mint); }
+.nq-coursecheck__option:has(input:focus-visible) { outline: 3px solid var(--nqp-focus); outline-offset: 2px; }
+.nq-coursecheck__letter { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--nqp-surface-2); color: var(--nqp-muted); font: 700 12px/1 var(--nqp-mono); }
+.nq-coursecheck__option:has(input:checked) .nq-coursecheck__letter { background: var(--nqp-green-2); color: #fff; }
+.nq-coursecheck .nq-coursecheck__missing { margin-top: 16px; color: var(--nqc-wrong); font-weight: 600; }
+
+.nq-coursecheck__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.nq-coursecheck .nq-coursecheck__button { min-height: 44px; padding: 10px 20px; border: 1.5px solid var(--nqp-line-2); border-radius: 12px; color: var(--nqp-ink); font: 700 15px/1.3 var(--nqp-text); }
+.nq-coursecheck .nq-coursecheck__button:hover { background: var(--nqp-mint-row); }
+.nq-coursecheck .nq-coursecheck__button.is-primary { border-color: #007555; background: #007555; color: #fff; }
+.nq-coursecheck .nq-coursecheck__button.is-primary:hover { background: #00664a; }
+
+/* Results */
+.nq-coursecheck .nq-coursecheck__results h3 { font-size: 21px; line-height: 1.3; }
+.nq-coursecheck__domains { list-style: none; margin: 16px 0 32px; padding: 0; }
+.nq-coursecheck__domains li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--nqp-line); }
+.nq-coursecheck__missed { list-style: none; padding: 0; }
+.nq-coursecheck__missed > li { padding: 22px 0; border-bottom: 1px solid var(--nqp-line); overflow-wrap: anywhere; }
+.nq-coursecheck h4 { margin: 0 0 6px; color: var(--nqp-ink); font: 700 15px/1.4 var(--nqp-text); }
+.nq-coursecheck h4 .nq-paths__mono { margin-right: 4px; color: var(--nqp-green); }
+.nq-coursecheck .nq-coursecheck__asked { color: var(--nqp-ink); }
+.nq-coursecheck__reason { margin-top: 14px; }
+.nq-coursecheck__reason strong { color: var(--nqp-green); }
+.nq-coursecheck__reason[data-tone="wrong"] strong { color: var(--nqc-wrong); }
+.nq-coursecheck__reason p:first-child { color: var(--nqp-ink); }
+.nq-coursecheck .nq-coursecheck__lesson { display: inline-block; margin-top: 10px; padding: 10px 0; color: var(--nqp-green); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.nq-coursecheck__results > .nq-coursecheck__button { margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .nq-coursecheck__head { padding: 18px 0; }
+  .nq-coursecheck .nq-coursecheck__head h2 { font-size: 21px; }
+  .nq-coursecheck legend { font-size: 17px; }
+  .nq-coursecheck__actions .nq-coursecheck__button { flex: 1; }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "DHCP",
+    "category": "Networking",
+    "question": "A new workstation should receive its IP address, subnet mask, gateway, and DNS settings automatically when it joins the office LAN. Which acronym names the service?",
+    "expansion": "Dynamic Host Configuration Protocol",
+    "hint": "It leases network configuration to clients so administrators do not need to set those values manually."
+  },
+  {
+    "id": "DNS",
+    "category": "Networking",
+    "question": "Users can reach a server by entering its hostname, and the network must find the corresponding IP address. Which acronym names the system used?",
+    "expansion": "Domain Name System",
+    "hint": "It resolves human-readable hostnames to network records such as IP addresses."
+  },
+  {
+    "id": "NAT",
+    "category": "Networking",
+    "question": "Several private office devices share one public IPv4 address when accessing the internet. Which acronym names the translation method?",
+    "expansion": "Network Address Translation",
+    "hint": "It rewrites address information between private and public network spaces."
+  },
+  {
+    "id": "VLAN",
+    "category": "Networking",
+    "question": "A technician separates voice devices from employee computers on the same switch infrastructure to limit broadcast traffic. Which acronym names the logical network?",
+    "expansion": "Virtual Local Area Network",
+    "hint": "It creates a logically separate LAN using switch configuration rather than separate physical cabling."
+  },
+  {
+    "id": "SSID",
+    "category": "Networking",
+    "question": "A phone must select the correct wireless network from several nearby access points. Which acronym names the network identifier it displays?",
+    "expansion": "Service Set Identifier",
+    "hint": "It is the human-visible name used to identify a wireless network."
+  },
+  {
+    "id": "WAP",
+    "category": "Networking",
+    "question": "A business needs a device that lets wireless clients connect to its wired LAN. Which acronym names that device?",
+    "expansion": "Wireless Access Point",
+    "hint": "It bridges wireless clients onto the existing network infrastructure."
+  },
+  {
+    "id": "VPN",
+    "category": "Networking",
+    "question": "A remote employee needs an encrypted tunnel into the company network over an untrusted connection. Which acronym describes this connection type?",
+    "expansion": "Virtual Private Network",
+    "hint": "It extends private network access through a protected tunnel across another network."
+  },
+  {
+    "id": "WAN",
+    "category": "Networking",
+    "question": "A retailer connects offices in different cities across a provider's infrastructure. Which acronym describes this broad network scope?",
+    "expansion": "Wide Area Network",
+    "hint": "It spans large geographic distances to link networks at separate locations."
+  },
+  {
+    "id": "LAN",
+    "category": "Networking",
+    "question": "A technician is troubleshooting devices connected within one office floor's local network. Which acronym describes this network scope?",
+    "expansion": "Local Area Network",
+    "hint": "It covers a limited area such as a home, office, or building."
+  },
+  {
+    "id": "MAC",
+    "category": "Networking",
+    "question": "A switch administrator needs to identify a device by its data-link layer hardware address. Which acronym names that address type?",
+    "expansion": "Media Access Control",
+    "hint": "The identifier is associated with a network interface and used for local frame delivery."
+  },
+  {
+    "id": "OSI",
+    "category": "Networking",
+    "question": "A help desk technician groups network troubleshooting into seven conceptual communication layers. Which acronym names the model?",
+    "expansion": "Open Systems Interconnection",
+    "hint": "It is the reference model that divides network functions into seven layers."
+  },
+  {
+    "id": "PoE",
+    "category": "Networking",
+    "question": "A ceiling-mounted network device receives both data and electrical power over one Ethernet cable. Which acronym names the capability?",
+    "expansion": "Power over Ethernet",
+    "hint": "It carries electrical power through the same twisted-pair cabling used for network data."
+  },
+  {
+    "id": "CPU",
+    "category": "Hardware",
+    "question": "An application performs calculations and executes program instructions on the system's main processor. Which acronym names that component?",
+    "expansion": "Central Processing Unit",
+    "hint": "It fetches and executes instructions and coordinates much of the computer's processing."
+  },
+  {
+    "id": "RAM",
+    "category": "Hardware",
+    "question": "A computer slows down when too many applications are open, and the technician checks its temporary working memory. Which acronym names that memory?",
+    "expansion": "Random Access Memory",
+    "hint": "It holds data and instructions in active use and is cleared when power is removed."
+  },
+  {
+    "id": "SSD",
+    "category": "Hardware",
+    "question": "A laptop needs faster storage with no spinning platters, so a technician selects flash-based storage. Which acronym names the device type?",
+    "expansion": "Solid State Drive",
+    "hint": "It stores data in flash memory and has no mechanical disk platters."
+  },
+  {
+    "id": "HDD",
+    "category": "Hardware",
+    "question": "A technician installs a high-capacity storage device that reads and writes data using rotating magnetic platters. Which acronym names it?",
+    "expansion": "Hard Disk Drive",
+    "hint": "Its storage media consists of spinning magnetic disks and moving read/write heads."
+  },
+  {
+    "id": "NIC",
+    "category": "Hardware",
+    "question": "A desktop needs a replacement component that provides a physical Ethernet port for network connectivity. Which acronym names the component?",
+    "expansion": "Network Interface Card",
+    "hint": "It supplies the computer's network connection through a wired or wireless interface."
+  },
+  {
+    "id": "PSU",
+    "category": "Hardware",
+    "question": "A workstation will not power on after its internal unit that converts wall power for computer components fails. Which acronym names that unit?",
+    "expansion": "Power Supply Unit",
+    "hint": "It converts incoming electrical power into the DC outputs used by internal components."
+  },
+  {
+    "id": "GPU",
+    "category": "Hardware",
+    "question": "A workstation needs a component to accelerate 3D rendering and produce output for its display. Which acronym names that processor?",
+    "expansion": "Graphics Processing Unit",
+    "hint": "It specializes in graphics and parallel workloads such as rendering."
+  },
+  {
+    "id": "BIOS",
+    "category": "Hardware",
+    "question": "At startup, firmware performs initial hardware checks and begins loading the operating system. Which acronym names the traditional firmware interface?",
+    "expansion": "Basic Input/Output System",
+    "hint": "This firmware initializes hardware and starts the boot process on traditional systems."
+  },
+  {
+    "id": "UEFI",
+    "category": "Hardware",
+    "question": "A modern system uses firmware with support for graphical setup and booting from large GPT disks. Which acronym names the firmware standard?",
+    "expansion": "Unified Extensible Firmware Interface",
+    "hint": "It is the modern firmware interface that replaced the traditional startup firmware on many systems."
+  },
+  {
+    "id": "USB",
+    "category": "Hardware",
+    "question": "A technician connects a keyboard through a common interface that supports peripherals and hot plugging. Which acronym names the interface?",
+    "expansion": "Universal Serial Bus",
+    "hint": "It is the widely used serial interface for connecting peripherals and transferring data."
+  },
+  {
+    "id": "HDMI",
+    "category": "Hardware",
+    "question": "A monitor receives digital video and audio over a single cable from a desktop. Which acronym names the interface?",
+    "expansion": "High-Definition Multimedia Interface",
+    "hint": "It carries uncompressed digital video and audio between compatible devices."
+  },
+  {
+    "id": "RAID",
+    "category": "Hardware",
+    "question": "A server combines multiple physical drives to improve fault tolerance or performance. Which acronym names this storage approach?",
+    "expansion": "Redundant Array of Independent Disks",
+    "hint": "It organizes multiple drives into an array for redundancy, performance, or both."
+  },
+  {
+    "id": "OS",
+    "category": "Software",
+    "question": "A new computer needs the core software that manages hardware, files, processes, and user interaction. Which acronym describes this software?",
+    "expansion": "Operating System",
+    "hint": "It manages system resources and provides the platform on which applications run."
+  },
+  {
+    "id": "GUI",
+    "category": "Software",
+    "question": "A user manages files by clicking windows, icons, and menus rather than entering text commands. Which acronym describes this interface?",
+    "expansion": "Graphical User Interface",
+    "hint": "It presents controls and information through visual elements such as windows and icons."
+  },
+  {
+    "id": "CLI",
+    "category": "Software",
+    "question": "An administrator configures a server by typing commands into a text prompt. Which acronym describes this interface?",
+    "expansion": "Command-Line Interface",
+    "hint": "It accepts text commands directly instead of relying on graphical controls."
+  },
+  {
+    "id": "API",
+    "category": "Software",
+    "question": "A monitoring application requests status data from another service through documented endpoints. Which acronym names the software interface?",
+    "expansion": "Application Programming Interface",
+    "hint": "It defines how software components request services or exchange data."
+  },
+  {
+    "id": "DBMS",
+    "category": "Software",
+    "question": "A company uses software to create, query, and maintain structured databases. Which acronym names this software category?",
+    "expansion": "Database Management System",
+    "hint": "It provides tools for storing, organizing, querying, and administering databases."
+  },
+  {
+    "id": "SDK",
+    "category": "Software",
+    "question": "A developer downloads libraries, tools, and documentation for building applications on a platform. Which acronym names this package?",
+    "expansion": "Software Development Kit",
+    "hint": "It bundles development tools and resources for creating software for a particular platform."
+  },
+  {
+    "id": "IDE",
+    "category": "Software",
+    "question": "A programmer wants one application with a code editor, debugger, and build tools. Which acronym names this application?",
+    "expansion": "Integrated Development Environment",
+    "hint": "It combines common coding and debugging tools in one workspace."
+  },
+  {
+    "id": "VM",
+    "category": "Software",
+    "question": "A technician runs an isolated guest operating system on a host computer without adding another physical machine. Which acronym names the guest environment?",
+    "expansion": "Virtual Machine",
+    "hint": "It emulates a computer system so a separate operating system can run in software."
+  },
+  {
+    "id": "SaaS",
+    "category": "Software",
+    "question": "A team accesses a hosted business application through a browser while the provider maintains the underlying platform. Which acronym names this delivery model?",
+    "expansion": "Software as a Service",
+    "hint": "The provider hosts and maintains the application for users to access as a service."
+  },
+  {
+    "id": "PaaS",
+    "category": "Software",
+    "question": "A developer deploys code to a cloud service that manages the runtime and development platform, while the developer manages the application. Which acronym names this model?",
+    "expansion": "Platform as a Service",
+    "hint": "The provider supplies a managed application platform while the customer focuses on code and data."
+  },
+  {
+    "id": "IaaS",
+    "category": "Software",
+    "question": "A company rents virtual servers, storage, and networking from a cloud provider, then manages its own operating systems and applications. Which acronym names this model?",
+    "expansion": "Infrastructure as a Service",
+    "hint": "It provides virtualized compute, storage, and networking resources for the customer to configure."
+  },
+  {
+    "id": "RMM",
+    "category": "Software",
+    "question": "An IT provider remotely monitors endpoint health and deploys maintenance tasks across customer networks. Which acronym names this software category?",
+    "expansion": "Remote Monitoring and Management",
+    "hint": "It lets administrators observe and manage systems from a central remote console."
+  },
+  {
+    "id": "MFA",
+    "category": "Security",
+    "question": "A login requires a password plus a one-time code from an authenticator app. Which acronym names this authentication approach?",
+    "expansion": "Multifactor Authentication",
+    "hint": "It verifies identity using two or more distinct factor types."
+  },
+  {
+    "id": "ACL",
+    "category": "Security",
+    "question": "A router permits traffic from an approved subnet and blocks other sources according to a list of rules. Which acronym names the rule set?",
+    "expansion": "Access Control List",
+    "hint": "It lists the subjects or traffic allowed or denied access to a resource."
+  },
+  {
+    "id": "IDS",
+    "category": "Security",
+    "question": "A security appliance analyzes network traffic and alerts staff about suspicious activity without automatically blocking it. Which acronym names the system?",
+    "expansion": "Intrusion Detection System",
+    "hint": "It detects and reports potential attacks or policy violations."
+  },
+  {
+    "id": "IPS",
+    "category": "Security",
+    "question": "A network security device detects exploit traffic and actively drops the malicious packets. Which acronym names the system?",
+    "expansion": "Intrusion Prevention System",
+    "hint": "It can take action to stop detected malicious traffic inline."
+  },
+  {
+    "id": "SIEM",
+    "category": "Security",
+    "question": "An analyst needs a platform that centralizes logs, correlates events, and raises alerts across many systems. Which acronym names this platform?",
+    "expansion": "Security Information and Event Management",
+    "hint": "It combines log collection and event correlation to support security monitoring."
+  },
+  {
+    "id": "PKI",
+    "category": "Security",
+    "question": "A company manages certificates and public/private keys to support trusted encryption and digital signatures. Which acronym names this framework?",
+    "expansion": "Public Key Infrastructure",
+    "hint": "It uses certificate authorities and digital certificates to manage public-key trust."
+  },
+  {
+    "id": "AES",
+    "category": "Security",
+    "question": "An organization selects a standardized symmetric cipher to encrypt stored data. Which acronym names the algorithm?",
+    "expansion": "Advanced Encryption Standard",
+    "hint": "It is a widely used symmetric block cipher standardized for data protection."
+  },
+  {
+    "id": "SHA",
+    "category": "Security",
+    "question": "An administrator needs a one-way digest to compare a downloaded file against a trusted value. Which acronym names the hash algorithm family?",
+    "expansion": "Secure Hash Algorithm",
+    "hint": "It produces a fixed-length digest for integrity checks and is not designed to be decrypted."
+  },
+  {
+    "id": "TLS",
+    "category": "Security",
+    "question": "A browser establishes an encrypted session with a web server and verifies the server's certificate. Which acronym names the protocol?",
+    "expansion": "Transport Layer Security",
+    "hint": "It protects data in transit and supports certificate-based authentication."
+  },
+  {
+    "id": "DLP",
+    "category": "Security",
+    "question": "A company wants to detect and prevent sensitive customer records from being emailed outside the organization. Which acronym names the control category?",
+    "expansion": "Data Loss Prevention",
+    "hint": "It identifies sensitive data and applies controls to prevent unauthorized disclosure."
+  },
+  {
+    "id": "EDR",
+    "category": "Security",
+    "question": "A security team needs endpoint telemetry and tools to investigate and contain suspicious activity on employee laptops. Which acronym names the platform?",
+    "expansion": "Endpoint Detection and Response",
+    "hint": "It focuses on detecting threats on endpoints and supporting investigation and response."
+  },
+  {
+    "id": "HIPS",
+    "category": "Security",
+    "question": "A server uses a local security agent to monitor and block suspicious behavior on that host. Which acronym names the protection system?",
+    "expansion": "Host-based Intrusion Prevention System",
+    "hint": "It runs on an individual host and can block behavior identified as malicious."
+  }
+]

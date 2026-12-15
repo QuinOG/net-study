@@ -1,0 +1,128 @@
+[
+  {
+    "title": "Compare mesh, star, spine-leaf, and point-to-point layouts",
+    "opening": "A small office has one switch in the wiring closet and a cable to each desk. The team now plans a second office and a server room, so it must decide how devices and switches should connect.",
+    "paragraphs": [
+      "A network topology describes how devices or network links connect. In a star, each endpoint connects to a central switch. A failed endpoint cable usually affects one device, while a failed central switch can affect many devices.",
+      "In a point-to-point connection, one link connects two endpoints, such as two routers joined by a dedicated circuit. It is easy to trace, but the link has no alternate path unless the design adds one.",
+      "A mesh connects nodes with multiple paths. A full mesh connects every node to every other node, which provides many alternate paths but requires many links. A partial mesh gives selected nodes alternate paths with fewer links.",
+      "A spine-leaf design uses leaf switches for servers and spine switches to connect the leaves. Traffic between two leaves crosses a spine. Adding leaf switches can expand server connectivity without building a chain of switches. Redundant links and devices still need careful configuration.",
+      "These layouts can be combined. For example, a star can connect office clients to access switches, while a spine-leaf fabric connects data center servers. Choose based on scale, traffic paths, cost, and failure recovery needs."
+    ],
+    "example": "A data center has four leaf switches. Each leaf connects to both of two spine switches. A server on Leaf 1 sending data to a server on Leaf 3 sends traffic through a spine. If one spine fails, the second spine can still carry that traffic, assuming the network has converged and the links are configured for redundancy.",
+    "question": "Two routers need a dedicated link between them, and the design calls for a direct connection with a clearly traceable path. Which topology best describes that link?",
+    "choices": [
+      "Point-to-point",
+      "Full mesh",
+      "Spine-leaf"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A point-to-point link directly joins two endpoints.",
+      "A full mesh would connect each node to every other node, which is more than the requested direct link.",
+      "Spine-leaf uses two switch roles to connect groups of endpoints, commonly in a data center. It does not describe one direct router-to-router link."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare mesh, star, spine-leaf, and point-to-point layouts",
+      "items": [
+        {
+          "label": "Star",
+          "detail": "Endpoints depend on a central switch"
+        },
+        {
+          "label": "Mesh",
+          "detail": "Multiple paths improve link resilience"
+        },
+        {
+          "label": "Spine-leaf",
+          "detail": "Leaf switches connect through spine tier"
+        },
+        {
+          "label": "Point-to-point",
+          "detail": "A dedicated link joins two endpoints"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Map core, distribution, and access roles",
+    "opening": "A college is adding a building with classrooms, offices, and a server room. Its network diagram uses access, distribution, and core layers, and a technician needs to identify where each task belongs.",
+    "paragraphs": [
+      "The three-tier hierarchical model divides a campus network into access, distribution, and core roles. These are functional roles. A small network may combine two roles in the same switch, a design called a collapsed core.",
+      "The access layer connects end devices such as laptops, printers, and wireless access points. It is where users and devices enter the wired network. Access switches may also apply features such as VLAN membership and port-level access controls.",
+      "The distribution layer aggregates access switches. It can route between network segments and apply policies that control traffic between them. It also provides an organized boundary between local access and the rest of the campus.",
+      "The core layer provides fast, resilient connections between distribution blocks and major network areas. It should avoid unnecessary complexity because many parts of the network depend on it.",
+      "A collapsed core combines core and distribution functions, often in a smaller campus. Do not assume every network has three separate physical layers. Identify the role by what the device does in the design."
+    ],
+    "example": "In a two-building campus, classroom laptops connect to access switches. Those switches connect to a distribution switch in each building. The distribution switches connect through the campus core to shared services and the internet edge.",
+    "question": "A switch directly connects office laptops and printers, and assigns their ports to the correct VLANs. Which hierarchical role is it performing?",
+    "choices": [
+      "Core",
+      "Access",
+      "Distribution"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The core carries traffic between major network areas. Connecting end devices and assigning their edge ports are access functions.",
+      "Correct. The access layer connects end devices and commonly assigns VLANs to edge ports.",
+      "The distribution layer aggregates access switches and can route or apply policy between segments. The described switch connects directly to endpoints."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Map core, distribution, and access roles",
+      "items": [
+        {
+          "label": "Access",
+          "detail": "Connects endpoints and local devices"
+        },
+        {
+          "label": "Distribution",
+          "detail": "Applies policy and aggregates access"
+        },
+        {
+          "label": "Core",
+          "detail": "Moves traffic quickly across campus"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Trace north-south and east-west traffic",
+    "opening": "A company hosts a web application in its data center. A customer visits the site while an application server also reads data from a database server. The network team labels the two paths north-south and east-west.",
+    "paragraphs": [
+      "North-south traffic travels into or out of a defined environment, such as traffic between a data center and the internet. The labels describe direction relative to a network boundary, not compass direction on a map.",
+      "East-west traffic travels between systems inside an environment, such as one data center server communicating with another server in the same data center. The term also applies to communication between internal network segments, depending on how the environment is defined.",
+      "The same device can carry both types. A firewall at the internet edge may inspect north-south traffic. A firewall or other control between server segments may inspect east-west traffic.",
+      "To trace a flow, identify its source, destination, and the boundary being discussed. A user request may enter the data center as north-south traffic, then cause east-west traffic between the web, application, and database servers.",
+      "These labels help teams discuss traffic patterns and security controls. They do not specify a protocol, physical direction, or guaranteed route. Use the topology and routing information to determine the actual path."
+    ],
+    "example": "A customer laptop sends an HTTPS request over the internet to a company web server. That is north-south traffic relative to the data center. The web server then queries an internal database server. That is east-west traffic within the data center.",
+    "question": "A monitoring tool records a database server exchanging requests with an application server in the same data center. How should the team classify this flow relative to the data center?",
+    "choices": [
+      "North-south",
+      "Point-to-point",
+      "East-west"
+    ],
+    "answer": 2,
+    "feedback": [
+      "North-south traffic crosses into or out of the data center. Both servers are inside it.",
+      "Point-to-point describes a direct connection topology, not the inside-versus-outside traffic direction asked here.",
+      "Correct. Communication between systems inside the same data center is east-west relative to that data center."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Trace north-south and east-west traffic",
+      "items": [
+        {
+          "label": "North-south",
+          "detail": "Crosses an environment boundary"
+        },
+        {
+          "label": "East-west",
+          "detail": "Moves between systems inside it"
+        }
+      ]
+    }
+  }
+]

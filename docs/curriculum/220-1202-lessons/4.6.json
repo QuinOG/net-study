@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Handle private data and prohibited content",
+    "opening": "Limit access to private records and prohibited material.",
+    "paragraphs": [
+      "Record the ticket and exposure details needed for response without copying sensitive contents into new locations.",
+      "Use approved reporting channels and preserve incident records. Check software entitlement before installation and protect license keys as sensitive information."
+    ],
+    "example": "A technician notices unrelated private records during a repair. They close the view and document only the information needed for the ticket.",
+    "question": "A ticket attachment contains a screenshot with a customer's full account number and another person's medical note. The support queue is visible to 40 staff.",
+    "choices": [
+      "Download it to a personal drive so only you can view it",
+      "Restrict or remove the exposed attachment through the approved process",
+      "Forward the screenshot to the whole team to ask who owns it",
+      "Delete the entire ticket and say nothing because the image is gone"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A personal drive creates another uncontrolled copy.",
+      "Limit exposure, retain the incident record, and route it to the privacy contact.",
+      "Forwarding widens access to sensitive information.",
+      "Deleting the ticket can destroy needed records and prevents proper reporting."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Handle private data and prohibited content",
+      "items": [
+        {
+          "label": "Private records",
+          "detail": "Limit unnecessary access"
+        },
+        {
+          "label": "Prohibited material",
+          "detail": "Follow incident reporting policy"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Check software licenses and preserve incident records",
+    "opening": "A purchase record helps establish software entitlement. An incident record documents what happened and how the evidence was handled.",
+    "paragraphs": [
+      "Record the ticket and exposure details needed for response without copying sensitive contents into new locations.",
+      "Use approved reporting channels and preserve incident records. Check software entitlement before installation and protect license keys as sensitive information."
+    ],
+    "example": "A department owns ten software seats and requests an eleventh installation. Support checks availability before assigning another license.",
+    "question": "A user asks support to install a paid design tool from an old shared installer. The license portal shows no seat assigned to the user.",
+    "choices": [
+      "Install it because the installer is already on the share",
+      "Check the approved software catalog and license process",
+      "Copy a coworker's license key into the ticket for later",
+      "Disable license checks in the installer"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Availability of an installer does not establish a valid license.",
+      "Confirm entitlement before installation and use an approved option if no seat is available.",
+      "License keys are sensitive and should not be copied into tickets.",
+      "Bypassing controls violates licensing and security requirements."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Check software licenses and preserve incident records",
+      "items": [
+        {
+          "label": "Licenses",
+          "detail": "Verify permitted installations"
+        },
+        {
+          "label": "Evidence",
+          "detail": "Document handling and custody"
+        }
+      ]
+    }
+  }
+]

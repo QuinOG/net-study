@@ -1,0 +1,81 @@
+[
+  {
+    "title": "Set up mail, storage, and collaboration",
+    "opening": "Cloud productivity setup links identity, licensing, mail, storage, and collaboration.",
+    "paragraphs": [
+      "Assign a license that includes the required services, then provision the account and confirm sign-in.",
+      "Identity synchronization may flow from on-premises directory to cloud or use cloud-only accounts; understand the authoritative source before edits to avoid overwritten attributes. Configure mailbox, shared storage permissions, and sync behavior. Collaboration includes documents, spreadsheets, presentations, messaging, and video meetings. Test access as the user and honor least privilege. For example, a user who can open cloud mail but has no mailbox may have a license plan without the mailbox service enabled; verify the plan, provisioning status, and identity source before changing accounts. A sync conflict should be resolved by comparing version history and confirming the authoritative copy before restoring or sharing it.",
+      "For a shared budget, give editors a link to one cloud workbook and use version history to recover changes. If offline edits produce conflicting copies, preserve both and reconcile them before resuming sync. Check participant time zones and guest permissions when scheduling a recurring review."
+    ],
+    "example": "A team shares one cloud document instead of mailing copies. Everyone sees the current revision and can inspect the version history.",
+    "visual": {
+      "kind": "compare",
+      "title": "Set up mail, storage, and collaboration",
+      "items": [
+        {
+          "label": "Mail",
+          "detail": "Sync the mailbox"
+        },
+        {
+          "label": "Cloud storage",
+          "detail": "Share a file link"
+        },
+        {
+          "label": "Calendar",
+          "detail": "Coordinate meeting times"
+        }
+      ]
+    },
+    "question": "A new employee needs hosted email, shared team storage, and video meetings. The organization synchronizes identities from its directory. What must support do before assigning services?",
+    "choices": [
+      "Create a duplicate cloud identity with a personal email",
+      "Confirm synced account and service license",
+      "Share the team folder publicly",
+      "Assign the cheapest license without checking its service plan"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Not the best choice. A duplicate identity can split sign-in and data, and it bypasses the authoritative directory.",
+      "Correct. Confirm the synchronized identity, then assign a license whose service plan includes the requested tools and grant scoped storage access.",
+      "Not the best choice. Public sharing grants access beyond the employee and organization's intent.",
+      "Not the best choice. License names and service bundles vary; verify the included services before assignment."
+    ]
+  },
+  {
+    "title": "Manage identity sync and license assignment",
+    "opening": "Troubleshoot cloud access by checking identity state, license, service provisioning, and permissions in that order.",
+    "paragraphs": [
+      "A synced account may be disabled or have stale attributes at its source; a license without the mail or storage service plan cannot provision that workload.",
+      "Shared drives or folders use explicit membership and role permissions. Sync clients can pause, target the wrong account, or exclude folders. Verify mailbox availability and a test file from the user's perspective; avoid broad links when scoped sharing meets the need."
+    ],
+    "example": "A new hire appears in the cloud directory but cannot use a paid app. The administrator checks the assigned license and service settings.",
+    "visual": {
+      "kind": "compare",
+      "title": "Manage identity sync and license assignment",
+      "items": [
+        {
+          "label": "Directory sync",
+          "detail": "Keep identities consistent"
+        },
+        {
+          "label": "License assignment",
+          "detail": "Enable subscribed applications"
+        }
+      ]
+    },
+    "question": "A user can sign in to cloud apps but has no mailbox. The account is synchronized and has a license assigned. What is the most targeted next check?",
+    "choices": [
+      "Check whether the assigned license includes an enabled email service plan",
+      "Reset the user's computer BIOS",
+      "Make the shared drive public",
+      "Delete and recreate the synchronized identity immediately"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An assigned license may omit or disable email, and provisioning can take time or fail; verify those specific states.",
+      "Not the best choice. BIOS settings do not control cloud mailbox provisioning.",
+      "Not the best choice. Public storage access does not create a mailbox and exposes data.",
+      "Not the best choice. Deleting a synced identity can disrupt access and data; inspect license and provisioning first."
+    ]
+  }
+]

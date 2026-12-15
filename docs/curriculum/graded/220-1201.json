@@ -1,0 +1,4110 @@
+[
+  {
+    "id": "1.1",
+    "title": "1.1 Keyboard/keys",
+    "question": "A laptop's built-in keys stop responding, but a USB keyboard types normally. Which component should a technician inspect first?",
+    "choices": [
+      "Operating-system clock",
+      "Built-in keyboard or its connection",
+      "Wireless card",
+      "External display"
+    ],
+    "answer": 1,
+    "rationale": "The working USB keyboard narrows the fault to the built-in keyboard path, so inspect for debris, damage, or a loose connection."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Random-access memory (RAM)",
+    "question": "A tablet slows when several large apps remain open, but saved photos remain after shutdown. Which resource holds active app data temporarily?",
+    "choices": [
+      "Random-access memory (RAM)",
+      "Solid-state drive (SSD)",
+      "Read-only memory (ROM)",
+      "Battery storage"
+    ],
+    "answer": 0,
+    "rationale": "RAM holds active data for quick access and is volatile, while saved photos persist on storage."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Hard disk drive (HDD)/solid-state drive (SSD)",
+    "question": "A field technician wants a laptop drive that starts quickly and tolerates frequent movement. Which drive best fits?",
+    "choices": [
+      "Hard disk drive (HDD)",
+      "Optical disc drive",
+      "Solid-state drive (SSD)",
+      "Magnetic tape drive"
+    ],
+    "answer": 2,
+    "rationale": "An SSD has no spinning platters, so it generally starts faster and handles movement better than an HDD."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Wireless cards",
+    "question": "A laptop cannot see any Wi-Fi networks after service, while nearby devices connect normally. What should be checked before changing the access point?",
+    "choices": [
+      "Printer queue status",
+      "DNS record age",
+      "Wireless card enabled and recognized",
+      "Display brightness setting"
+    ],
+    "answer": 2,
+    "rationale": "A disabled or unrecognized wireless card prevents network discovery even when the access point works."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Physical privacy and security components",
+    "question": "An employee works with confidential records on a train and worries about shoulder surfing and device theft. Which pair of controls directly addresses those risks?",
+    "choices": [
+      "Disk cleanup and screen saver",
+      "VPN and password hint",
+      "Privacy screen and cable lock",
+      "Cloud backup and larger battery"
+    ],
+    "answer": 2,
+    "rationale": "A privacy screen limits viewing angles, while a cable lock helps deter physical removal of the laptop."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Physical privacy and security components / Biometrics",
+    "question": "A staff member's fingerprint reader sometimes fails when hands are wet, but the device still needs secure sign-in. What should be configured?",
+    "choices": [
+      "Shared password for the team",
+      "Disable the lock screen",
+      "Use a public guest account",
+      "Enrolled biometric with PIN fallback"
+    ],
+    "answer": 3,
+    "rationale": "A PIN fallback preserves access when the sensor cannot read a fingerprint, while biometric matching remains available."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Physical privacy and security components / Near-field scanner features",
+    "question": "A customer taps a phone against a payment terminal to initiate a very short-range exchange. Which radio feature is being used?",
+    "choices": [
+      "Wi-Fi Direct",
+      "Cellular roaming",
+      "Infrared remote control",
+      "Near-field communication (NFC)"
+    ],
+    "answer": 3,
+    "rationale": "NFC is designed for intentional exchanges over very short distances, as in contactless payments."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Wi-Fi antenna connector/placement",
+    "question": "A laptop's Wi-Fi signal becomes weak after its display was replaced, though the wireless card appears in system settings. What should be inspected?",
+    "choices": [
+      "DHCP lease duration",
+      "Antenna leads and placement",
+      "Bluetooth pairing list",
+      "Ethernet switch port"
+    ],
+    "answer": 1,
+    "rationale": "A damaged, disconnected, or poorly placed display antenna can reduce reception while the wireless card remains recognized."
+  },
+  {
+    "id": "1.1",
+    "title": "1.1 Microphone",
+    "question": "In a video call, the user can see the other participants but they cannot hear the user. Which component and settings should be checked?",
+    "choices": [
+      "Camera lens and display resolution",
+      "Microphone, mute, and input selection",
+      "Speaker volume and output selection",
+      "Touchpad gestures and pointer speed"
+    ],
+    "answer": 1,
+    "rationale": "The microphone captures sound input, so its mute state, selected input, and permissions determine whether others hear the user."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Connection methods",
+    "question": "A technician needs to connect a phone to a computer for reliable data transfer while charging, and a cable is available. Which method best meets both needs?",
+    "choices": [
+      "Bluetooth pairing",
+      "Wi-Fi hotspot",
+      "Wired USB connection",
+      "NFC tap"
+    ],
+    "answer": 2,
+    "rationale": "A supported USB cable can carry data and power at the same time, unlike a short-range pairing alone."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Connection methods / Bluetooth",
+    "question": "A user wants to connect wireless earbuds to a phone from across the room. Which connection method is most appropriate?",
+    "choices": [
+      "Ethernet",
+      "Bluetooth",
+      "NFC",
+      "Cellular data"
+    ],
+    "answer": 1,
+    "rationale": "Bluetooth is intended for short-range peripheral connections such as earbuds, without requiring a Wi-Fi access point. The devices must be paired and Bluetooth enabled."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Connection methods / Tethering/hotspot",
+    "question": "A traveler needs internet on a laptop where no Wi-Fi is available, and the phone has cellular service. What should the traveler enable?",
+    "choices": [
+      "Airplane mode",
+      "Local file sharing",
+      "Bluetooth location scan",
+      "Phone hotspot or tethering"
+    ],
+    "answer": 3,
+    "rationale": "A hotspot or tethering shares the phone's cellular connection with the laptop, subject to the phone plan's data limits."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Accessories",
+    "question": "A user wants to add a peripheral to a tablet but is unsure whether it will work with the device. What should be verified first?",
+    "choices": [
+      "Peripheral color and brand age",
+      "Cloud account storage limit",
+      "Device and port compatibility",
+      "Screen wallpaper dimensions"
+    ],
+    "answer": 2,
+    "rationale": "Checking supported features and available ports avoids selecting an accessory the tablet cannot connect to or use fully."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Accessories / Stylus",
+    "question": "An illustrator needs precise pen strokes and pressure variation on a supported tablet screen. Which accessory should be selected?",
+    "choices": [
+      "Bluetooth speaker",
+      "Port replicator",
+      "Compatible stylus",
+      "Track point"
+    ],
+    "answer": 2,
+    "rationale": "A compatible stylus provides pen-like input and can report pressure when the tablet supports that feature. Check compatibility before purchase."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Accessories / Speakers",
+    "question": "A conference room needs louder playback from a laptop than its built-in speakers provide. Which accessory addresses the need?",
+    "choices": [
+      "External speakers",
+      "Drawing tablet",
+      "Privacy screen",
+      "USB keyboard"
+    ],
+    "answer": 0,
+    "rationale": "External speakers amplify the laptop's audio, with power and connection requirements checked for the room. They may connect by cable or Bluetooth."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Accessories / Webcam",
+    "question": "A desktop lacks a usable camera for a video meeting, and the operating system supports USB peripherals. What should be added?",
+    "choices": [
+      "Port replicator",
+      "Stylus",
+      "Wireless access point",
+      "USB webcam"
+    ],
+    "answer": 3,
+    "rationale": "A webcam captures video and can connect by USB; the meeting app must also be allowed to use it."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Port replicator",
+    "question": "A user wants a small laptop accessory that adds commonly used USB and video ports, without requiring a full docking setup. What fits?",
+    "choices": [
+      "Wireless router",
+      "Print server",
+      "Port replicator",
+      "Drawing tablet"
+    ],
+    "answer": 2,
+    "rationale": "A port replicator expands commonly used laptop connections and typically provides less functionality than a full docking station."
+  },
+  {
+    "id": "1.2",
+    "title": "1.2 Trackpad/drawing pad/track points",
+    "question": "An artist needs to draw with a pen on a computer, while a colleague only needs to move the pointer with gestures. Which device suits the artist?",
+    "choices": [
+      "Trackpad",
+      "Drawing tablet",
+      "Track point",
+      "Numeric keypad"
+    ],
+    "answer": 1,
+    "rationale": "A drawing tablet captures pen movement for precise input, unlike pointer controls such as trackpads and track points."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Wireless/cellular data network (enable/disable)",
+    "question": "A user wants to stop apps from consuming a phone's cellular data while keeping Wi-Fi available. Which setting should be changed?",
+    "choices": [
+      "Disable all wireless radios",
+      "Turn off Bluetooth only",
+      "Disable cellular data",
+      "Enable airplane mode"
+    ],
+    "answer": 2,
+    "rationale": "Disabling cellular data prevents mobile-data use while leaving Wi-Fi available if its separate radio remains enabled."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Wireless/cellular data network (enable/disable) / 3G/4G/5G",
+    "question": "A commuter's phone shows 5G in one neighborhood and 4G in another, with service working in both. What best explains the change?",
+    "choices": [
+      "The phone storage is nearly full",
+      "Coverage and carrier support vary by location",
+      "Bluetooth is pairing with a headset",
+      "The SIM is changing its phone number"
+    ],
+    "answer": 1,
+    "rationale": "Phones can use different supported cellular generations as coverage changes; the newest generation is not available everywhere."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Bluetooth",
+    "question": "A wireless mouse works nearby, while the laptop's Wi-Fi connection is turned off. Which technology most likely links the mouse?",
+    "choices": [
+      "DHCP",
+      "Bluetooth",
+      "NFC",
+      "SMTP"
+    ],
+    "answer": 1,
+    "rationale": "Bluetooth commonly connects nearby peripherals independently of Wi-Fi network access. Check that the mouse is paired, charged, and within range; Wi-Fi is not required."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Bluetooth / Enable Bluetooth",
+    "question": "A headset does not appear in a laptop's list of nearby Bluetooth devices. What should the user check first?",
+    "choices": [
+      "Laptop DNS server address",
+      "Headset audio format only",
+      "Bluetooth enabled on both devices",
+      "Wi-Fi channel width"
+    ],
+    "answer": 2,
+    "rationale": "Discovery requires Bluetooth to be enabled on both devices, and the headset may also need its documented pairing mode."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Bluetooth / Enable pairing",
+    "question": "A new headset is powered on but does not appear for pairing; it usually reconnects automatically to its owner's phone. What action is needed?",
+    "choices": [
+      "Clear the laptop's browser cache",
+      "Place headset in pairing mode",
+      "Renew the laptop's DHCP lease",
+      "Change the Wi-Fi password"
+    ],
+    "answer": 1,
+    "rationale": "Pairing mode makes the headset advertise itself for a new connection; normal operation may only reconnect to a prior device."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Bluetooth / Find a device for pairing",
+    "question": "During setup, several nearby accessories appear in the Bluetooth scan. How should the user choose the intended headset?",
+    "choices": [
+      "Select the first result",
+      "Choose the strongest Wi-Fi signal",
+      "Match its displayed name or identifier",
+      "Pick the device with the newest battery"
+    ],
+    "answer": 2,
+    "rationale": "Matching the displayed identity helps avoid connecting to an unknown nearby device."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Bluetooth / Test connectivity",
+    "question": "A headset shows as paired, but meeting participants still hear laptop audio. What should the user verify?",
+    "choices": [
+      "Active connection and selected input",
+      "Saved Wi-Fi password",
+      "Display resolution and refresh rate",
+      "Phone cellular generation"
+    ],
+    "answer": 0,
+    "rationale": "A saved pairing does not prove a working audio connection; verify connection status and select the headset microphone as input."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Location services / Cellular location services",
+    "question": "A delivery driver needs an approximate location estimate inside a city where tall buildings block satellite signals. Which location method may help?",
+    "choices": [
+      "NFC proximity exchange",
+      "Bluetooth audio pairing",
+      "Ethernet address lookup",
+      "Cellular location from nearby sites"
+    ],
+    "answer": 3,
+    "rationale": "Cellular location can estimate position from nearby cell sites when GPS satellite reception is weak, though it may be less precise."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM)",
+    "question": "A company enrolls employee phones so it can set passcode requirements and distribute work profiles. Which management approach is being used?",
+    "choices": [
+      "Mobile device management (MDM)",
+      "Domain name system (DNS)",
+      "Network address translation (NAT)",
+      "File transfer protocol (FTP)"
+    ],
+    "answer": 0,
+    "rationale": "MDM lets an organization configure and enforce policies on devices that are enrolled under its management."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM) / Device configurations",
+    "question": "A company wants all enrolled phones to receive the same passcode rule, Wi-Fi profile, and certificate settings. Which MDM capability applies?",
+    "choices": [
+      "Contact synchronization",
+      "Spam filtering",
+      "Print queue management",
+      "Device configuration profiles"
+    ],
+    "answer": 3,
+    "rationale": "MDM configuration profiles centrally push settings such as passcode requirements, network profiles, and certificates."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM) / Device configurations / Corporate",
+    "question": "A business owns its fleet of phones and needs a consistent profile with approved settings and apps. Which deployment context gives it the clearest control?",
+    "choices": [
+      "Personal devices without enrollment",
+      "Public kiosk devices",
+      "Corporate-owned devices",
+      "Unmanaged guest devices"
+    ],
+    "answer": 2,
+    "rationale": "Because the business owns the hardware, corporate-owned enrollment can apply a standard profile and control settings more broadly."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM) / Device configurations / Bring your own device (BYOD)",
+    "question": "An employee uses a personal phone for work email under a BYOD policy. Which practice best protects personal privacy and company data?",
+    "choices": [
+      "Give IT access to personal photos",
+      "Separate managed work data from personal data",
+      "Disable the phone's screen lock",
+      "Copy work files to public storage"
+    ],
+    "answer": 1,
+    "rationale": "Separating managed work data from personal data limits exposure and makes organizational control more transparent."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM) / Policy enforcement",
+    "question": "An enrolled phone loses access to company email after its required screen lock was removed. What should the user expect from MDM policy enforcement?",
+    "choices": [
+      "Factory reset every company phone",
+      "Disable email encryption",
+      "Remove the device from inventory",
+      "Restore the required lock setting"
+    ],
+    "answer": 3,
+    "rationale": "MDM can restrict access when compliance settings fail; restoring the required lock can return the phone to compliance."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device management (MDM) / Corporate applications",
+    "question": "New employees need the approved company messaging app and its standard configuration on their enrolled phones. Which MDM function helps?",
+    "choices": [
+      "Distribute managed corporate applications",
+      "Extend DHCP leases",
+      "Create DNS aliases",
+      "Synchronize personal photos"
+    ],
+    "answer": 0,
+    "rationale": "MDM can distribute or configure approved corporate applications so enrolled users receive consistent versions and settings."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device synchronization",
+    "question": "A user sees different calendar entries on a phone and computer and wants them aligned. What should be confirmed first?",
+    "choices": [
+      "Which device has the larger screen",
+      "Whether Bluetooth is enabled",
+      "Which account is authoritative",
+      "Whether the printer is online"
+    ],
+    "answer": 2,
+    "rationale": "Synchronization depends on the selected account and source of truth; using different accounts can leave records unsynchronized."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device synchronization / Recognizing data caps",
+    "question": "A phone plan has a strict monthly data cap, and a photo backup is uploading over cellular. What is the safest adjustment?",
+    "choices": [
+      "Pause large sync or limit it to Wi-Fi",
+      "Increase the screen timeout",
+      "Disable contact permissions",
+      "Lower the camera resolution only"
+    ],
+    "answer": 0,
+    "rationale": "Restricting large background synchronization to Wi-Fi or pausing it prevents uploads from consuming the cellular data allowance."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device synchronization / Contacts",
+    "question": "A contact added on a phone does not appear on the user's tablet. Both devices have internet access. What should be checked?",
+    "choices": [
+      "Bluetooth headset battery",
+      "Contact sync account on both devices",
+      "Tablet screen orientation",
+      "Phone cellular generation"
+    ],
+    "answer": 1,
+    "rationale": "Contacts sync only when both devices use the intended account; a locally stored contact may not upload."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device synchronization / Business applications",
+    "question": "A staff member needs customer records in a business app on a phone. Which setup is most appropriate?",
+    "choices": [
+      "Personal account with public sharing",
+      "Guest access without authentication",
+      "Local-only storage with no backup",
+      "Managed account, app configuration, and network access"
+    ],
+    "answer": 3,
+    "rationale": "Business app synchronization may require a managed account and configured app, with access controls protecting company data."
+  },
+  {
+    "id": "1.3",
+    "title": "1.3 Mobile device synchronization / Business applications / Cloud storage",
+    "question": "An employee needs project files across an enrolled laptop and phone, but some documents are sensitive. What should the administrator configure?",
+    "choices": [
+      "Public links for every folder",
+      "Automatic sync to any device",
+      "Managed cloud sync with restricted sharing",
+      "Disable file access logging"
+    ],
+    "answer": 2,
+    "rationale": "Cloud storage makes selected files available across devices, while managed permissions and device controls reduce exposure of sensitive files."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols",
+    "question": "A technician sees traffic using a familiar port number but is unsure which service it represents. What information should guide identification?",
+    "choices": [
+      "Port, transport protocol, and context",
+      "Port number alone",
+      "Device brand and screen size",
+      "Cable color and length"
+    ],
+    "answer": 0,
+    "rationale": "Port numbers are clues, but transport protocol and communication context are needed because a port alone does not prove service identity."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 20-21 – File Transfer Protocol (FTP)",
+    "question": "A vendor proposes using traditional FTP to transfer payroll files across a shared network. What should the administrator recommend?",
+    "choices": [
+      "Keep FTP and reuse passwords",
+      "Move FTP to a different port",
+      "Allow anonymous FTP access",
+      "Use a secure file-transfer alternative"
+    ],
+    "answer": 3,
+    "rationale": "Traditional FTP does not encrypt credentials or content, so a secure alternative protects sensitive transfers."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 23 – Telnet",
+    "question": "A security review finds a legacy remote terminal service that sends credentials without encryption. Which service commonly uses TCP port 23 and should be restricted or replaced?",
+    "choices": [
+      "HTTPS",
+      "IMAP",
+      "DHCP",
+      "Telnet"
+    ],
+    "answer": 3,
+    "rationale": "Telnet commonly uses TCP port 23 and sends data in clear text, exposing credentials to network observation."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 25 – Simple Mail Transfer Protocol (SMTP)",
+    "question": "A mail server relays outbound messages to other mail servers, and a firewall rule is being reviewed. Which service commonly uses TCP port 25 for this role?",
+    "choices": [
+      "Post Office Protocol 3 (POP3)",
+      "Domain Name System (DNS)",
+      "Remote Desktop Protocol (RDP)",
+      "Simple Mail Transfer Protocol (SMTP)"
+    ],
+    "answer": 3,
+    "rationale": "SMTP commonly relays mail between servers over TCP port 25; client submission often uses a different protected port."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 67/68 – Dynamic Host Configuration Protocol (DHCP)",
+    "question": "A new workstation receives an address, gateway, and DNS settings automatically when it joins the office network. Which service provided them?",
+    "choices": [
+      "Simple Mail Transfer Protocol (SMTP)",
+      "Server Message Block (SMB)",
+      "Lightweight Directory Access Protocol (LDAP)",
+      "Dynamic Host Configuration Protocol (DHCP)"
+    ],
+    "answer": 3,
+    "rationale": "DHCP leases IP configuration to clients and can include the gateway and DNS settings along with the address."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 80 – Hypertext Transfer Protocol (HTTP)",
+    "question": "A browser requests a basic web page using the conventional unencrypted web port. Which protocol and port are expected?",
+    "choices": [
+      "HTTPS on TCP port 443",
+      "SMTP on TCP port 25",
+      "RDP on TCP port 3389",
+      "HTTP on TCP port 80"
+    ],
+    "answer": 3,
+    "rationale": "HTTP commonly uses TCP port 80 and lacks transport encryption, unlike HTTPS."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 110 – Post Office Protocol 3 (POP3)",
+    "question": "An employee downloads mail to one computer using a protocol that commonly retrieves messages on TCP port 110. Which protocol is in use?",
+    "choices": [
+      "Post Office Protocol 3 (POP3)",
+      "Internet Message Access Protocol (IMAP)",
+      "Simple Mail Transfer Protocol (SMTP)",
+      "Dynamic Host Configuration Protocol (DHCP)"
+    ],
+    "answer": 0,
+    "rationale": "POP3 commonly retrieves mail over TCP port 110 and often stores messages mainly on the client."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 143 – Internet Mail Access Protocol (IMAP)",
+    "question": "A user wants mail folders and read status to stay synchronized between a phone and laptop. Which protocol is the better fit?",
+    "choices": [
+      "Post Office Protocol 3 (POP3)",
+      "Telnet",
+      "File Transfer Protocol (FTP)",
+      "Internet Message Access Protocol (IMAP)"
+    ],
+    "answer": 3,
+    "rationale": "IMAP keeps mailbox data managed on the server for synchronization across devices; use its encrypted form in production."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 137-139 Network Basic Input/ Output System (NetBIOS)/ NetBIOS over TCP/IP (NetBT)",
+    "question": "A network audit finds legacy name and session services on ports 137 through 139. Which service family should be reviewed and limited?",
+    "choices": [
+      "Dynamic Host Configuration Protocol (DHCP)",
+      "Hypertext Transfer Protocol (HTTP)",
+      "Internet Message Access Protocol (IMAP)",
+      "NetBIOS over TCP/IP (NetBT)"
+    ],
+    "answer": 3,
+    "rationale": "NetBT uses ports 137 through 139 for name, datagram, and session services, which are usually unnecessary on modern networks."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 389 – Lightweight Directory",
+    "question": "An administrator must query a directory service that commonly listens on TCP or UDP port 389. Which protocol is involved?",
+    "choices": [
+      "Server Message Block (SMB)",
+      "Simple Mail Transfer Protocol (SMTP)",
+      "Near-field communication (NFC)",
+      "Lightweight Directory Access Protocol (LDAP)"
+    ],
+    "answer": 3,
+    "rationale": "LDAP commonly uses port 389 for directory queries; protected transport or StartTLS should protect credentials and data."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 445 – Server Message Block (SMB)/ Common Internet File System (CIFS)",
+    "question": "A company workstation accesses shared folders from a file server over the usual Windows file-sharing port. Which service commonly uses TCP port 445?",
+    "choices": [
+      "Remote Desktop Protocol (RDP)",
+      "Server Message Block (SMB)",
+      "Post Office Protocol 3 (POP3)",
+      "Domain Name System (DNS)"
+    ],
+    "answer": 1,
+    "rationale": "SMB commonly uses TCP port 445 for file sharing, which should be limited to required hosts and trusted networks."
+  },
+  {
+    "id": "2.1",
+    "title": "2.1 Ports and protocols / 3389 – Remote Desktop Protocol (RDP)",
+    "question": "A remote support server accepts interactive desktop sessions, and the firewall team identifies TCP port 3389. Which service is likely exposed?",
+    "choices": [
+      "Hypertext Transfer Protocol (HTTP)",
+      "Remote Desktop Protocol (RDP)",
+      "Lightweight Directory Access Protocol (LDAP)",
+      "Dynamic Host Configuration Protocol (DHCP)"
+    ],
+    "answer": 1,
+    "rationale": "RDP commonly listens on TCP port 3389 and provides interactive remote control, so access should be tightly controlled."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Frequencies",
+    "question": "An office is choosing wireless settings for a crowded site with mixed client capabilities. What does the frequency band chiefly help determine?",
+    "choices": [
+      "User account permissions",
+      "Range, propagation, and available channels",
+      "IP address lease length",
+      "Printer job priority"
+    ],
+    "answer": 1,
+    "rationale": "Frequency affects how far radio signals travel, how they pass obstacles, and which channels are available."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Frequencies / 2.4GHz",
+    "question": "A low-bandwidth sensor must send readings through two walls. With equal transmit power and similar antennas, which Wi-Fi band usually gives it the best reach?",
+    "choices": [
+      "5 GHz",
+      "6 GHz",
+      "2.4 GHz",
+      "60 GHz"
+    ],
+    "answer": 2,
+    "rationale": "The 2.4 GHz band generally reaches farther and penetrates obstacles better than higher Wi-Fi bands."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Frequencies / 5GHz",
+    "question": "A laptop sits near an access point and needs higher throughput; nearby 2.4 GHz networks are crowded. Which supported band is a reasonable choice?",
+    "choices": [
+      "2.4 GHz",
+      "5 GHz",
+      "NFC",
+      "Cellular 3G"
+    ],
+    "answer": 1,
+    "rationale": "5 GHz can offer more channel choices and throughput at shorter range, making it useful near the access point."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Frequencies / 6GHz",
+    "question": "An office has crowded 2.4 GHz and 5 GHz channels. Which additional band can its Wi-Fi 6E laptops use with a compatible access point?",
+    "choices": [
+      "2.4 GHz",
+      "5 GHz",
+      "60 GHz",
+      "6 GHz"
+    ],
+    "answer": 3,
+    "rationale": "The 6 GHz band adds Wi-Fi spectrum that can reduce congestion, provided both access point and clients support it."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Channels / Regulations",
+    "question": "A router is being deployed in a different country where some wireless channels and power levels differ. Which setting must match local rules?",
+    "choices": [
+      "Regulatory domain",
+      "DHCP lease pool",
+      "DNS search suffix",
+      "Bluetooth device name"
+    ],
+    "answer": 0,
+    "rationale": "The regulatory domain controls which channels and transmission settings are allowed in the deployment country."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Channels / Channel selection",
+    "question": "Users report intermittent Wi-Fi drops after a neighboring office installed new access points. Which adjustment can reduce radio interference?",
+    "choices": [
+      "Change the DNS record type",
+      "Increase the DHCP lease time",
+      "Rename the wireless network only",
+      "Select a suitable allowed channel"
+    ],
+    "answer": 3,
+    "rationale": "Choosing an allowed channel with less nearby use can reduce interference; reassess when the radio environment changes."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Channels / Channel selection / Frequencies",
+    "question": "A distant device needs reliable coverage, and a nearby access point also serves high-throughput laptops. How should the administrator choose bands?",
+    "choices": [
+      "Use 6 GHz for every device",
+      "Match supported band to range and capacity needs",
+      "Use 5 GHz because it always travels farther",
+      "Choose by SSID length"
+    ],
+    "answer": 1,
+    "rationale": "The 2.4 GHz band favors reach, while 5 and 6 GHz can provide more capacity over shorter distances."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 Bluetooth",
+    "question": "A headset connects directly to a phone for nearby audio, while the phone joins an office network through an access point. Which technology links the headset?",
+    "choices": [
+      "Wi-Fi",
+      "Bluetooth",
+      "DHCP",
+      "NFC"
+    ],
+    "answer": 1,
+    "rationale": "Bluetooth links nearby peripherals directly; Wi-Fi typically provides local network access through an access point."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 802.11 standards",
+    "question": "A network engineer compares Wi-Fi generations but finds real throughput varies by room and client. What else affects performance?",
+    "choices": [
+      "Keyboard layout and screen size",
+      "DHCP server hostname only",
+      "Ethernet cable color",
+      "Band, channel width, interference, and client support"
+    ],
+    "answer": 3,
+    "rationale": "Wi-Fi standards define capabilities, but band, channel width, interference, and client support shape actual performance."
+  },
+  {
+    "id": "2.2",
+    "title": "2.2 NFC",
+    "question": "A user taps a payment card to a terminal, which works only when the card is very close. Which technology is most likely used?",
+    "choices": [
+      "Wi-Fi",
+      "Bluetooth",
+      "Cellular 5G",
+      "Near-field communication (NFC)"
+    ],
+    "answer": 3,
+    "rationale": "NFC supports intentional very short-range exchange, suited to tap-to-pay rather than room-scale networking. It does not provide general access across a room."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles",
+    "question": "A workstation asks a host to translate a website name into an IP address. Which server role should answer?",
+    "choices": [
+      "Print server",
+      "File server",
+      "Mail server",
+      "Domain Name System (DNS) server"
+    ],
+    "answer": 3,
+    "rationale": "A DNS server resolves hostnames to address records, matching the client's name-lookup request. It does not assign the workstation's address."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / Fileshare",
+    "question": "A department needs one host to store shared documents and grant users read or edit access. Which server role fits?",
+    "choices": [
+      "Web server",
+      "File server",
+      "Print server",
+      "Mail server"
+    ],
+    "answer": 1,
+    "rationale": "A file server provides shared storage, and its permissions determine who may read or change files. Centralized access also simplifies administration."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / Print servers",
+    "question": "Many workstations send jobs to a shared printer, and staff need one place to manage queues. Which server role helps?",
+    "choices": [
+      "Database server",
+      "Proxy server",
+      "DNS server",
+      "Print server"
+    ],
+    "answer": 3,
+    "rationale": "A print server manages printer availability and job queues centrally for client workstations. This avoids configuring every queue independently."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / Mail servers",
+    "question": "A company needs systems that relay outgoing email and provide users access to their mailboxes. Which server role is required?",
+    "choices": [
+      "Mail server",
+      "File server",
+      "Web server",
+      "Print server"
+    ],
+    "answer": 0,
+    "rationale": "Mail servers handle message transfer and mailbox access, often through separate services and protocols. SMTP relays mail while IMAP can provide synchronized mailbox access."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / Web servers",
+    "question": "A browser requests a company website, and a host returns its pages using HTTP or HTTPS. What role does that host provide?",
+    "choices": [
+      "Database server",
+      "DHCP server",
+      "Web server",
+      "Spam gateway"
+    ],
+    "answer": 2,
+    "rationale": "A web server returns site content to browsers; HTTPS adds TLS protection for traffic between browser and server."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / Database servers",
+    "question": "An application needs to store structured customer records and answer queries separately from the website host. Which server role is appropriate?",
+    "choices": [
+      "Print server",
+      "Proxy server",
+      "File server",
+      "Database server"
+    ],
+    "answer": 3,
+    "rationale": "A database server stores structured data and processes application queries, with its own access controls and backups."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Internet appliances",
+    "question": "A small office installs a purpose-built appliance that provides one focused network service. What is a key operational requirement?",
+    "choices": [
+      "No inventory because it is dedicated",
+      "Public access to its admin panel",
+      "Disable all monitoring",
+      "Secure configuration and updates"
+    ],
+    "answer": 3,
+    "rationale": "A dedicated internet appliance can simplify deployment, but still needs secure settings and supported updates."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Internet appliances / Spam gateways",
+    "question": "Several phishing messages are caught before reaching employee inboxes, but one legitimate newsletter is also held. Which appliance is doing this work?",
+    "choices": [
+      "Spam gateway",
+      "Forward proxy",
+      "Print server",
+      "Load balancer"
+    ],
+    "answer": 0,
+    "rationale": "A spam gateway screens inbound email, but review and recovery processes are needed for false positives."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Internet appliances / Proxy servers",
+    "question": "A company routes employee requests to external websites through a server that can filter and cache them. Which device role is this?",
+    "choices": [
+      "Load balancer",
+      "Print server",
+      "DHCP relay",
+      "Forward proxy"
+    ],
+    "answer": 3,
+    "rationale": "A forward proxy handles client requests to external services; a load balancer instead distributes requests among service hosts."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Legacy/embedded systems",
+    "question": "A factory uses an old embedded controller that cannot be updated without vendor support and downtime. What is the safest management approach?",
+    "choices": [
+      "Connect it directly to guest Wi-Fi",
+      "Inventory it and isolate its access",
+      "Disable its monitoring",
+      "Replace its credentials with defaults"
+    ],
+    "answer": 1,
+    "rationale": "Inventory and isolate the system to limit exposure while coordinating changes with its support and operational requirements."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Internet of Things (IoT) devices",
+    "question": "A smart thermostat still uses its factory password and only needs to contact a management service. What should the administrator do?",
+    "choices": [
+      "Expose its admin page publicly",
+      "Give it unrestricted network access",
+      "Disable its authentication",
+      "Change defaults, update, and restrict access"
+    ],
+    "answer": 3,
+    "rationale": "Changing default credentials, applying supported updates, and limiting network access reduces risk from an IoT device."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 DNS / Canonical Name (CNAME)",
+    "question": "A DNS administrator wants shop.example to point to store.example, whose address may change later. Which record type represents this alias?",
+    "choices": [
+      "Address record (A)",
+      "Mail exchange (MX)",
+      "Canonical Name (CNAME)",
+      "Text (TXT)"
+    ],
+    "answer": 2,
+    "rationale": "A CNAME aliases one hostname to another canonical name, leaving the target hostname's address record to supply the IP."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 DNS / Text (TXT) / Spam management ը DomainKeys Identified Mail (DKIM)",
+    "question": "A recipient validates signed mail by looking up the sender domain's published public key. Where is that key commonly published?",
+    "choices": [
+      "DHCP lease option",
+      "DNS TXT record for DKIM",
+      "CNAME target address",
+      "VLAN trunk table"
+    ],
+    "answer": 1,
+    "rationale": "DKIM publishes its public key in a DNS TXT record, allowing recipients to verify message signatures and detect alteration."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 DHCP / Leases",
+    "question": "A laptop receives an address automatically and continues using it after checking with the DHCP server before expiration. What is being renewed?",
+    "choices": [
+      "DNS alias",
+      "VLAN membership",
+      "SMTP session",
+      "DHCP lease"
+    ],
+    "answer": 3,
+    "rationale": "A DHCP lease is temporary, and renewal lets a client keep its address before it expires and may be reassigned."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 Virtual LAN [local area network] (VLAN)",
+    "question": "An office separates finance and guest devices into distinct Layer 2 broadcast domains while keeping the same physical switches. Which feature enables this?",
+    "choices": [
+      "Virtual LAN (VLAN)",
+      "Network address translation (NAT)",
+      "DHCP reservation",
+      "Wireless channel"
+    ],
+    "answer": 0,
+    "rationale": "A VLAN logically segments a switched network into separate Layer 2 broadcast domains on shared physical switching equipment."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Switches",
+    "question": "A switch receives a frame for a MAC address it has learned on a local port. How should it forward the frame?",
+    "choices": [
+      "Broadcast it to every VLAN",
+      "Route it to the internet gateway",
+      "Send it to the learned port",
+      "Drop it because the address is known"
+    ],
+    "answer": 2,
+    "rationale": "A switch learns source MAC addresses and forwards known destinations to their associated LAN port."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Switches / Unmanaged",
+    "question": "A small temporary lab needs basic Ethernet connections, and administrators do not need VLANs or configurable controls. Which switch type fits?",
+    "choices": [
+      "Managed switch",
+      "Unmanaged switch",
+      "Layer 3 router",
+      "Wireless controller"
+    ],
+    "answer": 1,
+    "rationale": "An unmanaged switch forwards traffic with fixed settings and little administration, which fits a simple lab without advanced controls."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Patch panel",
+    "question": "A technician needs to connect several switch ports to labeled building runs that end in one cabinet. Which component organizes those permanent cable terminations?",
+    "choices": [
+      "Cable modem",
+      "Firewall",
+      "Loopback plug",
+      "Patch panel"
+    ],
+    "answer": 3,
+    "rationale": "The permanent runs should terminate at a patch panel, where short leads can connect selected ports to the switch."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Firewall",
+    "question": "A small office wants to allow web access while blocking unsolicited inbound connections based on defined rules. Which device should enforce that policy?",
+    "choices": [
+      "Patch panel",
+      "Cable modem",
+      "Firewall",
+      "Access point"
+    ],
+    "answer": 2,
+    "rationale": "A firewall evaluates traffic against security rules and can restrict inbound connections at the network boundary."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Cable modem",
+    "question": "A home receives broadband over the provider's coaxial cable, and the router needs an Ethernet handoff from the provider equipment. Which device supplies it?",
+    "choices": [
+      "DSL modem",
+      "Patch panel",
+      "Wireless access point",
+      "Cable modem"
+    ],
+    "answer": 3,
+    "rationale": "The cable modem converts data for the provider's coaxial access network and provides a customer network connection."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Digital subscriber line (DSL)",
+    "question": "A rural office uses a provider's telephone copper pair for broadband, and service slows as the line becomes longer. Which access technology is in use?",
+    "choices": [
+      "DSL",
+      "Fiber",
+      "Cable internet",
+      "Satellite"
+    ],
+    "answer": 0,
+    "rationale": "DSL uses telephone copper, and distance and line quality affect the achievable rate."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing",
+    "question": "A laptop has an address and subnet prefix, and the router uses them to decide where packets should be delivered. What does the address identify?",
+    "choices": [
+      "Wireless channel",
+      "DNS record",
+      "Network interface",
+      "Cable category"
+    ],
+    "answer": 2,
+    "rationale": "An IP address identifies a network interface for packet delivery at the network layer."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / IPv4 / Private addresses",
+    "question": "A laptop is assigned 192.168.12.40 and reaches websites through the office router. Why can that address work on a private office network?",
+    "choices": [
+      "It is a private IPv4 address",
+      "It is a public IPv4 address",
+      "It is an APIPA address",
+      "It is a multicast address"
+    ],
+    "answer": 0,
+    "rationale": "192.168.12.40 is in a reserved private range, and the edge router can use NAT for internet access."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / IPv4 / Public addresses",
+    "question": "A company hosts a service for outside customers and its provider assigns a globally routable IPv4 address. What kind of address is assigned?",
+    "choices": [
+      "Private IPv4 address",
+      "APIPA address",
+      "Loopback address",
+      "Public IPv4 address"
+    ],
+    "answer": 3,
+    "rationale": "A public IPv4 address is globally routable, subject to the provider's routing and the company's firewall policy."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / Automatic Private IP Addressing (APIPA)",
+    "question": "A workstation shows an address beginning 169.254 after failing to reach the office network. What should the technician investigate first?",
+    "choices": [
+      "DNS record expiration",
+      "DHCP service or reachability",
+      "Wireless display pairing",
+      "NTP time source"
+    ],
+    "answer": 1,
+    "rationale": "An APIPA address commonly appears when a client cannot obtain a DHCP lease, so DHCP availability and scope capacity are key checks."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / Static",
+    "question": "A printer must keep the same address, and the administrator plans to enter it manually. What prevents a conflict with leased computers?",
+    "choices": [
+      "Choose any address inside the DHCP pool",
+      "Reuse the router's address",
+      "Choose a unique address outside the DHCP pool",
+      "Choose an APIPA address"
+    ],
+    "answer": 2,
+    "rationale": "A static address must be unique and excluded from the dynamic pool to prevent a DHCP client from receiving the same address."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / Dynamic",
+    "question": "Employees move laptops between offices, and each network should provide its own address settings without manual reconfiguration. Which method fits?",
+    "choices": [
+      "Static addressing",
+      "Dynamic addressing",
+      "APIPA addressing",
+      "Loopback addressing"
+    ],
+    "answer": 1,
+    "rationale": "DHCP leases dynamic settings, allowing a client to receive appropriate configuration on each network."
+  },
+  {
+    "id": "2.6",
+    "title": "2.6 Internet Protocol (IP) addressing / Subnet mask",
+    "question": "A workstation compares a destination with its own network information to decide whether to send traffic directly or to a router. Which setting defines the network boundary?",
+    "choices": [
+      "DNS suffix",
+      "Default printer",
+      "MAC address",
+      "Subnet mask"
+    ],
+    "answer": 3,
+    "rationale": "The subnet mask or prefix length separates network bits from host bits and guides the local-versus-gateway decision."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Internet connection types",
+    "question": "A field office has no wired provider nearby and needs connectivity for occasional email, accepting higher latency. Which factor should drive its connection choice?",
+    "choices": [
+      "Connector color",
+      "Availability and workload fit",
+      "LAN address range",
+      "Monitor refresh rate"
+    ],
+    "answer": 1,
+    "rationale": "Connection options should be matched to site availability, workload, latency needs, speed, and shared capacity."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Internet connection types / Fiber",
+    "question": "A design studio needs high bandwidth between its site and provider, and the provider offers an optical access service. Which medium carries the data?",
+    "choices": [
+      "Telephone copper",
+      "Fiber",
+      "Coaxial cable",
+      "Unshielded twisted pair"
+    ],
+    "answer": 1,
+    "rationale": "Fiber sends data as light and can provide high bandwidth over distance with low electromagnetic interference."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Internet connection types / DSL",
+    "question": "A shop's broadband over telephone copper is slower than a nearby shop's service on the same plan. Which line condition is a likely cause?",
+    "choices": [
+      "Greater distance or poorer copper quality",
+      "Too many fiber strands",
+      "Incorrect monitor scaling",
+      "A missing SATA power lead"
+    ],
+    "answer": 0,
+    "rationale": "DSL rates generally decrease as the copper line gets longer or its condition worsens."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Network types",
+    "question": "A network planner labels one system as a LAN and another as a WAN. What do these labels primarily describe?",
+    "choices": [
+      "Connector gender",
+      "Encryption algorithm",
+      "Network scale or function",
+      "Display panel type"
+    ],
+    "answer": 2,
+    "rationale": "Network types classify scope or purpose, such as local area or wide area, rather than naming a single protocol."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Network types / LAN",
+    "question": "A school connects computers and printers across one campus under a single IT team. Which network type best describes it?",
+    "choices": [
+      "WAN",
+      "PAN",
+      "SAN",
+      "LAN"
+    ],
+    "answer": 3,
+    "rationale": "A LAN connects devices in a limited local area, such as a building or campus, typically under one administration."
+  },
+  {
+    "id": "2.7",
+    "title": "2.7 Network types / Wireless local area network (WLAN)",
+    "question": "A campus laptop joins the local network over Wi-Fi through ceiling-mounted access points. What type of network access is it using?",
+    "choices": [
+      "WLAN",
+      "SAN",
+      "WAN",
+      "PAN"
+    ],
+    "answer": 0,
+    "rationale": "A WLAN is a local area network that uses wireless links, commonly Wi-Fi, and access points connect clients to infrastructure."
+  },
+  {
+    "id": "2.8",
+    "title": "2.8 Cable stripper",
+    "question": "A technician must remove a small amount of insulation before terminating a cable and wants to avoid nicking conductors. Which tool is appropriate?",
+    "choices": [
+      "Loopback plug",
+      "Punchdown block",
+      "Cable stripper",
+      "Tone generator"
+    ],
+    "answer": 2,
+    "rationale": "A cable stripper removes insulation or jacket to a controlled depth, reducing the risk of conductor damage."
+  },
+  {
+    "id": "2.8",
+    "title": "2.8 Loopback plug",
+    "question": "A network card's link to the switch is disconnected, but a technician wants to check its local transmit and receive path. What should be used?",
+    "choices": [
+      "Loopback plug",
+      "Patch panel",
+      "RJ11 splitter",
+      "Coaxial terminator"
+    ],
+    "answer": 0,
+    "rationale": "A loopback plug returns transmit signals to receive pins so the interface's local send and receive path can be checked."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Types",
+    "question": "A museum display runs static images all day, and the owner is concerned about image retention on the panel. Which display tradeoff matters most?",
+    "choices": [
+      "Cable category",
+      "Burn-in risk",
+      "Subnet size",
+      "Drive spindle speed"
+    ],
+    "answer": 1,
+    "rationale": "Display technologies have different burn-in risks, so that characteristic matters for a screen showing static content for long periods."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Types / Liquid crystal display (LCD) / Twisted nematic (TN)",
+    "question": "A budget gaming station prioritizes low cost and quick pixel response, while users accept less consistent color when viewed from the side. Which panel fits?",
+    "choices": [
+      "VA LCD",
+      "Mini-LED LCD",
+      "TN LCD",
+      "OLED"
+    ],
+    "answer": 2,
+    "rationale": "TN LCDs often offer low cost and fast response, with narrower viewing angles and weaker color consistency than IPS."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Types / Liquid crystal display (LCD) / Vertical alignment (VA)",
+    "question": "A viewer values deep blacks and high native contrast on an LCD monitor, and accepts that response and viewing angles vary by model. Which panel is a likely fit?",
+    "choices": [
+      "TN LCD",
+      "Standard IPS LCD",
+      "VGA display",
+      "VA LCD"
+    ],
+    "answer": 3,
+    "rationale": "VA LCD panels typically provide higher native contrast than IPS, matching the stated priority."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Types / Mini light-emitting diode (Mini-LED)",
+    "question": "A buyer wants an LCD with many local dimming zones and understands bright objects may create halos on dark backgrounds. Which backlight approach fits?",
+    "choices": [
+      "Mini-LED",
+      "TN pixel matrix",
+      "Touch digitizer",
+      "VGA analog signal"
+    ],
+    "answer": 0,
+    "rationale": "Mini-LED adds many small backlight LEDs and local dimming zones, while blooming can remain visible around bright objects."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Touch screen/digitizer",
+    "question": "A tablet displays a normal picture, but touching the screen produces no response. Which component is the most likely fault?",
+    "choices": [
+      "LCD backlight",
+      "Touch digitizer",
+      "Video cable",
+      "Graphics memory"
+    ],
+    "answer": 1,
+    "rationale": "The digitizer senses touch and reports coordinates, so its failure can stop touch while the image remains visible."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Attributes",
+    "question": "A photo editor says a monitor looks bright enough but colors are inaccurate and motion looks blurry. Which specifications should be compared?",
+    "choices": [
+      "Subnet mask and gateway",
+      "USB connector and cable length",
+      "Drive capacity and spindle speed",
+      "Color gamut and refresh response"
+    ],
+    "answer": 3,
+    "rationale": "Color gamut and refresh rate describe color range and motion behavior, two separate attributes affecting the reported image quality."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Attributes / Pixel density",
+    "question": "Two phones have the same physical screen size, but one renders fine text more sharply. Which measurement can help explain the difference?",
+    "choices": [
+      "Refresh rate",
+      "Brightness",
+      "Pixel density",
+      "Contrast ratio"
+    ],
+    "answer": 2,
+    "rationale": "Pixel density measures pixels per unit length, so greater density can render finer details at the same viewing distance."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Attributes / Screen resolution",
+    "question": "A designer needs to know how many pixels a monitor can display across and down. Which specification answers that question?",
+    "choices": [
+      "Pixel density",
+      "Color gamut",
+      "Viewing angle",
+      "Screen resolution"
+    ],
+    "answer": 3,
+    "rationale": "Screen resolution gives the pixel count across and down, while density also depends on the physical screen size."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables",
+    "question": "A technician is replacing a damaged lead between a router and a wall jack. What information should guide cable selection?",
+    "choices": [
+      "Monitor aspect ratio",
+      "Memory channel count",
+      "Drive rotational speed",
+      "Interface standard and run needs"
+    ],
+    "answer": 3,
+    "rationale": "Cable choice depends on the interface standard and required length or environment, even when several cables look similar."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Copper",
+    "question": "A building uses twisted-pair Ethernet, and a long run fails to meet its expected rate. Which cable factors should be checked?",
+    "choices": [
+      "Category, shielding, and termination",
+      "Card format and speed class",
+      "Fiber polarity and mode",
+      "Panel contrast and refresh rate"
+    ],
+    "answer": 0,
+    "rationale": "Copper cable category, shielding, termination, and run length affect supported performance."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Copper / Categories ը T568A/T568B standards",
+    "question": "A technician is making a straight-through Ethernet patch cable and wants consistent pin mapping at both ends. Which wiring plan is correct?",
+    "choices": [
+      "Use T568A at one end only",
+      "Use T568B at both ends",
+      "Reverse the pairs at both ends",
+      "Use RJ11 pinouts at both ends"
+    ],
+    "answer": 1,
+    "rationale": "Using the same T568A or T568B scheme at each end makes a straight-through cable unless a crossover is intended."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Copper / Coaxial",
+    "question": "A broadband installer needs a cable with one central conductor surrounded by a shield for a provider's RF connection. Which cable should be selected?",
+    "choices": [
+      "Unshielded twisted pair",
+      "Coaxial cable",
+      "Multimode fiber",
+      "SATA data cable"
+    ],
+    "answer": 1,
+    "rationale": "Coaxial cable has a central conductor and concentric shield and is used for cable internet and RF connections."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Copper / Shielded twisted pair ը Direct burial",
+    "question": "A campus must run network cable underground and through an electrically noisy area. Which choice best addresses both conditions?",
+    "choices": [
+      "Indoor unshielded twisted pair",
+      "Standard telephone cord",
+      "VGA extension cable",
+      "Direct-burial shielded twisted pair"
+    ],
+    "answer": 3,
+    "rationale": "A direct-burial jacket is designed for underground exposure, while properly grounded shielding can reduce electromagnetic interference."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Copper / Unshielded twisted pair",
+    "question": "An office needs common Ethernet cabling and will route the run away from major electrical equipment. Which copper type is a typical choice?",
+    "choices": [
+      "Coaxial cable",
+      "Direct-burial shielded pair",
+      "Telephone flat cord",
+      "Unshielded twisted pair"
+    ],
+    "answer": 3,
+    "rationale": "Unshielded twisted pair is common Ethernet cabling, and its twists reduce interference when installed with suitable separation from noise."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Optical",
+    "question": "A factory has strong electromagnetic interference near a long network run and wants a medium immune to that interference. Which cable type fits?",
+    "choices": [
+      "Unshielded twisted pair",
+      "Optical fiber",
+      "Coaxial cable",
+      "Telephone copper"
+    ],
+    "answer": 1,
+    "rationale": "Optical fiber carries light through glass or plastic and resists electromagnetic interference."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Network cables / Optical / Multimode",
+    "question": "A data center needs fiber for a relatively short link and has matching short-range optics. Which fiber mode is a likely fit?",
+    "choices": [
+      "Single-mode",
+      "Coaxial",
+      "Multimode",
+      "Shielded twisted pair"
+    ],
+    "answer": 2,
+    "rationale": "Multimode fiber is commonly used for shorter runs with matching optics, subject to the installed grade and distance limit."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Peripheral cables",
+    "question": "A scanner cable physically fits the port, but the scanner is not detected. What should the technician verify before replacing the cable?",
+    "choices": [
+      "Connector, interface version, and capability",
+      "Cable jacket color only",
+      "Monitor refresh rate",
+      "DHCP lease duration"
+    ],
+    "answer": 0,
+    "rationale": "Peripheral cables must support the device's interface generation and capability, not merely have a connector that fits."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Peripheral cables / USB 2.0",
+    "question": "A legacy peripheral specifies USB signaling up to 480 Mb/s, and the cable's plug shape is ambiguous. Which interface version does it use?",
+    "choices": [
+      "USB 2.0",
+      "USB 3.0",
+      "SATA",
+      "eSATA"
+    ],
+    "answer": 0,
+    "rationale": "USB 2.0 supports signaling up to 480 Mb/s, though actual throughput is lower than that rate."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Peripheral cables / USB 3.0",
+    "question": "A storage device and port both advertise the original USB 3.0 rate. What signaling speed does that version specify?",
+    "choices": [
+      "5 Gb/s",
+      "480 Mb/s",
+      "1 Gb/s",
+      "10 Gb/s"
+    ],
+    "answer": 0,
+    "rationale": "The original USB 3.0 specification provides 5 Gb/s signaling, although actual throughput is lower."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Video cables",
+    "question": "A monitor must run at a particular resolution and refresh rate, and the available cable types differ. What should the technician confirm?",
+    "choices": [
+      "Connector and supported link capability",
+      "Cable length alone",
+      "Panel brand only",
+      "Computer subnet prefix"
+    ],
+    "answer": 0,
+    "rationale": "Video cable selection depends on the connector and whether the link supports the required resolution and refresh rate."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Video cables / Digital Visual Interface (DVI)",
+    "question": "A technician has a DVI-to-HDMI adapter, but the source outputs analog-only DVI and the display accepts digital HDMI. What must be checked?",
+    "choices": [
+      "Whether both devices use RJ45",
+      "Whether the monitor has a TN panel",
+      "Whether the DVI variant carries a compatible signal",
+      "Whether the cable is direct burial"
+    ],
+    "answer": 2,
+    "rationale": "DVI variants carry different signal types, and a passive adapter cannot convert every analog and digital format."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Video cables / Video Graphics Array (VGA)",
+    "question": "A presentation image from an older computer becomes fuzzy over a long, noisy cable with a 15-pin display connector. Which cable technology is involved?",
+    "choices": [
+      "DVI-D",
+      "HDMI",
+      "DisplayPort",
+      "VGA"
+    ],
+    "answer": 3,
+    "rationale": "VGA carries analog video, whose image quality can degrade with cable length or electrical noise."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Hard drive cables",
+    "question": "A desktop's internal hard drive needs a motherboard data connection and power from the PSU. Which cable distinction is important?",
+    "choices": [
+      "Drive interface versus external peripheral connector",
+      "RJ11 versus RJ45 width",
+      "LC versus SC coupling",
+      "USB 2.0 versus USB 3.0 naming"
+    ],
+    "answer": 0,
+    "rationale": "Drive connections use interfaces such as SATA, which differ from external peripheral connectors and may require separate power leads."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Hard drive cables / Serial Advanced Technology Attachment (SATA)",
+    "question": "A desktop's compatible internal SATA drive appears in firmware but does not spin up. Which connection should be checked in addition to its data cable?",
+    "choices": [
+      "SATA power lead",
+      "RJ45 patch lead",
+      "VGA cable",
+      "M.2 standoff"
+    ],
+    "answer": 0,
+    "rationale": "A SATA drive needs a data connection to the host and a separate SATA power connection from the PSU."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types",
+    "question": "A replacement cable's plug looks similar to the original but will not seat and has a different key shape. What should be checked?",
+    "choices": [
+      "Cable color and brand",
+      "Device wallpaper",
+      "Connector family and signal standard",
+      "IP lease duration"
+    ],
+    "answer": 2,
+    "rationale": "Connector size, keying, and signal standard determine compatibility even when connectors look alike."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / RJ11",
+    "question": "A wall jack is intended for a telephone voice line and is smaller than the Ethernet jack beside it. Which connector should the technician expect?",
+    "choices": [
+      "RJ11",
+      "RJ45",
+      "SC",
+      "DB9"
+    ],
+    "answer": 0,
+    "rationale": "RJ11 is a smaller telephone connector with fewer contacts than the RJ45 used for Ethernet."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / RJ45",
+    "question": "An Ethernet patch cable has an eight-position modular plug commonly called RJ45. What connector is actually used?",
+    "choices": [
+      "RJ11 modular connector",
+      "8P8C modular connector",
+      "LC fiber connector",
+      "DB9 D-sub connector"
+    ],
+    "answer": 1,
+    "rationale": "Common twisted-pair Ethernet patch cables use an 8P8C modular connector often called RJ45."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Straight tip (ST)",
+    "question": "A fiber patch lead attaches with a round connector that locks by pushing and turning into a bayonet mount. Which connector is it?",
+    "choices": [
+      "SC",
+      "ST",
+      "LC",
+      "RJ45"
+    ],
+    "answer": 1,
+    "rationale": "An ST fiber connector uses a bayonet coupling that locks with a push and turn motion."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Subscriber connector (SC)",
+    "question": "A fiber panel uses square connectors that push in and pull out, and the technician needs the matching patch lead. Which connector type fits?",
+    "choices": [
+      "ST",
+      "SC",
+      "LC",
+      "RJ11"
+    ],
+    "answer": 1,
+    "rationale": "An SC connector has a square push-pull coupling and is common in panels and equipment."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Lucent connector (LC)",
+    "question": "A high-density fiber panel uses compact connectors with small latches. Which connector should be ordered?",
+    "choices": [
+      "ST",
+      "SC",
+      "LC",
+      "DB9"
+    ],
+    "answer": 2,
+    "rationale": "LC is a compact latching fiber connector designed for high-density equipment and panels."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Punchdown block",
+    "question": "A technician must terminate solid network conductors onto numbered terminals without stripping each wire first. Which component is designed for this?",
+    "choices": [
+      "Loopback plug",
+      "Punchdown block",
+      "Molex connector",
+      "Cable modem"
+    ],
+    "answer": 1,
+    "rationale": "A punchdown block uses insulation-displacement terminals to connect conductors and requires the correct pinout."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / MicroUSB",
+    "question": "A legacy phone accessory has a small USB plug narrower than the MiniUSB connector pictured in its manual. Which connector does it likely use?",
+    "choices": [
+      "MicroUSB",
+      "MiniUSB",
+      "USB-C",
+      "Lightning"
+    ],
+    "answer": 0,
+    "rationale": "MicroUSB is smaller than MiniUSB and is common on older mobile devices and accessories."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / MiniUSB",
+    "question": "An older camera has a USB port larger than MicroUSB but smaller than standard USB-A. Which cable end is likely needed?",
+    "choices": [
+      "MicroUSB",
+      "USB-C",
+      "MiniUSB",
+      "RJ11"
+    ],
+    "answer": 2,
+    "rationale": "MiniUSB is an older peripheral connector that is larger than MicroUSB and distinct from USB-C."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Molex",
+    "question": "A legacy hard drive adapter has a wide peripheral power plug with several DC conductors. What should be checked before connecting it?",
+    "choices": [
+      "Voltage and pin orientation",
+      "Fiber mode and polarity",
+      "T568A and T568B order",
+      "Refresh rate and resolution"
+    ],
+    "answer": 0,
+    "rationale": "A Molex peripheral connector supplies DC power, so voltage and pin orientation must be correct."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / Lightning",
+    "question": "An older Apple device uses a reversible charging connector that is not USB-C. Which connector is it?",
+    "choices": [
+      "MicroUSB",
+      "MiniUSB",
+      "Lightning",
+      "RJ45"
+    ],
+    "answer": 2,
+    "rationale": "Lightning is Apple's reversible connector used on older devices and is distinct from USB-C."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Connector types / DB9",
+    "question": "A technician connects to a device's serial console through a nine-pin D-sub port. Which connector is at the device?",
+    "choices": [
+      "RJ11",
+      "DB9",
+      "LC",
+      "Molex"
+    ],
+    "answer": 1,
+    "rationale": "DB9 is a nine-pin D-sub connector commonly used for serial connections, though its pinout and settings should be verified."
+  },
+  {
+    "id": "3.3",
+    "title": "3.3 Form factors",
+    "question": "A desktop motherboard has long memory sockets and supports a particular DDR generation. Which memory module form factor is typical for this system?",
+    "choices": [
+      "SO-DIMM",
+      "M.2",
+      "DIMM",
+      "mSATA"
+    ],
+    "answer": 2,
+    "rationale": "DIMMs are the longer memory modules commonly used in desktop and server systems."
+  },
+  {
+    "id": "3.3",
+    "title": "3.3 Double Data Rate (DDR) iterations",
+    "question": "A system accepts DDR4 modules, and a buyer considers a faster-rated DDR4 module. What determines the speed it will actually use?",
+    "choices": [
+      "Module heat spreader color",
+      "Number of SATA ports",
+      "Monitor resolution",
+      "Memory controller, board, and firmware support"
+    ],
+    "answer": 3,
+    "rationale": "Supported memory speed is set by the controller, motherboard, and firmware, so a compatible faster module may run at a lower supported speed."
+  },
+  {
+    "id": "3.3",
+    "title": "3.3 Channel configurations",
+    "question": "A workstation has two matched memory modules, but firmware reports single-channel operation. What should be checked first?",
+    "choices": [
+      "Whether modules occupy the paired slots",
+      "Whether the SATA cable is seated",
+      "Whether the display uses DVI-I",
+      "Whether the router offers DHCP"
+    ],
+    "answer": 0,
+    "rationale": "Motherboard slot placement determines channel mode, so matched modules should be installed in the manual's paired slots."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Hard drives",
+    "question": "A powered-off computer retains files on a spinning disk without a battery. How does a traditional hard drive store them?",
+    "choices": [
+      "Magnetically on platters",
+      "Electrically in volatile cache",
+      "Optically on a disc",
+      "As light in fiber"
+    ],
+    "answer": 0,
+    "rationale": "A hard drive stores data persistently on magnetic platters and retains it without power."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Hard drives / Spindle speeds",
+    "question": "A buyer compares two mechanical drives and wants to reduce the delay before a requested sector rotates under the head. Which specification is relevant?",
+    "choices": [
+      "Spindle speed",
+      "USB generation",
+      "Pixel density",
+      "Memory channel count"
+    ],
+    "answer": 0,
+    "rationale": "Higher platter RPM can reduce rotational latency, although it does not make a hard drive as fast as an SSD."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Solid-state drives",
+    "question": "A laptop is often carried while running, and its owner wants storage with better shock resistance and lower access latency than a mechanical disk. Which drive type fits?",
+    "choices": [
+      "Hard disk drive",
+      "Solid-state drive",
+      "Optical drive",
+      "Tape drive"
+    ],
+    "answer": 1,
+    "rationale": "An SSD uses flash memory and generally has lower latency and better shock resistance than a mechanical hard drive."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Solid-state drives / Communications interfaces",
+    "question": "An SSD fits physically in a motherboard slot, but the system does not recognize it. What compatibility detail should be checked?",
+    "choices": [
+      "Drive label color",
+      "Monitor panel type",
+      "DHCP lease time",
+      "Slot and supported storage protocol"
+    ],
+    "answer": 3,
+    "rationale": "An SSD's connection depends on both the physical slot or port and whether it supports the drive's interface and protocol."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Solid-state drives / Form factors / Mini-serial Advanced Technology Attachment (mSATA)",
+    "question": "A compact older laptop has an mSATA drive to replace, while a spare M.2 SSD is available. Why may the spare not fit or work?",
+    "choices": [
+      "M.2 always uses USB 2.0",
+      "mSATA and M.2 are different form factors and interfaces",
+      "mSATA is a fiber connector",
+      "M.2 drives require RJ45 ports"
+    ],
+    "answer": 1,
+    "rationale": "mSATA is a SATA-based form factor and is physically distinct from M.2 despite a similar storage role."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Drive configurations",
+    "question": "A small business wants a disk array for drive-failure tolerance and knows it still needs protection from accidental deletion. What should guide its configuration?",
+    "choices": [
+      "Monitor refresh rate",
+      "Cable jacket color",
+      "Required redundancy and usable capacity",
+      "Wireless channel width"
+    ],
+    "answer": 2,
+    "rationale": "RAID choices trade capacity, performance, and fault tolerance, and separate backups are still needed for data recovery."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Removable storage",
+    "question": "An employee carries a USB drive containing customer records between offices. Which practice best reduces the risk if it is lost?",
+    "choices": [
+      "Leave it unlocked for convenience",
+      "Share it among unknown computers",
+      "Disable its write protection",
+      "Encrypt it and handle it securely"
+    ],
+    "answer": 3,
+    "rationale": "Removable storage can be lost or exposed to malware, so encryption and careful handling reduce those risks."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Removable storage / Memory cards",
+    "question": "A camera records high-resolution video, but a memory card's label only shows its maximum capacity. What else should be confirmed?",
+    "choices": [
+      "Cable pinout and shield",
+      "Motherboard mounting pattern",
+      "Camera format support and speed rating",
+      "Display contrast ratio"
+    ],
+    "answer": 2,
+    "rationale": "The camera must support the card format and capacity, and the workload requires an appropriate speed class."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Optical drives",
+    "question": "A computer must read a Blu-ray disc, but its installed optical drive was purchased for CDs and DVDs only. What should be verified?",
+    "choices": [
+      "Whether drive uses SATA power",
+      "Whether monitor supports VGA",
+      "Whether memory is dual-channel",
+      "Drive support for Blu-ray format"
+    ],
+    "answer": 3,
+    "rationale": "Optical drives support specific disc formats, so the drive must explicitly support Blu-ray to read that disc."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard form factors",
+    "question": "A new motherboard's screw holes do not line up with the computer case. Which specification should have been checked before installation?",
+    "choices": [
+      "Motherboard form factor",
+      "Memory speed class",
+      "Drive spindle speed",
+      "Ethernet cable category"
+    ],
+    "answer": 0,
+    "rationale": "The motherboard form factor defines dimensions and mounting points, which must match the case."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard form factors / Advanced Technology Extended (ATX)",
+    "question": "A full-size motherboard follows the common standard with a defined expansion layout, and the case lists support for that size. Which form factor is it?",
+    "choices": [
+      "microATX",
+      "Mini-ITX",
+      "ATX",
+      "mSATA"
+    ],
+    "answer": 2,
+    "rationale": "ATX is a common full-size board standard, and a compatible case provides its mounting pattern."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard form factors / microATX",
+    "question": "A builder wants a smaller motherboard than ATX but still wants several expansion slots. Which form factor should be evaluated?",
+    "choices": [
+      "ATX",
+      "Mini-ITX",
+      "microATX",
+      "DIMM"
+    ],
+    "answer": 2,
+    "rationale": "microATX is smaller than ATX and often provides fewer expansion slots, so it may fit the size and slot needs."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard form factors / Information Technology eXtended (ITX)",
+    "question": "A media PC must fit a compact case, and the builder is checking cooling and expansion limits. Which motherboard family targets compact builds?",
+    "choices": [
+      "ATX",
+      "ITX",
+      "microATX",
+      "PCI"
+    ],
+    "answer": 1,
+    "rationale": "ITX boards target compact systems, where case, cooling, power, and expansion constraints matter."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types",
+    "question": "A motherboard add-in card fits the slot physically, but its required link protocol may differ. What should be checked?",
+    "choices": [
+      "Connector, lanes, and protocol support",
+      "Case color and board brand",
+      "Keyboard layout and language",
+      "Screen size and pixel density"
+    ],
+    "answer": 0,
+    "rationale": "Motherboard connectors have physical and electrical capabilities, so lane and protocol support must match the device."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / Peripheral Component Interconnect (PCI)",
+    "question": "An older expansion card uses the legacy PCI bus, while a motherboard has only PCIe slots. What is the safe next step?",
+    "choices": [
+      "Force the card into a PCIe slot",
+      "Use a SATA power adapter as a data link",
+      "Change the DHCP scope",
+      "Verify an exact compatible slot or supported alternative"
+    ],
+    "answer": 3,
+    "rationale": "PCI and PCIe are different buses, so the technician must verify compatibility or use a supported alternative."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / Power connectors",
+    "question": "A PSU plug resembles a motherboard power socket but its keyed pins do not line up. What should the installer do?",
+    "choices": [
+      "Force the connector into place",
+      "Swap random pins until it fits",
+      "Use a video adapter",
+      "Verify the required pinout and PSU lead"
+    ],
+    "answer": 3,
+    "rationale": "Motherboard power connectors require the correct pinout, and forcing a mismatched plug can damage equipment."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / SATA",
+    "question": "A newly installed SATA hard drive has a data cable attached but remains unpowered. Which additional connection is required?",
+    "choices": [
+      "SATA power from the PSU",
+      "RJ45 from the switch",
+      "eSATA from the case",
+      "DVI from the graphics card"
+    ],
+    "answer": 0,
+    "rationale": "A SATA drive needs both motherboard data and separate PSU power connections to operate."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / eSATA",
+    "question": "A user connects an external SATA drive to an eSATA port, but the drive does not power on. What should be considered?",
+    "choices": [
+      "eSATA is a Wi-Fi protocol",
+      "The drive needs a VGA adapter",
+      "The port requires T568B wiring",
+      "eSATA generally does not supply drive power"
+    ],
+    "answer": 3,
+    "rationale": "eSATA carries an external SATA data connection but generally does not provide power to the drive."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / M.2",
+    "question": "An M.2 SSD fits the motherboard socket, but the board documentation lists only SATA support while the SSD requires NVMe. What must be matched?",
+    "choices": [
+      "SSD label color and capacity",
+      "Case fan size and speed",
+      "Socket protocol and physical key",
+      "RJ45 wiring standard"
+    ],
+    "answer": 2,
+    "rationale": "M.2 describes a form factor, so the socket must support the drive's SATA or PCIe/NVMe mode and key."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard compatibility",
+    "question": "A technician is ordering a board for a compact workstation. The case lists Micro-ATX support, the processor uses a specific socket, and two memory modules must fit. What should be checked before purchase?",
+    "choices": [
+      "CPU brand and case color",
+      "Monitor resolution and keyboard layout",
+      "Operating system edition alone",
+      "Board form factor, CPU support list, and memory specifications"
+    ],
+    "answer": 3,
+    "rationale": "The case size, processor support, and memory requirements all constrain motherboard compatibility."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard compatibility / CPU socket types",
+    "question": "A processor fits physically into a board's socket, but the vendor lists it as unsupported. What is the most likely missing compatibility check?",
+    "choices": [
+      "Monitor refresh rate",
+      "SSD partition style",
+      "Chipset and firmware support",
+      "Case fan lighting"
+    ],
+    "answer": 2,
+    "rationale": "A matching socket is necessary, but chipset and firmware support determine whether the board can initialize that CPU."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard compatibility / CPU socket types / Advanced Micro Devices, Inc. (AMD)",
+    "question": "A technician chooses an AMD processor that shares a socket with several generations. Which evidence best confirms it will work in the selected board?",
+    "choices": [
+      "The CPU and board have the same manufacturer",
+      "The cooler fits the case",
+      "The exact CPU appears on the board's support list for its firmware version",
+      "The board has an available PCIe slot"
+    ],
+    "answer": 2,
+    "rationale": "AMD compatibility depends on the exact CPU, chipset, and firmware revision, so the support list is decisive."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard compatibility / CPU socket types / Intel",
+    "question": "An Intel CPU physically fits a motherboard socket, but the system fails to POST. Which compatibility detail should be verified first?",
+    "choices": [
+      "Whether the chipset and firmware support that CPU",
+      "Whether the monitor uses HDMI",
+      "Whether the case has a side window",
+      "Whether the PSU is modular"
+    ],
+    "answer": 0,
+    "rationale": "Physical fit does not establish Intel CPU support; the board's supported CPU list and firmware requirements do."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard compatibility / Multisocket",
+    "question": "A rendering server needs more CPU capacity and its board has two processor sockets. What installation plan matches a multisocket platform?",
+    "choices": [
+      "Install any two CPUs with the same clock speed",
+      "Use one supported CPU and leave the second socket permanently uncovered",
+      "Choose CPUs by brand and ignore the board list",
+      "Use a matched pair of processors supported by the board and provide adequate power and cooling"
+    ],
+    "answer": 3,
+    "rationale": "Multisocket systems require processors compatible with the board and with each other, plus cooling and power sized for both."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot options",
+    "question": "A technician needs to start a workstation from a recovery USB once, then keep its usual internal-drive startup order. Which firmware feature is best?",
+    "choices": [
+      "Permanent boot-order change",
+      "BIOS setup password",
+      "Fan curve editor",
+      "One-time boot menu"
+    ],
+    "answer": 3,
+    "rationale": "A one-time boot menu selects the recovery USB for this startup without changing the normal boot sequence."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / USB permissions",
+    "question": "An office wants to block employees from booting personal USB drives, but still needs approved keyboards and printers to function. What is the best approach?",
+    "choices": [
+      "Disable every USB controller in firmware",
+      "Restrict USB boot in firmware and enforce device policy in the operating system",
+      "Set a boot password and assume all USB access is blocked",
+      "Remove the network interface card"
+    ],
+    "answer": 1,
+    "rationale": "Firmware can restrict booting, while endpoint policy controls device use; disabling all USB would block approved peripherals too."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Fan considerations",
+    "question": "A CPU temperature rises under load while the case fan spins normally. Inspection shows the fan is connected to a generic header with no temperature response. What should be adjusted?",
+    "choices": [
+      "Change the monitor input",
+      "Raise the boot priority of the SSD",
+      "Connect it to the correct controlled header and verify its temperature profile",
+      "Disable temperature monitoring"
+    ],
+    "answer": 2,
+    "rationale": "The fan must use an appropriate header and profile so its speed responds to measured system temperature."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot password",
+    "question": "A laptop requires a password before the operating system starts, and staff assume that protects files if the drive is removed. What additional control protects the data?",
+    "choices": [
+      "A stronger boot password only",
+      "A BIOS setup password",
+      "A screen saver timeout",
+      "Full-disk encryption"
+    ],
+    "answer": 3,
+    "rationale": "A boot password gates startup but does not encrypt the drive, so full-disk encryption is needed to protect removed storage."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / BIOS password",
+    "question": "An administrator wants to prevent unauthorized changes to firmware settings while still allowing the computer to boot normally. Which control fits?",
+    "choices": [
+      "Boot password",
+      "Operating system login wallpaper",
+      "Firmware setup password",
+      "Disk encryption key escrow"
+    ],
+    "answer": 2,
+    "rationale": "A setup password protects configuration access; a boot password controls startup and is a different firmware function."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 BIOS/Unified Extensible Firmware Interface (UEFI) settings / Temperature monitoring",
+    "question": "A workstation intermittently slows during graphics work, and firmware reports CPU temperature increasing beyond its usual range. What should the technician inspect?",
+    "choices": [
+      "Printer paper orientation",
+      "Boot-device order",
+      "Network scan credentials",
+      "Airflow, heatsink mounting, and fan operation"
+    ],
+    "answer": 3,
+    "rationale": "Elevated sensor readings point to a thermal issue, commonly caused by airflow, heatsink contact, or fan problems."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Encryption / Hardware security module (HSM)",
+    "question": "A financial service needs cryptographic keys generated and used within a dedicated protected appliance. Which technology best fits?",
+    "choices": [
+      "Software password manager",
+      "Hardware security module",
+      "Standard USB hub",
+      "Virtual memory"
+    ],
+    "answer": 1,
+    "rationale": "An HSM provides dedicated protected key generation and cryptographic operations with centralized key controls."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 CPU architecture",
+    "question": "A developer downloads software, but its installer says it cannot run on the new processor. Which system property should be checked?",
+    "choices": [
+      "Motherboard color",
+      "CPU architecture and supported instruction set",
+      "Power supply efficiency rating",
+      "Ethernet cable category"
+    ],
+    "answer": 1,
+    "rationale": "The CPU architecture defines the instruction set, so software and operating system builds must support it."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 CPU architecture / x86/x64",
+    "question": "A user moves a legacy 32-bit application to a 64-bit Windows computer. It runs, but an older device driver does not load. Why?",
+    "choices": [
+      "The x64 CPU cannot execute any 32-bit code",
+      "The monitor resolution is too high",
+      "The OS can translate many 32-bit apps, but drivers must meet OS architecture requirements",
+      "The PSU lacks a 5-volt rail"
+    ],
+    "answer": 2,
+    "rationale": "Compatibility layers commonly support 32-bit applications, while drivers face stricter architecture and OS requirements."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 CPU architecture / Advanced RISC [Reduced Instruction Set Computer] Machine (ARM)",
+    "question": "A team wants to deploy software built only for x86 on new ARM laptops. What should they confirm?",
+    "choices": [
+      "An ARM build or supported translation layer is available",
+      "The laptops use the same screen size",
+      "The software is stored on an NVMe drive",
+      "The laptops support Bluetooth"
+    ],
+    "answer": 0,
+    "rationale": "ARM uses a different instruction set, so an ARM version or supported translation is needed for x86 software."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 CPU architecture / Core configurations",
+    "question": "A workstation has many cores but still takes a long time on a single-threaded design task. Which explanation is most accurate?",
+    "choices": [
+      "More cores always make every task faster",
+      "The system needs a second motherboard",
+      "That task may not parallelize, so extra cores alone do not guarantee faster execution",
+      "Single-threaded work depends only on RAM capacity"
+    ],
+    "answer": 2,
+    "rationale": "Additional cores help parallel workloads, but a serial task cannot use them all to improve its execution time."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Expansion cards",
+    "question": "A desktop needs an additional interface card for a specialized device. What should be verified before installation?",
+    "choices": [
+      "Case color and monitor brand",
+      "Slot interface, physical clearance, drivers, and power needs",
+      "Keyboard connection type only",
+      "Operating system wallpaper resolution"
+    ],
+    "answer": 1,
+    "rationale": "A card must fit the motherboard slot and case, and the system must provide required drivers and power."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Expansion cards / Sound card",
+    "question": "A recording workstation needs balanced audio inputs that its onboard sound lacks. Which upgrade directly addresses the problem?",
+    "choices": [
+      "Video capture card",
+      "Network interface card",
+      "Sound card",
+      "Storage controller"
+    ],
+    "answer": 2,
+    "rationale": "A sound card adds audio conversion and connections, including inputs unavailable on the onboard audio system."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Expansion cards / Video card",
+    "question": "A design workstation must drive two 4K displays at 120 Hz. What video-card detail is most important to check?",
+    "choices": [
+      "Sound-card input count",
+      "Network adapter speed",
+      "Supported output ports, resolution, and refresh rate",
+      "CPU socket color"
+    ],
+    "answer": 2,
+    "rationale": "The video card must support the required display outputs and the target resolution and refresh rate."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Expansion cards / Capture card",
+    "question": "A streamer wants to record a camera feed that enters through HDMI. Which expansion card is designed for this job?",
+    "choices": [
+      "Sound card",
+      "Network interface card",
+      "Capture card",
+      "SATA controller"
+    ],
+    "answer": 2,
+    "rationale": "A capture card accepts incoming video and makes it available to recording or streaming software."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Expansion cards / Network interface card",
+    "question": "A desktop must connect to a wired network, but its onboard network port is damaged. Which card should be installed?",
+    "choices": [
+      "Sound card",
+      "Network interface card",
+      "Capture card",
+      "Video card"
+    ],
+    "answer": 1,
+    "rationale": "A network interface card provides network connectivity; its link and medium should match the existing network."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Cooling",
+    "question": "A CPU slows down during long calculations and temperature logs show repeated thermal limits. What system area should be addressed?",
+    "choices": [
+      "Cooling capacity and heat transfer",
+      "Printer queue permissions",
+      "Wireless channel selection",
+      "Disk partition alignment"
+    ],
+    "answer": 0,
+    "rationale": "Insufficient cooling can trigger thermal throttling, so heat removal and contact need inspection."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Cooling / Fans",
+    "question": "A new case fan seems to move little air even though it spins. Which check is most useful?",
+    "choices": [
+      "CPU architecture",
+      "Fan direction, obstructions, dust, and airflow path",
+      "Boot password policy",
+      "Print quality setting"
+    ],
+    "answer": 1,
+    "rationale": "A spinning fan can still be ineffective if its orientation, airflow path, or intake is obstructed."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Cooling / Heat sink",
+    "question": "After a CPU cooler replacement, temperatures spike immediately. What should be checked first?",
+    "choices": [
+      "Wireless signal strength",
+      "Monitor cable seating",
+      "Printer tray size",
+      "Secure heatsink mounting and thermal interface contact"
+    ],
+    "answer": 3,
+    "rationale": "A heatsink transfers heat only when properly mounted with good thermal interface contact."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Cooling / Thermal paste/pads",
+    "question": "A builder is installing a cooler and notices the manufacturer specifies a particular thermal pad thickness. What should be used?",
+    "choices": [
+      "The specified pad type and thickness",
+      "Any amount of general-purpose paste",
+      "No thermal interface material",
+      "A stack of paper shims"
+    ],
+    "answer": 0,
+    "rationale": "The specified material and thickness preserve the intended contact and heat transfer for that cooler."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Cooling / Liquid",
+    "question": "A workstation sustains high heat output and has room for a radiator, but the owner wants to understand tradeoffs. What is accurate about liquid cooling?",
+    "choices": [
+      "It can handle high thermal loads, but adds a pump and leak and maintenance concerns",
+      "It eliminates all cooling components",
+      "It never needs inspection",
+      "It only cools storage drives"
+    ],
+    "answer": 0,
+    "rationale": "Liquid systems move heat to a radiator effectively, but introduce a pump and coolant path that require attention."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Input 110–120 VAC vs. 220–240 VAC",
+    "question": "A PSU has a 115/230-volt selector, and the workstation will be installed where mains power is 230 volts. What should the technician do before connecting it?",
+    "choices": [
+      "Assume the PSU detects voltage automatically",
+      "Replace the motherboard battery",
+      "Set the selector to match the supply voltage",
+      "Connect the monitor first"
+    ],
+    "answer": 2,
+    "rationale": "The selector setting must match the input source; the wrong setting can damage the power supply or equipment."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Output 3.3V vs. 5V vs. 12V",
+    "question": "A technician checks a PSU for a graphics card and motherboard with different power requirements. What must be confirmed?",
+    "choices": [
+      "Only the PSU's exterior dimensions",
+      "Only the number of SATA data ports",
+      "Whether the case supports Wi-Fi",
+      "Required voltage rails, connectors, and current capacity"
+    ],
+    "answer": 3,
+    "rationale": "Components depend on specific PSU rails and connectors, and each rail must provide adequate current."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 20+4 pin motherboard connector",
+    "question": "A motherboard has a 24-pin power socket and the PSU cable is split into 20-pin and 4-pin sections. How should it be connected?",
+    "choices": [
+      "Plug only the 4-pin section into the 24-pin socket",
+      "Join the sections into the keyed 24-pin connector and latch it without force",
+      "Use a SATA power adapter instead",
+      "Leave the 4-pin section loose and offset the 20-pin plug"
+    ],
+    "answer": 1,
+    "rationale": "The 20+4 design combines into a standard 24-pin motherboard plug that should align with the key and latch."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Redundant power supply",
+    "question": "A small server must remain available if one PSU fails. Which setup provides that protection?",
+    "choices": [
+      "A single higher-wattage PSU only",
+      "Two power cables connected to the same PSU",
+      "Redundant PSUs connected to separate power sources where possible",
+      "A larger CPU heatsink"
+    ],
+    "answer": 2,
+    "rationale": "Redundant units can keep service running after a PSU failure, and separate sources reduce shared power failure risk."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Modular power supply",
+    "question": "A modular PSU leaves unused cables in the box. A technician finds spare modular cables from another PSU that appear to fit. What is safest?",
+    "choices": [
+      "Mix cables if their plugs fit",
+      "Cut and splice the spare cable",
+      "Use only cables supplied for that PSU model",
+      "Use motherboard fan cables instead"
+    ],
+    "answer": 2,
+    "rationale": "Modular PSU pinouts can differ even when plugs fit, so only the PSU's specified cables should be used."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Wattage rating",
+    "question": "A system builder adds a high-draw graphics card and wants to reuse an old PSU. Which rating matters most for capacity planning?",
+    "choices": [
+      "Number of PSU screws",
+      "Available wattage with headroom for component and transient demand",
+      "Efficiency badge alone",
+      "Length of the power cord"
+    ],
+    "answer": 1,
+    "rationale": "The PSU must meet total component demand and handle short transient loads with suitable capacity margin."
+  },
+  {
+    "id": "3.6",
+    "title": "3.6 Energy efficiency",
+    "question": "An office compares two PSUs with the same capacity and build quality. One converts more wall power into usable component power. What benefit does that provide?",
+    "choices": [
+      "Less wasted power becomes heat",
+      "It guarantees higher output voltage",
+      "It removes the need for cooling fans",
+      "It makes any wattage adequate"
+    ],
+    "answer": 0,
+    "rationale": "Higher efficiency reduces conversion losses and heat, while capacity and quality still need to fit the system."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Properly unbox device and consider set-up location",
+    "question": "A technician is unboxing a desktop for a small equipment closet. What location best supports reliable operation?",
+    "choices": [
+      "Carpeted floor beneath a heater",
+      "Sealed cabinet packed against the walls",
+      "Stable surface with safe power, ventilation, and service clearance",
+      "Window ledge exposed to direct sun"
+    ],
+    "answer": 2,
+    "rationale": "A stable location with ventilation and safe power helps prevent physical damage and overheating."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Use appropriate drivers for a given operating system",
+    "question": "A printer works on one computer, but after an OS upgrade it loses duplex and tray options. What should be installed?",
+    "choices": [
+      "Any driver with a similar printer name",
+      "A motherboard firmware update",
+      "A generic network adapter driver",
+      "A driver intended for that printer and operating system"
+    ],
+    "answer": 3,
+    "rationale": "Device-specific drivers built for the OS expose the correct supported features and avoid incompatible behavior."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Use appropriate drivers for a given operating system / Printer Control Language (PCL) vs. postscript",
+    "question": "A business printer supports both PCL and PostScript. A layout-heavy document prints differently using the current driver. What should be checked?",
+    "choices": [
+      "Whether the selected driver language matches the printer and workflow",
+      "Whether the printer is connected to a USB hub",
+      "Whether the display uses landscape orientation",
+      "Whether the workstation has a sound card"
+    ],
+    "answer": 0,
+    "rationale": "PCL and PostScript interpret page descriptions differently, so a supported driver language can resolve formatting differences."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Firmware",
+    "question": "A multifunction printer vendor publishes a firmware update that fixes a security issue. What is the safest update approach?",
+    "choices": [
+      "Install firmware from an unrelated model",
+      "Follow the vendor's approved update process and compatibility guidance",
+      "Interrupt power during installation",
+      "Disable all printer logging permanently"
+    ],
+    "answer": 1,
+    "rationale": "Vendor-approved updates and release guidance reduce security exposure while avoiding unsupported firmware changes."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Device connectivity",
+    "question": "A department needs to place a printer away from desks and share it reliably. Which connection choice best supports predictable centralized access?",
+    "choices": [
+      "A direct USB cable to one user's workstation",
+      "An unsecured guest wireless network",
+      "Ethernet with managed addressing and access controls",
+      "Bluetooth pairing to every employee"
+    ],
+    "answer": 2,
+    "rationale": "Ethernet supports stable shared reachability; managed addressing and access rules help make the service predictable."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Device connectivity / USB",
+    "question": "A printer connected by USB to one workstation is visible only to that computer. What does USB provide in this setup?",
+    "choices": [
+      "A direct local connection to its host",
+      "Automatic access for every network user",
+      "A secure print-release queue",
+      "A routed connection across VLANs"
+    ],
+    "answer": 0,
+    "rationale": "USB connects the nearby device to its host; network sharing requires additional configuration or a network connection."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Device connectivity / Ethernet",
+    "question": "A network printer has an Ethernet link light but users cannot reach its queue after a network change. What should be checked?",
+    "choices": [
+      "VLAN placement, IP configuration, and access controls",
+      "Ink cartridge color only",
+      "ADF page capacity",
+      "Paper orientation"
+    ],
+    "answer": 0,
+    "rationale": "A physical link does not guarantee network reachability; VLAN, addressing, and access policy must also be correct."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Device connectivity / Wireless",
+    "question": "A printer must be placed where Ethernet is unavailable, and staff can connect it to a secured office WLAN. What tradeoff should they expect?",
+    "choices": [
+      "Guaranteed lower latency than Ethernet",
+      "Flexible placement with dependence on signal quality and secure Wi-Fi configuration",
+      "No need for access controls",
+      "Direct sharing with all nearby devices"
+    ],
+    "answer": 1,
+    "rationale": "Wireless improves placement flexibility, but signal quality and Wi-Fi security affect reliability and access."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Public/shared devices",
+    "question": "A public library printer handles confidential forms and is accessible to many visitors. Which control best reduces exposure?",
+    "choices": [
+      "Restrict administration and require protected release of sensitive jobs",
+      "Allow all visitors to change settings",
+      "Store every job indefinitely",
+      "Use the same administrator password on the public display"
+    ],
+    "answer": 0,
+    "rationale": "Limiting configuration access and protecting job release reduces the risk of unauthorized changes and document exposure."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Public/shared devices / Print server",
+    "question": "A company has many users and wants consistent printer queues and centrally managed drivers. What service best fits?",
+    "choices": [
+      "USB hub",
+      "DHCP relay",
+      "Wireless access point",
+      "Print server"
+    ],
+    "answer": 3,
+    "rationale": "A print server centralizes queues, drivers, and access management, though administrators must maintain the service."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Configuration settings",
+    "question": "A printer repeatedly selects the wrong paper despite having the correct size loaded. Where should the technician compare settings?",
+    "choices": [
+      "BIOS setup password and boot password",
+      "CPU socket and chipset",
+      "Network card speed and duplex",
+      "Driver configuration and physical printer settings"
+    ],
+    "answer": 3,
+    "rationale": "The driver and device must agree on paper and output settings for the printer to select the intended media."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Configuration settings / Orientation",
+    "question": "A report contains a wide table that gets clipped when printed with standard vertical pages. Which setting should be changed?",
+    "choices": [
+      "Economy quality",
+      "Manual feed",
+      "Landscape orientation",
+      "Secure release"
+    ],
+    "answer": 2,
+    "rationale": "Landscape orientation provides a wider page layout for content designed to span horizontally."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Configuration settings / Tray settings",
+    "question": "A print job requests letterhead, but the printer pulls plain paper from the main tray. What should be configured?",
+    "choices": [
+      "Printer audit log retention",
+      "USB boot permissions",
+      "CPU fan profile",
+      "Paper size and type mapping for the driver and physical tray"
+    ],
+    "answer": 3,
+    "rationale": "The driver and printer tray settings need matching media size and type so the job selects the correct source."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Configuration settings / Quality",
+    "question": "An employee needs quick internal copies and does not need fine image detail. Which print setting is suitable?",
+    "choices": [
+      "Draft or economy quality",
+      "Maximum photo quality",
+      "Two-sided booklet layout",
+      "Secure release only"
+    ],
+    "answer": 0,
+    "rationale": "Draft or economy mode reduces detail and often saves ink or toner when presentation quality is unnecessary."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Security",
+    "question": "A network printer has an old firmware version and an unused remote management service enabled. What is the best security maintenance?",
+    "choices": [
+      "Expose management publicly for convenience",
+      "Update supported firmware, restrict management, and disable unused services",
+      "Keep default credentials to simplify support",
+      "Turn off audit logs and access controls"
+    ],
+    "answer": 1,
+    "rationale": "Current firmware and limited management exposure reduce common printer attack surfaces and unauthorized access."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Security / Badging",
+    "question": "A clinic wants staff to release sensitive print jobs at the device using employee credentials. Which method directly supports this?",
+    "choices": [
+      "Open guest printing",
+      "Permanent job storage",
+      "A public scan-to-email address",
+      "Badging with an enrolled identity credential"
+    ],
+    "answer": 3,
+    "rationale": "Badging ties release or access to an enrolled identity, while enrollment and fallback access need protection."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Security / Audit logs",
+    "question": "A technician needs to investigate who changed a printer's network configuration last week. Which data source is most useful?",
+    "choices": [
+      "Printer audit logs",
+      "Paper tray labels",
+      "Toner cartridge counter only",
+      "Desktop wallpaper history"
+    ],
+    "answer": 0,
+    "rationale": "Audit logs can record administrative changes and events, especially when time settings and log access are controlled."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Security / Secured prints",
+    "question": "An attorney sends a confidential document to a shared printer and wants to avoid it sitting unattended in the output tray. What feature helps?",
+    "choices": [
+      "Secure print released after user authentication",
+      "Automatic duplex",
+      "High-resolution mode",
+      "Printer sleep timer"
+    ],
+    "answer": 0,
+    "rationale": "Secure print holds the job until the user authenticates at the device, reducing exposure in the output area."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Network scan services",
+    "question": "A scanner sends client records to a shared folder. Which configuration best protects that workflow?",
+    "choices": [
+      "Allow anonymous access to the folder",
+      "Authenticate the service and limit destination permissions, using encrypted transport when available",
+      "Store the folder credentials in a public note",
+      "Send every scan to an open guest share"
+    ],
+    "answer": 1,
+    "rationale": "Authentication, least-privilege permissions, and encrypted transport protect network scan destinations."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Network scan services / Email",
+    "question": "A department scans documents to email through a service account. What should an administrator configure carefully?",
+    "choices": [
+      "Protected mail credentials and an approved recipient policy",
+      "An unrestricted sender account with no password",
+      "A public mailbox password shared with visitors",
+      "A different paper tray for each recipient"
+    ],
+    "answer": 0,
+    "rationale": "Email scanning relies on configured mail credentials and sender identity, and recipient limits help control disclosure."
+  },
+  {
+    "id": "3.7",
+    "title": "3.7 Automatic document feeder (ADF)/flatbed scanner",
+    "question": "A records office must digitize bound books and stacks of loose pages. Which scanner features fit both tasks?",
+    "choices": [
+      "ADF for books and flatbed for every stack",
+      "Thermal feed for books and laser feed for stacks",
+      "Duplex printing for books and email scanning for stacks",
+      "Flatbed for books and ADF for multi-page stacks"
+    ],
+    "answer": 3,
+    "rationale": "A flatbed accommodates bound material, while an ADF automatically feeds multiple loose pages."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Laser",
+    "question": "A print room needs fast text output in high volume, and the organization accepts toner-based supplies. Which printer technology fits?",
+    "choices": [
+      "Laser",
+      "Inkjet",
+      "Thermal",
+      "Impact"
+    ],
+    "answer": 0,
+    "rationale": "Laser printers use toner and a heated fuser, which suits fast, high-volume text output."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Laser / Maintenance: Replace toner, apply maintenance kit, calibrate, and clean",
+    "question": "A laser printer's service alert appears after the specified page count, and streaking persists after toner replacement. What maintenance is appropriate?",
+    "choices": [
+      "Follow model guidance for cleaning, calibration, or maintenance-kit service",
+      "Replace the inkjet printhead",
+      "Load thermal paper",
+      "Change the network VLAN"
+    ],
+    "answer": 0,
+    "rationale": "Laser maintenance includes more than toner, and the model's service guidance determines whether cleaning, calibration, or a kit is due."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Inkjet",
+    "question": "A small studio prints occasional colorful photo proofs and prioritizes image quality over per-page cost. Which printer type fits?",
+    "choices": [
+      "Laser",
+      "Inkjet",
+      "Impact",
+      "Thermal receipt"
+    ],
+    "answer": 1,
+    "rationale": "Inkjet printers handle color imagery well, though their ink cost per page can exceed other technologies."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Inkjet / Ink cartridge, printhead, roller, and feeder",
+    "question": "An inkjet has full cartridges, but printed pages remain blank and the paper feeds correctly. Which component should be inspected?",
+    "choices": [
+      "Printhead and ink delivery path",
+      "Laser fuser",
+      "Thermal heating element",
+      "Network interface card"
+    ],
+    "answer": 0,
+    "rationale": "The printhead delivers liquid ink, so a blocked or failed head can cause blank output despite full cartridges."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Inkjet / Maintenance: Clean printheads, replace cartridges, calibrate, and clear jams",
+    "question": "An inkjet produces faded lines after sitting unused, and a test page shows misalignment. What routine should be used?",
+    "choices": [
+      "Replace the laser fuser and calibrate toner",
+      "Change the thermal paper roll",
+      "Clean and align printheads, then check cartridges and clear any jams",
+      "Update the print server's VLAN"
+    ],
+    "answer": 2,
+    "rationale": "Cleaning and alignment address clogged or misaligned ink delivery, while cartridge and jam checks cover related causes."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Thermal / Feed assembly",
+    "question": "A thermal label printer advances labels unevenly, although the print is dark and clear. What should be inspected first?",
+    "choices": [
+      "Paper loading, guides, and debris in the feed assembly",
+      "Laser toner level",
+      "Inkjet cartridge chip",
+      "Sound card connection"
+    ],
+    "answer": 0,
+    "rationale": "The thermal feed assembly moves the media, and loading, guide alignment, or debris can cause uneven movement."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Thermal / Special thermal paper",
+    "question": "A technician loads ordinary office paper into a direct thermal printer, but no image appears. What is the likely issue?",
+    "choices": [
+      "The printer requires a laser toner cartridge",
+      "The paper must be connected to the network",
+      "The printer needs an inkjet printhead",
+      "The printer requires heat-sensitive thermal paper"
+    ],
+    "answer": 3,
+    "rationale": "Direct thermal printing forms an image by heating specially treated paper, so ordinary paper will not react as intended."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Thermal / Maintenance: Replace paper, clean heating element, and remove debris",
+    "question": "A thermal receipt printer leaves blank bands, and small paper debris is visible near the printhead. What maintenance is appropriate?",
+    "choices": [
+      "Replace the ribbon and impact printhead",
+      "Refill the laser toner and fuser",
+      "Replace exhausted paper and clean the heating element and feed path as specified",
+      "Align the scanner's flatbed glass"
+    ],
+    "answer": 2,
+    "rationale": "Debris and depleted or unsuitable paper can disrupt thermal transfer, so use the specified cleaning and paper procedure."
+  },
+  {
+    "id": "3.8",
+    "title": "3.8 Impact / Maintenance: Replace ribbon, printhead, and paper",
+    "question": "An impact printer produces faint text and pages feed at an angle. What should the technician inspect?",
+    "choices": [
+      "Thermal paper sensitivity and heating element",
+      "Laser fuser temperature and toner",
+      "Ribbon condition, printhead wear, and paper alignment",
+      "Ink cartridge and printhead cleaning"
+    ],
+    "answer": 2,
+    "rationale": "A worn ribbon or printhead can fade output, while paper path alignment helps correct skew."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Purpose of virtual machines",
+    "question": "A developer needs to run a separate operating system for an isolated project without buying another computer. What is a virtual machine useful for?",
+    "choices": [
+      "Replacing all host security controls",
+      "Providing unlimited CPU and memory",
+      "Running a guest system on shared host hardware with isolation and snapshots",
+      "Connecting a printer directly to the internet"
+    ],
+    "answer": 2,
+    "rationale": "A VM provides a separate guest environment on shared hardware and can support snapshots, while still consuming host resources."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Purpose of virtual machines / Sandbox",
+    "question": "A security analyst needs to examine an unknown but potentially harmful document in a controlled environment. What is the safest VM practice?",
+    "choices": [
+      "Use a contained sandbox VM and reset or discard it afterward",
+      "Mount all host folders with write access",
+      "Share unrestricted network access with production systems",
+      "Disable host protections before opening the file"
+    ],
+    "answer": 0,
+    "rationale": "A sandbox can limit exposure, but isolation is not absolute, so containment and reset after analysis matter."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Purpose of virtual machines / Test development",
+    "question": "A software team needs repeatable test machines and a quick way to return to a clean state after experiments. What VM feature helps?",
+    "choices": [
+      "A larger desktop monitor",
+      "Snapshots of a known clean environment",
+      "A printer's audit log",
+      "A second wireless adapter"
+    ],
+    "answer": 1,
+    "rationale": "Snapshots let the team restore a repeatable VM state without rebuilding a physical test system each time."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Purpose of virtual machines / Application virtualization / Legacy software/OS",
+    "question": "A company needs to run a legacy operating system for one application that cannot be upgraded. What is a safer deployment choice?",
+    "choices": [
+      "Install it directly on an internet-facing server",
+      "Disable host patching to avoid conflicts",
+      "Share all host credentials with the guest",
+      "Run it in a restricted VM and retain host protections"
+    ],
+    "answer": 3,
+    "rationale": "A VM can isolate the legacy OS, while restricted networking and supported host controls reduce exposure."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Requirements",
+    "question": "A host has limited memory and a team plans to run several desktop VMs. What should be included in sizing?",
+    "choices": [
+      "Only the number of guest desktop icons",
+      "CPU, memory, storage, network, and licensing for guests and host",
+      "Only the monitor's refresh rate",
+      "Only the case fan count"
+    ],
+    "answer": 1,
+    "rationale": "VM capacity depends on multiple resources, and allocations must leave enough capacity for the host."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Requirements / Security",
+    "question": "A developer assumes a VM is secure because it is isolated from other guests. Which security plan is appropriate?",
+    "choices": [
+      "Patch only the guest and publish its admin password",
+      "Patch host and guest, control access, and protect snapshots",
+      "Disable isolation to simplify file access",
+      "Keep snapshots indefinitely without access limits"
+    ],
+    "answer": 1,
+    "rationale": "VMs still depend on host security and access controls, and snapshots may contain sensitive system state."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Desktop virtualization",
+    "question": "A company wants users to access the same managed desktop from different endpoint devices. What model fits?",
+    "choices": [
+      "Local-only desktop installation",
+      "Desktop virtualization",
+      "Printer server virtualization",
+      "USB device redirection only"
+    ],
+    "answer": 1,
+    "rationale": "Desktop virtualization separates the user environment from the endpoint and enables centralized delivery, subject to service availability."
+  },
+  {
+    "id": "4.1",
+    "title": "4.1 Hypervisors",
+    "question": "A team compares one virtualization platform installed directly on server hardware with another that runs inside a host operating system. What component is being compared?",
+    "choices": [
+      "Guest wallpaper",
+      "Virtual disk file extension",
+      "Network cable category",
+      "Hypervisor type"
+    ],
+    "answer": 3,
+    "rationale": "A hypervisor manages guest execution and resources; its type describes whether it runs on hardware or atop a host OS."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Common cloud models",
+    "question": "A procurement team needs to distinguish shared versus dedicated cloud environments from provider-managed service layers. How should they classify these terms?",
+    "choices": [
+      "Public, private, and hybrid describe deployment; IaaS, PaaS, and SaaS describe service models",
+      "IaaS and SaaS describe deployment; public and private describe service models",
+      "All six terms describe storage tiers",
+      "Hybrid and PaaS both mean one dedicated server"
+    ],
+    "answer": 0,
+    "rationale": "Deployment models describe who shares or controls the environment, while service models describe how much the provider manages."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Common cloud models / Private cloud",
+    "question": "A research organization requires cloud infrastructure dedicated to its use, and it may host the environment internally or through a provider. Which model fits?",
+    "choices": [
+      "Public cloud",
+      "Hybrid cloud",
+      "Private cloud",
+      "Community Wi-Fi"
+    ],
+    "answer": 2,
+    "rationale": "A private cloud serves one organization and can be internally or provider hosted, often with added management costs."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Common cloud models / Public cloud",
+    "question": "A startup wants provider-operated cloud services on shared infrastructure, with capacity billed to its account. Which deployment model is this?",
+    "choices": [
+      "Private cloud",
+      "Hybrid cloud",
+      "Local desktop virtualization",
+      "Public cloud"
+    ],
+    "answer": 3,
+    "rationale": "Public cloud services run on provider-operated shared infrastructure, while each tenant must still configure access and isolation correctly."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Common cloud models / Hybrid cloud",
+    "question": "A company keeps sensitive workloads in its own data center and connects them to services from a public cloud. Which model describes this?",
+    "choices": [
+      "Hybrid cloud",
+      "Private cloud only",
+      "Public cloud only",
+      "Desktop virtualization"
+    ],
+    "answer": 0,
+    "rationale": "Hybrid cloud integrates distinct environments, so identity and connectivity need consistent controls across them."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Common cloud models / Infrastructure as a service (IaaS)",
+    "question": "A team rents virtual machines, block storage, and network components from a cloud provider, then installs and manages its own guest OS. Which service model is this?",
+    "choices": [
+      "Platform as a service",
+      "Software as a service",
+      "Private cloud deployment",
+      "Infrastructure as a service"
+    ],
+    "answer": 3,
+    "rationale": "IaaS supplies virtual compute, storage, and networking, while the customer manages the guest operating system and applications."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Cloud characteristics",
+    "question": "A team moves a variable web workload to a cloud platform and wants capacity to rise during enrollment peaks, then fall afterward. Which cloud characteristic directly supports this?",
+    "choices": [
+      "Metering",
+      "Multitenancy",
+      "Elasticity",
+      "Synchronization"
+    ],
+    "answer": 2,
+    "rationale": "Elasticity adjusts resources with demand, matching the team's need to scale up and back down."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Cloud characteristics / Shared resources vs. dedicated resources",
+    "question": "A clinic requires compute hardware reserved for its workloads instead of sharing physical hosts, while keeping tenant data isolated. Which resource model should it request?",
+    "choices": [
+      "Shared resources",
+      "Metered utilization",
+      "Elasticity",
+      "Dedicated resources"
+    ],
+    "answer": 3,
+    "rationale": "Dedicated resources reserve underlying capacity for one customer, while shared resources use common physical infrastructure."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Cloud characteristics / Metered utilization / Ingress/egress",
+    "question": "A company receives a cloud bill with separate charges for outbound transfers, and wants to estimate those costs. Which traffic should it measure?",
+    "choices": [
+      "Ingress",
+      "Synchronization",
+      "Egress",
+      "Availability"
+    ],
+    "answer": 2,
+    "rationale": "Egress is data leaving the cloud service, which the provider may price separately from incoming traffic, so tracking outbound volume supports a realistic budget."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Cloud characteristics / Elasticity",
+    "question": "A ticketing site sees a sudden demand spike and needs extra instances automatically, then wants them removed when demand drops. Which feature fits?",
+    "choices": [
+      "Availability",
+      "Multitenancy",
+      "Elasticity",
+      "Metering"
+    ],
+    "answer": 2,
+    "rationale": "Elasticity expands and contracts resources as demand changes, so capacity follows the ticketing workload while limiting idle capacity costs."
+  },
+  {
+    "id": "4.2",
+    "title": "4.2 Cloud characteristics / Availability",
+    "question": "A service contract promises uptime, but a regional outage still affects users. Which planning measure best addresses that risk?",
+    "choices": [
+      "Metered billing",
+      "Tenant isolation",
+      "Redundancy and recovery",
+      "Capacity elasticity"
+    ],
+    "answer": 2,
+    "rationale": "Redundancy and recovery prepare service paths for outages that an availability SLA cannot prevent, especially when an entire region is unavailable."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms",
+    "question": "A laptop issue could stem from software or hardware, and the technician has several safe checks available. What should guide the first diagnostic step?",
+    "choices": [
+      "Purchase date",
+      "Device color",
+      "User seniority",
+      "Observable symptoms"
+    ],
+    "answer": 3,
+    "rationale": "Observable symptoms narrow likely fault areas and help prioritize diagnostics before replacing parts."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Proprietary crash screens",
+    "question": "A workstation stops at a vendor-specific blue diagnostic screen showing code E17, unlike the standard operating-system stop screen. What should the technician do first?",
+    "choices": [
+      "Record the code and check vendor documentation",
+      "Reinstall the operating system",
+      "Replace the motherboard immediately",
+      "Treat E17 as a universal stop code"
+    ],
+    "answer": 0,
+    "rationale": "The proprietary code is a vendor clue, so recording it and checking that vendor's guidance avoids guessing."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Blank screen",
+    "question": "A desktop appears blank, but its power light is on and fans spin. What should the technician check first?",
+    "choices": [
+      "Replace the power supply",
+      "Reinstall the operating system",
+      "Monitor power, input, and cable",
+      "Replace the processor"
+    ],
+    "answer": 2,
+    "rationale": "The system shows signs of startup, so checking the external display path distinguishes a blank screen from no power."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / No power",
+    "question": "A desktop shows no lights, fan movement, or startup sound. Which initial check best fits this symptom?",
+    "choices": [
+      "Check outlet, cable, and PSU switch",
+      "Change monitor input",
+      "Replace the display panel",
+      "Reinstall the operating system"
+    ],
+    "answer": 0,
+    "rationale": "No signs of startup point first to the external power path and PSU switch."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Sluggish performance",
+    "question": "A user's computer responds slowly during a video call, but no hardware error appears. What should the technician compare first?",
+    "choices": [
+      "CPU, memory, and disk use",
+      "Monitor refresh rate",
+      "Keyboard layout",
+      "Printer queue length"
+    ],
+    "answer": 0,
+    "rationale": "Resource use can reveal saturation or background activity, which may cause slowness without a failed part."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Overheating",
+    "question": "A laptop becomes unusually hot on a blanket, while its vents are covered. What is the safest first response?",
+    "choices": [
+      "Increase processor voltage",
+      "Keep using it to reproduce the issue",
+      "Move it to a clear surface and check airflow",
+      "Disable thermal warnings"
+    ],
+    "answer": 2,
+    "rationale": "The covered vents restrict airflow, so clearing them addresses the likely cause safely."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Burning smell",
+    "question": "A desktop emits a burning smell near the power supply during use. What should the user do?",
+    "choices": [
+      "Restart to check whether the smell returns",
+      "Run a stress test",
+      "Open the power supply enclosure",
+      "Shut it down and disconnect power if safe"
+    ],
+    "answer": 3,
+    "rationale": "A burning smell can indicate electrical failure, so the device should stop operating pending inspection."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Random shutdown",
+    "question": "A workstation powers off during graphics workloads, but shuts down normally at idle. Which areas should be reviewed first?",
+    "choices": [
+      "Display color profile",
+      "Keyboard firmware",
+      "Cooling and power stability",
+      "Print spooler settings"
+    ],
+    "answer": 2,
+    "rationale": "Load-dependent shutdown can reflect heat or unstable power, making cooling and power the relevant first checks."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Unusual noise",
+    "question": "A desktop makes a new grinding sound from its hard drive bay, and files are still accessible. What is the prudent response?",
+    "choices": [
+      "Minimize use and protect data before service",
+      "Run repeated disk benchmarks",
+      "Keep saving files to test it",
+      "Ignore it if boot still works"
+    ],
+    "answer": 0,
+    "rationale": "Grinding can signal mechanical drive damage, and further use may worsen it or risk data loss."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Capacitor swelling",
+    "question": "A technician sees a visibly bulging capacitor on a motherboard during inspection. What does this indicate?",
+    "choices": [
+      "Normal board aging with no action",
+      "A depleted CMOS battery only",
+      "Component failure requiring qualified service",
+      "A software driver conflict"
+    ],
+    "answer": 2,
+    "rationale": "Swollen capacitors are visible evidence of failure, so the board needs replacement or qualified service."
+  },
+  {
+    "id": "5.1",
+    "title": "5.1 Common symptoms / Inaccurate system date/time",
+    "question": "A PC loses its date and time after unplugging, but retains them while connected to power. What is the likely cause?",
+    "choices": [
+      "Bad monitor cable",
+      "Failed system fan",
+      "Incorrect display resolution",
+      "Depleted CMOS battery"
+    ],
+    "answer": 3,
+    "rationale": "A clock that resets after power loss commonly points to a depleted CMOS battery."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms",
+    "question": "A storage device is slow and has logged several errors, but its indicator light still blinks normally. What should the technician do before naming a failed part?",
+    "choices": [
+      "Correlate errors, performance, and device status",
+      "Assume the LED confirms a healthy drive",
+      "Format the device immediately",
+      "Replace the memory modules"
+    ],
+    "answer": 0,
+    "rationale": "Storage symptoms need corroboration, because one indicator light cannot establish drive health."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Light-emitting diode (LED) status indicators",
+    "question": "A drive activity LED flashes during file copies and pauses when idle. What can the technician safely infer?",
+    "choices": [
+      "The drive has no media errors",
+      "The drive is active according to its indicator",
+      "The drive is certain to fail",
+      "The drive has a specific bad sector"
+    ],
+    "answer": 1,
+    "rationale": "The LED reports activity or a vendor-defined state, but cannot alone confirm health or a particular fault."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Grinding noises",
+    "question": "A mechanical drive begins grinding, and the user has no current backup. What is the safest next step?",
+    "choices": [
+      "Continue normal work until it fails",
+      "Run a defragmentation pass",
+      "Repeatedly reboot to test detection",
+      "Minimize use and protect data through approved recovery"
+    ],
+    "answer": 3,
+    "rationale": "Grinding can mean imminent mechanical failure, so unnecessary use should stop while data is protected."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Clicking sounds",
+    "question": "A mechanical drive repeatedly clicks and disappears from the operating system. What should the technician prioritize?",
+    "choices": [
+      "Stop writes and protect the data",
+      "Run a full write test",
+      "Repartition the drive",
+      "Continue copying files to it"
+    ],
+    "answer": 0,
+    "rationale": "Persistent clicking with device loss suggests failure, and additional writes can reduce recovery chances."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Bootable device not found",
+    "question": "A PC reports no bootable device, but its data drive appears in firmware. What should be checked before reinstalling the OS?",
+    "choices": [
+      "Printer driver version",
+      "Screen brightness",
+      "Boot order and selected device",
+      "Wireless password"
+    ],
+    "answer": 2,
+    "rationale": "If firmware detects the drive, checking boot selection can resolve the error without risking an unnecessary reinstall."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Data loss/corruption",
+    "question": "A user notices newly corrupted files on a drive that may be failing. What should happen before repair attempts?",
+    "choices": [
+      "Run repeated filesystem repairs immediately",
+      "Fill remaining free space with copies",
+      "Stop unnecessary writes and preserve recoverable data",
+      "Delete the affected folders"
+    ],
+    "answer": 2,
+    "rationale": "Preserving data before repair limits writes that could overwrite recoverable information."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Self-monitoring and Reporting Technology (S.M.A.R.T.) failure",
+    "question": "A drive reports a S.M.A.R.T. failure warning but still opens files. What is the best response?",
+    "choices": [
+      "Dismiss it because access still works",
+      "Back up important data and plan replacement",
+      "Run a secure erase",
+      "Wait for the drive to become unreadable"
+    ],
+    "answer": 1,
+    "rationale": "A S.M.A.R.T. failure indicates elevated risk, and current access does not prove future reliability."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Extended read/write times",
+    "question": "A shared storage volume has longer read times today, but there are no reported media errors. Which comparison is most useful?",
+    "choices": [
+      "Assume the drive has failed",
+      "Compare workload contention and error reports",
+      "Replace all storage cables",
+      "Reinstall the storage operating system"
+    ],
+    "answer": 1,
+    "rationale": "Slow reads can reflect contention or connectivity as well as failing media, so workload and errors add context."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Low performance input/output operations per second (IOPS)",
+    "question": "A database with many small requests slows down, although its storage bandwidth test looks normal. Which metric may explain the difference?",
+    "choices": [
+      "Total drive capacity",
+      "Network link speed",
+      "Input/output operations per second",
+      "Display refresh rate"
+    ],
+    "answer": 2,
+    "rationale": "Many small requests depend on IOPS, so normal bandwidth does not rule out an operations-per-second bottleneck."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Missing drives in OS",
+    "question": "A secondary drive is absent in the operating system, but firmware detects it. What should be compared next?",
+    "choices": [
+      "Monitor input and refresh rate",
+      "Battery charge and health",
+      "Printer tray settings",
+      "OS device management and controller configuration"
+    ],
+    "answer": 3,
+    "rationale": "Firmware detection suggests the physical drive is present, so OS driver, partition, mount, or controller settings need checking."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Array missing",
+    "question": "A RAID controller reports an array missing after maintenance, and the disks remain present. What should the technician avoid?",
+    "choices": [
+      "Recording the alert and member status",
+      "Reviewing the approved recovery plan",
+      "Checking vendor documentation",
+      "Creating or initializing a replacement array"
+    ],
+    "answer": 3,
+    "rationale": "Initialization can overwrite recoverable array metadata, so the existing configuration should be preserved."
+  },
+  {
+    "id": "5.2",
+    "title": "5.2 Common symptoms / Audible alarms",
+    "question": "A server chassis sounds an alarm, but no warning message is visible on the monitor. Where should the technician identify its meaning?",
+    "choices": [
+      "Operating system wallpaper",
+      "Keyboard layout menu",
+      "Vendor status panel or management interface",
+      "Printer driver window"
+    ],
+    "answer": 2,
+    "rationale": "Audible alarms map to vendor-defined conditions, which are identified in the chassis status or management interface."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms",
+    "question": "A display problem persists, and the technician needs to determine whether the source or monitor is faulty. What comparison helps most?",
+    "choices": [
+      "Change the computer hostname",
+      "Test a known-good source or display",
+      "Replace the keyboard",
+      "Update printer firmware"
+    ],
+    "answer": 1,
+    "rationale": "Swapping in a known-good source or display isolates which part of the signal path carries the fault."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Incorrect input source",
+    "question": "A monitor shows a no-signal message, and the cable is connected to HDMI 2 while HDMI 1 is selected. What should be tried first?",
+    "choices": [
+      "Replace the graphics card",
+      "Reinstall the display driver",
+      "Select HDMI 2 as the input",
+      "Replace the monitor panel"
+    ],
+    "answer": 2,
+    "rationale": "The monitor is listening to the wrong input, so selecting the connected port is the direct fix."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Physical cabling issues",
+    "question": "A monitor flickers whenever its cable is touched, but remains stable with another cable. What does this suggest?",
+    "choices": [
+      "The original cable or connector is faulty",
+      "The panel has permanent burn-in",
+      "The graphics driver is corrupt",
+      "The monitor's power supply is undersized"
+    ],
+    "answer": 0,
+    "rationale": "Stability with a known-good cable isolates the problem to the original cable or its connection."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Burnt-out bulb",
+    "question": "A projector powers on and menus appear, but the image is very dim and the lamp warning is lit. What is the likely issue?",
+    "choices": [
+      "A worn projector lamp",
+      "An incorrect computer resolution",
+      "A muted audio output",
+      "A loose Ethernet connection"
+    ],
+    "answer": 0,
+    "rationale": "The lamp warning with a dim projection points to bulb wear, which should be handled using the model's procedure."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Display burn-in",
+    "question": "A logo remains faintly visible after changing content on a display, even after a long interval. What is this symptom called?",
+    "choices": [
+      "Display burn-in",
+      "Incorrect input source",
+      "Refresh-rate mismatch",
+      "Loose video cabling"
+    ],
+    "answer": 0,
+    "rationale": "A persistent mark that remains after varied content and time is consistent with burn-in."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Flashing screen",
+    "question": "A monitor flashes only at a custom refresh rate, but works steadily at its supported default. What should be adjusted?",
+    "choices": [
+      "Replace the screen immediately",
+      "Raise the monitor brightness",
+      "Use a supported refresh rate",
+      "Change the system date"
+    ],
+    "answer": 2,
+    "rationale": "The supported rate removes the flashing, pointing to a refresh-rate mismatch rather than a failed panel."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Incorrect color display",
+    "question": "A display has a green tint with one cable and source, while a test pattern looks correct using another cable. What is likely?",
+    "choices": [
+      "A failed operating system",
+      "Low projector lamp life",
+      "Incorrect speaker selection",
+      "A cable or signal-channel fault"
+    ],
+    "answer": 3,
+    "rationale": "A correct pattern with another cable implicates the original signal path rather than the panel."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Audio issues",
+    "question": "A headset plays sound, but desktop speakers remain silent. What should the user check first?",
+    "choices": [
+      "Active audio output selection",
+      "Monitor resolution",
+      "Printer queue status",
+      "Wireless encryption mode"
+    ],
+    "answer": 0,
+    "rationale": "A working headset shows audio is available, but the system may have selected it instead of the speakers."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Dim image",
+    "question": "A projector image is dim in a brightly lit room, while lamp status is normal and brightness is set low. What should be checked?",
+    "choices": [
+      "Printer fuser temperature",
+      "Brightness mode and ambient light",
+      "Network gateway address",
+      "Hard-drive health"
+    ],
+    "answer": 1,
+    "rationale": "Normal lamp status and low brightness settings suggest checking eco mode and room lighting before replacing the lamp."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Intermittent projector shutdown",
+    "question": "A projector shuts down mid-presentation and displays a temperature warning; its air vents are dusty. What should happen?",
+    "choices": [
+      "Restart it repeatedly while hot",
+      "Cover unused vents",
+      "Increase the lamp power setting",
+      "Let it cool and clear vents per the manual"
+    ],
+    "answer": 3,
+    "rationale": "The temperature warning and dusty vents indicate restricted cooling, so cooling and safe vent cleaning address the clue."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Sizing issues",
+    "question": "A projector image is too large for a screen, but focus is sharp and resolution is correct. Which adjustment is most appropriate?",
+    "choices": [
+      "Adjust zoom or throw distance",
+      "Change display color depth",
+      "Replace the projection lamp",
+      "Change the computer's audio device"
+    ],
+    "answer": 0,
+    "rationale": "Zoom or throw distance controls image size, while resolution changes do not solve the physical fit."
+  },
+  {
+    "id": "5.3",
+    "title": "5.3 Common symptoms / Distorted image",
+    "question": "A projector image is trapezoidal because the unit sits below and to one side of the screen. What is the best correction?",
+    "choices": [
+      "Increase source resolution",
+      "Replace the video cable",
+      "Reduce speaker volume",
+      "Align the projector with the screen"
+    ],
+    "answer": 3,
+    "rationale": "The off-axis placement creates the trapezoid, so physical alignment corrects the geometry before keystone adjustment."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms",
+    "question": "A mobile app fails to sync on one phone, while other apps and devices work. What diagnostic comparison should come first?",
+    "choices": [
+      "Reproduce with that app and a controlled network",
+      "Replace the phone screen",
+      "Factory-reset every device",
+      "Disable all wireless security"
+    ],
+    "answer": 0,
+    "rationale": "A controlled comparison can distinguish an app-specific issue from a device-wide or network-wide fault."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Poor battery health",
+    "question": "A phone battery drains quickly, but battery health is good and one navigation app runs all day in the background. What should be reviewed?",
+    "choices": [
+      "Screen digitizer calibration",
+      "App activity and battery usage",
+      "SIM card contacts",
+      "Camera focus settings"
+    ],
+    "answer": 1,
+    "rationale": "High background activity can mimic poor battery health, so checking per-app usage identifies the drain."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Broken screen",
+    "question": "A tablet has cracked glass, but the image and touch response still work. What should be assessed separately?",
+    "choices": [
+      "Panel and digitizer condition",
+      "Wireless router firmware",
+      "Battery capacity only",
+      "Application permissions"
+    ],
+    "answer": 0,
+    "rationale": "The display image and touch sensing are separate functions, so both panel and digitizer should be assessed."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Improper charging",
+    "question": "A phone charges intermittently with an unapproved cable, but works with the manufacturer's adapter and cable. What is the likely cause?",
+    "choices": [
+      "Failed battery proven by the symptom",
+      "Incompatible or faulty charging accessory",
+      "A damaged screen digitizer",
+      "Incorrect app permissions"
+    ],
+    "answer": 1,
+    "rationale": "A known-good approved accessory charging reliably points to the original adapter or cable rather than the battery."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Poor/no connectivity",
+    "question": "A tablet cannot join one office Wi-Fi network, but connects successfully to a phone hotspot. What should be checked?",
+    "choices": [
+      "The tablet display panel",
+      "Its charging port contacts",
+      "Office network settings and credentials",
+      "The phone's speaker output"
+    ],
+    "answer": 2,
+    "rationale": "Connectivity on another network points to the office configuration or credentials rather than a device-wide radio failure."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Overheating",
+    "question": "A phone overheats at idle, and battery use shows one unfamiliar app constantly active. What should the user do?",
+    "choices": [
+      "Keep charging it under a pillow",
+      "Disable temperature warnings",
+      "Run demanding games to test it",
+      "Review the app with trusted security tools"
+    ],
+    "answer": 3,
+    "rationale": "A persistent background app can cause heat; trusted tools and safe use help identify the cause without stressing the phone."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Digitizer issues",
+    "question": "A tablet displays an image normally, but touch input fails along one edge. Which component function is most directly implicated?",
+    "choices": [
+      "Digitizer sensing",
+      "Backlight brightness",
+      "Wireless radio",
+      "Speaker amplifier"
+    ],
+    "answer": 0,
+    "rationale": "The image remains visible while touch fails in a region, which points to digitizer sensing rather than display output."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Physically damaged ports",
+    "question": "A charging port feels loose and its contacts look bent. What is the safest response?",
+    "choices": [
+      "Force the cable until charging starts",
+      "Stop stressing the connector and arrange inspection",
+      "Scrape the contacts with a pin",
+      "Use a higher-voltage adapter"
+    ],
+    "answer": 1,
+    "rationale": "Bent or loose contacts can worsen with pressure, so the port should be inspected rather than forced."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Malware",
+    "question": "A phone suddenly shows unfamiliar pop-ups and apps after installing a sideloaded package. What should the user do?",
+    "choices": [
+      "Install more unknown cleaners",
+      "Enter banking credentials into pop-ups",
+      "Ignore it if the phone still responds",
+      "Disconnect suspicious access and use trusted security tools"
+    ],
+    "answer": 3,
+    "rationale": "Unwanted apps and pop-ups after an untrusted install suggest malware, so trusted tools and approved recovery steps are appropriate."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Cursor drift/touch calibration",
+    "question": "A tablet pointer drifts only when a magnetic cover is attached, and the screen is smudged. What should be tried?",
+    "choices": [
+      "Replace the display immediately",
+      "Reset the network router",
+      "Remove the accessory and clean the screen",
+      "Replace the charging adapter"
+    ],
+    "answer": 2,
+    "rationale": "Accessory interference and screen contamination can affect touch or cursor behavior, so removing and cleaning are safe first checks."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Unable to install new applications",
+    "question": "A phone cannot install an app, and the store says the device OS version is unsupported. What should be checked?",
+    "choices": [
+      "Battery cycle count",
+      "App compatibility requirements",
+      "Screen color profile",
+      "Printer driver version"
+    ],
+    "answer": 1,
+    "rationale": "The store's compatibility message identifies OS requirements as the issue, before considering a reset."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Stylus does not work",
+    "question": "A stylus does not work, but finger touch works on the tablet. What should be verified?",
+    "choices": [
+      "Display brightness only",
+      "Wireless router channel",
+      "Phone carrier settings",
+      "Stylus compatibility, pairing, battery, and tip"
+    ],
+    "answer": 3,
+    "rationale": "Finger touch does not prove pen digitizer support, so stylus-specific compatibility and setup need checking."
+  },
+  {
+    "id": "5.4",
+    "title": "5.4 Common symptoms / Degraded performance",
+    "question": "A tablet feels slower after storage becomes nearly full, but no component warnings appear. What should be reviewed first?",
+    "choices": [
+      "Replace the digitizer",
+      "Free space and background resource use",
+      "Change the wireless password",
+      "Adjust projector throw distance"
+    ],
+    "answer": 1,
+    "rationale": "Storage pressure and background apps can degrade performance, so reviewing them avoids premature hardware replacement or reset."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms",
+    "question": "Several office users report failed access to the same service, but local printers and file sharing still work. What comparison is useful?",
+    "choices": [
+      "Compare local access with the shared upstream service",
+      "Replace each user's network card",
+      "Change every device's password",
+      "Reinstall all client operating systems"
+    ],
+    "answer": 0,
+    "rationale": "Shared failure with working local services points toward a common upstream path rather than individual client links."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Intermittent wireless connectivity",
+    "question": "A laptop's Wi-Fi drops only in a conference room, while it stays stable near the access point. What should be compared?",
+    "choices": [
+      "Signal and stability by location",
+      "Laptop battery health",
+      "Printer toner level",
+      "Desktop monitor input"
+    ],
+    "answer": 0,
+    "rationale": "Location-dependent drops suggest weak coverage or interference, which a signal comparison can reveal."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Slow network speeds",
+    "question": "A user sees slow transfers to one remote website, but local file transfers are fast. What is a useful next comparison?",
+    "choices": [
+      "Compare local and remote transfers and server behavior",
+      "Replace the switch immediately",
+      "Change monitor refresh rate",
+      "Reinstall the user's keyboard driver"
+    ],
+    "answer": 0,
+    "rationale": "Fast local transfers narrow the issue toward the remote path or server rather than the local link."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Limited connectivity",
+    "question": "A laptop joins Wi-Fi but cannot reach websites; it has an address but no default gateway listed. What should be checked?",
+    "choices": [
+      "Address assignment and gateway configuration",
+      "Monitor input selection",
+      "Printer separation rollers",
+      "Battery health report"
+    ],
+    "answer": 0,
+    "rationale": "A local link exists, but a missing gateway prevents routed access, identifying address configuration as a key stage."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Poor Voice over Internet Protocol (VoIP) quality",
+    "question": "During a VoIP call, words break up despite fast file downloads. Which network qualities are most relevant?",
+    "choices": [
+      "Storage capacity and IOPS",
+      "Display brightness and contrast",
+      "Latency, jitter, and packet loss",
+      "DNS record age only"
+    ],
+    "answer": 2,
+    "rationale": "Voice is time-sensitive and cannot buffer like downloads, so latency variation and loss explain the call quality."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / External interference",
+    "question": "Wireless video calls degrade near a microwave, but improve when users move farther away. What is the likely cause?",
+    "choices": [
+      "External radio interference",
+      "Incorrect print orientation",
+      "Low battery health",
+      "A failing projector bulb"
+    ],
+    "answer": 0,
+    "rationale": "Improvement with distance from an electronic device suggests external interference affecting the wireless signal."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Authentication failures",
+    "question": "A user can see the corporate Wi-Fi network with strong signal but receives an authentication failure. What should IT verify?",
+    "choices": [
+      "Credentials, account state, and security policy",
+      "Access point placement only",
+      "Printer driver version",
+      "Display cable seating"
+    ],
+    "answer": 0,
+    "rationale": "Strong signal establishes radio reachability, while an authentication failure points to identity or security settings."
+  },
+  {
+    "id": "5.5",
+    "title": "5.5 Common symptoms / Intermittent internet connectivity",
+    "question": "Employees can reach local file shares but lose internet access intermittently. Which area should be compared?",
+    "choices": [
+      "Local keyboard firmware",
+      "Display resolution",
+      "Printer finisher settings",
+      "Gateway, ISP, and upstream DNS path"
+    ],
+    "answer": 3,
+    "rationale": "Working LAN access with intermittent external failure points beyond the local network, such as gateway or ISP."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Lines down the printed pages",
+    "question": "A printer's internal test page shows repeated vertical lines, even when sent from different computers. What should be investigated?",
+    "choices": [
+      "One user's document margins",
+      "Wireless credentials",
+      "Printer imaging path or contamination",
+      "Computer monitor refresh rate"
+    ],
+    "answer": 2,
+    "rationale": "The printer generates the lines on its own test page, isolating the cause to its imaging path or contamination."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Paper jams",
+    "question": "A sheet is jammed inside a printer, and the manual marks a specific removal direction. What should the user do?",
+    "choices": [
+      "Clear it using the documented direction and access points",
+      "Pull it backward through the feed rollers",
+      "Use a sharp tool behind the fuser",
+      "Keep printing to push it through"
+    ],
+    "answer": 0,
+    "rationale": "Following the model's clearing path reduces the risk of damaging rollers or leaving paper scraps."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Faded prints",
+    "question": "A laser printer's output is uniformly pale, and its status shows low toner with economy mode enabled. What should be checked first?",
+    "choices": [
+      "Replace the printer network card",
+      "Change document orientation",
+      "Toner level and print-quality settings",
+      "Clear every user's queued job"
+    ],
+    "answer": 2,
+    "rationale": "Low toner and economy mode both explain faded output, so consumable status and settings should be checked before service."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Paper not feeding",
+    "question": "A printer does not pick up paper, and the tray guides are wider than the loaded stack. What is the first correction?",
+    "choices": [
+      "Adjust guides and verify supported media",
+      "Replace the fuser",
+      "Change the monitor input",
+      "Reinstall the operating system"
+    ],
+    "answer": 0,
+    "rationale": "Misaligned guides or unsupported media can prevent feeding, so correcting tray setup is the safe first check."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Multipage misfeed",
+    "question": "A printer pulls two damp sheets at once from an overfilled tray. What should the technician do?",
+    "choices": [
+      "Force the sheets through the rollers",
+      "Replace the network switch",
+      "Increase print resolution",
+      "Fan and reload suitable paper below the limit"
+    ],
+    "answer": 3,
+    "rationale": "Damp, sticking sheets and an overfilled tray explain the multipage feed; suitable paper and proper loading address both."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Multiple prints pending in queue",
+    "question": "One employee has several jobs pending, but other users can print from the shared printer. What should be inspected first?",
+    "choices": [
+      "That user's selected queue and driver",
+      "The printer's power cable",
+      "The shared network switch",
+      "Every user's print jobs"
+    ],
+    "answer": 0,
+    "rationale": "Other users can print, so the fault is likely isolated to the employee's queue or driver."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Speckling on printed pages",
+    "question": "A printer produces regularly spaced specks on its test page. What should guide diagnosis?",
+    "choices": [
+      "Change the user's desktop wallpaper",
+      "Replace the access point",
+      "Compare the spacing with the vendor service pattern",
+      "Adjust document orientation"
+    ],
+    "answer": 2,
+    "rationale": "The printer's own test page and the dots' spacing can identify an imaging component using the vendor pattern guide."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Double/echo images on the print",
+    "question": "Each printed page contains a faint copy of text repeated farther down the sheet. What symptom is this?",
+    "choices": [
+      "Paper misfeed",
+      "Incorrect page orientation",
+      "Tray not recognized",
+      "Double or echo imaging"
+    ],
+    "answer": 3,
+    "rationale": "A repeated secondary image is characteristic of residual transfer or wear in the imaging or fusing path."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Grinding noise",
+    "question": "A printer grinds during feeding, and the sound stops when the job is cancelled. What should the technician do?",
+    "choices": [
+      "Continue jobs to locate the sound",
+      "Reach into the powered printer",
+      "Stop the job and inspect the documented user-accessible path",
+      "Change driver color settings"
+    ],
+    "answer": 2,
+    "rationale": "A grinding mechanism may be obstructed or damaged, so stop operation and inspect only safe documented areas."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Finishing issues",
+    "question": "A printer produces pages correctly, but fails to sort them into separate output bins. Which subsystem should be isolated?",
+    "choices": [
+      "Core print engine",
+      "User monitor cable",
+      "Finishing accessory and job settings",
+      "Wireless client adapter"
+    ],
+    "answer": 2,
+    "rationale": "Successful page printing shows the core path works, directing attention to the finisher option or its settings."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Finishing issues / Staple jams",
+    "question": "A printer's stapler misses staples on a finishing job, while ordinary pages print normally. What should be checked?",
+    "choices": [
+      "Finisher cartridge, staple path, and job settings",
+      "Paper tray sensor only",
+      "Printer IP address",
+      "Computer audio output"
+    ],
+    "answer": 0,
+    "rationale": "Basic printing works, so the fault is specific to the finisher, its staple path, or supported job configuration."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Finishing issues / Hole punch",
+    "question": "A job requests hole punching, but pages exit unpunched and the printer has no punch unit installed. What explains this?",
+    "choices": [
+      "The print queue is frozen",
+      "The monitor uses the wrong input",
+      "The required finisher option is absent",
+      "The paper has low toner"
+    ],
+    "answer": 2,
+    "rationale": "The requested finishing function requires a punch unit, which this printer does not have."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Incorrect page orientation",
+    "question": "A document prints in portrait although the printer supports landscape. The driver is set to portrait too. What should be changed?",
+    "choices": [
+      "Printer imaging drum",
+      "Network switch configuration",
+      "Document, application, or driver orientation setting",
+      "Paper pickup roller"
+    ],
+    "answer": 2,
+    "rationale": "Orientation is layout metadata in the document or driver, so changing those settings addresses the mismatch."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Tray not recognized",
+    "question": "A printer says Tray 2 is not recognized after a user reinstalled it. What should be checked first?",
+    "choices": [
+      "Finisher staple cartridge",
+      "Tray seating and size configuration",
+      "Wireless password",
+      "Document color profile"
+    ],
+    "answer": 1,
+    "rationale": "Poor seating or mismatched tray configuration can trigger the warning, so verify both before suspecting a sensor."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Connectivity issues",
+    "question": "All users lose access to a network printer, while local test pages still print. Which area should be checked?",
+    "choices": [
+      "Shared address, link, queue, and network path",
+      "Each client's print quality settings",
+      "Toner and fuser temperature",
+      "Every user's monitor cables"
+    ],
+    "answer": 0,
+    "rationale": "Local test pages confirm the print engine works, while the shared outage points to connectivity or queue access."
+  },
+  {
+    "id": "5.6",
+    "title": "5.6 Frozen print queue",
+    "question": "A shared print queue stops after one corrupted job, and several other users have pending work. What should the administrator do?",
+    "choices": [
+      "Delete every user's pending job",
+      "Power-cycle without checking the queue",
+      "Follow site procedure to clear or restart safely, then test",
+      "Change printer orientation settings"
+    ],
+    "answer": 2,
+    "rationale": "A stuck job may block the queue, and following site procedure protects other users' work before a confirmation test."
+  },
+  {
+    "id": "2.3",
+    "title": "2.3 Server roles / DHCP",
+    "question": "A branch server must assign each new workstation an address, gateway, and DNS server automatically. Which service should run on it?",
+    "choices": [
+      "DHCP",
+      "DNS",
+      "NTP",
+      "Syslog"
+    ],
+    "answer": 0,
+    "rationale": "DHCP leases host configuration such as IP addresses, gateways, and DNS servers to clients."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 DHCP",
+    "question": "A new laptop has no previous lease. In which order should the four DHCP messages appear as it joins the office LAN?",
+    "choices": [
+      "Discover, request, offer, acknowledge",
+      "Discover, offer, request, acknowledge",
+      "Request, discover, acknowledge, offer",
+      "Offer, discover, request, acknowledge"
+    ],
+    "answer": 1,
+    "rationale": "A client uses the DHCP DORA exchange to discover a server and obtain a lease with network settings."
+  },
+  {
+    "id": "2.4",
+    "title": "2.4 DHCP / Scope",
+    "question": "A DHCP server serves 10.30.4.0/24, but addresses .1 through .49 are reserved for infrastructure. Which pool should its scope offer to ordinary clients?",
+    "choices": [
+      "10.30.4.1–10.30.4.49",
+      "10.30.5.50–10.30.5.200",
+      "10.30.4.50–10.30.4.200",
+      "All addresses in 10.30.0.0/16"
+    ],
+    "answer": 2,
+    "rationale": "The scope pool must remain in the intended subnet and exclude the infrastructure range."
+  },
+  {
+    "id": "2.5",
+    "title": "2.5 Access points",
+    "question": "Employees need Wi-Fi coverage in a warehouse, while wired switches already connect the building to the LAN. Which device adds wireless client access to that LAN?",
+    "choices": [
+      "Cable modem",
+      "Router performing NAT only",
+      "Patch panel",
+      "Wireless access point"
+    ],
+    "answer": 3,
+    "rationale": "An access point bridges wireless clients onto the existing wired network."
+  },
+  {
+    "id": "3.1",
+    "title": "3.1 Types / Liquid crystal display (LCD)",
+    "question": "A monitor's LCD image is barely visible under a flashlight, but an external monitor works normally. Which part of the display system is the leading suspect?",
+    "choices": [
+      "Backlight or its power circuit",
+      "Touch digitizer",
+      "Wireless adapter",
+      "Video memory capacity"
+    ],
+    "answer": 0,
+    "rationale": "A faint image under external light suggests the LCD forms an image but its backlight is not illuminating it."
+  },
+  {
+    "id": "3.2",
+    "title": "3.2 Adapters",
+    "question": "A technician must connect a laptop's DisplayPort output to a projector that accepts HDMI. What accessory bridges these different interfaces?",
+    "choices": [
+      "Ethernet coupler",
+      "DisplayPort-to-HDMI adapter",
+      "USB-A-to-serial adapter",
+      "SATA-to-USB enclosure"
+    ],
+    "answer": 1,
+    "rationale": "A compatible DisplayPort-to-HDMI adapter converts the source connector and signal for the projector input."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Hard drives / Form factors",
+    "question": "A workstation has a 3.5-inch bay and needs a high-capacity mechanical drive. Which replacement fits the bay directly?",
+    "choices": [
+      "M.2 2280 NVMe module",
+      "2.5-inch SATA SSD",
+      "3.5-inch SATA hard drive",
+      "mSATA card"
+    ],
+    "answer": 2,
+    "rationale": "The 3.5-inch drive matches the bay's physical form factor and can provide high rotating-disk capacity."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Solid-state drives / Communications interfaces / Serial Attached SCSI [Small Computer System Interface] (SAS)",
+    "question": "An array requires a dual-ported enterprise SSD that can connect through two paths on a SCSI-based serial backplane. Which interface should the replacement use?",
+    "choices": [
+      "SATA",
+      "NVMe over PCIe",
+      "USB 3.2",
+      "SAS"
+    ],
+    "answer": 3,
+    "rationale": "Dual-ported Serial Attached SCSI drives support redundant paths on a compatible SAS backplane. A SATA drive lacks native dual-port support."
+  },
+  {
+    "id": "3.4",
+    "title": "3.4 Solid-state drives / Form factors",
+    "question": "A laptop's service manual specifies a 2242 M.2 slot and a SATA SSD. Which drive should be ordered?",
+    "choices": [
+      "M.2 2242 SATA SSD",
+      "M.2 2280 SATA SSD",
+      "M.2 2242 NVMe SSD",
+      "M.2 2230 NVMe SSD"
+    ],
+    "answer": 0,
+    "rationale": "Both dimensions and interface must match: this slot requires a 2242 M.2 SATA drive."
+  },
+  {
+    "id": "3.5",
+    "title": "3.5 Motherboard connector types / Headers",
+    "question": "A new PC starts from the onboard button, but the case power button is disconnected. Which motherboard header should receive its two-wire lead?",
+    "choices": [
+      "CPU fan header",
+      "Front-panel PWR_SW header",
+      "USB 2.0 header",
+      "SATA power connector"
+    ],
+    "answer": 1,
+    "rationale": "The case power button momentarily shorts the motherboard's designated power-switch header pins."
+  }
+]

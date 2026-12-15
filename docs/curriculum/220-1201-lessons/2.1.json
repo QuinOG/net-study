@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Trace connection-oriented and connectionless traffic",
+    "opening": "TCP keeps track of missing data. UDP leaves recovery decisions to the application.",
+    "paragraphs": [
+      "TCP establishes a connection, tracks sequence and acknowledgements, and retransmits missing data. This suits file transfers and sessions where complete ordered data matters. UDP sends datagrams without delivery guarantees and has less overhead, which suits real-time audio or video.",
+      "A port identifies a service endpoint on a host. DNS commonly uses UDP 53 and may use TCP 53.",
+      "Choose TCP when an application needs ordered delivery and retransmission, and UDP when low overhead and timeliness matter more than transport-level recovery. Common ports are defaults: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389. Confirm protocol and configured listener when troubleshooting.",
+      "Traditional FTP uses TCP 21 for control and TCP 20 for active-mode data, and it does not encrypt credentials by default. DNS commonly uses UDP port 53 and may use TCP 53 for responses or transfers; troubleshoot the resolver and return path when queries go unanswered."
+    ],
+    "example": "HTTPS traditionally uses TCP 443; HTTP/3 uses QUIC over UDP 443. A name lookup succeeding does not prove the website service is reachable.",
+    "visual": {
+      "kind": "compare",
+      "title": "Trace connection-oriented and connectionless traffic",
+      "items": [
+        {
+          "label": "TCP",
+          "detail": "Orders data and retransmits losses"
+        },
+        {
+          "label": "UDP",
+          "detail": "Sends datagrams without delivery guarantees"
+        }
+      ]
+    },
+    "question": "A workstation resolves a hostname using DNS, then opens a secure website. Which pair is correct for the DNS query and HTTPS session?",
+    "choices": [
+      "DNS uses TCP 443; HTTPS uses UDP 53",
+      "Both use TCP port 25",
+      "DNS uses port 53; HTTPS uses TCP port 443",
+      "DNS uses UDP 3389; HTTPS uses TCP 22"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Those ports are reversed: DNS queries use port 53, while HTTPS commonly uses TCP 443.",
+      "TCP port 25 is for SMTP mail transfer, not DNS resolution or secure web sessions.",
+      "Correct. DNS uses port 53, commonly UDP, and HTTPS uses TCP port 443.",
+      "UDP 3389 and TCP 22 do not match DNS and HTTPS; 22 is commonly SSH."
+    ]
+  },
+  {
+    "title": "Match common services to ports",
+    "opening": "A port number tells the receiving host which service should handle the traffic.",
+    "paragraphs": [
+      "Common ports help identify intended services: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68 UDP, HTTP 80, POP3 110, IMAP 143, NetBIOS 137-139, LDAP 389, HTTPS 443, SMB 445, and RDP 3389. SSH encrypts remote access; Telnet does not.",
+      "DNS uses UDP or TCP. Port numbers can be changed, so confirm the actual service listener and firewall rule."
+    ],
+    "example": "Common assigned ports are defaults, not guarantees. An administrator can change a listener, so verify the configured service and firewall before concluding that traffic is blocked.",
+    "visual": {
+      "kind": "compare",
+      "title": "Match common services to ports",
+      "items": [
+        {
+          "label": "DNS",
+          "detail": "53 for name lookups"
+        },
+        {
+          "label": "HTTPS",
+          "detail": "443 for secure web traffic"
+        },
+        {
+          "label": "SSH",
+          "detail": "22 for remote shells"
+        }
+      ]
+    },
+    "question": "A technician needs encrypted command-line access to a Linux server. Which service and default port should the firewall permit?",
+    "choices": [
+      "Telnet on TCP port 23",
+      "SSH on TCP port 22",
+      "RDP on TCP port 3389",
+      "SMB on TCP port 445"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Telnet on port 23 is unencrypted and does not meet the secure access requirement.",
+      "Correct. SSH provides encrypted command-line access and uses TCP port 22 by default.",
+      "RDP on port 3389 provides remote desktop access, not the requested Linux command line.",
+      "SMB on port 445 provides file sharing, not interactive shell access."
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Use ESD and electrical safety controls",
+    "opening": "Disconnect equipment before service and use the approved electrostatic discharge controls.",
+    "paragraphs": [
+      "Stop when a damaged power component or other immediate hazard appears.",
+      "Plan the lift and work area before moving equipment. Use required protective equipment and follow the site process for electrical and fire hazards."
+    ],
+    "example": "A technician prepares to handle a memory module. They follow the device shutdown procedure and use the bench's ESD protection.",
+    "question": "A technician must replace RAM in a desktop. The PC is shut down, but its power cable remains connected and the technician has no ESD strap at the bench.",
+    "choices": [
+      "Unplug the PC, use the approved ESD controls and grounded work area",
+      "Touch the metal case once and begin while the cable remains attached",
+      "Place the RAM on the antistatic bag's outside and work on carpet",
+      "Ask a coworker to hold the power button while swapping the memory"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Disconnect power and set up approved ESD protection before handling components.",
+      "A connected cable leaves electrical risk, and a single touch is not a complete control.",
+      "The bag exterior and carpet can create static risk.",
+      "The system must be de-energized before service."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use ESD and electrical safety controls",
+      "items": [
+        {
+          "label": "ESD",
+          "detail": "Protect sensitive components"
+        },
+        {
+          "label": "Power isolation",
+          "detail": "Prevent accidental energizing"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Plan lifting, fire, and protective equipment",
+    "opening": "Check the workspace before moving large equipment. Consider the load, the route and the protective equipment required for the job.",
+    "paragraphs": [
+      "Stop when a damaged power component or other immediate hazard appears.",
+      "Plan the lift and work area before moving equipment. Use required protective equipment and follow the site process for electrical and fire hazards."
+    ],
+    "example": "A bulky rack server exceeds the site's single-person lifting limit. The team arranges lifting equipment before moving it.",
+    "question": "A desktop tower must be moved from a low shelf. A power supply smells burnt, and the aisle has a clear two-person lift route.",
+    "choices": [
+      "Carry it alone by the front bezel",
+      "Stop using the unit",
+      "Spray the power supply with compressed air before moving it",
+      "Wear gloves and continue because the aisle is clear"
+    ],
+    "answer": 1,
+    "feedback": [
+      "The odor suggests an electrical fault. Do not energize the unit or treat lifting access as the only hazard.",
+      "Address the electrical concern first, then use the planned lift route.",
+      "Air does not make a potentially faulty power supply safe.",
+      "Gloves do not control the electrical hazard."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Plan lifting, fire, and protective equipment",
+      "items": [
+        {
+          "label": "Heavy equipment",
+          "detail": "Arrange lifting assistance"
+        },
+        {
+          "label": "Emergency",
+          "detail": "Follow site evacuation procedures"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Compare erasure, sanitization and destruction",
+    "opening": "Standard formatting usually changes filesystem structures but leaves recoverable data.",
+    "paragraphs": [
+      "Use an approved sanitization method suited to the media and reuse plan; validate completion.",
+      "Degaussing affects magnetic storage and is generally unsuitable for SSD flash. Record custody and disposal evidence. A healthy HDD can be reused after retention ends. Run the approved secure erase, verify completion, and update asset records before redeployment."
+    ],
+    "example": "A failed drive cannot complete its sanitization routine. The team sends it for approved destruction and retains the resulting certificate.",
+    "question": "A reusable drive contains sensitive data beyond retention. What should you do?",
+    "choices": [
+      "Sanitize with an approved media-appropriate method",
+      "Quick-format and assume files cannot be recovered",
+      "Delete the user folder and redeploy the disk",
+      "Degauss an SSD and return it without validation"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An approved sanitization method selected for the drive type makes the sensitive data unrecoverable while allowing the reusable media to be handled appropriately.",
+      "A quick format removes file references but may leave recoverable data on the drive, so it is insufficient for sensitive records.",
+      "Deleting a folder does not sanitize the underlying media; previous file contents may remain recoverable after redeployment.",
+      "Degaussing is not an appropriate SSD sanitization method and returning it without validation leaves the data disposition unverified."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare erasure, sanitization and destruction",
+      "items": [
+        {
+          "label": "Clear",
+          "detail": "Remove data by logical methods"
+        },
+        {
+          "label": "Purge",
+          "detail": "Resist advanced recovery"
+        },
+        {
+          "label": "Destroy",
+          "detail": "Make media unusable"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Record custody and disposal evidence",
+    "opening": "If media cannot be reliably sanitized or reuse is prohibited, use approved physical destruction.",
+    "paragraphs": [
+      "Shredding, drilling, degaussing magnetic media, or controlled incineration may apply.",
+      "Track chain of custody, vendor certification, recycling, and environmental requirements. A failed SSD contains regulated records and cannot be sanitized. Seal it, maintain custody to a certified destruction vendor, obtain its certificate, and update disposal records."
+    ],
+    "example": "A recycling receipt lists ten drives. The asset owner matches each serial number to the disposal record before closing the ticket.",
+    "question": "A failed SSD with regulated data cannot be sanitized. Choose the disposition.",
+    "choices": [
+      "Use a vetted destruction vendor",
+      "Place it in general recycling without recording the asset",
+      "Format it repeatedly and give it to another department",
+      "Degauss it and discard the destruction record"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. When a regulated-data SSD cannot be sanitized, a vetted destruction vendor can physically destroy it and provide accountable disposal evidence.",
+      "General recycling does not ensure secure destruction or custody records for a drive containing regulated data.",
+      "Repeated formatting may not make SSD data unrecoverable and does not satisfy the requirement to destroy media that cannot be sanitized.",
+      "Degaussing does not reliably destroy SSD data, and discarding the destruction record removes evidence of the required disposition."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Record custody and disposal evidence",
+      "items": [
+        {
+          "label": "Asset ID",
+          "detail": "Identify the exact drive"
+        },
+        {
+          "label": "Custody log",
+          "detail": "Record each handoff"
+        },
+        {
+          "label": "Certificate",
+          "detail": "Confirm disposal"
+        }
+      ]
+    }
+  }
+]

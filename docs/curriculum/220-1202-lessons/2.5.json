@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Identify phishing and impersonation attempts",
+    "opening": "Phishing imitates trusted services to steal credentials or deliver malware.",
+    "paragraphs": [
+      "Check sender domains, unexpected attachments, urgency, and link destinations.",
+      "Phone and text impersonation use the same social-engineering tactics. Verify through known contact details, not details supplied by the suspicious message. A payroll email demands a password reset through an unfamiliar URL. Open the company portal from a saved bookmark and report the message through the approved channel."
+    ],
+    "example": "A text claims a package is delayed and requests payment through a shortened link. The delivery channel makes this smishing.",
+    "question": "An urgent email asks for a password reset through an unfamiliar link. What should the user do?",
+    "choices": [
+      "Verify through the known company portal or help desk",
+      "Reply to the sender and ask if it is legitimate",
+      "Open the link in private mode and enter a test password",
+      "Forward the link to coworkers for a second opinion"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Use the company portal or help desk address already known to you to confirm the reset request without trusting the email?s unfamiliar link.",
+      "Replying to the suspicious sender confirms contact with the same source that needs verification and cannot independently establish legitimacy.",
+      "Private mode does not make a phishing link safe; entering any password could disclose valid credentials to the attacker.",
+      "Forwarding the link to coworkers may expose more people to it; report it through the organization?s approved security channel instead."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Identify phishing and impersonation attempts",
+      "items": [
+        {
+          "label": "Phishing",
+          "detail": "Deceptive email"
+        },
+        {
+          "label": "Smishing",
+          "detail": "Fraudulent text message"
+        },
+        {
+          "label": "Vishing",
+          "detail": "Impersonation by voice"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Verify requests and report suspicious contact",
+    "opening": "Requests for passwords, MFA codes, or policy exceptions require independent verification.",
+    "paragraphs": [
+      "Use directory-listed numbers and bookmarked sites.",
+      "Report suspicious contact and retain evidence under procedure. A familiar name or ticket number alone does not authenticate a caller. A caller asks for an MFA code to stop an alleged attack. End the call, contact IT through its published number, and report the request."
+    ],
+    "example": "A caller requests an urgent payroll change. Staff call back using the number in the employee directory to confirm the request.",
+    "question": "A caller claiming to be IT asks the user to read an MFA code. Respond how?",
+    "choices": [
+      "Refuse, call IT through the published number, and report the request",
+      "Share it because the caller knows the userâ€™s name",
+      "Text it after the caller states a ticket number",
+      "Approve the push and change the password afterward"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Refusing to disclose the MFA code protects the sign-in, while calling IT through a published number independently verifies the request and enables reporting.",
+      "Knowing the user?s name does not authenticate the caller, and an MFA code can let the caller complete a sign-in as that user.",
+      "A ticket number supplied by the caller is not independent verification; texting the code still gives the caller the second authentication factor.",
+      "Approving an unexpected push authorizes a sign-in attempt. Changing the password afterward may not undo access already granted."
+],
+    "visual": {
+      "kind": "compare",
+      "title": "Verify requests and report suspicious contact",
+      "items": [
+        {
+          "label": "Pause",
+          "detail": "Leave the request unanswered"
+        },
+        {
+          "label": "Verify",
+          "detail": "Use a known contact channel"
+        },
+        {
+          "label": "Report",
+          "detail": "Preserve the suspicious message"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,2286 @@
+{
+  "1.1": [
+    {
+      "topic": "Battery",
+      "question": "A laptop battery reports a sudden drop from 40% to shutdown; what component should you assess first?",
+      "answer": "The battery stores portable power, and degraded cells can lose capacity or report charge inaccurately. Compare runtime and battery health before replacing other hardware."
+    },
+    {
+      "topic": "Keyboard/keys",
+      "question": "A key repeats or fails while an external keyboard types normally; what does that suggest?",
+      "answer": "The built-in keyboard or its connection is likely at fault, since the external device bypasses it. Check for debris or liquid damage and use an approved replacement if needed."
+    },
+    {
+      "topic": "Random-access memory (RAM)",
+      "question": "A tablet slows when many apps are open but recovers after closing them; which component is constrained?",
+      "answer": "Random-access memory (RAM) holds active apps and data for fast access. Closing apps frees memory; RAM is volatile and does not provide persistent storage."
+    },
+    {
+      "topic": "Hard disk drive (HDD)/solid-state drive (SSD)",
+      "question": "A user needs faster boot and more impact resistance in a laptop; which storage choice fits?",
+      "answer": "A solid-state drive (SSD) has no spinning platters and usually starts faster and tolerates movement better than a hard disk drive (HDD). HDDs can offer more capacity per cost but have moving parts."
+    },
+    {
+      "topic": "Wireless cards",
+      "question": "A laptop cannot see Wi-Fi networks, while other devices can; what hardware may be involved?",
+      "answer": "The wireless card provides the device's radio network interface. Check that it is enabled and seated or recognized before suspecting the access point."
+    },
+    {
+      "topic": "Physical privacy and security components",
+      "question": "A departing employee leaves a laptop unattended in a public area; which physical safeguards help?",
+      "answer": "A cable lock, secure storage, and privacy screen reduce theft or visual exposure. These physical controls complement encryption and account security."
+    },
+    {
+      "topic": "Physical privacy and security components / Biometrics",
+      "question": "A phone unlocks by matching a fingerprint; what security feature is being used?",
+      "answer": "Biometric authentication compares a physical trait such as a fingerprint with an enrolled template. Keep a PIN fallback because sensors can fail or be unavailable."
+    },
+    {
+      "topic": "Physical privacy and security components / Near-field scanner features",
+      "question": "A phone pays after being held near a terminal; which short-range feature enables it?",
+      "answer": "Near-field communication (NFC) supports very short-range exchanges, commonly for contactless payment or pairing. Its proximity requirement is a useful contrast with Wi-Fi."
+    },
+    {
+      "topic": "Wi-Fi antenna connector/placement",
+      "question": "Wi-Fi reception weakens after a laptop lid or display assembly is replaced; what should be inspected?",
+      "answer": "Inspect the Wi-Fi antenna leads and their placement in the display assembly. A disconnected or poorly positioned antenna can reduce signal even when the wireless card works."
+    },
+    {
+      "topic": "Camera/webcam",
+      "question": "A video call shows a black image although the call audio works; which component should be checked?",
+      "answer": "The camera or webcam captures video, separately from the microphone that captures audio. Check its privacy shutter, permission, and device status."
+    },
+    {
+      "topic": "Microphone",
+      "question": "A recording has no voice track but the webcam image is clear; what component is the likely issue?",
+      "answer": "The microphone captures sound input, while the camera captures images. Check mute controls, input selection, and microphone permissions."
+    }
+  ],
+  "1.2": [
+    {
+      "topic": "Connection methods",
+      "question": "A field worker needs to connect a phone to a computer for charging and data; what connection methods are available?",
+      "answer": "A wired USB connection can provide charging and data, while Bluetooth or Wi-Fi can connect wirelessly when supported. Choose based on the needed speed, power, and cable availability."
+    },
+    {
+      "topic": "Connection methods / Universal Serial Bus (USB)/USB-C/microUSB/miniUSB",
+      "question": "A newer phone has a reversible small oval port; which connector is most likely?",
+      "answer": "USB-C is a reversible connector used for charging and data, unlike older microUSB and miniUSB shapes. Confirm device support because connector shape alone does not guarantee a particular USB speed or feature."
+    },
+    {
+      "topic": "Connection methods / Lightning",
+      "question": "A user with an older Apple phone needs a compatible charging cable; what connector may it use?",
+      "answer": "Lightning is Apple's reversible connector used on many older iPhones and accessories. Match the cable to the device port rather than assuming USB-C."
+    },
+    {
+      "topic": "Connection methods / Near-field communication (NFC)",
+      "question": "A phone exchanges a payment token when tapped on a reader; what connection is involved?",
+      "answer": "Near-field communication (NFC) exchanges data over a very short distance. The close range helps distinguish it from Bluetooth connections used across a room."
+    },
+    {
+      "topic": "Connection methods / Bluetooth",
+      "question": "A headset connects without a cable and works across a room; what technology is likely in use?",
+      "answer": "Bluetooth is a short-range radio technology for peripherals such as headsets. Pair the devices and check that Bluetooth is enabled on both."
+    },
+    {
+      "topic": "Connection methods / Tethering/hotspot",
+      "question": "A laptop has no Wi-Fi, but a phone has cellular service; how can the laptop get online?",
+      "answer": "A phone hotspot or tethering shares the phone's cellular connection over Wi-Fi, USB, or Bluetooth. Watch data limits because laptop traffic uses the phone plan."
+    },
+    {
+      "topic": "Accessories",
+      "question": "A mobile user wants a keyboard, stylus, and power connection at a desk; what category covers these items?",
+      "answer": "Accessories extend a mobile device's input, audio, or connectivity functions. Confirm compatibility with the device and its ports before choosing one."
+    },
+    {
+      "topic": "Accessories / Stylus",
+      "question": "An artist needs pressure-sensitive drawing input on a tablet; which accessory is appropriate?",
+      "answer": "A stylus provides precise pen-like input, often with pressure sensitivity on supported screens. Verify that the tablet supports the stylus features required."
+    },
+    {
+      "topic": "Accessories / Headsets",
+      "question": "A remote worker needs private listening and a microphone for calls; what accessory fits?",
+      "answer": "A headset combines headphones with a microphone, making it suitable for calls in shared spaces. Confirm whether it connects by USB, audio jack, or Bluetooth."
+    },
+    {
+      "topic": "Accessories / Speakers",
+      "question": "A small meeting room needs louder audio output than a phone speaker; what accessory helps?",
+      "answer": "External speakers amplify audio from a device, often over Bluetooth or a wired connection. Check power and connection requirements for the room."
+    },
+    {
+      "topic": "Accessories / Webcam",
+      "question": "A desktop lacks a built-in camera for video meetings; what should be added?",
+      "answer": "A webcam captures video for conferencing and typically connects by USB. Check operating-system permissions and select it as the meeting app's camera."
+    },
+    {
+      "topic": "Docking station",
+      "question": "A laptop user wants one desk connection for monitors, network, and peripherals; what device is useful?",
+      "answer": "A docking station expands a laptop into a desk setup through one compatible connection. Check its supported display outputs and host port capabilities."
+    },
+    {
+      "topic": "Port replicator",
+      "question": "A user needs extra ports but no additional charging or advanced features; what simpler device may suffice?",
+      "answer": "A port replicator adds commonly used connections such as USB and video to a laptop. It typically offers less functionality than a full docking station."
+    },
+    {
+      "topic": "Trackpad/drawing pad/track points",
+      "question": "A graphic designer wants to draw directly into a computer using hand movement; what input devices fit?",
+      "answer": "A drawing pad or tablet captures pen movement, while a trackpad and track point provide pointer control. Choose the device that matches precision and gesture needs."
+    }
+  ],
+  "1.3": [
+    {
+      "topic": "Wireless/cellular data network (enable/disable)",
+      "question": "A traveler wants to stop a phone from using cellular data temporarily; what setting should be changed?",
+      "answer": "Disable the cellular data connection while leaving other radios available if needed. This prevents mobile data use but does not necessarily disable calls or Wi-Fi."
+    },
+    {
+      "topic": "Wireless/cellular data network (enable/disable) / 3G/4G/5G",
+      "question": "A phone supports 5G but has weak coverage indoors; what should the user consider?",
+      "answer": "The phone may fall back among 5G, 4G, or older cellular networks depending on coverage and carrier support. A newer generation does not guarantee stronger signal everywhere."
+    },
+    {
+      "topic": "Wireless/cellular data network (enable/disable) / Hotspot",
+      "question": "A laptop needs internet while the user is away from Wi-Fi; what phone feature can share connectivity?",
+      "answer": "A mobile hotspot shares cellular internet over Wi-Fi with nearby devices. Secure it with a strong password and monitor plan data usage."
+    },
+    {
+      "topic": "Wireless/cellular data network (enable/disable) / Wi-Fi",
+      "question": "A phone is connected to a trusted office wireless network; which radio technology is providing local access?",
+      "answer": "Wi-Fi connects devices to a local wireless network and its internet gateway. It can carry data without consuming cellular data when configured to use that network."
+    },
+    {
+      "topic": "Wireless/cellular data network (enable/disable) / Subscriber Identity Module (SIM)/eSIM",
+      "question": "A phone has an eSIM profile instead of a removable card; what does it provide?",
+      "answer": "A Subscriber Identity Module (SIM) identifies a subscriber to a cellular carrier, and an eSIM stores that profile electronically. Carrier activation and device support determine whether it can connect."
+    },
+    {
+      "topic": "Bluetooth",
+      "question": "A wireless mouse stops responding even though Wi-Fi still works; which radio should be checked?",
+      "answer": "Bluetooth commonly links short-range peripherals such as mice, independently of Wi-Fi networking. Check pairing, battery, and Bluetooth status."
+    },
+    {
+      "topic": "Bluetooth / Enable Bluetooth",
+      "question": "A laptop cannot discover a nearby Bluetooth headset; what basic setting should be verified?",
+      "answer": "Enable Bluetooth on the laptop and headset before attempting discovery. The headset may also need to be placed in its documented pairing mode."
+    },
+    {
+      "topic": "Bluetooth / Enable pairing",
+      "question": "A headset is powered on but absent from the available devices list; what step may be missing?",
+      "answer": "Enable pairing mode so the headset advertises itself for a new connection. Normal operation mode may reconnect to an old device without appearing for setup."
+    },
+    {
+      "topic": "Bluetooth / Find a device for pairing",
+      "question": "A user sees several nearby devices with similar names during setup; how should the right target be chosen?",
+      "answer": "Find the target by its displayed name or identifier and confirm it matches the headset or accessory being paired. Avoid selecting an unknown nearby device."
+    },
+    {
+      "topic": "Bluetooth / Enter the appropriate personal identification number (PIN) code",
+      "question": "A legacy Bluetooth accessory requests a pairing PIN; what should the user enter?",
+      "answer": "Enter the PIN shown by the accessory or its documentation, and verify any confirmation prompt on both devices. Do not accept an unexpected pairing request."
+    },
+    {
+      "topic": "Bluetooth / Test connectivity",
+      "question": "A Bluetooth keyboard shows as paired but does not type; what should be tested?",
+      "answer": "Test actual input after connecting, and check battery, active connection, and selected input device. A saved pairing alone does not prove a working link."
+    },
+    {
+      "topic": "Location services",
+      "question": "A map app cannot locate a phone even though it has internet access; what phone feature may be disabled?",
+      "answer": "Location services control whether apps can use available location sources. Review app permission and location settings, granting access only when needed."
+    },
+    {
+      "topic": "Location services / Global positioning system (GPS) services",
+      "question": "A hiking app needs precise outdoor coordinates; which location source is most relevant?",
+      "answer": "Global positioning system (GPS) uses satellite signals to estimate position and works best with a clear view of the sky. Buildings and obstructions can reduce accuracy."
+    },
+    {
+      "topic": "Location services / Cellular location services",
+      "question": "A phone estimates location indoors where satellite reception is poor; what service may help?",
+      "answer": "Cellular location can infer position from nearby cell sites, often with less precision than GPS. It can provide a useful estimate when satellite signals are weak."
+    },
+    {
+      "topic": "Mobile device management (MDM)",
+      "question": "A company needs to apply security settings to employee phones remotely; what system manages them?",
+      "answer": "Mobile device management (MDM) lets an organization configure and enforce policies on enrolled devices. Its controls should match ownership and privacy expectations."
+    },
+    {
+      "topic": "Mobile device management (MDM) / Device configurations",
+      "question": "A new work phone must receive a passcode rule and Wi-Fi profile; what MDM function applies these?",
+      "answer": "MDM device configuration pushes settings such as passcode requirements, network profiles, and certificates. Central configuration helps devices meet a consistent baseline."
+    },
+    {
+      "topic": "Mobile device management (MDM) / Device configurations / Corporate",
+      "question": "A company owns its phones and allows only approved apps; what management model is this?",
+      "answer": "A corporate-owned device configuration gives the organization greater control over settings and applications. It can enforce a standard profile because the business owns the hardware."
+    },
+    {
+      "topic": "Mobile device management (MDM) / Device configurations / Bring your own device (BYOD)",
+      "question": "An employee uses a personal phone for work email under company rules; what model is this?",
+      "answer": "Bring your own device (BYOD) allows personal hardware to access work resources under defined controls. Separate work data from personal data and explain what the organization can manage."
+    },
+    {
+      "topic": "Mobile device management (MDM) / Policy enforcement",
+      "question": "A phone repeatedly fails the required passcode policy; what MDM capability addresses this?",
+      "answer": "MDM policy enforcement can require compliant settings and restrict access when a device falls out of compliance. Clear policy and remediation steps help users restore access."
+    },
+    {
+      "topic": "Mobile device management (MDM) / Corporate applications",
+      "question": "Employees need a managed work app catalog on their phones; what MDM service can provide it?",
+      "answer": "MDM can distribute or configure corporate applications for enrolled devices. Managed deployment helps ensure users receive approved versions and settings."
+    },
+    {
+      "topic": "Mobile device synchronization",
+      "question": "A user wants calendar and contacts consistent on a phone and laptop; what process is needed?",
+      "answer": "Mobile device synchronization keeps selected data aligned between a device and a service or computer. Confirm which account is authoritative to avoid duplicate or overwritten records."
+    },
+    {
+      "topic": "Mobile device synchronization / Recognizing data caps",
+      "question": "A photo library syncs over cellular and the user nears a monthly limit; what should they check?",
+      "answer": "Recognize the data cap and restrict large synchronization to Wi-Fi or pause it. Background uploads can consume the plan even when the user is not browsing."
+    },
+    {
+      "topic": "Mobile device synchronization / Calendar",
+      "question": "A meeting added on a phone does not appear on the computer; what synchronization setting matters?",
+      "answer": "Calendar synchronization must use the same account and enabled calendar across devices. Check sync status and time range before re-entering the event."
+    },
+    {
+      "topic": "Mobile device synchronization / Contacts",
+      "question": "A contact edit on a phone is missing on a tablet; what should be checked?",
+      "answer": "Contacts synchronization should target the same account on both devices. Account selection matters because a contact stored locally may not sync to the cloud."
+    },
+    {
+      "topic": "Mobile device synchronization / Business applications",
+      "question": "A field team needs the same work application data on mobile devices; what should administrators consider?",
+      "answer": "Business application synchronization may require a managed account, app configuration, and network access. Apply access controls so business data stays protected across devices."
+    },
+    {
+      "topic": "Mobile device synchronization / Business applications / Mail",
+      "question": "A staff member needs work messages on a phone and laptop; what service should be synchronized?",
+      "answer": "Mail synchronization keeps messages and folders consistent across clients, commonly through an account service. Confirm the correct work account and sync method."
+    },
+    {
+      "topic": "Mobile device synchronization / Business applications / Cloud storage",
+      "question": "A team needs shared files available across phone and laptop; what service supports this?",
+      "answer": "Cloud storage synchronization makes selected files available across devices through an account. Use managed sharing permissions and avoid syncing sensitive files to unmanaged devices."
+    }
+  ],
+  "2.1": [
+    {
+      "topic": "Ports and protocols",
+      "question": "A help desk must distinguish which service a network port supports; what reference is useful?",
+      "answer": "Ports and protocols map transport endpoints and communication rules to services. Use the port number together with protocol and context because a port alone does not prove service identity."
+    },
+    {
+      "topic": "Ports and protocols / 20-21 – File Transfer Protocol (FTP)",
+      "question": "A firewall review finds outbound TCP 20 and 21 for legacy file transfers; what service uses them?",
+      "answer": "File Transfer Protocol (FTP) traditionally uses TCP 21 for control and TCP 20 for active-mode data. FTP does not encrypt credentials or content, so prefer a secure alternative."
+    },
+    {
+      "topic": "Ports and protocols / 22 – Secure Shell (SSH)",
+      "question": "An administrator needs encrypted command-line remote access to a server; which service fits?",
+      "answer": "Secure Shell (SSH) commonly uses TCP port 22 and encrypts remote sessions. It is a safer management choice than cleartext Telnet when properly configured."
+    },
+    {
+      "topic": "Ports and protocols / 23 – Telnet",
+      "question": "A network scan identifies TCP port 23 on an old device; what service and concern does that indicate?",
+      "answer": "Telnet commonly uses TCP port 23 for remote terminal access but sends data without encryption. Restrict or replace it because credentials can be exposed on the network."
+    },
+    {
+      "topic": "Ports and protocols / 25 – Simple Mail Transfer Protocol (SMTP)",
+      "question": "A mail client submits outgoing messages to a mail server; what protocol commonly handles this?",
+      "answer": "Simple Mail Transfer Protocol (SMTP) sends or relays email, commonly using TCP 25 between mail servers. Client submission often uses a different protected port."
+    },
+    {
+      "topic": "Ports and protocols / 53 – Domain Name System (DNS)",
+      "question": "A computer needs to turn a domain name into an IP address; which service does it query?",
+      "answer": "Domain Name System (DNS) resolves names to records such as IP addresses, commonly using port 53 over UDP or TCP. A wrong DNS answer can prevent access even when the network link works."
+    },
+    {
+      "topic": "Ports and protocols / 67/68 – Dynamic Host Configuration Protocol (DHCP)",
+      "question": "A new workstation needs an address and gateway automatically; which protocol supplies them?",
+      "answer": "Dynamic Host Configuration Protocol (DHCP) leases IP configuration, commonly using UDP 67 on servers and 68 on clients. A lease can include gateway and DNS settings as well as an address."
+    },
+    {
+      "topic": "Ports and protocols / 80 – Hypertext Transfer Protocol (HTTP)",
+      "question": "A browser requests an unencrypted webpage using the standard web port; which protocol is involved?",
+      "answer": "Hypertext Transfer Protocol (HTTP) commonly uses TCP port 80 to transfer web requests and responses. It lacks transport encryption, unlike HTTPS."
+    },
+    {
+      "topic": "Ports and protocols / 110 – Post Office Protocol 3 (POP3)",
+      "question": "A mail client downloads messages and removes them from the server by default; which protocol may it use?",
+      "answer": "Post Office Protocol 3 (POP3) commonly retrieves mail over TCP port 110 and may store messages mainly on the client. IMAP is better suited to synchronized folders across devices."
+    },
+    {
+      "topic": "Ports and protocols / 143 – Internet Mail Access Protocol (IMAP)",
+      "question": "A user expects read and folder changes to appear in multiple mail clients; which protocol is suitable?",
+      "answer": "Internet Message Access Protocol (IMAP) commonly uses TCP port 143 and keeps mail managed on the server for synchronization. Use its encrypted form in production."
+    },
+    {
+      "topic": "Ports and protocols / 137-139 Network Basic Input/ Output System (NetBIOS)/ NetBIOS over TCP/IP (NetBT)",
+      "question": "A Windows host uses legacy network browsing and name services; which port range is associated?",
+      "answer": "NetBIOS over TCP/IP (NetBT) uses ports 137 through 139 for name, datagram, and session services. These legacy services are generally unnecessary on modern networks and should be limited."
+    },
+    {
+      "topic": "Ports and protocols / 389 – Lightweight Directory",
+      "question": "A directory client queries an LDAP service on its standard port; which port should be recognized?",
+      "answer": "Lightweight Directory Access Protocol (LDAP) commonly uses TCP or UDP port 389 for directory queries. Use protected LDAP transport or StartTLS to protect credentials and data."
+    },
+    {
+      "topic": "Ports and protocols / 443 – Hypertext Transfer Protocol Secure (HTTPS)",
+      "question": "A browser connects to a site using the standard encrypted web port; what service is expected?",
+      "answer": "Hypertext Transfer Protocol Secure (HTTPS) commonly uses TCP port 443 and protects HTTP traffic with TLS. Verify the certificate and hostname to confirm the intended server."
+    },
+    {
+      "topic": "Ports and protocols / 445 – Server Message Block (SMB)/ Common Internet File System (CIFS)",
+      "question": "A workstation accesses a shared folder from a Windows file server; which service is likely involved?",
+      "answer": "Server Message Block (SMB), also called Common Internet File System (CIFS) historically, commonly uses TCP port 445. Restrict file sharing to trusted networks and required hosts."
+    },
+    {
+      "topic": "Ports and protocols / 3389 – Remote Desktop Protocol (RDP)",
+      "question": "A support technician connects to a Windows desktop graphically over the network; which service is involved?",
+      "answer": "Remote Desktop Protocol (RDP) commonly listens on TCP port 3389, with UDP also possible. Expose it only through controlled access because it provides interactive remote control."
+    },
+    {
+      "topic": "TCP vs. UDP",
+      "question": "A telemetry app needs reliable ordered delivery, while a voice stream favors low delay; how do TCP and UDP differ?",
+      "answer": "Transmission Control Protocol (TCP) establishes a connection and provides ordered, retransmitted delivery; User Datagram Protocol (UDP) has lower overhead without those guarantees. Choose based on whether completeness or timely delivery matters more."
+    }
+  ],
+  "2.2": [
+    {
+      "topic": "Frequencies",
+      "question": "A Wi-Fi planner compares radio ranges and congestion; what does frequency describe?",
+      "answer": "Frequency is the radio band in which a wireless signal operates, affecting range, propagation, and available channels. Compare the environment and device support rather than treating a higher number as universally better."
+    },
+    {
+      "topic": "Frequencies / 2.4GHz",
+      "question": "A client needs broader coverage through walls in a crowded area; which Wi-Fi band may help?",
+      "answer": "The 2.4 GHz band generally reaches farther and penetrates obstacles better, but it has fewer channels and more interference. Use it for coverage when compatible and less congested bands are unavailable."
+    },
+    {
+      "topic": "Frequencies / 5GHz",
+      "question": "A nearby access point has heavy interference on 2.4 GHz; which band may offer more capacity nearby?",
+      "answer": "The 5 GHz band often has more channel choices and supports higher throughput at shorter range. Walls attenuate it more than 2.4 GHz, so placement matters."
+    },
+    {
+      "topic": "Frequencies / 6GHz",
+      "question": "A compatible modern client needs additional spectrum with less legacy congestion; what band may be available?",
+      "answer": "The 6 GHz band adds Wi-Fi spectrum for supported devices and can reduce congestion. It has shorter practical range and requires compatible access points and clients."
+    },
+    {
+      "topic": "Channels",
+      "question": "Two nearby access points interfere because they use overlapping portions of a band; what setting is involved?",
+      "answer": "A Wi-Fi channel is a defined slice of spectrum used for communication. Select channels that reduce overlap with nearby networks while complying with local rules."
+    },
+    {
+      "topic": "Channels / Regulations",
+      "question": "An access point offers channels unavailable in its configured country; what constraint applies?",
+      "answer": "Channel regulations vary by country and can limit allowed frequencies, power, and indoor or outdoor use. Set the correct regulatory domain to avoid prohibited operation."
+    },
+    {
+      "topic": "Channels / Channel selection",
+      "question": "A wireless network is slow despite strong signal and few clients; what configuration can be reviewed?",
+      "answer": "Channel selection can reduce interference by choosing a suitable allowed channel based on nearby networks. Reassess after environmental changes because neighboring networks can shift."
+    },
+    {
+      "topic": "Channels / Channel selection / Widths",
+      "question": "A wide channel increases peak speed but causes more overlap nearby; what tradeoff is this?",
+      "answer": "Channel width determines how much spectrum one Wi-Fi channel occupies. Wider channels can increase throughput but leave fewer non-overlapping choices and raise interference risk."
+    },
+    {
+      "topic": "Channels / Channel selection / Frequencies",
+      "question": "An access point and client support different bands; what should guide the frequency choice?",
+      "answer": "Choose a frequency band supported by both devices and suited to range and congestion needs. 2.4 GHz favors reach, while 5 and 6 GHz can offer more capacity over shorter distances."
+    },
+    {
+      "topic": "Channels / Channel selection / Bands",
+      "question": "A network has nearby devices needing coverage and newer devices needing throughput; how can bands be assigned?",
+      "answer": "Bands let clients balance range, speed, and congestion across the wireless network. Use 2.4 GHz for reach where needed and 5 or 6 GHz for capable nearby clients."
+    },
+    {
+      "topic": "Bluetooth",
+      "question": "A wireless keyboard works without joining the office Wi-Fi; what technology likely connects it?",
+      "answer": "Bluetooth links nearby peripherals using its own radio and pairing process. It differs from Wi-Fi, which provides local network access through an access point."
+    },
+    {
+      "topic": "802.11 standards",
+      "question": "A technician compares 802.11n, 802.11ac, and 802.11ax access points; what are these names?",
+      "answer": "These are Wi-Fi standards defining radio and network capabilities, with newer generations generally improving efficiency and throughput. Real performance still depends on band, channel width, interference, and client support."
+    },
+    {
+      "topic": "NFC",
+      "question": "A phone must exchange a small token by touching a reader; which technology fits?",
+      "answer": "Near-field communication (NFC) supports intentional, very short-range data exchange. It is useful for tap-to-pay and setup, not general room-scale networking."
+    },
+    {
+      "topic": "Radio-frequency identification (RFID)",
+      "question": "A warehouse tag is read without a battery of its own; what technology may identify it?",
+      "answer": "Radio-frequency identification (RFID) uses radio signals to identify tags, including passive tags powered by a reader field. Read range and behavior depend on the RFID frequency and tag design."
+    }
+  ],
+  "2.3": [
+    {
+      "topic": "Server roles",
+      "question": "A company maps requests to the machines that provide them; what do server roles describe?",
+      "answer": "Server roles describe services a host provides, such as DNS, DHCP, files, or authentication. Identify the role from the client request rather than from the machine's physical form."
+    },
+    {
+      "topic": "Server roles / DNS",
+      "question": "A client knows a website name but needs its address; which server role answers?",
+      "answer": "A DNS server resolves domain or host names to records such as IP addresses. It helps locate a service but does not assign the client's own network settings."
+    },
+    {
+      "topic": "Server roles / DHCP",
+      "question": "A new device joins a LAN and needs an IP address, gateway, and DNS setting; which server is needed?",
+      "answer": "A DHCP server leases client network configuration automatically. It reduces manual errors, while DNS separately translates names into addresses."
+    },
+    {
+      "topic": "Server roles / Fileshare",
+      "question": "Staff need one centrally managed folder accessible from multiple computers; what server role provides it?",
+      "answer": "A file server or fileshare stores and grants access to shared files. Permissions control who can read or change content."
+    },
+    {
+      "topic": "Server roles / Print servers",
+      "question": "Several departments need shared printers and queued jobs; what server role helps?",
+      "answer": "A print server manages printer availability and job queues for clients. Central queues simplify administration compared with configuring every workstation independently."
+    },
+    {
+      "topic": "Server roles / Mail servers",
+      "question": "A business needs systems to send and receive email; what server role is required?",
+      "answer": "Mail servers handle email transfer and mailbox access, using protocols such as SMTP and IMAP. Delivery, storage, and client retrieval may involve separate services."
+    },
+    {
+      "topic": "Server roles / Syslog",
+      "question": "An analyst needs a central place to review events from routers and servers; what service collects them?",
+      "answer": "A syslog server collects event messages from network devices and systems. Central records aid troubleshooting, especially when clocks are synchronized and access is controlled."
+    },
+    {
+      "topic": "Server roles / Web servers",
+      "question": "A browser requests pages and files from a company website; what server role responds?",
+      "answer": "A web server returns site content over HTTP or HTTPS. HTTPS adds TLS protection for traffic between browser and server."
+    },
+    {
+      "topic": "Server roles / Authentication, Authorization, and Accounting (AAA)",
+      "question": "A network service must verify identity, decide permissions, and record usage; what framework covers these functions?",
+      "answer": "Authentication, Authorization, and Accounting (AAA) verifies who a user is, what they may do, and records activity. These are distinct checks even when one system provides all three."
+    },
+    {
+      "topic": "Server roles / Database servers",
+      "question": "An application needs to store and query structured customer records; what server role is appropriate?",
+      "answer": "A database server stores structured data and processes queries for applications. Access controls and backups protect the data independently of the web tier."
+    },
+    {
+      "topic": "Server roles / Network Time Protocol (NTP)",
+      "question": "Router logs show inconsistent timestamps across devices; what server role can correct this?",
+      "answer": "A Network Time Protocol (NTP) server synchronizes system clocks. Consistent time makes event sequences and log comparisons more reliable."
+    },
+    {
+      "topic": "Internet appliances",
+      "question": "A compact dedicated device provides security or traffic handling without general desktop use; what category fits?",
+      "answer": "An internet appliance is a purpose-built network device that provides a focused service. Its dedicated role can simplify deployment, but it still needs secure configuration and updates."
+    },
+    {
+      "topic": "Internet appliances / Spam gateways",
+      "question": "Employees receive many junk messages before mail reaches their inboxes; what appliance can filter them?",
+      "answer": "A spam gateway screens email for unwanted or suspicious messages before delivery. Filtering reduces exposure but can misclassify legitimate mail, so review and recovery processes matter."
+    },
+    {
+      "topic": "Internet appliances / Unified threat management (UTM)",
+      "question": "A small office wants firewall, intrusion prevention, and web filtering functions in one device; what appliance fits?",
+      "answer": "Unified threat management (UTM) combines several security functions in one appliance. It simplifies central management but still requires updates, tuned policies, and sufficient capacity."
+    },
+    {
+      "topic": "Internet appliances / Load balancers",
+      "question": "A popular website must spread incoming connections across multiple healthy servers; what device should be used?",
+      "answer": "A load balancer distributes requests among service hosts and can stop sending traffic to failed ones. It improves availability and capacity but does not replace fixing unhealthy servers."
+    },
+    {
+      "topic": "Internet appliances / Proxy servers",
+      "question": "A company wants client web requests mediated for caching and policy checks; what server role can do this?",
+      "answer": "A forward proxy handles client requests to external services and can apply filtering or caching. It mediates traffic but is distinct from a load balancer that distributes requests to service hosts."
+    },
+    {
+      "topic": "Legacy/embedded systems",
+      "question": "A device runs a narrow dedicated function and cannot be patched on the normal schedule; what class of system is it?",
+      "answer": "A legacy or embedded system is often specialized hardware with limited update options or long service life. Inventory it, isolate its access, and coordinate changes with its support requirements."
+    },
+    {
+      "topic": "Legacy/embedded systems / Supervisory control and data acquisition (SCADA)",
+      "question": "A plant network monitors pumps and valves with dedicated controllers; what system category is involved?",
+      "answer": "Supervisory control and data acquisition (SCADA) systems monitor or control industrial processes. Protect access and coordinate maintenance because outages or changes can affect physical operations."
+    },
+    {
+      "topic": "Internet of Things (IoT) devices",
+      "question": "A connected camera has limited settings and a long vendor support cycle; what device category applies?",
+      "answer": "An Internet of Things (IoT) device connects a dedicated sensor or appliance to a network. Change default credentials, apply supported updates, and limit its network access."
+    }
+  ],
+  "2.4": [
+    {
+      "topic": "DNS",
+      "question": "A new workstation can reach sites by IP address but not by hostname. Which service should you check first?",
+      "answer": "DNS resolves hostnames to IP addresses, so working IP connectivity with failed name lookups points to name resolution."
+    },
+    {
+      "topic": "DNS / A",
+      "question": "A public service needs a hostname to resolve to its IPv4 address. Which DNS record maps the name directly to that address?",
+      "answer": "An A record maps a hostname to an IPv4 address; an AAAA record serves the equivalent role for IPv6."
+    },
+    {
+      "topic": "DNS / AAAA",
+      "question": "A host has an IPv6 address and needs its DNS mapping published. Which record type is appropriate?",
+      "answer": "An AAAA record maps a hostname to an IPv6 address, while an A record stores IPv4."
+    },
+    {
+      "topic": "DNS / Canonical Name (CNAME)",
+      "question": "Several hostnames should resolve to one canonical hostname. Which DNS record expresses that alias?",
+      "answer": "A CNAME record aliases one hostname to another canonical name; it does not directly store an IP address."
+    },
+    {
+      "topic": "DNS / Mail exchanger (MX)",
+      "question": "A domain must identify which mail servers accept its email. Which DNS record supplies that routing information?",
+      "answer": "An MX record names the mail exchangers for a domain, often with priorities to select among servers."
+    },
+    {
+      "topic": "DNS / Text (TXT)",
+      "question": "A domain owner needs to publish verification or policy text in DNS. Which record type is used?",
+      "answer": "A TXT record stores arbitrary text used for verification and policies such as SPF; clients interpret its contents according to the relevant standard."
+    },
+    {
+      "topic": "DNS / Text (TXT) / Spam management ը DomainKeys Identified Mail (DKIM)",
+      "question": "A recipient wants to verify that an incoming message was signed by an authorized sending domain. What DNS data supports DKIM validation?",
+      "answer": "DKIM publishes a public key in a domain's DNS TXT record; the recipient uses it to verify the message signature and detect alteration."
+    },
+    {
+      "topic": "DHCP",
+      "question": "New devices on a subnet need addresses and network settings automatically. Which service should provide them?",
+      "answer": "DHCP leases IP configuration such as address, mask, gateway, and DNS server to clients, reducing manual setup."
+    },
+    {
+      "topic": "DHCP / Leases",
+      "question": "Why does a DHCP client renew its lease before it expires?",
+      "answer": "A DHCP lease grants an address temporarily; renewal lets the client keep using it without risking expiration and address reassignment."
+    },
+    {
+      "topic": "DHCP / Reservations",
+      "question": "A printer should receive the same IP address after reconnecting. What DHCP feature fits this need?",
+      "answer": "A DHCP reservation maps a device identifier, commonly its MAC address, to a consistent address while DHCP still supplies the configuration."
+    },
+    {
+      "topic": "DHCP / Scope",
+      "question": "What does a DHCP scope define for a subnet?",
+      "answer": "A scope defines the pool of addresses and configuration options DHCP can offer to clients on that subnet."
+    },
+    {
+      "topic": "DHCP / Exclusions",
+      "question": "A printer uses a manually assigned address inside the DHCP pool. How can the administrator prevent an address conflict?",
+      "answer": "A DHCP exclusion removes specified addresses from the dynamic pool so the server will not lease them to clients."
+    },
+    {
+      "topic": "Virtual LAN [local area network] (VLAN)",
+      "question": "A company wants separate logical broadcast domains on one switch infrastructure. What does a VLAN provide?",
+      "answer": "A VLAN logically segments a switched network into separate Layer 2 broadcast domains, even when devices share physical switches."
+    },
+    {
+      "topic": "Virtual private network (VPN)",
+      "question": "A remote worker needs an encrypted connection into the company network over the internet. Which technology provides it?",
+      "answer": "A VPN creates an authenticated, encrypted tunnel across an untrusted network; it does not itself guarantee endpoint security."
+    }
+  ],
+  "2.5": [
+    {
+      "topic": "Routers",
+      "question": "Traffic must pass between the office LAN and a different IP network. Which device makes forwarding decisions?",
+      "answer": "A router forwards packets between IP networks using destination addresses and routing information; a switch usually forwards frames within a LAN."
+    },
+    {
+      "topic": "Switches",
+      "question": "Several wired devices need to communicate on the same LAN. What does a switch use to forward their frames?",
+      "answer": "A switch learns source MAC addresses and uses its MAC table to forward frames to the correct LAN port, flooding unknown destinations within the VLAN."
+    },
+    {
+      "topic": "Switches / Managed",
+      "question": "An office needs VLANs, port settings, and monitoring on its switches. Why choose managed switches?",
+      "answer": "A managed switch exposes configurable features such as VLANs and monitoring, giving administrators control that an unmanaged switch lacks."
+    },
+    {
+      "topic": "Switches / Unmanaged",
+      "question": "A small isolated home network needs basic wired connectivity without configuration. What is an unmanaged switch suited for?",
+      "answer": "An unmanaged switch forwards traffic with fixed settings and needs little administration, but it lacks the controls available on managed models."
+    },
+    {
+      "topic": "Access points",
+      "question": "Wi-Fi clients need to join a wired LAN. What role does an access point serve?",
+      "answer": "An access point bridges wireless clients to a wired network and provides Wi-Fi coverage; it is distinct from a router's IP routing function."
+    },
+    {
+      "topic": "Patch panel",
+      "question": "A wiring closet needs organized cable terminations that can be patched flexibly to switch ports. What component helps?",
+      "answer": "A patch panel terminates and organizes permanent cabling; short patch leads connect its ports to switches or other equipment."
+    },
+    {
+      "topic": "Firewall",
+      "question": "A network must allow approved traffic while blocking unauthorized connections between zones. What device enforces this policy?",
+      "answer": "A firewall filters network traffic according to security rules, controlling permitted connections between networks or hosts."
+    },
+    {
+      "topic": "Power over Ethernet (PoE)",
+      "question": "A ceiling access point needs data and electrical power through one Ethernet run. What capability supports this?",
+      "answer": "Power over Ethernet carries both network data and electrical power over compatible Ethernet cabling, simplifying device installation."
+    },
+    {
+      "topic": "Power over Ethernet (PoE) / Injectors",
+      "question": "A single Ethernet run serves a device, but the switch lacks PoE. What can add power to the link?",
+      "answer": "A PoE injector adds power to Ethernet from a separate supply while passing data; verify its standard and power budget match the device."
+    },
+    {
+      "topic": "Power over Ethernet (PoE) / Switch",
+      "question": "A building needs to power many access points and phones from the wiring closet. Which PoE option is practical?",
+      "answer": "A PoE switch powers multiple compatible endpoints over Ethernet and centralizes port power management; check the total wattage budget."
+    },
+    {
+      "topic": "Power over Ethernet (PoE) / PoE standards",
+      "question": "A replacement access point needs more power than the existing PoE source provides. What should be compared?",
+      "answer": "Compare the device's required PoE standard and wattage with the source's supported standard and budget; physical Ethernet compatibility alone is insufficient."
+    },
+    {
+      "topic": "Cable modem",
+      "question": "A home broadband link arrives over the provider's coaxial cable network. Which device typically terminates it?",
+      "answer": "A cable modem modulates data over the provider's coaxial access network and presents a network connection to the customer equipment."
+    },
+    {
+      "topic": "Digital subscriber line (DSL)",
+      "question": "A site has broadband delivered over existing telephone copper pairs. Which access technology is likely in use?",
+      "answer": "DSL carries digital broadband over telephone copper; performance depends strongly on line quality and distance from provider equipment."
+    },
+    {
+      "topic": "Optical network terminal (ONT)",
+      "question": "Fiber reaches a building and must connect to Ethernet equipment. What does an ONT do?",
+      "answer": "An optical network terminal converts the provider's optical signal into a customer-side interface such as Ethernet."
+    },
+    {
+      "topic": "Network interface card (NIC)",
+      "question": "A desktop has no working network interface and needs a wired connection. What component provides that interface?",
+      "answer": "A network interface card connects a computer to a network medium and implements the link interface; it may be integrated or added separately."
+    },
+    {
+      "topic": "Network interface card (NIC) / Physical media access control (MAC) address",
+      "question": "A switch learns a device's hardware-level LAN identity. What address does the NIC expose?",
+      "answer": "A MAC address identifies a network interface at the data-link layer on a local network; routers forward between networks using IP addresses."
+    }
+  ],
+  "2.6": [
+    {
+      "topic": "Internet Protocol (IP) addressing",
+      "question": "A host must be identified and routed across an IP network. What does its IP address represent?",
+      "answer": "An IP address identifies a network interface for packet delivery at the network layer; subnet information separates the local portion from the host portion."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / IPv4",
+      "question": "A legacy LAN uses four octets such as 192.0.2.8 for host addressing. Which IP version is this?",
+      "answer": "IPv4 uses 32-bit addresses written as four decimal octets; its finite address space makes private addressing and translation common."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / IPv4 / Private addresses",
+      "question": "An internal client address should not be routed across the public internet. What kind of IPv4 address is appropriate?",
+      "answer": "A private IPv4 address comes from reserved internal-use ranges and is not publicly routed; internet access commonly uses NAT at the network edge."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / IPv4 / Public addresses",
+      "question": "A server must be reachable directly from the internet. What kind of IPv4 address is generally needed?",
+      "answer": "A public IPv4 address is globally routable, subject to firewall and routing policy; a private address alone is not reachable across the public internet."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / IPv6",
+      "question": "A growing network needs a much larger address space than IPv4 provides. Which protocol offers it?",
+      "answer": "IPv6 uses 128-bit addresses, greatly expanding available addressing and using colon-separated hexadecimal notation."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / Automatic Private IP Addressing (APIPA)",
+      "question": "A Windows host self-assigns a 169.254.x.x address and cannot reach its gateway. What does this suggest?",
+      "answer": "An APIPA link-local address commonly means the client did not obtain a DHCP lease; check DHCP reachability and scope availability."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / Static",
+      "question": "A network printer needs an address that remains fixed without relying on a DHCP reservation. Which assignment is this?",
+      "answer": "A static IP is configured directly on the device; ensure it is unique and outside the dynamic pool or formally excluded to avoid conflicts."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / Dynamic",
+      "question": "A laptop should receive network settings automatically as it moves between networks. What addressing method fits?",
+      "answer": "Dynamic addressing leases settings from DHCP, allowing clients to adapt to each network without manual address configuration."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / Subnet mask",
+      "question": "A host needs to determine whether a destination IP is on its local subnet. Which setting defines the network portion?",
+      "answer": "A subnet mask or prefix length separates network bits from host bits, letting a device decide whether to send locally or through its gateway."
+    },
+    {
+      "topic": "Internet Protocol (IP) addressing / Gateway",
+      "question": "A workstation can reach local devices but needs to send packets to other networks. What setting identifies the next hop?",
+      "answer": "The default gateway is the router a host uses for destinations outside its local subnet; an incorrect gateway blocks off-subnet access."
+    }
+  ],
+  "2.7": [
+    {
+      "topic": "Internet connection types",
+      "question": "A customer is choosing an ISP link for a remote location. What should distinguish internet connection types?",
+      "answer": "Connection types differ in medium, availability, speed, latency, and shared capacity; match those properties to location and workload."
+    },
+    {
+      "topic": "Internet connection types / Satellite",
+      "question": "A remote site has no wired broadband but clear access to a satellite provider. What tradeoff matters?",
+      "answer": "Satellite internet offers wide geographic coverage, but its long signal path often adds substantially higher latency than terrestrial links."
+    },
+    {
+      "topic": "Internet connection types / Fiber",
+      "question": "An office needs high bandwidth and low latency where fiber is available. Why select fiber service?",
+      "answer": "Fiber carries data as light and can provide high bandwidth over distance with low interference; availability and installation cost vary by site."
+    },
+    {
+      "topic": "Internet connection types / Cable",
+      "question": "A household already has coaxial broadband infrastructure. What access method may reuse it?",
+      "answer": "Cable internet delivers broadband over coaxial infrastructure and can offer high throughput, though neighborhood capacity may be shared."
+    },
+    {
+      "topic": "Internet connection types / DSL",
+      "question": "A small office receives service over telephone copper. What performance factor is especially relevant to DSL?",
+      "answer": "DSL uses telephone pairs and its achievable rate generally falls with greater line distance and poorer copper quality."
+    },
+    {
+      "topic": "Internet connection types / Cellular",
+      "question": "A field worker needs internet where cellular coverage exists. What access type provides it?",
+      "answer": "Cellular broadband uses a mobile carrier radio network; coverage, signal quality, plan limits, and congestion affect performance."
+    },
+    {
+      "topic": "Internet connection types / Wireless internet service provider (WISP)",
+      "question": "A rural customer has line-of-sight radio service from a local provider. What does WISP mean?",
+      "answer": "A wireless internet service provider delivers fixed broadband by radio link, often useful where wired last-mile service is unavailable."
+    },
+    {
+      "topic": "Network types",
+      "question": "A network is classified by geographic scope or purpose. What distinguishes network types?",
+      "answer": "Network types describe scale or function, such as personal, local, metropolitan, wide-area, or storage networks; the labels do not specify one protocol."
+    },
+    {
+      "topic": "Network types / LAN",
+      "question": "A school connects devices within one building under one organization's control. What network type is this?",
+      "answer": "A LAN connects devices across a limited local area such as a building or campus, typically under one administration."
+    },
+    {
+      "topic": "Network types / Wide area network (WAN)",
+      "question": "A company links branches across distant cities through carrier services. What network type spans this area?",
+      "answer": "A WAN connects networks over broad geographic areas, often using provider infrastructure; the internet is the largest public example."
+    },
+    {
+      "topic": "Network types / Personal area network (PAN)",
+      "question": "A phone connects to a nearby headset over a short-range personal link. What network scope fits?",
+      "answer": "A PAN connects an individual's nearby devices, commonly over short-range technologies such as Bluetooth."
+    },
+    {
+      "topic": "Network types / Metropolitan area network (MAN)",
+      "question": "A municipality connects facilities across a city. What network category matches that scale?",
+      "answer": "A MAN spans a metropolitan area, larger than a typical LAN but more geographically limited than a WAN."
+    },
+    {
+      "topic": "Network types / Storage area network (SAN)",
+      "question": "Servers need dedicated high-speed access to shared storage. What specialized network is designed for this?",
+      "answer": "A SAN provides block-level storage connectivity for servers, separate in purpose from ordinary user LAN traffic."
+    },
+    {
+      "topic": "Network types / Wireless local area network (WLAN)",
+      "question": "A home has wireless devices connected to its local network. What is this wireless LAN called?",
+      "answer": "A WLAN is a LAN using wireless links, commonly Wi-Fi; it still connects through network infrastructure such as access points."
+    }
+  ],
+  "2.8": [
+    {
+      "topic": "Crimper",
+      "question": "A technician must attach modular plugs to cut Ethernet cable. Which tool crimps the contacts?",
+      "answer": "A crimper presses a modular connector's contacts onto cable conductors; use a connector and tool suited to the cable type."
+    },
+    {
+      "topic": "Cable stripper",
+      "question": "A cable jacket must be removed without nicking its conductors. What tool helps?",
+      "answer": "A cable stripper removes insulation or jacket at a controlled depth; damaged conductors can cause intermittent faults or poor termination."
+    },
+    {
+      "topic": "Wi-Fi analyzer",
+      "question": "A technician needs to compare nearby Wi-Fi signal strength and channel congestion. Which tool is useful?",
+      "answer": "A Wi-Fi analyzer surveys wireless networks and channel conditions, helping identify congestion or weak coverage without changing the network."
+    },
+    {
+      "topic": "Toner probe",
+      "question": "A cable disappears into a wall and its far end must be identified. What tool pair helps trace it?",
+      "answer": "A toner probe uses a tone generator and inductive probe to trace a cable path; avoid treating it as proof of cable performance."
+    },
+    {
+      "topic": "Punchdown tool",
+      "question": "A technician terminates individual copper pairs into a patch panel block. Which tool seats and trims them?",
+      "answer": "A punchdown tool presses conductors into insulation-displacement contacts and may trim excess wire for a clean termination."
+    },
+    {
+      "topic": "Cable tester",
+      "question": "A newly terminated Ethernet cable needs checks for opens, shorts, and pair wiring. Which tool is appropriate?",
+      "answer": "A cable tester checks continuity and often pin or pair mapping; certification requires specialized equipment that measures performance against a standard."
+    },
+    {
+      "topic": "Loopback plug",
+      "question": "A NIC should be tested without connecting to another network device. What does a loopback plug do?",
+      "answer": "A loopback plug returns transmit signals to receive pins so an interface's local send and receive path can be checked."
+    },
+    {
+      "topic": "Network tap",
+      "question": "A network engineer needs to observe traffic on a link for authorized troubleshooting. What is a network tap?",
+      "answer": "A network tap provides a copy of link traffic for monitoring; use it only with authorization and protect captured data as sensitive."
+    }
+  ],
+  "3.1": [
+    {
+      "topic": "Types",
+      "question": "A display purchase requires matching panel behavior to the user's needs. What should guide type selection?",
+      "answer": "Display types trade off viewing angles, contrast, motion response, brightness, cost, and burn-in risk; prioritize the actual use case."
+    },
+    {
+      "topic": "Types / Liquid crystal display (LCD)",
+      "question": "A monitor uses a liquid crystal layer with a backlight. What display family is it?",
+      "answer": "An LCD modulates a backlight through liquid crystals to form an image; unlike OLED, its pixels do not emit their own light."
+    },
+    {
+      "topic": "Types / Liquid crystal display (LCD) / In-plane switching (IPS)",
+      "question": "Several people view a monitor from the side and need consistent colors. Which LCD panel subtype is a strong fit?",
+      "answer": "IPS LCD panels generally provide wide viewing angles and consistent color, making them useful for collaboration and color work."
+    },
+    {
+      "topic": "Types / Liquid crystal display (LCD) / Twisted nematic (TN)",
+      "question": "A budget gaming monitor prioritizes fast pixel response and high refresh. Which LCD subtype is often chosen?",
+      "answer": "TN LCD panels can offer fast response and low cost, but usually have narrower viewing angles and weaker color consistency than IPS."
+    },
+    {
+      "topic": "Types / Liquid crystal display (LCD) / Vertical alignment (VA)",
+      "question": "A movie display needs stronger contrast than typical IPS while retaining useful viewing angles. Which LCD subtype may suit it?",
+      "answer": "VA LCD panels typically provide higher native contrast than IPS, though motion response and viewing angles vary by model."
+    },
+    {
+      "topic": "Types / Organic light-emitting diode (OLED)",
+      "question": "A phone needs deep blacks and independently lit pixels. Which panel technology provides that?",
+      "answer": "OLED pixels emit their own light and can turn off for deep blacks, but prolonged static content can cause uneven wear or burn-in."
+    },
+    {
+      "topic": "Types / Mini light-emitting diode (Mini-LED)",
+      "question": "A bright large display needs many small local dimming zones with an LCD panel. What does Mini-LED describe?",
+      "answer": "Mini-LED uses a dense array of small backlight LEDs for more local dimming zones; it remains an LCD and may show blooming."
+    },
+    {
+      "topic": "Touch screen/digitizer",
+      "question": "A touchscreen detects touch coordinates but the displayed image is fine. Which layer may need service?",
+      "answer": "The digitizer senses touch input and reports coordinates; its failure can stop touch while the LCD image remains visible."
+    },
+    {
+      "topic": "Inverter",
+      "question": "An older LCD screen is dark even though an image is faintly visible under a flashlight. What component may have failed?",
+      "answer": "An inverter in some older CCFL-backlit displays supplies high-voltage power to the backlight; modern LED displays typically use different driver circuitry."
+    },
+    {
+      "topic": "Attributes",
+      "question": "Two monitors look different despite equal diagonal size. Which display attributes should be compared?",
+      "answer": "Compare resolution, pixel density, refresh rate, color gamut, brightness, contrast, and panel type because each affects a different aspect of image quality."
+    },
+    {
+      "topic": "Attributes / Pixel density",
+      "question": "Text looks sharper on one same-size screen with more pixels. Which measure explains this?",
+      "answer": "Pixel density measures pixels per unit length, commonly PPI; higher density can make details appear finer at the same viewing distance."
+    },
+    {
+      "topic": "Attributes / Refresh rates",
+      "question": "Fast motion looks smoother on a display with a higher update frequency. What attribute is being compared?",
+      "answer": "Refresh rate measures how many times per second a display updates, in hertz; matching frame rate and interface capability affects the result."
+    },
+    {
+      "topic": "Attributes / Screen resolution",
+      "question": "A designer needs a display to show more image detail. Which specification should be checked?",
+      "answer": "Screen resolution is the number of pixels across and down; more pixels can show finer detail but also depend on scaling and screen size."
+    },
+    {
+      "topic": "Attributes / Color gamut",
+      "question": "A photographer needs a monitor that reproduces many saturated colors. Which attribute matters?",
+      "answer": "Color gamut describes the range of colors a display can reproduce; compare coverage of the relevant standard, such as sRGB or DCI-P3."
+    }
+  ],
+  "3.2": [
+    {
+      "topic": "Network cables",
+      "question": "A technician selects a cable for a particular signal and environment. What broad cable groups should be distinguished?",
+      "answer": "Network, peripheral, video, and storage cables have different connectors and signaling; choose by interface standard and required length or environment."
+    },
+    {
+      "topic": "Network cables / Copper",
+      "question": "A LAN run uses paired copper conductors for Ethernet. What cable medium is this?",
+      "answer": "Copper network cable carries electrical signals through conductors; category, shielding, termination, and run length affect supported performance."
+    },
+    {
+      "topic": "Network cables / Copper / Categories ը T568A/T568B standards",
+      "question": "Two cable ends use different pair color orders and should form a standard Ethernet patch lead. What must match?",
+      "answer": "T568A and T568B define pinouts for twisted-pair Ethernet; use the same scheme at both ends for a straight-through cable unless a crossover is intended."
+    },
+    {
+      "topic": "Network cables / Copper / Coaxial",
+      "question": "A broadband or antenna connection uses a central conductor surrounded by shielding. Which cable type is this?",
+      "answer": "Coaxial cable has a central conductor and concentric shield, supporting uses such as cable internet and RF connections."
+    },
+    {
+      "topic": "Network cables / Copper / Shielded twisted pair ը Direct burial",
+      "question": "A cable run faces electrical noise or burial conditions. What construction should be selected?",
+      "answer": "Shielded twisted pair reduces electromagnetic interference when correctly grounded; direct-burial cable has a jacket designed for underground exposure."
+    },
+    {
+      "topic": "Network cables / Copper / Unshielded twisted pair",
+      "question": "A typical office Ethernet run uses twisted pairs without an overall conductive shield. What cable is this?",
+      "answer": "Unshielded twisted pair is common Ethernet cabling; twisting reduces interference, and proper separation from electrical noise still matters."
+    },
+    {
+      "topic": "Network cables / Plenum-rated",
+      "question": "A cable must run through a plenum air-handling space. What rating should be checked?",
+      "answer": "Plenum-rated cable uses a jacket designed to meet stricter fire and smoke requirements for plenum spaces; follow local code and building policy."
+    },
+    {
+      "topic": "Network cables / Optical",
+      "question": "A link must carry data over distance with immunity to electrical interference. Which medium fits?",
+      "answer": "Optical fiber carries light through glass or plastic and resists electromagnetic interference, but its connectors and transceivers must match the fiber type."
+    },
+    {
+      "topic": "Network cables / Optical / Single-mode",
+      "question": "A fiber link spans a long distance between buildings. Which fiber mode is commonly selected?",
+      "answer": "Single-mode fiber has a narrow core and supports long-distance links with suitable optics; its transceivers must match the fiber and link budget."
+    },
+    {
+      "topic": "Network cables / Optical / Multimode",
+      "question": "A short campus link needs economical fiber optics. Which fiber mode is commonly used?",
+      "answer": "Multimode fiber supports shorter runs using larger-core fiber and matching optics; type and distance limits depend on the installed grade and transceiver."
+    },
+    {
+      "topic": "Peripheral cables",
+      "question": "A printer or drive connects to a computer using a dedicated peripheral interface cable. What should guide cable choice?",
+      "answer": "Peripheral cables carry device-specific data or power; match connector, interface generation, and required capability rather than connector shape alone."
+    },
+    {
+      "topic": "Peripheral cables / USB 2.0",
+      "question": "A legacy peripheral needs standard USB with a maximum signaling rate of 480 Mb/s. Which version is this?",
+      "answer": "USB 2.0 supports signaling up to 480 Mb/s; actual throughput is lower and its connector shape does not alone identify the version."
+    },
+    {
+      "topic": "Peripheral cables / USB 3.0",
+      "question": "A removable drive advertises a USB rate near 5 Gb/s. Which common USB generation may provide it?",
+      "answer": "USB 3.0 originally specifies 5 Gb/s signaling, though naming has evolved; verify the exact port and device capability for real throughput."
+    },
+    {
+      "topic": "Peripheral cables / Serial",
+      "question": "A legacy console uses a nine-pin connector for serial communication. What cable interface is likely?",
+      "answer": "A serial cable carries data sequentially over a serial interface; DB9 is a common connector, but pinout and electrical standard must also match."
+    },
+    {
+      "topic": "Peripheral cables / Thunderbolt",
+      "question": "A laptop dock needs high bandwidth for data and displays over one cable. What interface may support this?",
+      "answer": "Thunderbolt carries high-speed data and display signals over compatible ports and cables; capability and version depend on both endpoints."
+    },
+    {
+      "topic": "Video cables",
+      "question": "A monitor connection carries visual output from a computer. What cable category is involved?",
+      "answer": "Video cables carry display signals; check connector, supported resolution, refresh rate, and whether the link is digital or analog."
+    },
+    {
+      "topic": "Video cables / High-definition Multimedia Interface (HDMI)",
+      "question": "A TV receives digital video and multichannel audio from one source cable. Which interface is common?",
+      "answer": "HDMI carries digital audio and video over one connection; supported resolution and refresh rate depend on the HDMI versions of both devices and cable."
+    },
+    {
+      "topic": "Video cables / DisplayPort",
+      "question": "A workstation monitor uses a digital connector designed for computer displays. Which interface is likely?",
+      "answer": "DisplayPort carries digital video and optional audio, with capabilities determined by port version, cable, and connected display."
+    },
+    {
+      "topic": "Video cables / Digital Visual Interface (DVI)",
+      "question": "A legacy display accepts DVI while the workstation provides a different video output. What should be checked before adapting?",
+      "answer": "DVI variants may carry digital, analog, or both signals; verify connector variant and signal compatibility because a passive adapter cannot convert every format."
+    },
+    {
+      "topic": "Video cables / Video Graphics Array (VGA)",
+      "question": "A projector accepts only the older blue 15-pin analog display connector. Which interface is this?",
+      "answer": "VGA carries analog video over a 15-pin connector; image quality and resolution can degrade with cable length or noise."
+    },
+    {
+      "topic": "Video cables / USB-C",
+      "question": "A laptop sends display output through a USB-C port. What must be confirmed?",
+      "answer": "USB-C is a connector shape, not a guarantee of video; the port and cable must support a display mode such as DisplayPort Alt Mode or Thunderbolt."
+    },
+    {
+      "topic": "Hard drive cables",
+      "question": "An internal drive needs a data cable to the motherboard. Which cable family should be considered?",
+      "answer": "Drive cables carry data and sometimes power; distinguish the drive interface, such as SATA, from the connector used for external peripherals."
+    },
+    {
+      "topic": "Hard drive cables / Serial Advanced Technology Attachment (SATA)",
+      "question": "A 2.5-inch SATA SSD needs a connection inside a desktop. What data cable standard is used?",
+      "answer": "SATA connects compatible internal drives to a host controller; the drive also needs a separate SATA power connection."
+    },
+    {
+      "topic": "Hard drive cables / External SATA (eSATA)",
+      "question": "A SATA drive should connect externally through an eSATA port. What does eSATA provide?",
+      "answer": "eSATA adapts the SATA interface for external drive connections; it does not necessarily supply drive power, so check power needs separately."
+    },
+    {
+      "topic": "Adapters",
+      "question": "A laptop has a different video connector from an available monitor. What should determine adapter choice?",
+      "answer": "An adapter must match source and display signal types as well as connectors; some combinations need active conversion rather than a passive pin adapter."
+    },
+    {
+      "topic": "Connector types",
+      "question": "A replacement cable has the right function but will not physically connect. What connector properties should be matched?",
+      "answer": "Match connector family, gender, size, keying, and signal standard; similar-looking connectors may be electrically incompatible."
+    },
+    {
+      "topic": "Connector types / RJ11",
+      "question": "A small telephone handset cable has six positions but fewer contacts than Ethernet. Which connector is likely?",
+      "answer": "RJ11 is a small telephone connector commonly used for voice lines; it is narrower and has fewer contacts than RJ45 Ethernet."
+    },
+    {
+      "topic": "Connector types / RJ45",
+      "question": "A twisted-pair Ethernet cable plugs into a standard LAN port. Which connector is normally used?",
+      "answer": "RJ45, technically an 8P8C modular connector, terminates common twisted-pair Ethernet patch cables."
+    },
+    {
+      "topic": "Connector types / F-type",
+      "question": "A coaxial television cable screws onto its device port. Which connector is common?",
+      "answer": "An F-type connector mates with coaxial cable for television, cable broadband, and other RF connections."
+    },
+    {
+      "topic": "Connector types / Straight tip (ST)",
+      "question": "A fiber patch cable uses a bayonet-style twist-lock connector. Which type is it?",
+      "answer": "An ST connector uses a bayonet coupling on fiber links; connector type and fiber mode must match both endpoints."
+    },
+    {
+      "topic": "Connector types / Subscriber connector (SC)",
+      "question": "A fiber connector has a push-pull coupling and square housing. Which type may it be?",
+      "answer": "An SC connector uses a square push-pull fiber coupling and is common in patch panels and equipment."
+    },
+    {
+      "topic": "Connector types / Lucent connector (LC)",
+      "question": "A fiber patch panel uses a small latch connector to fit more ports densely. Which connector is this?",
+      "answer": "An LC connector is a compact latching fiber connector suited to high-density panels; polarity and fiber type still need to match."
+    },
+    {
+      "topic": "Connector types / Punchdown block",
+      "question": "A technician terminates twisted-pair conductors into a fixed wiring field. What is a punchdown block for?",
+      "answer": "A punchdown block uses insulation-displacement terminals to connect conductors without stripping each wire; follow its pinout and wiring standard."
+    },
+    {
+      "topic": "Connector types / MicroUSB",
+      "question": "A small older phone or accessory uses a compact USB connector with a tapered shape. Which connector may fit?",
+      "answer": "MicroUSB is a small legacy USB connector, distinct from the larger MiniUSB; confirm device port and USB capability before connecting."
+    },
+    {
+      "topic": "Connector types / MiniUSB",
+      "question": "A legacy camera uses a trapezoidal USB connector larger than MicroUSB. Which connector is likely?",
+      "answer": "MiniUSB is an older USB connector used by some cameras and peripherals; it is larger than MicroUSB and is not USB-C."
+    },
+    {
+      "topic": "Connector types / USB-C",
+      "question": "A reversible compact port is used for charging, data, or display on newer devices. What connector is this?",
+      "answer": "USB-C is a reversible connector standard; supported charging, data rate, and video features depend on the device and cable."
+    },
+    {
+      "topic": "Connector types / Molex",
+      "question": "An older desktop drive or optical device uses a wide white four-pin power plug. Which connector is this?",
+      "answer": "A Molex peripheral connector supplies DC power to some legacy drives and accessories; check voltage and pin orientation before use."
+    },
+    {
+      "topic": "Connector types / Lightning",
+      "question": "A legacy Apple mobile device uses a small reversible proprietary connector. Which cable may it need?",
+      "answer": "Lightning is Apple's reversible connector used on older devices; it is distinct from USB-C despite similar charging use."
+    },
+    {
+      "topic": "Connector types / DB9",
+      "question": "A legacy serial device uses a connector with nine contacts in a D-shaped shell. What connector is this?",
+      "answer": "DB9 is a nine-pin D-sub connector commonly used for serial links; verify the device's pinout and serial settings."
+    }
+  ],
+  "3.3": [
+    {
+      "topic": "Form factors",
+      "question": "A desktop memory upgrade is being ordered for standard full-size motherboard slots. Which form factor is typical?",
+      "answer": "DIMM is the longer memory module form factor common in desktops and servers; confirm DDR generation and board support before purchase."
+    },
+    {
+      "topic": "Form factors / Small Outline Dual In-line Memory Module (SODIMM)",
+      "question": "A laptop has short memory slots and requires removable RAM. Which module form factor usually fits?",
+      "answer": "SODIMM is a shorter memory module common in laptops and compact computers; match its DDR generation and platform limits."
+    },
+    {
+      "topic": "Form factors / Dual In-line Memory Module (DIMM)",
+      "question": "A DDR4 module appears to match a DDR5 board's capacity and speed. Can it be installed?",
+      "answer": "DDR iterations use different signaling and keying, so a DDR4 DIMM cannot fit or operate in a DDR5 slot; match the board generation."
+    },
+    {
+      "topic": "Double Data Rate (DDR) iterations",
+      "question": "A memory upgrade runs below the speed printed on its package. What compatibility limit should be checked?",
+      "answer": "The memory controller, motherboard, and firmware set supported DDR speed; a faster-rated module commonly runs at a supported speed if compatible."
+    },
+    {
+      "topic": "Error-correcting code (ECC) vs. non-ECC RAM",
+      "question": "A workstation workload values detection and correction of memory errors. What must be true to use ECC RAM?",
+      "answer": "ECC memory detects and can correct certain errors, but CPU and board must support the chosen ECC type and registered or unbuffered configuration."
+    },
+    {
+      "topic": "Channel configurations",
+      "question": "Two compatible RAM modules are installed, yet diagnostics report single-channel mode. What should be checked?",
+      "answer": "Channel configuration depends on motherboard slot placement; install matched modules in the manual's paired slots to enable dual-channel bandwidth."
+    }
+  ],
+  "3.4": [
+    {
+      "topic": "Hard drives",
+      "question": "A workstation needs persistent storage for its OS and files. What role does a hard drive serve?",
+      "answer": "A hard drive stores data persistently on magnetic platters, so it retains files without power."
+    },
+    {
+      "topic": "Hard drives / Spindle speeds",
+      "question": "Why does a 7200-RPM hard drive usually access data faster than a 5400-RPM model?",
+      "answer": "Spindle speed is platter rotation rate; higher RPM can reduce rotational latency, though it does not make the drive as fast as an SSD."
+    },
+    {
+      "topic": "Hard drives / Form factors",
+      "question": "What should you check when a hard drive will not fit a laptop bay?",
+      "answer": "Hard-drive form factor describes physical size and mounting; match the drive to the bay and connector, commonly 2.5-inch in laptops."
+    },
+    {
+      "topic": "Hard drives / Form factors / 2.5-inch",
+      "question": "Which drive form factor typically fits a laptop's internal drive bay?",
+      "answer": "A 2.5-inch hard drive is the common laptop form factor; verify thickness and interface compatibility before replacement."
+    },
+    {
+      "topic": "Hard drives / Form factors / 3.5-inch",
+      "question": "A desktop case has a larger drive cage. Which traditional hard drive size is likely intended?",
+      "answer": "A 3.5-inch hard drive is common in desktop cages and offers greater capacity per cost than many smaller drives."
+    },
+    {
+      "topic": "Solid-state drives",
+      "question": "A laptop needs faster, shock-resistant storage with no moving parts. Which drive type fits?",
+      "answer": "A solid-state drive stores data in flash memory, so it has lower latency and better shock resistance than a mechanical hard drive."
+    },
+    {
+      "topic": "Solid-state drives / Communications interfaces",
+      "question": "What two compatibility questions matter when choosing an SSD interface?",
+      "answer": "An SSD's communications interface determines its connection and protocol; check both the motherboard slot or port and supported protocol."
+    },
+    {
+      "topic": "Solid-state drives / Communications interfaces / Non-volatile Memory Express (NVMe)",
+      "question": "A compatible M.2 slot supports NVMe and PCIe. Which SSD protocol should you choose for high throughput?",
+      "answer": "NVMe is a storage protocol designed for flash over PCIe; it supports parallel queues and typically outperforms SATA SSDs."
+    },
+    {
+      "topic": "Solid-state drives / Communications interfaces / SATA",
+      "question": "An SSD connects over a SATA cable. Which interface limits its peak throughput?",
+      "answer": "SATA is a widely compatible storage interface, but SATA SSDs are slower than PCIe NVMe drives because of the bus and protocol limits."
+    },
+    {
+      "topic": "Solid-state drives / Communications interfaces / Peripheral Component Interconnect Express (PCIe)",
+      "question": "What does PCIe provide to an SSD?",
+      "answer": "PCIe is a high-bandwidth expansion bus; an SSD using PCIe can transfer data faster than one limited to SATA."
+    },
+    {
+      "topic": "Solid-state drives / Communications interfaces / Serial Attached SCSI [Small Computer System Interface] (SAS)",
+      "question": "A server backplane uses SAS. What drive interface should you check for?",
+      "answer": "SAS is a serial storage interface used in enterprise systems; confirm the controller and drive support it because SAS and SATA capabilities differ."
+    },
+    {
+      "topic": "Solid-state drives / Form factors",
+      "question": "Why can two SSDs with different form factors still use the same storage protocol?",
+      "answer": "SSD form factor describes physical shape and mounting, while the protocol describes communication; compatibility requires both to match the device."
+    },
+    {
+      "topic": "Solid-state drives / Form factors / M.2",
+      "question": "An M.2 SSD won't appear in firmware. What compatibility detail should be checked first?",
+      "answer": "M.2 is a compact card form factor, not a protocol; check whether the slot supports that drive's SATA or NVMe interface and keying."
+    },
+    {
+      "topic": "Solid-state drives / Form factors / Mini-serial Advanced Technology Attachment (mSATA)",
+      "question": "When might an mSATA SSD be appropriate?",
+      "answer": "mSATA is a small SATA-based form factor for older compact systems; it does not fit an M.2 slot despite a similar use case."
+    },
+    {
+      "topic": "Drive configurations",
+      "question": "A user wants speed, redundancy, and capacity from multiple drives. What should guide RAID selection?",
+      "answer": "A RAID configuration combines drives for performance, redundancy, or both; choose based on fault tolerance and capacity needs, and keep separate backups."
+    },
+    {
+      "topic": "Drive configurations / Redundant Array of Independent Disks (RAID) 0, 1, 5, 6, 10",
+      "question": "Which RAID level uses striping without redundancy, and what is its risk?",
+      "answer": "RAID 0 stripes data across disks for speed and full combined capacity, but one disk failure loses the array; it is not a backup."
+    },
+    {
+      "topic": "Removable storage",
+      "question": "What should you consider before using removable storage?",
+      "answer": "Removable storage is portable and convenient, but loss, damage, and malware exposure make encryption and safe handling important."
+    },
+    {
+      "topic": "Removable storage / Flash drives",
+      "question": "A technician needs a small portable device for file transfer. What is a flash drive's key limitation?",
+      "answer": "A flash drive uses nonvolatile memory and USB for portability; it is easy to lose, so protect sensitive data and retain another copy."
+    },
+    {
+      "topic": "Removable storage / Memory cards",
+      "question": "A camera needs removable media. What must you match when selecting a memory card?",
+      "answer": "Memory cards vary by format, capacity, speed class, and device support; confirm the camera accepts the card and workload rating."
+    },
+    {
+      "topic": "Optical drives",
+      "question": "A PC must read legacy music and software discs. Which storage device is needed?",
+      "answer": "An optical drive uses a laser to read or write discs; verify the drive supports the disc format and the computer has a compatible connection."
+    }
+  ],
+  "3.5": [
+    {
+      "topic": "Motherboard form factors",
+      "question": "A new motherboard will not align with the case standoffs. Which specification was missed?",
+      "answer": "Motherboard form factor defines board dimensions and mounting points; match it to the case before installation."
+    },
+    {
+      "topic": "Motherboard form factors / Advanced Technology Extended (ATX)",
+      "question": "What case and board trait identifies the ATX form factor?",
+      "answer": "ATX is a common full-size motherboard standard with defined dimensions and expansion layout; the case must support ATX mounting."
+    },
+    {
+      "topic": "Motherboard form factors / microATX",
+      "question": "Why choose microATX for a compact desktop?",
+      "answer": "microATX is smaller than ATX and fits compatible cases, often with fewer expansion slots; check the case and desired slot count."
+    },
+    {
+      "topic": "Motherboard form factors / Information Technology eXtended (ITX)",
+      "question": "A tiny system needs a small board. What should be verified for an ITX build?",
+      "answer": "ITX boards target compact systems; confirm case, cooling, power, and expansion constraints because size limits component choices."
+    },
+    {
+      "topic": "Motherboard connector types",
+      "question": "How should you identify whether a motherboard connector supports a component?",
+      "answer": "Motherboard connector types define electrical and physical links; match connector shape, lane or protocol support, and device requirements."
+    },
+    {
+      "topic": "Motherboard connector types / Peripheral Component Interconnect (PCI)",
+      "question": "An older add-in card has a PCI edge connector. What must the board provide?",
+      "answer": "PCI is a legacy parallel expansion bus; a PCIe slot is not a direct substitute, so verify the exact slot or use supported alternatives."
+    },
+    {
+      "topic": "Motherboard connector types / PCIe",
+      "question": "A high-speed network card has a PCIe x4 edge. What slot is suitable?",
+      "answer": "PCIe is a scalable serial expansion bus; an x4 card can generally use an x4-or-larger compatible slot, subject to board layout."
+    },
+    {
+      "topic": "Motherboard connector types / Power connectors",
+      "question": "A motherboard and PSU have different power connectors. What should you check?",
+      "answer": "Power connectors must match the board's required pinout and PSU leads; never force a connector or assume similar shapes have identical wiring."
+    },
+    {
+      "topic": "Motherboard connector types / SATA",
+      "question": "A SATA drive needs data and power. Which connections are required?",
+      "answer": "SATA uses a data connection to the motherboard and separate power from the PSU; both must be seated for the drive to operate."
+    },
+    {
+      "topic": "Motherboard connector types / eSATA",
+      "question": "A technician needs external SATA storage. What is eSATA designed to provide?",
+      "answer": "eSATA is an external SATA connection for storage; confirm port availability and remember it generally does not provide drive power."
+    },
+    {
+      "topic": "Motherboard connector types / Headers",
+      "question": "Why does a case front-panel cable connect to a motherboard header?",
+      "answer": "A header is a pin group for functions such as front-panel buttons, LEDs, audio, or USB; use the board manual for pin assignments."
+    },
+    {
+      "topic": "Motherboard connector types / M.2",
+      "question": "A small SSD card fits the M.2 socket but is not detected. What should be confirmed?",
+      "answer": "M.2 is a card connector and form factor; confirm the socket supports the drive's SATA or PCIe/NVMe mode and physical key."
+    },
+    {
+      "topic": "Motherboard compatibility",
+      "question": "What three compatibility checks prevent a motherboard replacement mismatch?",
+      "answer": "Motherboard compatibility depends on case form factor, CPU socket and chipset support, and memory or connector requirements; check all before purchase."
+    },
+    {
+      "topic": "Motherboard compatibility / CPU socket types",
+      "question": "A CPU physically will not seat in the motherboard. Which specification is the first check?",
+      "answer": "The CPU socket type must match the processor package; chipset and firmware support also determine whether the CPU will work."
+    },
+    {
+      "topic": "Motherboard compatibility / CPU socket types / Advanced Micro Devices, Inc. (AMD)",
+      "question": "Why must an AMD processor match the board's AMD socket and support list?",
+      "answer": "AMD CPUs use specific sockets and chipsets; confirm the exact processor appears in the motherboard support list and firmware version."
+    },
+    {
+      "topic": "Motherboard compatibility / CPU socket types / Intel",
+      "question": "A replacement Intel CPU fits the socket but fails to boot. What else may be incompatible?",
+      "answer": "Intel CPU support depends on socket, chipset, and firmware, not just physical fit; check the board's supported CPU list."
+    },
+    {
+      "topic": "Motherboard compatibility / Multisocket",
+      "question": "When is a multisocket motherboard useful?",
+      "answer": "A multisocket board accepts multiple supported CPUs for higher compute capacity; it needs matched compatible processors and adequate cooling and power."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings",
+      "question": "Why configure firmware before installing an operating system?",
+      "answer": "BIOS/UEFI settings control startup hardware and security features; confirm boot mode, device order, and required protections before deployment."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot options",
+      "question": "A technician must boot an installer once without changing long-term settings. What firmware option helps?",
+      "answer": "Boot options select startup devices and order; use a one-time boot menu when available to avoid permanently changing the normal sequence."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / USB permissions",
+      "question": "A company wants to prevent unauthorized USB booting. Which firmware setting helps?",
+      "answer": "USB permissions can disable or restrict USB devices and booting; combine firmware controls with endpoint policy because physical access may bypass weak settings."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Trusted Platform Module (TPM) security features",
+      "question": "What does enabling TPM security features allow a system to do?",
+      "answer": "A TPM stores protected keys and supports measured boot and encryption features; firmware and OS must be configured to use it."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Fan considerations",
+      "question": "A PC overheats despite a working CPU fan. What firmware setting should be reviewed?",
+      "answer": "Fan considerations include header assignment and control profile; verify the fan is connected to the correct header and responds to temperature."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Secure Boot",
+      "question": "A device should boot only trusted signed software. Which firmware feature enforces this?",
+      "answer": "Secure Boot validates boot components against trusted signatures; it helps block unauthorized boot code but depends on compatible configuration."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Boot password",
+      "question": "What does a boot password protect, and what does it not protect?",
+      "answer": "A boot password restricts startup access before the OS loads, but does not encrypt disk data; use full-disk encryption for confidentiality."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / BIOS password",
+      "question": "How does a BIOS/UEFI setup password differ from a boot password?",
+      "answer": "A firmware setup password protects configuration changes, while a boot password gates startup; neither replaces disk encryption or account security."
+    },
+    {
+      "topic": "BIOS/Unified Extensible Firmware Interface (UEFI) settings / Temperature monitoring",
+      "question": "A system shuts down after temperatures climb. What firmware feature can help diagnose it?",
+      "answer": "Temperature monitoring reports thermal sensors in firmware; rising readings can point to airflow, heatsink, or fan problems."
+    },
+    {
+      "topic": "Virtualization support",
+      "question": "A developer needs isolated test machines on one host. What hardware requirement enables virtualization?",
+      "answer": "Virtualization support requires CPU and firmware features such as hardware-assisted virtualization; enable them when the hypervisor needs them."
+    },
+    {
+      "topic": "Encryption",
+      "question": "A laptop may be lost with sensitive files on disk. What does encryption provide?",
+      "answer": "Encryption makes stored data unreadable without the key; protect key recovery and enable it before loss occurs."
+    },
+    {
+      "topic": "Encryption / TPM",
+      "question": "How does a TPM help disk encryption protect a device?",
+      "answer": "A TPM can safeguard encryption keys and bind release to device integrity; recovery keys are still needed if hardware or boot state changes."
+    },
+    {
+      "topic": "Encryption / Hardware security module (HSM)",
+      "question": "When should an organization consider a hardware security module?",
+      "answer": "An HSM is a dedicated device for protected key generation and cryptographic operations; it offers stronger centralized key controls than ordinary software storage."
+    },
+    {
+      "topic": "CPU architecture",
+      "question": "What architecture detail determines whether software can run on a CPU?",
+      "answer": "CPU architecture defines instruction set and execution behavior; software and OS builds must support the processor architecture."
+    },
+    {
+      "topic": "CPU architecture / x86/x64",
+      "question": "A legacy desktop application targets x86. What compatibility may x64 provide?",
+      "answer": "x64 processors can usually run many 32-bit x86 applications through compatibility support, but drivers and OS restrictions may differ."
+    },
+    {
+      "topic": "CPU architecture / Advanced RISC [Reduced Instruction Set Computer] Machine (ARM)",
+      "question": "A mobile device uses ARM software. Why may an x86 package fail to install?",
+      "answer": "ARM uses a different instruction set from x86/x64; software needs an ARM build or a supported translation layer."
+    },
+    {
+      "topic": "CPU architecture / Core configurations",
+      "question": "A workstation needs many simultaneous tasks. Which CPU core configuration matters?",
+      "answer": "Core configuration affects parallel processing capacity; more cores help workloads that can use them but do not guarantee faster single-thread performance."
+    },
+    {
+      "topic": "Expansion cards",
+      "question": "A desktop needs a function not built into the motherboard. What component can add it?",
+      "answer": "An expansion card adds capabilities through a compatible motherboard slot; verify interface, slot clearance, drivers, and power."
+    },
+    {
+      "topic": "Expansion cards / Sound card",
+      "question": "A PC needs analog audio input and output. Which expansion card may help?",
+      "answer": "A sound card provides audio conversion and connections; it can improve connectivity when onboard audio lacks required inputs or outputs."
+    },
+    {
+      "topic": "Expansion cards / Video card",
+      "question": "A workstation needs multiple high-resolution displays. What should its video card support?",
+      "answer": "A video card renders graphics and drives displays; match output ports, resolution, refresh rate, and workload requirements."
+    },
+    {
+      "topic": "Expansion cards / Capture card",
+      "question": "A creator wants to capture video from an external source. Which card is designed for this?",
+      "answer": "A capture card converts incoming video for recording or streaming; verify input format, resolution, and software compatibility."
+    },
+    {
+      "topic": "Expansion cards / Network interface card",
+      "question": "A desktop needs wired Ethernet beyond its onboard port. Which card provides it?",
+      "answer": "A network interface card adds network connectivity; match its bus, link speed, and network medium to the system."
+    },
+    {
+      "topic": "Cooling",
+      "question": "Why does a computer need a cooling solution matched to its components?",
+      "answer": "Cooling removes heat from processors and other parts; insufficient cooling can cause throttling, instability, or shortened component life."
+    },
+    {
+      "topic": "Cooling / Fans",
+      "question": "A fan spins but temperatures remain high. What airflow clue should be checked?",
+      "answer": "Cooling fans move air through the case or across a heatsink; check orientation, obstructions, dust, and airflow path."
+    },
+    {
+      "topic": "Cooling / Heat sink",
+      "question": "A CPU overheats after a cooler replacement. What heatsink issue is likely?",
+      "answer": "A heatsink transfers heat away from the CPU; confirm firm mounting and proper thermal interface contact."
+    },
+    {
+      "topic": "Cooling / Thermal paste/pads",
+      "question": "Why apply thermal paste or use a thermal pad between a CPU and heatsink?",
+      "answer": "Thermal paste or pads fill microscopic air gaps to improve heat transfer; use the type and amount specified for the cooler."
+    },
+    {
+      "topic": "Cooling / Liquid",
+      "question": "When does liquid cooling make sense for a computer?",
+      "answer": "Liquid cooling moves heat through coolant to a radiator; it can manage high thermal loads but adds pump, leak, and maintenance considerations."
+    }
+  ],
+  "3.6": [
+    {
+      "topic": "Input 110–120 VAC vs. 220–240 VAC",
+      "question": "A PSU is rated for 110–120 VAC input. What happens on a 220–240 VAC circuit?",
+      "answer": "Input voltage rating must match the power source; confirm auto-ranging or selector support before connecting to avoid equipment damage."
+    },
+    {
+      "topic": "Output 3.3V vs. 5V vs. 12V",
+      "question": "A PSU label lists 3.3 V, 5 V, and 12 V rails. Why do several outputs matter?",
+      "answer": "PSU outputs supply different voltage rails to components; ensure the unit provides the required connectors and adequate current on each rail."
+    },
+    {
+      "topic": "20+4 pin motherboard connector",
+      "question": "A board has a 24-pin socket and the PSU has a 20+4 connector. How should it be connected?",
+      "answer": "A 20+4 pin motherboard connector combines into a 24-pin plug; align and latch it without forcing the keyed connector."
+    },
+    {
+      "topic": "Redundant power supply",
+      "question": "A business server must stay powered if one PSU fails. What feature should it have?",
+      "answer": "A redundant power supply uses multiple units so one can maintain service after another fails; connect units to separate power sources when possible."
+    },
+    {
+      "topic": "Modular power supply",
+      "question": "Why choose a modular power supply for a compact build?",
+      "answer": "A modular PSU lets builders attach only needed cables, reducing clutter; use the cables supplied for that PSU because pinouts can differ."
+    },
+    {
+      "topic": "Wattage rating",
+      "question": "A graphics card causes random shutdowns under load. What PSU rating should be checked?",
+      "answer": "Wattage rating indicates available power capacity; size the PSU for component demand and transient loads with suitable headroom."
+    },
+    {
+      "topic": "Energy efficiency",
+      "question": "Two PSUs provide the same wattage. How can energy efficiency affect operating cost?",
+      "answer": "Energy efficiency measures how much input power reaches components; a more efficient PSU wastes less as heat, though quality and correct capacity also matter."
+    }
+  ],
+  "3.7": [
+    {
+      "topic": "Properly unbox device and consider set-up location",
+      "question": "Why inspect the setup location before unboxing a new device?",
+      "answer": "A suitable setup location has safe power, ventilation, stable support, and enough clearance; planning prevents damage and overheating."
+    },
+    {
+      "topic": "Use appropriate drivers for a given operating system",
+      "question": "A printer is detected but prints incorrectly. What driver check comes first?",
+      "answer": "Use a driver made for the exact device and operating system; an incompatible driver can cause missing features or incorrect output."
+    },
+    {
+      "topic": "Use appropriate drivers for a given operating system / Printer Control Language (PCL) vs. postscript",
+      "question": "A document printer expects PostScript features but has a PCL driver selected. What distinction matters?",
+      "answer": "PCL and PostScript are printer page-description languages; select a driver language the printer supports for reliable formatting and features."
+    },
+    {
+      "topic": "Firmware",
+      "question": "Why check for printer firmware updates during deployment?",
+      "answer": "Firmware controls device behavior and security; use vendor-approved updates and follow release guidance to avoid compatibility problems."
+    },
+    {
+      "topic": "Device connectivity",
+      "question": "A printer can connect by cable or network. What should guide device connectivity choice?",
+      "answer": "Device connectivity should fit distance, reliability, security, and management needs; wired links are predictable while wireless offers placement flexibility."
+    },
+    {
+      "topic": "Device connectivity / USB",
+      "question": "A user wants a direct short-range printer connection. When is USB suitable?",
+      "answer": "USB connects a nearby device directly to one host; it does not by itself provide shared network access."
+    },
+    {
+      "topic": "Device connectivity / Ethernet",
+      "question": "An office printer needs dependable shared access. Why use Ethernet?",
+      "answer": "Ethernet provides a stable wired network connection and centralized reachability; confirm VLAN, addressing, and access controls."
+    },
+    {
+      "topic": "Device connectivity / Wireless",
+      "question": "A shared printer must be placed away from network cabling. What tradeoff does wireless bring?",
+      "answer": "Wireless printer connectivity eases placement but depends on signal and secure Wi-Fi settings; Ethernet is often more predictable."
+    },
+    {
+      "topic": "Public/shared devices",
+      "question": "Why apply extra access controls to a public or shared printer?",
+      "answer": "Public/shared devices can expose documents and settings to many users; restrict administration and protect released print jobs."
+    },
+    {
+      "topic": "Public/shared devices / Printer share",
+      "question": "A user shares a printer from their workstation. What availability limitation applies?",
+      "answer": "A printer share depends on the host computer and its permissions; it may be unavailable when that computer is off."
+    },
+    {
+      "topic": "Public/shared devices / Print server",
+      "question": "Several departments need centrally managed queues. Why use a print server?",
+      "answer": "A print server centralizes queues, drivers, and access management; it reduces per-client setup but becomes a service to maintain."
+    },
+    {
+      "topic": "Configuration settings",
+      "question": "A printer uses the wrong paper and output orientation. What area should be reviewed?",
+      "answer": "Configuration settings control paper, layout, and output behavior; match driver defaults to the physical printer and job requirements."
+    },
+    {
+      "topic": "Configuration settings / Duplex",
+      "question": "A user needs printing on both sides of each sheet. Which setting applies?",
+      "answer": "Duplex printing outputs on both sides; check whether the printer supports automatic duplex or requires manual page reinsertion."
+    },
+    {
+      "topic": "Configuration settings / Orientation",
+      "question": "A page is printing in portrait when the report should be wide. What setting changes it?",
+      "answer": "Orientation selects portrait or landscape layout; match the document and printer paper dimensions."
+    },
+    {
+      "topic": "Configuration settings / Tray settings",
+      "question": "A printer feeds envelopes from the wrong tray. What setting should be corrected?",
+      "answer": "Tray settings map paper size and type to a physical source; configure both the driver and device tray."
+    },
+    {
+      "topic": "Configuration settings / Quality",
+      "question": "A draft is using too much toner. Which print setting can reduce consumption?",
+      "answer": "Quality settings trade detail and speed against ink or toner use; select draft or economy mode for internal copies."
+    },
+    {
+      "topic": "Security",
+      "question": "Why secure a network printer like any other endpoint?",
+      "answer": "Printer security protects stored jobs, credentials, and network access; update firmware, restrict management, and disable unused services."
+    },
+    {
+      "topic": "Security / User authentication",
+      "question": "A printer should release jobs only to the intended employee. What control helps?",
+      "answer": "User authentication verifies who is printing; individual accounts improve access control and auditability."
+    },
+    {
+      "topic": "Security / Badging",
+      "question": "A user taps an ID card to release a print job. What mechanism is being used?",
+      "answer": "Badging uses an identity card or credential for access or job release; protect enrollment and provide a fallback process."
+    },
+    {
+      "topic": "Security / Audit logs",
+      "question": "An administrator needs to investigate unexpected printer changes. What evidence helps?",
+      "answer": "Printer audit logs record events and administrative actions; retain and review them with correct time settings and access restrictions."
+    },
+    {
+      "topic": "Security / Secured prints",
+      "question": "A confidential job should not sit in an output tray. What print mode helps?",
+      "answer": "Secured print holds a job until the user authenticates at the printer; it reduces exposure but does not secure the original file."
+    },
+    {
+      "topic": "Network scan services",
+      "question": "A multifunction device sends scans to users over a network. What must network scan services provide?",
+      "answer": "Network scan services route scanned files to destinations; configure authentication, permissions, and encrypted transport where supported."
+    },
+    {
+      "topic": "Network scan services / Email",
+      "question": "A scanner sends reports by email. What configuration is essential?",
+      "answer": "Email scanning uses a configured mail service and sender identity; restrict recipients and protect service credentials."
+    },
+    {
+      "topic": "Network scan services / SMB",
+      "question": "A scanner saves documents to a Windows file share. What should be checked?",
+      "answer": "SMB scanning needs a reachable share and authorized account; grant least privilege and use secure protocol settings."
+    },
+    {
+      "topic": "Network scan services / Cloud services",
+      "question": "A scanner uploads files to a hosted storage provider. What risk should be managed?",
+      "answer": "Cloud scan services store documents outside the local device; verify approved destinations, identity controls, and data handling policy."
+    },
+    {
+      "topic": "Automatic document feeder (ADF)/flatbed scanner",
+      "question": "A book must be scanned page by page, while a stack of forms should feed automatically. Which scanner parts fit?",
+      "answer": "An ADF feeds multiple pages automatically, while a flatbed holds individual pages or books; choose based on volume and document type."
+    }
+  ],
+  "3.8": [
+    {
+      "topic": "Laser",
+      "question": "A high-volume office prints sharp text quickly. Which printer technology fits?",
+      "answer": "Laser printers use toner and a heated fuser, making them suitable for fast text and high-volume output."
+    },
+    {
+      "topic": "Laser / Maintenance: Replace toner, apply maintenance kit, calibrate, and clean",
+      "question": "A laser printer shows faint streaks after heavy use. What maintenance is appropriate?",
+      "answer": "Laser maintenance may include toner replacement, cleaning, calibration, or a maintenance kit; follow the model's service guidance."
+    },
+    {
+      "topic": "Inkjet",
+      "question": "A home user prints occasional color photos. Which printer type may fit?",
+      "answer": "Inkjet printers spray liquid ink and handle color images well; low purchase cost can come with higher per-page ink cost."
+    },
+    {
+      "topic": "Inkjet / Ink cartridge, printhead, roller, and feeder",
+      "question": "An inkjet leaves lines and skips paper pickup. Which components may need attention?",
+      "answer": "Inkjet cartridges and printheads deliver ink, while rollers and feeders move paper; inspect the symptom to isolate the affected assembly."
+    },
+    {
+      "topic": "Inkjet / Maintenance: Clean printheads, replace cartridges, calibrate, and clear jams",
+      "question": "An inkjet has missing colors after sitting unused. What maintenance can restore output?",
+      "answer": "Clean and align printheads, replace depleted cartridges, and clear jams using the printer's maintenance routine."
+    },
+    {
+      "topic": "Thermal",
+      "question": "A store prints receipts on heat-sensitive rolls. Which printer technology is likely used?",
+      "answer": "Thermal printers create images using heat on special media; they often need no ink ribbon, depending on the thermal method."
+    },
+    {
+      "topic": "Thermal / Feed assembly",
+      "question": "A receipt printer feeds unevenly. Which mechanism should be inspected?",
+      "answer": "The thermal feed assembly moves paper past the printhead; check loading, guides, and debris before replacing parts."
+    },
+    {
+      "topic": "Thermal / Special thermal paper",
+      "question": "Why can't ordinary paper replace special thermal paper in a direct thermal printer?",
+      "answer": "Special thermal paper reacts to the printhead's heat; ordinary paper will not produce the intended image."
+    },
+    {
+      "topic": "Thermal / Maintenance: Replace paper, clean heating element, and remove debris",
+      "question": "A thermal printer output is faded or dirty. What maintenance should be done?",
+      "answer": "Replace exhausted paper and clean the heating element and feed path as specified; debris can cause poor print quality."
+    },
+    {
+      "topic": "Impact",
+      "question": "A warehouse needs multipart forms with impact copies. Which printer type works?",
+      "answer": "Impact printers strike an inked ribbon against paper and can create multipart copies, though they are louder and slower."
+    },
+    {
+      "topic": "Impact / Multipart paper",
+      "question": "Why is multipart paper paired with an impact printer?",
+      "answer": "Multipart paper transfers strikes through layered sheets; non-impact inkjet or laser output cannot create the same physical impression."
+    },
+    {
+      "topic": "Impact / Maintenance: Replace ribbon, printhead, and paper",
+      "question": "An impact printer's text fades and pages skew. What maintenance is indicated?",
+      "answer": "Replace the ribbon or worn printhead and align the paper path; inspect feed mechanisms when pages skew."
+    }
+  ],
+  "4.1": [
+    {
+      "topic": "Purpose of virtual machines",
+      "question": "Why run a virtual machine instead of buying a separate physical computer?",
+      "answer": "A virtual machine runs an isolated guest system on shared hardware, useful for flexible provisioning and snapshots, but it still consumes host resources."
+    },
+    {
+      "topic": "Purpose of virtual machines / Sandbox",
+      "question": "A suspicious file must be examined without risking the main desktop. What VM use fits?",
+      "answer": "A sandbox VM isolates testing from the host; keep it contained and discard or reset it after analysis because isolation is not absolute."
+    },
+    {
+      "topic": "Purpose of virtual machines / Test development",
+      "question": "A developer must check software on several OS versions. Why use VMs?",
+      "answer": "Test-development VMs create repeatable environments without separate physical machines; snapshots help restore a clean test state."
+    },
+    {
+      "topic": "Purpose of virtual machines / Application virtualization",
+      "question": "A user needs an app without managing a full guest desktop. What virtualization approach may fit?",
+      "answer": "Application virtualization isolates an application environment from the underlying OS; it can simplify delivery but may not support every app."
+    },
+    {
+      "topic": "Purpose of virtual machines / Application virtualization / Legacy software/OS",
+      "question": "A business still needs an application tied to an old operating system. How can virtualization help?",
+      "answer": "A VM can run a legacy OS for compatibility while isolating it; restrict network access and retain supported host protections."
+    },
+    {
+      "topic": "Purpose of virtual machines / Application virtualization / Cross-platform virtualization",
+      "question": "A team needs a Windows-only tool on a different host platform. What capability may help?",
+      "answer": "Cross-platform virtualization can run a guest OS on another host platform; check hardware, licensing, and performance requirements."
+    },
+    {
+      "topic": "Requirements",
+      "question": "What must be sized before creating a virtual machine?",
+      "answer": "VM requirements include CPU, memory, storage, network, and licensing; allocate enough for the guest without starving the host."
+    },
+    {
+      "topic": "Requirements / Security",
+      "question": "A VM will hold sensitive data. What security choices matter?",
+      "answer": "VM security includes patching host and guest, access control, isolation, and protected snapshots; a VM is not automatically secure."
+    },
+    {
+      "topic": "Requirements / Network",
+      "question": "A VM cannot reach a required service. Which network design check comes first?",
+      "answer": "VM networking controls whether the guest is isolated, bridged, or NATed; match mode and firewall rules to required connectivity."
+    },
+    {
+      "topic": "Requirements / Storage",
+      "question": "A VM disk is growing rapidly. What storage factor should be planned?",
+      "answer": "VM storage includes virtual disk capacity, performance, and backup space; thin provisioning saves initial space but can still exhaust the datastore."
+    },
+    {
+      "topic": "Desktop virtualization",
+      "question": "A company gives staff hosted desktops from a central data center. What model is this?",
+      "answer": "Desktop virtualization separates a user's desktop environment from the endpoint; centralized delivery can simplify management but relies on network and service availability."
+    },
+    {
+      "topic": "Desktop virtualization / Virtual Desktop Infrastructure (VDI)",
+      "question": "How does VDI deliver desktops to end users?",
+      "answer": "Virtual Desktop Infrastructure hosts desktop VMs centrally and presents them remotely; it centralizes control but needs reliable infrastructure and capacity."
+    },
+    {
+      "topic": "Containers",
+      "question": "A service needs lightweight isolated app instances sharing one OS kernel. What should be used?",
+      "answer": "Containers package applications and dependencies while sharing the host kernel; they start efficiently but do not provide a separate guest OS boundary."
+    },
+    {
+      "topic": "Hypervisors",
+      "question": "What does a hypervisor do when several VMs share one host?",
+      "answer": "A hypervisor allocates hardware resources and isolates guest execution; its type determines whether it runs on hardware or atop a host OS."
+    },
+    {
+      "topic": "Hypervisors / Type 1",
+      "question": "A data center runs VMs directly on server hardware. Which hypervisor type is that?",
+      "answer": "A Type 1 hypervisor runs directly on hardware, making it common for production servers and centralized VM hosting."
+    },
+    {
+      "topic": "Hypervisors / Type 2",
+      "question": "A student runs a VM app inside a desktop OS. Which hypervisor type is that?",
+      "answer": "A Type 2 hypervisor runs as an application on a host operating system, which suits labs but adds a host layer."
+    }
+  ],
+  "4.2": [
+    {
+      "topic": "Common cloud models",
+      "question": "A company is choosing a cloud arrangement and a managed service level. What two dimensions should it compare?",
+      "answer": "Common cloud models describe who shares or controls the environment, while IaaS, PaaS, and SaaS describe how much the provider manages."
+    },
+    {
+      "topic": "Common cloud models / Private cloud",
+      "question": "A regulated company wants cloud resources dedicated to its organization. Which deployment model fits?",
+      "answer": "A private cloud is dedicated to one organization and may be internally or provider hosted; dedicated control can increase cost and management duties."
+    },
+    {
+      "topic": "Common cloud models / Public cloud",
+      "question": "A startup wants provider-hosted services on shared infrastructure. Which model is likely?",
+      "answer": "A public cloud offers provider-operated services to customers on shared infrastructure; tenant isolation and access configuration remain essential."
+    },
+    {
+      "topic": "Common cloud models / Hybrid cloud",
+      "question": "A firm keeps sensitive workloads private but bursts other work to a provider. What model connects them?",
+      "answer": "A hybrid cloud connects distinct environments such as private infrastructure and public cloud; integration and consistent identity controls are key."
+    },
+    {
+      "topic": "Common cloud models / Community cloud",
+      "question": "Several agencies with shared regulatory needs jointly use a cloud. Which model is this?",
+      "answer": "A community cloud serves organizations with common requirements and shared governance; membership and responsibilities should be clearly defined."
+    },
+    {
+      "topic": "Common cloud models / Infrastructure as a service (IaaS)",
+      "question": "A customer rents virtual machines and networks, then installs its own OS and apps. Which service model is this?",
+      "answer": "IaaS provides virtual compute, storage, and networking; the customer manages the guest OS and applications, unlike SaaS."
+    },
+    {
+      "topic": "Common cloud models / Software as a service (SaaS)",
+      "question": "A team uses a hosted email application without managing its servers. Which service model is this?",
+      "answer": "SaaS delivers a finished application managed by the provider; users configure the service but do not maintain its underlying platform."
+    },
+    {
+      "topic": "Common cloud models / Platform as a service (PaaS)",
+      "question": "A developer deploys code to a managed runtime without administering servers. Which model fits?",
+      "answer": "PaaS provides a managed development and runtime platform; customers manage their code and data while the provider operates the platform."
+    },
+    {
+      "topic": "Cloud characteristics",
+      "question": "Which cloud traits affect how a service scales, costs, and stays reachable?",
+      "answer": "Cloud characteristics include resource sharing, metering, elasticity, availability, synchronization, and multitenancy; they affect cost and operations across deployment models."
+    },
+    {
+      "topic": "Cloud characteristics / Shared resources vs. dedicated resources",
+      "question": "A customer worries that shared hardware means other customers can read its files. What is the key distinction?",
+      "answer": "Shared resources use common physical infrastructure, while dedicated resources reserve it for one customer; logical isolation should prevent cross-tenant data access."
+    },
+    {
+      "topic": "Cloud characteristics / Metered utilization",
+      "question": "A cloud bill rises as usage increases. What does metered utilization mean?",
+      "answer": "Metered utilization measures resource consumption for capacity planning or billing; review the measured units and rate before estimating cost."
+    },
+    {
+      "topic": "Cloud characteristics / Metered utilization / Ingress/egress",
+      "question": "A cloud migration has high download charges. Which traffic direction is billed?",
+      "answer": "Ingress is data entering a cloud service and egress is data leaving it; providers may price egress differently, so estimate transfer volume."
+    },
+    {
+      "topic": "Cloud characteristics / Elasticity",
+      "question": "A service automatically adds capacity at peak and removes it later. What cloud trait is this?",
+      "answer": "Elasticity adjusts resources to demand; it can control performance and cost, but scaling rules and service quotas need monitoring."
+    },
+    {
+      "topic": "Cloud characteristics / Availability",
+      "question": "An application must remain reachable during failures. What does availability describe?",
+      "answer": "Availability measures whether a service can be accessed over time; design redundancy and recovery because a provider SLA does not prevent every outage."
+    },
+    {
+      "topic": "Cloud characteristics / File synchronization",
+      "question": "Two users edit a synchronized cloud file offline and create conflicting versions. What should they do?",
+      "answer": "File synchronization copies changes between devices and cloud storage; resolve conflicts against the authoritative version and protect access to shared files."
+    },
+    {
+      "topic": "Cloud characteristics / Multitenancy",
+      "question": "A public cloud hosts data for many customers on the same platform. What security concept separates them?",
+      "answer": "Multitenancy lets multiple customers share underlying resources while maintaining logical separation; enforce identity, permissions, and provider isolation controls."
+    }
+  ],
+  "5.1": [
+    {
+      "topic": "Common symptoms",
+      "question": "A workstation has a hardware symptom before the operating system loads. What does a common-symptom checklist help you do?",
+      "answer": "A common-symptom checklist links observable behavior to likely fault areas, which helps prioritize safe diagnostics before replacing parts."
+    },
+    {
+      "topic": "Common symptoms / Power-on self-test (POST) beeps",
+      "question": "A desktop emits a repeatable beep pattern during startup. What should you check before swapping components?",
+      "answer": "POST beep codes indicate that firmware detected a startup hardware problem; consult the exact system model's service documentation because patterns vary by vendor."
+    },
+    {
+      "topic": "Common symptoms / Proprietary crash screens",
+      "question": "A PC stops at a manufacturer-specific crash screen. How should you use that screen?",
+      "answer": "A proprietary crash screen may expose a diagnostic code or component clue; record it and consult the vendor documentation rather than assuming it is a standard OS error."
+    },
+    {
+      "topic": "Common symptoms / Blank screen",
+      "question": "A PC powers on but the display remains blank. Which basic distinction narrows diagnosis?",
+      "answer": "A blank-screen symptom can come from the display path or a failed startup; verify monitor power, input, cable, and known-good display before diagnosing internal components."
+    },
+    {
+      "topic": "Common symptoms / No power",
+      "question": "A desktop shows no lights or fan activity after pressing power. What should be checked first?",
+      "answer": "A no-power symptom points first to the outlet, power cable, PSU switch, and external power path; unlike a blank screen, the system shows no sign of starting."
+    },
+    {
+      "topic": "Common symptoms / Sluggish performance",
+      "question": "A computer responds slowly across several applications. What comparison helps isolate the cause?",
+      "answer": "Sluggish performance can involve resource saturation, storage, or background software; compare CPU, memory, and disk use with normal behavior before changing hardware."
+    },
+    {
+      "topic": "Common symptoms / Overheating",
+      "question": "A laptop becomes hot and its fan runs continuously under light use. What is a safe first response?",
+      "answer": "Overheating suggests restricted airflow, dust, or cooling failure; place it on a clear surface and check vents, then use the service procedure if temperatures remain high."
+    },
+    {
+      "topic": "Common symptoms / Burning smell",
+      "question": "A computer emits a burning odor. What should a technician do?",
+      "answer": "A burning smell can indicate an electrical or component failure; shut the device down, disconnect power if safe, and stop using it until inspected."
+    },
+    {
+      "topic": "Common symptoms / Random shutdown",
+      "question": "A PC shuts down unexpectedly during demanding work. What does the timing suggest?",
+      "answer": "Random shutdown under load can indicate overheating or unstable power; review cooling and power symptoms because an orderly software shutdown usually leaves a different trace."
+    },
+    {
+      "topic": "Common symptoms / Application crashes",
+      "question": "One application closes while the operating system remains stable. Where should diagnosis begin?",
+      "answer": "An application crash is localized initially to that app, its data, updates, or dependencies; compare other apps and review its error details before suspecting system hardware."
+    },
+    {
+      "topic": "Common symptoms / Unusual noise",
+      "question": "A desktop makes a new rattling or grinding sound. Why should the sound be localized promptly?",
+      "answer": "Unusual noise can signal a failing fan or drive; identify the source and stop use if a mechanical drive is grinding, since continued operation can worsen damage."
+    },
+    {
+      "topic": "Common symptoms / Capacitor swelling",
+      "question": "A motherboard has visibly bulging capacitors. What does this observation mean?",
+      "answer": "Capacitor swelling is visible evidence of component failure, not a normal aging sign; stop relying on the board and arrange qualified replacement or service."
+    },
+    {
+      "topic": "Common symptoms / Inaccurate system date/time",
+      "question": "A PC repeatedly loses its date and time after being unplugged. What is a likely cause?",
+      "answer": "An inaccurate system clock after power loss often points to a depleted CMOS battery; confirm firmware settings and replace the battery using the model procedure."
+    }
+  ],
+  "5.2": [
+    {
+      "topic": "Common symptoms",
+      "question": "A storage device behaves abnormally. How does a symptom list help without proving a diagnosis?",
+      "answer": "Common storage symptoms narrow possible causes but do not identify a failed part alone; correlate sound, errors, performance, and drive status before taking action."
+    },
+    {
+      "topic": "Common symptoms / Light-emitting diode (LED) status indicators",
+      "question": "A storage drive's LED stays active, but file access is slow. What can the indicator tell you?",
+      "answer": "An LED status indicator shows activity or a device state defined by the manufacturer; it cannot by itself confirm a healthy drive or diagnose a fault."
+    },
+    {
+      "topic": "Common symptoms / Grinding noises",
+      "question": "A hard drive makes a grinding noise while files are still accessible. What is the priority?",
+      "answer": "Grinding from a mechanical drive can signal imminent failure; minimize use and preserve data through an approved recovery or backup process before service."
+    },
+    {
+      "topic": "Common symptoms / Clicking sounds",
+      "question": "A drive clicks repeatedly and then disappears. What does this combination suggest?",
+      "answer": "Repeated clicking with device loss can indicate mechanical drive failure; unlike ordinary seek sounds, persistent clicks warrant stopping writes and protecting data."
+    },
+    {
+      "topic": "Common symptoms / Bootable device not found",
+      "question": "Firmware reports no bootable device after a previously working system starts. What should be checked?",
+      "answer": "A bootable-device error may mean the drive is missing, disconnected, failed, or not selected; check firmware detection and boot order before reinstalling the OS."
+    },
+    {
+      "topic": "Common symptoms / Data loss/corruption",
+      "question": "Files become unreadable and some disappear. What should you do before repair attempts?",
+      "answer": "Data loss or corruption can result from drive failure, filesystem damage, or software; stop unnecessary writes and preserve recoverable data before running repair operations."
+    },
+    {
+      "topic": "Common symptoms / RAID failure",
+      "question": "A RAID volume reports a degraded member while data remains available. What is the safe response?",
+      "answer": "A RAID failure means redundancy is reduced or lost; identify the array state and failed member from the controller guidance, then follow the rebuild procedure without initializing the array."
+    },
+    {
+      "topic": "Common symptoms / Self-monitoring and Reporting Technology (S.M.A.R.T.) failure",
+      "question": "A drive utility reports a S.M.A.R.T. failure warning. How should it be treated?",
+      "answer": "A S.M.A.R.T. failure indicates elevated risk reported by the drive; back up important data promptly and plan replacement, since continued access does not prove reliability."
+    },
+    {
+      "topic": "Common symptoms / Extended read/write times",
+      "question": "A drive takes much longer than usual to read or write files. What should be compared?",
+      "answer": "Extended read/write times can signal failing media, heavy contention, or a connection problem; compare workload and error reports because slowness alone does not prove drive failure."
+    },
+    {
+      "topic": "Common symptoms / Low performance input/output operations per second (IOPS)",
+      "question": "A database workload slows despite low transfer volume. Which storage measure may be relevant?",
+      "answer": "Low IOPS means the device completes relatively few input/output operations per second; workloads with many small requests can suffer even when bandwidth appears adequate."
+    },
+    {
+      "topic": "Common symptoms / Missing drives in OS",
+      "question": "A disk appears in firmware but not in the operating system. What is a useful next distinction?",
+      "answer": "A missing OS drive may reflect driver, partition, mount, or controller configuration; compare firmware detection with OS device management before assuming hardware failure."
+    },
+    {
+      "topic": "Common symptoms / Array missing",
+      "question": "A RAID controller sees disks, but the array is marked missing. What should you avoid?",
+      "answer": "An array-missing alert can mean metadata or member availability problems; avoid creating or initializing a replacement array because that can overwrite recoverable configuration."
+    },
+    {
+      "topic": "Common symptoms / Audible alarms",
+      "question": "A storage enclosure sounds an alarm while the host still runs. What should be checked?",
+      "answer": "Audible alarms usually indicate a chassis or array condition defined by the vendor; read the status panel or management interface to identify the alert before service."
+    }
+  ],
+  "5.3": [
+    {
+      "topic": "Common symptoms",
+      "question": "A display symptom appears on an otherwise working computer. What path should be isolated?",
+      "answer": "Display troubleshooting follows source, cable, and screen; compare a known-good source or display to determine which part of the signal path is affected."
+    },
+    {
+      "topic": "Common symptoms / Incorrect input source",
+      "question": "A monitor is powered but shows \"No signal\" while the PC runs. What setting should be verified?",
+      "answer": "An incorrect input source makes a working monitor listen to the wrong port; select the input that matches the connected cable before replacing hardware."
+    },
+    {
+      "topic": "Common symptoms / Physical cabling issues",
+      "question": "A display flickers when its cable is moved. What is the likely diagnostic path?",
+      "answer": "Physical cabling issues include loose, damaged, or poorly seated connectors; reseat and test a known-good cable to distinguish cable faults from panel problems."
+    },
+    {
+      "topic": "Common symptoms / Burnt-out bulb",
+      "question": "An old projector powers on but produces no image, and its lamp indicator is lit. What may be needed?",
+      "answer": "A burnt-out projector bulb can prevent image projection even when the unit powers on; verify the lamp status and replace it only by the model's safe procedure."
+    },
+    {
+      "topic": "Common symptoms / Fuzzy image",
+      "question": "Text on an external monitor looks fuzzy at its native resolution. What should be checked?",
+      "answer": "A fuzzy image can result from nonnative resolution, scaling, focus, or a poor signal; set the recommended resolution and compare a direct known-good connection."
+    },
+    {
+      "topic": "Common symptoms / Display burn-in",
+      "question": "A static desktop image leaves a faint imprint on a display. What is this called?",
+      "answer": "Display burn-in is persistent image retention from static content; distinguish it from temporary retention by checking whether the mark remains after varied content and time."
+    },
+    {
+      "topic": "Common symptoms / Dead pixels",
+      "question": "A screen has one pixel that stays dark while nearby pixels work. What is the symptom?",
+      "answer": "A dead pixel is an individual pixel that fails to display correctly; inspect the panel against solid colors to distinguish it from a source or cable artifact."
+    },
+    {
+      "topic": "Common symptoms / Flashing screen",
+      "question": "An image flashes on and off at regular intervals. Which factors should be isolated?",
+      "answer": "A flashing screen can stem from refresh-rate mismatch, cable faults, or display hardware; test a supported refresh rate and known-good cable before replacing the panel."
+    },
+    {
+      "topic": "Common symptoms / Incorrect color display",
+      "question": "A monitor renders a white page with a strong color tint. What is a useful comparison?",
+      "answer": "Incorrect color display may come from color settings, cable/channel faults, or panel failure; compare a test pattern and known-good source to isolate the signal path."
+    },
+    {
+      "topic": "Common symptoms / Audio issues",
+      "question": "A headset works, but sound from the computer speakers does not. What should be checked?",
+      "answer": "Audio issues often involve output-device selection, mute, volume, or connections; verify the active output because a working headset does not prove speakers are selected."
+    },
+    {
+      "topic": "Common symptoms / Dim image",
+      "question": "A projector image is visible but too dim in a dark room. What should be checked?",
+      "answer": "A dim image can result from lamp age, eco mode, lens settings, or ambient light; compare brightness settings and lamp status before assuming a failed projector."
+    },
+    {
+      "topic": "Common symptoms / Intermittent projector shutdown",
+      "question": "A projector shuts down after warming up and shows a temperature warning. What is the safe response?",
+      "answer": "Intermittent projector shutdown with a temperature alert suggests overheating or blocked airflow; allow it to cool and clear vents according to its manual."
+    },
+    {
+      "topic": "Common symptoms / Sizing issues",
+      "question": "A projected image extends beyond the screen even at the correct resolution. What adjustment fits?",
+      "answer": "Sizing issues often require zoom, throw distance, or keystone positioning; adjust the projector geometry because resolution changes can distort rather than fit the image."
+    },
+    {
+      "topic": "Common symptoms / Distorted image",
+      "question": "A projector image looks skewed or trapezoidal. What should be adjusted first?",
+      "answer": "A distorted trapezoidal image often results from projector angle; align the unit with the screen and use keystone correction only as needed."
+    }
+  ],
+  "5.4": [
+    {
+      "topic": "Common symptoms",
+      "question": "A mobile device shows a hardware symptom. Why compare more than one app or connection?",
+      "answer": "A mobile common-symptom check distinguishes device-wide faults from app, accessory, or network-specific issues; reproduce the symptom under controlled conditions before repair."
+    },
+    {
+      "topic": "Common symptoms / Poor battery health",
+      "question": "A phone battery drains quickly despite light use. What should be examined?",
+      "answer": "Poor battery health reduces usable capacity; review battery health and usage because high background activity can mimic an aging battery."
+    },
+    {
+      "topic": "Common symptoms / Swollen battery",
+      "question": "A phone case bulges and the screen lifts from the frame. What should be done?",
+      "answer": "A swollen battery is a safety hazard; stop charging and using the device, and arrange authorized battery service without pressing or puncturing it."
+    },
+    {
+      "topic": "Common symptoms / Broken screen",
+      "question": "A phone display is cracked but touch still works. What does this tell you?",
+      "answer": "A broken screen can be cosmetic or impair display and touch later; protect against glass injury and assess the panel and digitizer separately."
+    },
+    {
+      "topic": "Common symptoms / Improper charging",
+      "question": "A tablet's charge percentage does not rise with a known-good charger. What should be isolated?",
+      "answer": "Improper charging may involve the adapter, cable, port, battery, or charging circuit; test approved accessories and inspect the port before concluding the battery failed."
+    },
+    {
+      "topic": "Common symptoms / Poor/no connectivity",
+      "question": "A phone cannot connect to Wi-Fi while a laptop can. What does that narrow?",
+      "answer": "Poor or absent connectivity isolated to one device suggests its radio, settings, or credentials; compare another network to separate device configuration from access-point issues."
+    },
+    {
+      "topic": "Common symptoms / Liquid damage",
+      "question": "A phone was splashed and now behaves unpredictably. What is safest?",
+      "answer": "Liquid damage can cause corrosion and shorts after the surface dries; power it off, do not charge it, and arrange inspection rather than testing repeatedly."
+    },
+    {
+      "topic": "Common symptoms / Overheating",
+      "question": "A phone overheats while idle and loses battery quickly. What should be considered?",
+      "answer": "Mobile overheating at idle may indicate a runaway app, poor signal, or battery fault; check activity and temperature warnings, then stop use if heat persists."
+    },
+    {
+      "topic": "Common symptoms / Digitizer issues",
+      "question": "A tablet displays an image but ignores finger input in one area. What may have failed?",
+      "answer": "Digitizer issues affect touch sensing while the display may still show an image; test across the screen and compare a supported stylus or restart before service."
+    },
+    {
+      "topic": "Common symptoms / Physically damaged ports",
+      "question": "A charging cable works only when held at an angle. What is the concern?",
+      "answer": "A physically damaged port can have loose or bent contacts; stop stressing the connector and have the port inspected to avoid worsening damage."
+    },
+    {
+      "topic": "Common symptoms / Malware",
+      "question": "A device displays pop-ups and installs unknown apps. What is a safe response?",
+      "answer": "Malware can cause unwanted apps, pop-ups, and performance changes; disconnect suspicious access, use trusted security tools, and remove threats through approved recovery steps."
+    },
+    {
+      "topic": "Common symptoms / Cursor drift/touch calibration",
+      "question": "A touchscreen selects items away from where the user taps. What should be tried?",
+      "answer": "Cursor drift or touch calibration errors can come from a dirty screen, accessory interference, or calibration; clean the surface and use the device's calibration guidance."
+    },
+    {
+      "topic": "Common symptoms / Unable to install new applications",
+      "question": "A mobile device refuses to install a supported app despite free storage. What should be verified?",
+      "answer": "Unable to install applications can reflect OS compatibility, permissions, network, or store-account issues; check requirements and error details before resetting the device."
+    },
+    {
+      "topic": "Common symptoms / Stylus does not work",
+      "question": "A compatible stylus no longer writes, though finger touch works. What should be checked?",
+      "answer": "A stylus failure may involve pairing, battery, tip, or compatibility; verify those separately because working finger touch does not confirm pen digitizer support."
+    },
+    {
+      "topic": "Common symptoms / Degraded performance",
+      "question": "A phone feels slower after many apps were installed. How can the cause be narrowed?",
+      "answer": "Degraded performance may reflect storage pressure, background apps, or an aging device; compare resource use and free space before removing data or resetting."
+    }
+  ],
+  "5.5": [
+    {
+      "topic": "Common symptoms",
+      "question": "A network symptom affects a user's connection. What comparison helps locate it?",
+      "answer": "Common network symptoms need comparison across devices, services, and locations; an isolated client points toward its settings or link, while shared failure points upstream."
+    },
+    {
+      "topic": "Common symptoms / Intermittent wireless connectivity",
+      "question": "A laptop repeatedly drops Wi-Fi in one room but stays connected near the access point. What is likely?",
+      "answer": "Intermittent wireless connectivity can result from weak coverage or interference; compare signal and stability by location before changing client hardware."
+    },
+    {
+      "topic": "Common symptoms / Slow network speeds",
+      "question": "A wired workstation transfers files slowly while link stays up. What should be compared?",
+      "answer": "Slow network speeds can reflect link negotiation, congestion, or server limits; compare a known-good port and local versus remote transfers to locate the bottleneck."
+    },
+    {
+      "topic": "Common symptoms / Limited connectivity",
+      "question": "A client connects to Wi-Fi but cannot reach external sites. What does limited connectivity mean?",
+      "answer": "Limited connectivity means the local link exists but end-to-end access is incomplete; check address assignment, gateway, and DNS as separate stages."
+    },
+    {
+      "topic": "Common symptoms / Jitter",
+      "question": "A voice call has variable delay even though average latency seems acceptable. Which metric matters?",
+      "answer": "Jitter is variation in packet delay; voice is sensitive to it because uneven arrival disrupts playback even when average bandwidth is sufficient."
+    },
+    {
+      "topic": "Common symptoms / Poor Voice over Internet Protocol (VoIP) quality",
+      "question": "A VoIP call sounds choppy while file downloads work. What network property should be checked?",
+      "answer": "Poor VoIP quality often reflects latency, jitter, or packet loss; real-time traffic needs consistent delivery, unlike downloads that can buffer or retry."
+    },
+    {
+      "topic": "Common symptoms / Port flapping",
+      "question": "A switch port repeatedly changes between up and down. What is this symptom called?",
+      "answer": "Port flapping is repeated link-state change, often from a bad cable, transceiver, or endpoint; inspect the physical path and logs before replacing the switch."
+    },
+    {
+      "topic": "Common symptoms / High latency",
+      "question": "A remote session responds slowly but transfers data at a good rate. What should be measured?",
+      "answer": "High latency is excessive round-trip delay; it makes interactive tasks feel slow even when throughput is adequate."
+    },
+    {
+      "topic": "Common symptoms / External interference",
+      "question": "Wi-Fi degrades when a microwave is operating nearby. What is a plausible cause?",
+      "answer": "External interference can disrupt wireless signals; compare performance across channels or bands and increase distance from the interferer where practical."
+    },
+    {
+      "topic": "Common symptoms / Authentication failures",
+      "question": "A user repeatedly fails to join a network while others connect. What should be checked?",
+      "answer": "Authentication failures often come from wrong credentials, account state, or security settings; verify identity and policy before troubleshooting signal strength."
+    },
+    {
+      "topic": "Common symptoms / Intermittent internet connectivity",
+      "question": "Several clients lose internet access, but local file sharing continues. What does this suggest?",
+      "answer": "Intermittent internet connectivity with a working LAN points toward the gateway, ISP, or upstream DNS path; compare local reachability with external access."
+    }
+  ],
+  "5.6": [
+    {
+      "topic": "Lines down the printed pages",
+      "question": "A printer's pages show vertical lines while its internal test page also has them. What does that indicate?",
+      "answer": "Lines down printed pages on an internal test implicate the printer's imaging path or contamination; use the model's test pattern and service guide to identify the component."
+    },
+    {
+      "topic": "Garbled print",
+      "question": "A document prints as random symbols, but the printer's test page is readable. What is likely?",
+      "answer": "Garbled print with a normal device test suggests a driver or printer-language mismatch; verify the approved model and OS driver before servicing the printer."
+    },
+    {
+      "topic": "Paper jams",
+      "question": "A sheet is stuck inside a printer. How should it be removed?",
+      "answer": "A paper jam should be cleared in the direction and access points specified by the manufacturer; forcing paper backward can damage rollers or leave scraps."
+    },
+    {
+      "topic": "Faded prints",
+      "question": "A laser printer produces uniformly faint pages. What should be checked?",
+      "answer": "Faded prints can result from low toner, economy settings, or imaging wear; compare a test page and consumable status before replacing parts."
+    },
+    {
+      "topic": "Paper not feeding",
+      "question": "A printer accepts a job but the sheet does not advance from the tray. What is a likely area?",
+      "answer": "Paper not feeding points toward tray loading, media condition, pickup rollers, or feed sensors; check guides and specified paper before service."
+    },
+    {
+      "topic": "Multipage misfeed",
+      "question": "A printer sometimes pulls two sheets together. What should be inspected?",
+      "answer": "A multipage misfeed can result from damp or stuck sheets, overfilled trays, or worn separation rollers; fan and reload suitable paper, then inspect the feed path."
+    },
+    {
+      "topic": "Multiple prints pending in queue",
+      "question": "A single print job remains pending while other users print normally. What is the best first check?",
+      "answer": "Multiple prints pending in one queue often indicate a stuck job or client queue issue; inspect that user's selected queue and driver before disturbing shared jobs."
+    },
+    {
+      "topic": "Speckling on printed pages",
+      "question": "A page has scattered dark dots that repeat on successive sheets. What helps identify the cause?",
+      "answer": "Speckling on printed pages can come from toner contamination or an imaging component; compare the dot spacing and test page with the service pattern guide."
+    },
+    {
+      "topic": "Double/echo images on the print",
+      "question": "Each page contains a faint duplicate image offset from the main text. What symptom is this?",
+      "answer": "Double or echo images suggest residual image transfer or a worn imaging or fusing component; use a test page and service guide to distinguish causes."
+    },
+    {
+      "topic": "Grinding noise",
+      "question": "A printer makes grinding noises during paper movement. What is the safe response?",
+      "answer": "Grinding noise suggests a mechanical obstruction or damaged drive/feed part; stop the job and inspect only the documented user-accessible path."
+    },
+    {
+      "topic": "Finishing issues",
+      "question": "Ordinary pages print, but a finishing feature fails. How should troubleshooting be scoped?",
+      "answer": "Finishing issues belong to options such as staplers or sorters; isolate the accessory and job settings because successful basic printing shows the core path works."
+    },
+    {
+      "topic": "Finishing issues / Staple jams",
+      "question": "A printer completes pages but repeatedly fails to staple them. What should be checked?",
+      "answer": "Staple jams or misfires point to the finisher cartridge, staple path, or supported job settings; follow the model's clearing procedure and test a small job."
+    },
+    {
+      "topic": "Finishing issues / Hole punch",
+      "question": "A printer prints correctly but does not punch holes when requested. What is a useful first distinction?",
+      "answer": "A hole-punch failure is specific to the finisher option or its settings; verify that the installed punch unit and selected output settings match the job."
+    },
+    {
+      "topic": "Incorrect page orientation",
+      "question": "A landscape document prints in portrait orientation. Which settings should be compared?",
+      "answer": "Incorrect page orientation can be set in the document, application, or driver; compare those settings because changing printer hardware will not correct layout metadata."
+    },
+    {
+      "topic": "Tray not recognized",
+      "question": "A printer reports that a loaded tray is unavailable. What should be checked?",
+      "answer": "A tray-not-recognized warning can mean poor seating, wrong size configuration, or a sensor issue; reseat the tray and match its settings to the loaded media."
+    },
+    {
+      "topic": "Connectivity issues",
+      "question": "A network printer's test page works locally, but no client can print. Where should diagnosis focus?",
+      "answer": "Connectivity issues affecting all clients point to the shared address, link, queue, or network path; check reachability separately from print quality and driver behavior."
+    },
+    {
+      "topic": "Frozen print queue",
+      "question": "Jobs remain in a frozen print queue and no new jobs advance. What is the careful recovery approach?",
+      "answer": "A frozen print queue may have a stuck job or spooler problem; preserve other users' work and clear or restart only under the site's queue procedure, then confirm with a test page."
+    }
+  ]
+}

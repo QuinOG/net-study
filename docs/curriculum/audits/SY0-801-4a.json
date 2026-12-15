@@ -1,0 +1,98 @@
+[
+  {
+    "id": "4.1",
+    "taught": [
+      "Segmentation, access control, secure baselines and hardening, sandboxing, deception assets, monitoring, mobile device management, endpoint/network/wireless detection, firewalls, filtering, application allow/block controls, email authentication, repository scanning, application security, and OS policy controls."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Harden and segment systems",
+      "Choose endpoint and network detection",
+      "Filter traffic and control applications",
+      "Protect email, repositories, and operating systems"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Validate email authentication",
+      "Scan a code repository"
+    ]
+  },
+  {
+    "id": "4.2",
+    "taught": [
+      "Planning and scoping; procurement; ownership, assignment and accounting; hardware/software/data inventory; monitoring, reconciliation and change tracking; secure decommissioning, retention, sanitization, and disposal evidence."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Plan and acquire assets",
+      "Assign ownership and record inventory",
+      "Track software and data changes",
+      "Decommission and dispose securely"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Reconcile an untracked SaaS account",
+      "Prove secure media sanitization"
+    ]
+  },
+  {
+    "id": "4.3",
+    "taught": [
+      "Scanning, IPAM, CSPM and source review; validation and penetration-test evidence; risk-based prioritization; remediation planning and compensating controls; verification; internal/external reporting and responsible disclosure."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Find issues with scans and reviews",
+      "Prioritize by severity and business context",
+      "Choose and document remediation",
+      "Verify fixes and report results"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Handle an unpatchable server",
+      "Confirm an exception has ended"
+    ]
+  },
+  {
+    "id": "4.4",
+    "taught": [
+      "System, application and infrastructure event collection; agent/agentless tradeoffs; aggregation and tuning; SIEM, antivirus, DLP, vulnerability scanners, orchestration and packet analyzers; benchmarks; syslog, SNMP, NetFlow/IPFIX, SCAP, port mirroring, dashboards and network management systems."
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Collect system and application events",
+      "Aggregate and tune alerts",
+      "Choose monitoring tools and protocols",
+      "Use dashboards and network telemetry"
+    ],
+    "previousReview": {
+      "instruction": [],
+      "practice": [
+        "additional objective examples and edge cases."
+      ]
+    },
+    "practiceEvidence": [
+      "Choose telemetry for encrypted traffic",
+      "Detect missing endpoint telemetry"
+    ]
+  }
+]

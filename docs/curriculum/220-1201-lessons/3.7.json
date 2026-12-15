@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Install drivers and connect a printer",
+    "opening": "Unbox the printer according to its setup guide and place it where users can reach trays and ventilation remains clear. Install the correct driver for the operating system and model. PCL and PostScript are printer languages; choose the one supported by the device and application needs. Update firmware through the vendor's approved process and record the version.",
+    "paragraphs": [
+      "Connect by USB for one nearby computer, Ethernet for a shared wired office printer, or Wi-Fi when cabling is impractical and policy permits it. A print server or operating system share can centralize access. Assign a stable network address or reservation when users and systems depend on the printer name. Print a test page to check the driver and connection.",
+      "For a network printer, confirm its address, install a vendor-supported driver for the client operating system, and print a test page. If users need centralized queues, configure a print server or approved share. Record device and firmware details so support can reproduce the configuration.",
+      "PCL is a common printer language for general office output; PostScript is often preferred when consistent complex graphics or desktop publishing output matters. Select a language the printer supports and a driver compatible with the client OS. A driver mismatch can produce missing fonts, incorrect layout, or garbled pages.",
+      "Place the printer where power, ventilation, paper access, and network reach are suitable. Select a driver for the OS and printer language: PCL is common for office output; PostScript is useful for accurate page description and graphics. Update firmware through the approved procedure. For scan destinations, configure SMTP for email, SMB with least-privilege credentials for folders, or an approved cloud connector. Use an ADF for multipage originals and a flatbed for books or delicate sheets."
+    ],
+    "example": "Set defaults for duplex, page orientation, tray, paper size, and quality. Match tray settings to loaded paper to prevent misfeeds. For a multifunction device, choose flatbed scanning for books or fragile originals and an automatic document feeder for multi-page stacks. Test each function with a non-sensitive page before releasing the printer for general use.",
+    "visual": {
+      "kind": "flow",
+      "title": "Secure scan to folder",
+      "items": [
+        {
+          "label": "Duplex",
+          "detail": "Enable two-sided print"
+        },
+        {
+          "label": "Service account",
+          "detail": "Use dedicated credentials"
+        },
+        {
+          "label": "Folder access",
+          "detail": "Grant least privilege"
+        },
+        {
+          "label": "Test scan",
+          "detail": "Verify destination and access"
+        }
+      ]
+    },
+    "question": "A shared office printer is installed on Ethernet. What should the technician do before users rely on it?",
+    "choices": [
+      "Install the correct model and OS driver, then print a test page and verify the network connection",
+      "Use a generic driver without checking device support",
+      "Share the printer before connecting it to power",
+      "Install a laptop display driver"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A matching driver and test print verify both feature support and basic connectivity.",
+      "A generic driver may omit device features or fail to communicate correctly.",
+      "The device must be powered and connected before testing or sharing it.",
+      "A display driver has no role in printing."
+    ]
+  },
+  {
+    "title": "Set print, scan, sharing, and security options",
+    "opening": "A shared printer can store jobs, scan documents, and expose an administrative interface, so limit who can manage it. Use user authentication, badge release, or secure print for confidential pages. Audit logs can show who used the device. Disable unused services and change default administrator credentials according to site policy.",
+    "paragraphs": [
+      "Network scanning can send files by email, SMB to a folder, or a configured cloud service. Use a dedicated service account with only the necessary access. Protect credentials and traffic where supported. Test with a restricted folder and verify that an unauthorized user cannot browse other departments? files.",
+      "For scan-to-SMB, confirm the destination server, share and folder permissions, account format, and supported protocol. Limit the scan account to the required folder and test both an allowed and denied access case. Use an authenticated scan service rather than saving broad administrator credentials on the printer."
+    ],
+    "example": "Set duplex, orientation, tray, and print quality defaults for the actual paper and workflow. For example, enable duplex for routine reports, but keep single-sided output for forms that must be scanned through an ADF. Secure the printer's web interface, keep firmware current, and confirm that print and scan functions work from an authorized user account.",
+    "visual": {
+      "kind": "flow",
+      "title": "Check printer options",
+      "items": [
+        {
+          "label": "Identify model",
+          "detail": "Confirm installed accessories"
+        },
+        {
+          "label": "Install driver",
+          "detail": "Use matching vendor package"
+        },
+        {
+          "label": "Verify feature",
+          "detail": "Test finisher or tray"
+        }
+      ]
+    },
+    "question": "Staff must release confidential print jobs at the device using an employee badge. Which feature should be configured?",
+    "choices": [
+      "User authentication or badge release with secure print enabled",
+      "An anonymous public print queue",
+      "A shared administrator password for every employee",
+      "Disable all audit logging"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Authentication and secure release help prevent unattended pages from exposing private data.",
+      "An anonymous queue cannot identify the user or hold the job securely.",
+      "Shared administrator credentials grant excessive access and remove accountability.",
+      "Audit logs support accountability and should not be disabled for this workflow."
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Harden and segment systems",
+    "opening": "Hardening reduces ways a system can be misused.",
+    "paragraphs": [
+      "Start from an approved baseline, disable unnecessary services and accounts, replace defaults, patch supported software, and require secure protocols. Record exceptions with an owner and expiry.",
+      "Sandboxing isolates untrusted code from hosts and credentials. NIDS observes traffic; NIPS can block inline; HIDS/HIPS cover host activity; WIPS watches wireless. EDR investigates endpoint behavior and XDR correlates sources. Honeypots, honeynets, honeyfiles, honeytokens, and canary accounts are deception signals to investigate. Mobile device management (MDM) applies enrollment, configuration and compliance policy to phones and tablets; it can restrict access or trigger a managed wipe when a device is lost, subject to the organizationâ€™s privacy and recovery rules."
+    ],
+    "example": "A clinic imaging server needs DICOM from the imaging VLAN and administration from a managed jump host. Place it in a restricted zone, allow only those flows, remove unused services, enforce the OS baseline, and alert on access to a seeded honeyfile. Test both workflows and record the rule owner and review date.",
+    "question": "A new imaging server has unused remote services and shares a flat network with staff laptops. Imaging needs one documented service; administrators use a managed jump host. What plan reduces exposure without interrupting imaging?",
+    "choices": [
+      "Move it to a restricted zone, permit only documented imaging and jump-host flows, disable unused services, and validate both workflows.",
+      "Keep the flat network and deploy a honeypot; investigate only if an attacker contacts it.",
+      "Block every inbound connection and remove the server from monitoring.",
+      "Deny only known malicious ports while leaving other services and peer access open."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Narrow rules constrain paths, hardening removes unnecessary listeners, and workflow validation catches business impact.",
+      "A honeypot can signal activity but does not isolate or harden production; current exposure remains.",
+      "A blanket block breaks required imaging, and removing monitoring reduces visibility.",
+      "A deny list misses unknown services and lateral paths; it does not establish least privilege."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Harden and segment systems",
+      "items": [
+        {
+          "label": "Harden",
+          "detail": "Remove defaults and unnecessary services"
+        },
+        {
+          "label": "Segment",
+          "detail": "Restrict movement between security zones"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose endpoint and network detection",
+    "opening": "Detection placement determines evidence.",
+    "paragraphs": [
+      "NIDS observes network traffic at a sensor or mirrored port; inline NIPS can block matches, so false positives and fail-open/closed behavior matter. HIDS records host activity; HIPS can prevent selected host actions. WIPS targets unauthorized wireless activity.",
+      "Choose coverage by question: process behavior needs host telemetry; inter-network traffic needs network visibility; rogue access points need wireless monitoring. Define owners, retention, response authority, and safe tests before automatic blocking."
+    ],
+    "example": "A finance laptop launches an unsigned process that reads browser credentials and contacts an unfamiliar domain. EDR can correlate the process and connection and isolate that endpoint. NIDS may see the connection but not local credential access.",
+    "question": "A team needs to detect unauthorized changes to Linux server files and rogue access points near its offices. Which sensor pairing matches the risks?",
+    "choices": [
+      "HIDS on servers and WIPS for the wireless environment.",
+      "NIDS on a WAN link and antivirus on one administrator workstation.",
+      "NIPS at the data center edge and HIPS only on the wireless controller.",
+      "WAF on the public web tier and EDR on servers, with no wireless monitoring."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. HIDS sees host file activity; WIPS detects unauthorized wireless infrastructure.",
+      "WAN NIDS cannot reliably see local file changes; one workstation's antivirus misses rogue APs.",
+      "NIPS inspects passing traffic, not host files; controller HIPS does not survey radio activity.",
+      "WAF and EDR help other risks but do not provide requested wireless visibility."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose endpoint and network detection",
+      "items": [
+        {
+          "label": "Endpoint",
+          "detail": "Observe activity on individual devices"
+        },
+        {
+          "label": "Network",
+          "detail": "Inspect traffic between connected systems"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Filter traffic and control applications",
+    "opening": "Layer 4 firewall rules commonly match addresses, ports, and protocols; Layer 7 controls interpret application requests.",
+    "paragraphs": [
+      "A WAF inspects HTTP behavior, while rate limiting constrains request volume. UTM consolidates functions but needs capacity and rule review.",
+      "Application control allow lists permit approved software; block lists deny known unwanted software. Allow lists provide tighter control but require update change management. Sandboxing can contain unknown files. Test normal business paths."
+    ],
+    "example": "A public portal receives malformed HTTP bursts. A Layer 4 firewall limits reachable services, a WAF checks HTTP requests, and rate limiting reduces abuse volume. A centralized proxy with DLP governs staff uploads. Staging tests ensure valid customer requests still work.",
+    "question": "A company needs to stop malformed web requests and repeated request floods while retaining normal HTTPS customer access. Which controls fit?",
+    "choices": [
+      "Use a WAF for HTTP-aware inspection and rate limiting for volume, then test legitimate portal traffic.",
+      "Use only a Layer 4 rule permitting TCP 443 because encrypted application requests cannot be filtered.",
+      "Install an endpoint allow list on employee laptops to inspect customer requests at the portal.",
+      "Block all internet traffic and let an out-of-band WAF observe attacks."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. WAF rules inspect application requests and rate limiting controls volume; testing reduces false blocks.",
+      "Layer 4 limits reachability but not HTTP semantics; WAFs can inspect appropriately terminated TLS.",
+      "Endpoint application control governs local execution, not incoming portal requests.",
+      "Blocking internet traffic prevents customer access; passive observation does not enforce protection."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Filter traffic and control applications",
+      "items": [
+        {
+          "label": "Traffic rule",
+          "detail": "Allow only required network flows"
+        },
+        {
+          "label": "Application control",
+          "detail": "Permit approved software execution"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Protect email, repositories, and operating systems",
+    "opening": "SPF publishes authorized sending servers; DKIM signs message content/headers for verification; DMARC sets handling and reporting for alignment failures.",
+    "paragraphs": [
+      "BIMI can display a verified brand indicator when prerequisites are met. These controls do not prove content is benign.",
+      "Group Policy and SELinux enforce managed OS configuration and process restrictions. Apply least functionality, patch through change control, protect logs, and verify drift. These are layered controls."
+    ],
+    "example": "A developer commits a cloud API key. Scanning alerts the maintainer, who revokes and rotates it because deleting a commit does not invalidate copies. Review access logs, remove current exposure where appropriate, and add secret-management workflow. DMARC reports separately identify unauthorized mail senders.",
+    "question": "A company sees domain spoofing and developers have committed credentials to a private repository. Which paired response addresses both?",
+    "choices": [
+      "Deploy SPF, DKIM, and staged DMARC; enable secret scanning and rotate any exposed key.",
+      "Enable BIMI alone and make the repository public so scanners can find credentials.",
+      "Apply SELinux to the mail gateway and rely on SPF to revoke committed keys.",
+      "Block all inbound email and configure DKIM to encrypt source repositories."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Mail authentication improves sender validation; scanning detects exposures and key rotation invalidates leaked credentials.",
+      "BIMI does not replace DMARC; publicizing the repository increases exposure.",
+      "SELinux does not authenticate senders, and SPF cannot revoke source-control credentials.",
+      "Blocking mail disrupts business; DKIM signs mail and does not encrypt repositories."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Protect email, repositories, and operating systems",
+      "items": [
+        {
+          "label": "Email",
+          "detail": "Filter threats and verify sender identity"
+        },
+        {
+          "label": "Repository",
+          "detail": "Restrict code access and review changes"
+        },
+        {
+          "label": "Operating system",
+          "detail": "Patch and harden supported hosts"
+        }
+      ]
+    }
+  }
+]

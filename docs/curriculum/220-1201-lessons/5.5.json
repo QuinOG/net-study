@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Separate wireless, addressing, and name failures",
+    "opening": "A workstation reports limited connectivity, has a 169.254 address, and cannot reach its gateway; Wi-Fi is intermittent.",
+    "paragraphs": [
+      "First establish scope: one client or many, wired or wireless, one AP or site-wide. For one client, check link/association, authentication, address, mask, gateway, and DNS. Shared symptoms point toward shared infrastructure or interference.",
+      "169.254.0.0/16 is APIPA, commonly assigned when DHCP lease acquisition fails. Check link, VLAN, relay, and DHCP reachability before manually setting an address. A wrong mask or gateway can also prevent reachability.",
+      "Test in stages: inspect configuration, ping local stack and gateway, test known external IP, then resolve a hostname. Gateway failure suggests local link/VLAN/address/path; IP works but names fail suggests DNS.",
+      "Intermittent wireless, authentication failures, interference, latency, jitter, and VoIP quality are different evidence. Compare wired users, signal, channel conditions, logs, loss, and latency before changing settings.",
+      "Use staged checks: link and interface counters, address and gateway, local ping, gateway ping, DNS lookup, then route to the destination. APIPA points to DHCP failure; successful IP reachability with failed names points to DNS. For Wi-Fi, compare channel utilization, interference, signal, authentication logs, and roaming. Jitter and packet loss affect VoIP even when average latency looks acceptable.",
+      "If a host can reach an IP address but cannot reach a name, test DNS. If it has an APIPA address or cannot reach its gateway, check DHCP and local addressing first. For localized wireless latency, compare wired and wireless clients, inspect signal and interference, and review channel use before changing unrelated network settings."
+    ],
+    "example": "One client gets 169.254.12.8/16 and cannot ping 192.168.10.1; nearby clients on the same SSID work. The technician checks association, VLAN, and DHCP path, finds the VLAN lacks a relay, and restores the authorized relay. The client then receives a subnet address and reaches its gateway.",
+    "visual": {
+      "kind": "flow",
+      "title": "Client connectivity checks",
+      "items": [
+        {
+          "label": "Wi-Fi",
+          "detail": "Confirm association"
+        },
+        {
+          "label": "Address",
+          "detail": "Check DHCP lease"
+        },
+        {
+          "label": "Name",
+          "detail": "Test DNS after IP works"
+        }
+      ]
+    },
+    "question": "The client has APIPA and cannot ping its gateway, while nearby clients work. What is the best next direction?",
+    "choices": [
+      "Check this client's association, VLAN, and DHCP path before DNS",
+      "Replace DNS because name lookup fails first",
+      "Set gateway to a public DNS address",
+      "Tune VoIP codecs for high jitter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. APIPA signals DHCP failure; client-specific VLAN or DHCP path fits and precedes DNS checks.",
+      "Replace DNS because name lookup fails first is incorrect. DNS cannot explain a self-assigned address or local gateway failure.",
+      "Set gateway to a public DNS address is incorrect. DNS server address is not a default gateway.",
+      "Tune VoIP codecs for high jitter is incorrect. Jitter does not explain failed DHCP or local reachability."
+    ]
+  },
+  {
+    "title": "Use network tools to isolate a fault",
+    "opening": "Users report slow speeds and intermittent internet access. Determine whether the fault is wireless, local routing, or upstream.",
+    "paragraphs": [
+      "Get a baseline: number of users, wired versus wireless, affected services, and change time. Check link, signal/authentication, interface errors, address/mask/gateway, and DHCP lease.",
+      "Ping tests reachability and gives latency/loss clues; compare local gateway with remote IP. Traceroute shows path responses, though filtered routers may not answer. DNS tools compare resolution with direct IP access.",
+      "Latency, jitter, loss, and throughput differ. A speed test samples throughput but cannot identify a bottleneck alone. Check counters, congestion, interference, and whether other clients share the symptom.",
+      "Port flapping suggests unstable physical link, negotiation, or port. Authentication failures point to credentials or policy. Interference can affect Wi-Fi while wired works. Change one likely cause and repeat the same test.",
+      "For example, one switch port repeatedly loses link while neighboring ports remain stable; interface error counters and a known-good endpoint help distinguish a local cable or negotiation fault from a site outage. Choppy VoIP with low throughput can indicate jitter or packet loss, so compare call quality metrics and wired versus wireless users.",
+      "A rising CRC error count on one wired port suggests corrupted frames. Repeated link up and down events indicate flapping. For calls, compare packet loss with jitter. Loss removes audio samples, while jitter changes when they arrive. A steady average ping can hide both."
+    ],
+    "example": "Gateway ping is 4 ms with no loss, but remote tests show 180 ms and 8% loss. Wired users share the problem, and traceroute shows degradation beyond the site gateway. This shifts investigation upstream rather than to Wi-Fi.",
+    "visual": {
+      "kind": "flow",
+      "title": "Diagnostic tool sequence",
+      "items": [
+        {
+          "label": "ipconfig",
+          "detail": "Read address and gateway"
+        },
+        {
+          "label": "ping",
+          "detail": "Test IP reachability"
+        },
+        {
+          "label": "nslookup",
+          "detail": "Test name resolution"
+        },
+        {
+          "label": "tracert",
+          "detail": "Locate routed path"
+        }
+      ]
+    },
+    "question": "Wired and wireless clients show high external latency, but gateway latency is low. What gives useful path evidence?",
+    "choices": [
+      "Replace AP because all latency comes from Wi-Fi",
+      "Run traceroute to compare where the remote path degrades",
+      "Change DNS without testing name resolution",
+      "Disable switch ports until speeds improve"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Replace AP because all latency comes from Wi-Fi is incorrect. Wired clients share the issue, so a Wi-Fi-only cause is unlikely.",
+      "Correct. Traceroute helps locate where the path changes beyond the healthy gateway.",
+      "Change DNS without testing name resolution is incorrect. The symptom is latency, not failed name resolution.",
+      "Disable switch ports until speeds improve is incorrect. Disabling ports is disruptive and does not isolate the upstream path."
+    ]
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "title": "Unsupported and unmanaged assets",
+    "opening": "Unsupported, obsolete, unpatched, and unmanaged assets lack fixes or visibility.",
+    "paragraphs": [
+      "Inventory owner and version, restrict exposure, isolate devices that cannot be patched, and plan replacement.",
+      "Example: a time-of-check/time-of-use flaw occurs when a file changes between permission check and use; unsafe exception handling may expose details or leave a service in an insecure state. For a suspected zero-day, isolate affected exposure, preserve evidence, apply vendor mitigations when validated, and monitor for a patch. Weak cryptographic configuration, hypervisor escape risk, and identity-provider misconfiguration each call for scoped inventory, configuration review, and defense in depth."
+    ],
+    "example": "A supported laptop missing from inventory may never receive updates. An inventoried laptop past vendor support needs a replacement plan instead.",
+    "visual": {
+      "kind": "compare",
+      "title": "Unsupported and unmanaged assets",
+      "items": [
+        {
+          "label": "Unsupported",
+          "detail": "No vendor fixes for newly found flaws"
+        },
+        {
+          "label": "Unmanaged",
+          "detail": "Unknown owner or missing security oversight"
+        }
+      ]
+    },
+    "question": "An inventory scan finds an internet-connected camera running an operating system that no longer receives security updates. The camera is needed for one more month. What is the best risk treatment?",
+    "choices": [
+      "Keep it on the production network and rely on the camera password",
+      "Isolate it to the minimum required network path and schedule replacement",
+      "Enable every camera service to simplify remote monitoring",
+      "Remove it from inventory until the replacement arrives"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A password does not address unpatched vulnerabilities or unnecessary network exposure.",
+      "Correct. Network isolation reduces exposure during the short transition, while a replacement removes the unsupported asset.",
+      "Unneeded services increase attack surface on an already unsupported device.",
+      "Removing the asset from inventory hides risk and impairs monitoring."
+    ]
+  },
+  {
+    "title": "Exposed services and applications",
+    "opening": "Reachable ports, services, and applications expand attack surface.",
+    "paragraphs": [
+      "Disable unnecessary services and restrict required ones.",
+      "Application risks also include race conditions between check and use and malicious updates."
+    ],
+    "example": "An internal dashboard appears on the public internet. Restricting its audience addresses exposure even if the application is fully patched.",
+    "visual": {
+      "kind": "compare",
+      "title": "Exposed services and applications",
+      "items": [
+        {
+          "label": "Reachability",
+          "detail": "Identify services accessible from networks"
+        },
+        {
+          "label": "Reduction",
+          "detail": "Disable unnecessary listeners and features"
+        }
+      ]
+    },
+    "question": "A public application server has an unused file transfer service listening on an external interface. No business process depends on it. What is the best remediation?",
+    "choices": [
+      "Disable the service and confirm the exposed port is closed",
+      "Rename the service so routine scans do not identify it",
+      "Leave it enabled and increase disk monitoring",
+      "Move it to another public port without changing access policy"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Removing an unnecessary service reduces attack surface; verify that it is no longer exposed.",
+      "Renaming does not remove the service or prevent access.",
+      "Disk monitoring does not address an unnecessary externally reachable service.",
+      "Changing the port leaves the service publicly exposed and does not reduce the attack surface."
+    ]
+  },
+  {
+    "title": "Code, credentials, and configuration flaws",
+    "opening": "Code risks include hardcoded secrets, unsafe exception handling, cryptographic flaws, and public-repository leaks.",
+    "paragraphs": [
+      "Revoke exposed credentials, review use, fix the source, and add secret scanning.",
+      "Choose the remedy that matches the cause. A secret embedded in a published file needs replacement even after the file is removed.",
+      "A certificate signed with an obsolete algorithm calls for replacement and a policy update. A hypervisor flaw can affect many guests on one host, so inventory hosts and plan a safe migration before maintenance. If an identity provider assigns an unintended group to a privileged role, correct the mapping and review affected sessions."
+    ],
+    "example": "A patched application can still expose records through an overly broad access rule. Correcting the setting solves a different problem from updating the code.",
+    "visual": {
+      "kind": "compare",
+      "title": "Code, credentials, and configuration flaws",
+      "items": [
+        {
+          "label": "Code flaw",
+          "detail": "Validate input and handle errors safely"
+        },
+        {
+          "label": "Secret exposure",
+          "detail": "Store credentials outside source code"
+        }
+      ]
+    },
+    "question": "A developer finds a production API key committed to a public source repository. The key has read access to customer records. What should the team do first?",
+    "choices": [
+      "Delete the visible line and keep using the same key",
+      "Revoke or rotate the exposed key, assess its use, and move secrets to managed storage",
+      "Make the repository private and assume no one copied the key",
+      "Encode the key in a configuration file before the next release"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Removing a visible line does not invalidate copies or history containing the exposed credential.",
+      "Correct. Invalidate the exposed secret, investigate possible use, and prevent recurrence through managed secret storage.",
+      "A public key may already have been copied; repository visibility changes do not revoke it.",
+      "Encoding is not secret storage and does not prevent recovery of the credential."
+    ]
+  },
+  {
+    "title": "Cloud, mobile, and AI-related exposure",
+    "opening": "Cloud, mobile, identity, wireless, and AI systems add risk through misconfiguration, stale credentials, rogue devices, shadow IT, public object storage, and unsafe LLM handling.",
+    "paragraphs": [
+      "Check where data goes after the user submits it. Cloud sharing permissions, mobile synchronization and AI retention settings can each create an additional copy.",
+      "An approved app can still use the wrong account. Verify tenant, destination and data classification before allowing a transfer."
+    ],
+    "example": "A managed phone syncs documents to a personal cloud account. Restricting approved destinations addresses the data path the screen lock cannot protect.",
+    "visual": {
+      "kind": "compare",
+      "title": "Cloud, mobile, and AI-related exposure",
+      "items": [
+        {
+          "label": "Cloud",
+          "detail": "Review public access and tenant settings"
+        },
+        {
+          "label": "Mobile and AI",
+          "detail": "Control device data and model inputs"
+        }
+      ]
+    },
+    "question": "An analyst wants to paste customer support transcripts into an unapproved public AI assistant to summarize trends. Which control best reduces privacy and data exposure risk?",
+    "choices": [
+      "Use an approved tool with authorized data handling and minimize or de-identify the input",
+      "Paste the transcripts after removing only the customer names",
+      "Allow the tool because it returns summaries rather than raw records",
+      "Use a personal account so the company tenant is not affected"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An approved service and minimized, appropriately de-identified data reduce exposure while respecting data handling requirements.",
+      "Names are not the only identifying or sensitive information in transcripts.",
+      "A summary output does not prevent the input from being processed or retained by the service.",
+      "A personal account bypasses organizational controls and does not make the data safe to share."
+    ]
+  }
+]

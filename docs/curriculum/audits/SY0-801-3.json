@@ -1,0 +1,132 @@
+[
+  {
+    "id": "3.1",
+    "taught": [
+      "Cloud models including public, private, community, hybrid, serverless, and multicloud; IaC, OT, on-premises systems, air gaps, microservices, and logical and physical segmentation",
+      "Availability, resilience, responsibility, compute, power, recovery, data sovereignty, classification, cost, ownership, environmental requirements, scalability, and risk"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Cloud and on-premises models",
+      "Segmentation and air gaps",
+      "Microservices and infrastructure as code",
+      "Compare ownership, risk, resilience, and cost"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Community cloud governance, IaC pipeline security, and proprietary versus open-source support tradeoffs lack depth.",
+        "No worked compute or power sizing example."
+      ],
+      "practice": [
+        "Community cloud governance, IaC pipeline security, and proprietary versus open-source support tradeoffs lack depth.; No worked compute or power sizing example.."
+      ]
+    },
+    "practiceEvidence": [
+      "Secure an infrastructure-as-code pipeline",
+      "Set governance for a community cloud",
+      "Review an IaC pipeline change",
+      "Choose a community cloud governance model"
+    ]
+  },
+  {
+    "id": "3.2",
+    "taught": [
+      "Device placement, security zones, and attack surface",
+      "Zero Trust authentication, device inventory and health, application access control",
+      "VPN, remote access, tunneling, out-of-band management, file transfer, encrypted messaging, and SSE at a conceptual level",
+      "User management, least privilege, gMSAs, privilege creep, and failure modes"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Place assets in security zones",
+      "Apply Zero Trust checks",
+      "Control remote and service access",
+      "Manage identities and failure modes"
+    ],
+    "previousReview": {
+      "instruction": [
+        "SSE components and deployment tradeoffs are only described at a high level.",
+        "Infrastructure diversity is not developed as a deliberate control."
+      ],
+      "practice": [
+        "SSE components and deployment tradeoffs are only described at a high level.; Infrastructure diversity is not developed as a deliberate control.."
+      ]
+    },
+    "practiceEvidence": [
+      "Constrain service-to-service identity",
+      "Reduce infrastructure monoculture risk",
+      "Select secure service edge components",
+      "Use infrastructure diversity deliberately"
+    ]
+  },
+  {
+    "id": "3.3",
+    "taught": [
+      "Structured and unstructured data, states, classification, and minimization",
+      "Masking, tokenization, hashing, encryption, filtering, deidentification, transposition, and obfuscation at a conceptual level",
+      "Owner, custodian, steward, operator, controller, processor, and subprocessor roles",
+      "Endpoints, labels, location, geofencing, lifecycle, retention, disposal, and compliance review"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Classify structured and unstructured data",
+      "Protect data at rest, in use, and in transit",
+      "Select masking, tokens, hashes, or encryption",
+      "Assign data roles and handling rules"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Specific standards and jurisdictional requirements for health, personal, financial, child, intellectual-property, and legal data are not taught.",
+        "Filtering, transposition, and obfuscation lack distinct worked examples and limitations."
+      ],
+      "practice": [
+        "Specific standards and jurisdictional requirements for health, personal, financial, child, intellectual-property, and legal data are not taught.; Filtering, transposition, and obfuscation lack distinct worked examples and limitations.."
+      ]
+    },
+    "practiceEvidence": [
+      "Assign responsibility for outsourced processing",
+      "Choose a safe test-data transformation",
+      "Apply a data-location obligation",
+      "Filter sensitive fields from a dataset"
+    ],
+    "scopeNotes": [
+      "Specific privacy obligations depend on jurisdiction and data type."
+    ]
+  },
+  {
+    "id": "3.4",
+    "taught": [
+      "Hot, warm, and cold sites and environmental separation",
+      "Platform and dependency compatibility",
+      "Immutable backup isolation, scope, retention, and restoration tests",
+      "Failover, simulation, parallel processing, disaster recovery, business continuity",
+      "RTO, RPO, MTTR, MTBF, and capacity planning"
+    ],
+    "instructionGaps": [],
+    "practiceGaps": [],
+    "evidence": [
+      "Redundancy and recovery sites",
+      "Backups, retention, and restoration tests",
+      "Failover and continuity exercises",
+      "Set recovery metrics and capacity"
+    ],
+    "previousReview": {
+      "instruction": [
+        "Vendor, hardware, and virtualization diversity receive limited treatment.",
+        "UPS, redundant power supplies, generators, surge protection, load balancing, autoscaling, multicloud redundancy, and storage strategies are not taught directly."
+      ],
+      "practice": [
+        "Vendor, hardware, and virtualization diversity receive limited treatment.; UPS, redundant power supplies, generators, surge protection, load balancing, autoscaling, multicloud redundancy, and storage strategies are not taught directly.."
+      ]
+    },
+    "practiceEvidence": [
+      "Avoid common-mode recovery failure",
+      "Match recovery-site capacity to demand",
+      "Size emergency power for critical load",
+      "Prevent storage as a recovery bottleneck"
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetQuest | Curriculum explorer</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#113c36,#ebf6ee));--edge:var(--border,light-dark(#d6e2dd,#375049));--mint:var(--success,light-dark(#006d54,#6ce1ba));--gold:var(--warning,light-dark(#96560b,#ffc468));--blue:var(--info,light-dark(#315fa1,#8cc7ff));--tint:color-mix(in srgb,var(--ink) 5%,transparent);--r:var(--radius,14px)}
+*{box-sizing:border-box}body{max-width:950px;margin:0 auto;color:var(--ink);font:15px/1.5 var(--font-sans,system-ui)}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button,select,input{background:transparent;border:1px solid var(--edge);border-radius:10px;padding:9px 12px;min-width:0}button:hover,summary:hover{background:var(--tint)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}h1,h2,h3,p,ol{margin:0}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;letter-spacing:-.045em;margin:6px 0 10px}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:16px}small,.id{font:700 11px/1.5 var(--font-mono,monospace);letter-spacing:.055em;text-transform:uppercase;color:var(--tone,var(--mint))}header,.row,.line,summary,.tools{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin:10px 0 20px}header img{width:19%;max-width:124px;border-radius:50%}p{opacity:.88}.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tracks button{display:grid;text-align:left;gap:4px;padding:12px;position:relative}.tracks b{font-size:16px}.tracks span,.fine,footer{font-size:13px}.tracks [aria-pressed=true]{background:color-mix(in srgb,var(--tone) 9%,transparent);border-color:var(--tone);box-shadow:inset 0 -3px var(--tone)}.line{justify-content:space-between;flex-wrap:wrap;margin:20px 0 8px}a{color:var(--tone,var(--mint));text-underline-offset:3px}.bar{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;margin:9px 0}.bar i{background:var(--tone)}.bar i+i{background:var(--edge)}.tools{margin:16px 0 8px;gap:8px}input{flex:1;width:100%}select{max-width:50%}option{color:CanvasText;background:Canvas}summary{list-style:none;padding:14px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;margin-left:auto}details[open]>summary:after{content:'−'}details{border-bottom:1px solid var(--edge)}.num{font-weight:750;background:color-mix(in srgb,var(--tone) 11%,transparent);color:var(--tone);border-radius:50%;flex:0 0 36px;height:36px;display:grid;place-items:center}.domain>summary strong{flex:1}.domain>summary:after{margin:0}.weight{min-width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.weight i{display:block;height:4px;background:var(--tone);margin:3px 0 0 auto;border-radius:4px}.item{margin-left:18px;padding-left:16px;border-left:2px solid var(--edge);border-bottom:0}.item summary{font-size:14px;padding:10px 0;align-items:baseline}.item b{flex:1}.pill{font-size:12px;color:var(--tone);white-space:nowrap}.body{border-radius:var(--r);background:var(--tint);padding:16px;margin:2px 0 12px}.body p{margin-top:9px}ol{padding-left:21px}li{padding:3px 0}li::marker{color:var(--tone);font-weight:700}.callout{padding:16px;background:var(--tint);border-radius:var(--r);margin:16px 0}.callout p{margin-top:4px}.aux{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.aux button{font-size:13px}footer{margin:16px 0}.empty{padding:18px 0}#inventory button{text-align:left;font-size:13px;margin:3px}#inventory button:disabled{cursor:default;opacity:.7}.fine{opacity:.8}
+@media(max-width:610px){.tracks{grid-template-columns:1fr 1fr}.tracks button{padding:9px;gap:1px}.tracks b{font-size:15px}body{font-size:14px}.tools{flex-wrap:wrap}input{flex-basis:100%}select{max-width:none;flex:1}summary{gap:8px}.item{margin-left:4px;padding-left:8px}.item summary{flex-wrap:wrap}.item b{min-width:48%}.weight{min-width:38px}.line{gap:5px}.num{flex-basis:30px;height:30px}.pill{font-size:11px}header img{width:21%}}
+
+.audit-list{list-style:none;padding:0!important}.audit-list li{border-top:1px solid var(--edge);padding:12px 0;overflow-wrap:anywhere}
+.audit-list strong{display:block}.audit-list p{margin:4px 0}.audit-list span{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;background:var(--tint)}
+.audit-list span[data-level=missing]{background:#fee5de;color:#812f20}.audit-list span[data-level=partial]{background:#fff1c8;color:#704800}
+</style></head><body>
+<header><div><small>NetQuest / Curriculum planner</small><h1>CompTIA learning paths</h1><p id="total"></p></div><img src="data:image/webp;base64,PIPDATA" alt=""></header>
+<nav class="tracks" aria-label="Select exam"></nav>
+<main>
+<div class="line"><h2 id="heading"></h2><a id="source" class="fine" target="_blank" rel="noopener">Exam objectives ↗</a></div>
+<p id="intro"></p><a id="reader" href="network-plus.html">Read Network+ offline</a>
+<div class="bar" aria-hidden="true"><i></i><i></i></div>
+<p class="fine" id="coverage"></p>
+<div class="tools"><input type="search" aria-label="Search this exam" placeholder="Search topics or objective IDs"><select aria-label="Filter review notes"><option value="all">All objectives</option><option value="instructionGaps">Limited lesson evidence</option><option value="missing">No lesson match</option><option value="partial">Candidate lesson</option><option value="targeted">New graded questions</option><option value="practiceGaps">Weak or missing graded match</option><option value="scopeNotes">Beyond multiple choice</option><option value="flagged">Any evidence gap</option></select><button id="reset">Reset</button></div>
+<div class="line"><small id="count" aria-live="polite"></small><span class="fine">Exam weight ↓</span></div>
+<div id="domains"></div>
+<div class="aux"><button id="expand">Open all objectives</button><button id="collapse">Close all</button></div>
+<aside class="callout"><small>Suggested first session</small><h3 id="pilot"></h3><p id="task"></p><div class="aux"><button id="jump">See related objective</button></div></aside>
+<details><summary><strong>Existing lessons and games</strong></summary><p class="fine">Select an activity to see where it fits across exams. A match means there is material to adapt. Open an objective to see review notes.</p><div id="inventory"></div><div id="matches"></div></details>
+<footer>Domain percentages show exam weights. The review reflects the material available at the time of the audit. It excludes performance-based questions and does not predict your exam result.</footer>
+</main>
+<script>
+const {exams,assets}=/*DATA*/;
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const flat=e=>e.domains.flatMap(d=>d.items),steps=e=>flat(e).flatMap(o=>o.lessons).length;
+const config=[
+['mint','Start with physical devices and connections. Use those skills to diagnose a failed setup.','Will this laptop drive the display?','Compare two USB-C port specifications. Pick the one that supports the monitor and explain why.','3.2'],
+['mint','Build on Core 1. Learn how operating systems work, protect user data and resolve support requests.','Where did the print job go?','One app sends jobs to the wrong printer. Find the setting to check before changing the system default.','1.6'],
+['blue','Follow a packet through a network. Then learn how to run, protect and troubleshoot that network.','Why does the printer still work?','Trace a local print job and a web request in the existing lab. Predict which one needs a gateway.','1.2'],
+['gold','Start with access decisions. Learn to recognize threats, design safeguards and respond to incidents.','Who can read this folder?','Give a colleague read access for one week. Choose the smallest grant and decide when it should expire.','4.5']];
+let index=2;
+$('#total').textContent='3 certifications · 4 exams · '+exams.reduce((n,e)=>n+e.domains.length,0)+' domains · '+exams.flatMap(flat).length+' objectives · 200 mock exam questions & '+exams.flatMap(flat).reduce((n,o)=>n+o.subtopics.length,0)+' topic cards';
+$('.tracks').innerHTML=exams.map((e,i)=>'<button style="--tone:var(--'+config[i][0]+')" aria-pressed="false"><small>'+e.code+'</small><b>'+esc(e.title)+'</b><span>'+flat(e).length+' objectives</span></button>').join('');
+all('.tracks button').forEach((b,i)=>b.onclick=()=>choose(i));
+const needsWork=t=>t.teaching!=='covered'||(!t.question||t.matchReview?.direct===false);
+
+function showTopic(t,mode) {
+ if(mode==='instructionGaps')return t.teaching!=='covered';
+ if(mode==='targeted')return !!t.targeted;
+ if(mode==='practiceGaps')return (!t.question||t.matchReview?.direct===false);
+ if(mode==='flagged')return needsWork(t);
+ return mode==='all'||mode==='scopeNotes'||t.teaching===mode;
+}
+function audit(o,mode,q){
+ const topics=o.subtopics.filter(t=>showTopic(t,mode));
+ const matches=topics.filter(t=>[t.topic,t.lesson,t.question,t.note,t.prompt,t.recall.question,t.recall.answer].join(' ').toLowerCase().includes(q));
+ return '<h3>Subtopic review</h3><ul class="audit-list">'+(matches.length?matches:topics).map(t=>
+  '<li><strong>'+esc(t.topic)+'</strong><span data-level="'+t.teaching+'">'+({covered:'Corroborated',partial:'Candidate lesson',missing:'No lesson match'})[t.teaching]+'</span> <a target="_blank" rel="noopener" href="'+esc(exams[index].source)+'#page='+t.page+'">PDF p. '+t.page+'</a><p>'+esc(t.note)+'</p>'+
+  '<details><summary>'+esc(t.recall.question)+'</summary><p>'+esc(t.recall.answer)+'</p></details>'+
+  (t.lesson?'<div>Lesson &middot; '+esc(t.lesson)+'</div>':'')+
+  (t.targeted?'<div>Targeted practice<p>'+esc(t.prompt)+'</p><details><summary>Show correct answer</summary><b>'+esc(t.targeted.answer)+'</b><p>'+esc(t.targeted.rationale)+'</p></details></div>':'<div>'+(t.question?(t.matchReview?(t.matchReview.direct?'Direct match':'Weak match'):'Possible question')+' &middot; '+esc(t.question)+'<p>'+esc(t.matchReview?.reason||'')+'</p>'+'<p>'+esc(t.prompt)+'</p>':'No graded question match')+'</div>')+'</li>').join('')+'</ul>';
+}
+function choose(i){
+ index=i;$('#reader').hidden=i!==2;const e=exams[i],cfg=config[i],items=flat(e);
+ all('.tracks button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('main').style.setProperty('--tone','var(--'+cfg[0]+')');
+ $('#heading').textContent=e.title+' · '+steps(e)+' lessons · 50 mock questions';$('#source').href=e.source;$('#intro').textContent=cfg[1];
+ const topics=items.flatMap(o=>o.subtopics),covered=topics.filter(t=>t.teaching==='covered').length;
+ $('.bar i').style.flex=covered;$('.bar i+i').style.flex=topics.length-covered;
+ $('#coverage').textContent=topics.length+' topics, each with a recall question and explanation. Original lesson evidence shows '+covered+' corroborated, '+topics.filter(t=>t.teaching==='partial').length+' candidate lessons, '+topics.filter(t=>t.teaching==='missing').length+' without a lesson match. '+topics.filter(t=>t.targeted).length+' new graded questions and '+topics.filter(t=>t.matchReview?.direct).length+' direct inherited matches. '+topics.filter(t=>(!t.question||t.matchReview?.direct===false)).length+' topics with weak or missing graded evidence. Corroborated means Luna cited the lesson and a wording check found supporting text. Other matches are leads for review. Wording checks can miss synonyms or find incidental mentions. Question matches include lesson quizzes, practice and course checks. Self-review cards, mock exams, games and PBQs are excluded from graded matches.';
+ $('#pilot').textContent=cfg[2];$('#task').textContent=cfg[3];$('#jump').onclick=()=>jump(index,cfg[4]);
+ $('input').value='';$('select').value='all';render()
+}
+function reviewNotes(review) {
+ if (!review) return '<p>Review pending</p>';
+ return [['taught','Topics covered'],['instructionGaps','Teaching gaps at review'],['practiceGaps','Practice gaps at review'],['scopeNotes','Beyond multiple-choice practice']]
+   .map(([key,label])=>review[key]?.length?'<h3>'+label+'</h3><ul>'+review[key].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'').join('') +
+   (review.reviewTopics?.length ? '<details><summary>Original review notes</summary><p class="fine">These notes predate the revisions. Compare them with the lessons and practice above. See the subtopic review for current findings.</p><ul>'+review.reviewTopics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>' : '');
+}
+function render(){
+ const q=$('input').value.trim().toLowerCase(),mode=$('select').value;let n=0;
+ $('#domains').innerHTML=exams[index].domains.map((d,i)=>{
+ const rows=d.items.filter(o=>(mode==='scopeNotes'?o.review.scopeNotes?.length:o.subtopics.some(t=>showTopic(t,mode)))&&[d.name,o.id,o.title,...o.subtopics.filter(t=>showTopic(t,mode)).flatMap(t=>[t.topic,t.note,t.lesson,t.question,t.prompt,t.recall.question,t.recall.answer]),...o.lessons,...o.practice,...o.review.taught,...(o.review.reviewTopics||[]),...(o.review.scopeNotes||[]),...(o.review?.instructionGaps||[]),...(o.review?.practiceGaps||[]),o.check,...o.assets.map(a=>assets[a])].join(' ').toLowerCase().includes(q));
+ if(!rows.length)return '';n+=rows.length;
+ return '<details class="domain" '+(q||mode!=='all'?'open':'')+'><summary><span class="num">'+(i+1)+'</span><strong>'+esc(d.name)+'<div class="fine" style="font-weight:400">'+rows.length+' objectives · '+rows.flatMap(o=>o.lessons).length+' lessons</div></strong><span class="weight">'+d.weight+'%<i style="width:'+d.weight*1.3+'px"></i></span></summary>'+rows.map(o=>'<details class="item" id="obj'+o.id+'"><summary><span class="id">'+o.id+'</span><b>'+esc(o.title)+'</b><span class="pill">'+(o.subtopics.length+' cards')+'</span></summary><div class="body"><ol>'+o.lessons.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol>'+(index===2?'<a href="network-plus.html#'+o.id+'">Read these lessons</a>':'')+audit(o,mode,q)+'<h3>Practice scenarios</h3><ol>'+o.practice.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol><p><b>Study task</b> · '+esc(o.check)+'</p>'+reviewNotes(o.review)+(o.assets.length?'<p><b>Adapt</b> · '+o.assets.map(a=>assets[a]).join(', ')+'</p>':'')+'</div></details>').join('')+'</details>'}).join('')||'<p class="empty">No matches in this exam. Reset the filters or choose another exam.</p>';
+ $('#count').textContent=n+' of '+flat(exams[index]).length+' objectives';
+}
+function jump(i,id){choose(i);const el=document.getElementById('obj'+id);if(!el)return;el.parentElement.open=el.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'center'})}
+$('input').oninput=$('select').onchange=render;$('#reset').onclick=()=>choose(index);
+$('#expand').onclick=()=>all('#domains details').forEach(d=>d.open=true);$('#collapse').onclick=()=>all('#domains details').forEach(d=>d.open=false);
+Object.entries(assets).forEach(([key,label],k)=>{
+ if(k===0||k===7)$('#inventory').insertAdjacentHTML('beforeend','<h3 style="margin:12px 0 4px">'+(k?'Games':'Lessons and labs')+'</h3>');
+ const hits=exams.flatMap((e,i)=>flat(e).filter(o=>o.assets.includes(key)).map(o=>[i,o]));
+ const b=document.createElement('button');b.textContent=label+' · '+hits.length;b.onclick=()=>{
+ $('#matches').innerHTML='<h3>'+label+'</h3>'+(hits.length?'':'<p>Keep as optional enrichment. No direct match identified.</p>');
+ hits.forEach(([i,o])=>{const a=document.createElement('button');a.textContent=exams[i].title+' '+o.id+' · '+o.title;a.onclick=()=>jump(i,o.id);$('#matches').append(a)})};
+ $('#inventory').append(b)
+});choose(index)
+</script></body></html>

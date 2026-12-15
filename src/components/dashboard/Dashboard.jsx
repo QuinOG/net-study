@@ -1,7 +1,8 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
 import { Link } from '../../router';
 import { UserContext } from '../../context/UserContext';
-import { ALL_LESSONS, LESSON_MODULES, getCompletedLessonKeys } from '../../data/lessonCatalog';
+import { COURSES, EXTRA_LESSONS, getCompletedLessonKeys } from '../../data/lessonCatalog';
+import { findCourse, getActiveCourse, saveActiveTrack } from '../../utils/activeTrack';
 import SoundManager from '../../utils/SoundManager';
 import { formatNumber, getLevelProgress, getRankTitle } from '../../utils/progression';
 import {
@@ -14,19 +15,18 @@ import {
   saveCareerGoalId,
 } from '../../utils/gamification';
 import CompactLeaderboard from './CompactLeaderboard';
-import { DeviceArt, DeviceDefs, Icon, LESSON_ART } from './DashboardArt';
+import { DeviceArt, DeviceDefs, Icon } from './DashboardArt';
 import '../../styles/dashboard/Dashboard.css';
 import '../../styles/dashboard/DashboardHome.css';
 
 const missions = [
-  { slug: 'port', title: 'Port Number Game', description: 'Match common networking ports with their services.', category: 'Network services', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#e3f5ef' },
-  { slug: 'protocol', title: 'Protocol Matcher', description: 'Connect networking protocols with their core functions.', category: 'Protocols', group: 'core', difficulty: 'Beginner', duration: '4-6 min', tint: '#e1f8ec' },
+  { slug: 'port', title: 'Ports & Protocols', description: 'Identify service ports or choose a protocol for a real task.', category: 'Network services', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#e3f5ef' },
   { slug: 'subnet', title: 'Subnetting Challenge', description: 'Calculate network ranges and broadcast addresses.', category: 'Addressing', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', tint: '#e6f1fd' },
-  { slug: 'acronym', title: 'Tech Acronym Quiz', description: 'Decode the terminology used across networking and IT.', category: 'Terminology', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#fdeee7' },
-  { slug: 'command', title: 'Command Line Challenge', description: 'Practice essential commands across systems and devices.', category: 'Operations', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', tint: '#e8f0ee' },
-  { slug: 'network-topology', title: 'Network Topology', description: 'Build and analyze common network arrangements.', category: 'Architecture', group: 'preview', difficulty: 'Intermediate', duration: '5-8 min', tint: '#efebfd', preview: true },
-  { slug: 'firewall-rules', title: 'Firewall Rules', description: 'Configure access controls for realistic traffic scenarios.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '6-10 min', tint: '#fdeee7', preview: true },
-  { slug: 'encryption-challenge', title: 'Encryption Challenge', description: 'Identify and work with common cryptographic methods.', category: 'Security', group: 'preview', difficulty: 'Advanced', duration: '5-8 min', tint: '#fdf5df', preview: true },
+  { slug: 'acronym', title: 'Tech Acronym Quiz', description: 'Choose the term that fits a support ticket.', category: 'Terminology', group: 'core', difficulty: 'Beginner', duration: '3-5 min', tint: '#fdeee7' },
+  { slug: 'command', title: 'Command Line Challenge', description: 'Interpret diagnostic output and choose the next command.', category: 'Operations', group: 'core', difficulty: 'Intermediate', duration: '5-8 min', tint: '#e8f0ee' },
+  { slug: 'network-topology', title: 'Network Topology', description: 'Trace failed links and predict which devices stay connected.', category: 'Architecture', group: 'applied', difficulty: 'Intermediate', duration: '5-8 min', tint: '#efebfd' },
+  { slug: 'firewall-rules', title: 'Firewall Rules', description: 'Configure access controls for realistic traffic scenarios.', category: 'Security', group: 'applied', difficulty: 'Advanced', duration: '6-10 min', tint: '#fdeee7' },
+  { slug: 'encryption-challenge', title: 'Encryption Challenge', description: 'Choose how to protect data and verify its origin.', category: 'Security', group: 'applied', difficulty: 'Advanced', duration: '5-8 min', tint: '#fdf5df' },
 ];
 
 const ROUTE_SIZE = 5;
@@ -59,17 +59,11 @@ function prefersReducedMotion() {
   }
 }
 
-function lessonPosition(lesson) {
-  const mod = LESSON_MODULES.find((m) => m.id === lesson.moduleId);
-  const index = mod ? mod.lessons.findIndex((l) => l.key === lesson.key) + 1 : Number(lesson.id) || 1;
-  return { moduleTitle: mod?.title || '', index, count: mod?.lessons.length || 1 };
-}
-
 // Five consecutive lessons around the next one. With every lesson done, the last five.
-function routeWindow(nextIndex) {
-  const anchor = nextIndex < 0 ? ALL_LESSONS.length : nextIndex;
-  const start = Math.max(0, Math.min(anchor - 1, ALL_LESSONS.length - ROUTE_SIZE));
-  return ALL_LESSONS.slice(start, start + ROUTE_SIZE);
+function routeWindow(lessons, nextIndex) {
+  const anchor = nextIndex < 0 ? lessons.length : nextIndex;
+  const start = Math.max(0, Math.min(anchor - 1, lessons.length - ROUTE_SIZE));
+  return lessons.slice(start, start + ROUTE_SIZE);
 }
 
 // Cable through the stop centres of a 1000 x 100 box, alternating above and below the midline.
@@ -97,7 +91,7 @@ function LessonRoute({ stops, completed, nextKey }) {
       </svg>
       <ol style={{ '--nqd-cols': stops.length, '--nqd-p': `${progress}%` }}>
         {stops.map((lesson) => {
-          const { index } = lessonPosition(lesson);
+          const index = lesson.networkIndex + 1;
           const state = lesson.key === nextKey ? 'now' : completed.has(lesson.key) ? 'done' : 'ahead';
           const status = state === 'done' ? 'Completed, review' : state === 'now' ? 'Up next' : 'Not started';
           return (
@@ -105,16 +99,16 @@ function LessonRoute({ stops, completed, nextKey }) {
               <Link
                 to={lesson.path}
                 className="nq-dash__stop"
-                aria-label={`Module ${lesson.moduleId}, lesson ${index}: ${lesson.title}. ${status}`}
+                aria-label={`Objective ${lesson.networkObjective}, lesson ${index}: ${lesson.title}. ${status}`}
                 aria-current={state === 'now' ? 'step' : undefined}
                 onClick={() => SoundManager.play('click')}
               >
                 <span className="nq-dash__node">
-                  <DeviceArt name={LESSON_ART[lesson.key]} />
+                  <DeviceArt name={lesson.art} />
                   {state === 'done' && <span className="nq-dash__check"><Icon name="check" /></span>}
                 </span>
                 <span className="nq-dash__stop-n">
-                  {lesson.moduleId}.{index}
+                  {lesson.networkObjective} lesson {index}
                   {state === 'now' && <span className="nq-dash__stop-next"> · up next</span>}
                 </span>
                 <span className="nq-dash__stop-t">{lesson.title}</span>
@@ -128,7 +122,7 @@ function LessonRoute({ stops, completed, nextKey }) {
 }
 
 function ShelfItem({ mission, bestScore, goalMatch, order }) {
-  const label = `${mission.title}. ${mission.category}${mission.preview ? ', preview lab' : ''}${goalMatch ? ', matches your goal' : ''}. ${bestScore ? `Best score ${formatNumber(bestScore)}` : 'Not played yet'}. ${mission.duration}. Start mission`;
+  const label = `${mission.title}. ${mission.category}${goalMatch ? ', matches your goal' : ''}. ${bestScore ? `Best score ${formatNumber(bestScore)}` : 'Not played yet'}. ${mission.duration}. Start mission`;
   return (
     <li>
       <Link
@@ -145,7 +139,6 @@ function ShelfItem({ mission, bestScore, goalMatch, order }) {
         <span className="nq-dash__item-sub">
           {mission.category}
           {goalMatch && <em className="nq-dash__goal-tag"> · Goal</em>}
-          {mission.preview && ' · Preview'}
         </span>
         <span className="nq-dash__best">
           {bestScore ? (
@@ -174,6 +167,7 @@ function Bar({ label, value, max, tone }) {
 export default function Dashboard() {
   const { user, userStats } = useContext(UserContext);
   const [goalId, setGoalId] = useState(getSavedCareerGoalId);
+  const [course, setCourse] = useState(getActiveCourse);
   const [missionFilter, setMissionFilter] = useState('all');
   const goalsHeadingRef = useRef(null);
   const goalPickerRef = useRef(null);
@@ -190,6 +184,12 @@ export default function Dashboard() {
     SoundManager.play('click');
   };
 
+  const handleSelectCourse = (courseId) => {
+    setCourse(findCourse(courseId));
+    saveActiveTrack(courseId);
+    SoundManager.play('click');
+  };
+
   const completedLessonKeys = useMemo(
     () =>
       new Set([
@@ -199,28 +199,32 @@ export default function Dashboard() {
     [user?.id, userStats?.completedLessons]
   );
 
-  const nextIndex = ALL_LESSONS.findIndex((lesson) => !completedLessonKeys.has(lesson.key));
-  const nextLesson = nextIndex >= 0 ? ALL_LESSONS[nextIndex] : null;
-  const prevLesson = nextIndex > 0 ? ALL_LESSONS[nextIndex - 1] : null;
+  const { lessons } = course;
+  const nextIndex = lessons.findIndex((lesson) => !completedLessonKeys.has(lesson.key));
+  const nextLesson = nextIndex >= 0 ? lessons[nextIndex] : null;
+  const prevLesson = nextIndex > 0 ? lessons[nextIndex - 1] : null;
   const goalMission = missions.find(
     (m) => activeGoal.focusSlugs.includes(m.slug) && readBestScore(m.slug, user, userStats) === 0
   );
   const nextMission = goalMission || missions.find((m) => readBestScore(m.slug, user, userStats) === 0) || missions[0];
 
-  const hasLessonHistory = completedLessonKeys.size > 0;
-  const isFirstVisit = !hasLessonHistory && !(Number(userStats?.totalXP) > 0) && !(Number(userStats?.gamesPlayed) > 0);
+  const countDone = (list) => list.filter((lesson) => completedLessonKeys.has(lesson.key)).length;
+  const completedCount = countDone(lessons);
+  const completedLabs = countDone(EXTRA_LESSONS);
+  const hasLessonHistory = completedCount > 0;
+  const isFirstVisit = completedLessonKeys.size === 0 && !(Number(userStats?.totalXP) > 0) && !(Number(userStats?.gamesPlayed) > 0);
   const welcome = isFirstVisit ? `Welcome to NetQuest, ${displayName}` : `Welcome back, ${displayName}`;
 
   let hero;
   if (nextLesson) {
-    const pos = lessonPosition(nextLesson);
+    const objective = `Objective ${nextLesson.networkObjective}: ${nextLesson.objectiveTitle}.`;
     hero = {
       state: hasLessonHistory ? 'returning' : 'first',
-      eyebrow: `Module ${nextLesson.moduleId} · ${pos.moduleTitle}`,
+      eyebrow: course.title,
       title: nextLesson.title,
       context: prevLesson && completedLessonKeys.has(prevLesson.key)
-        ? `You finished ${prevLesson.title}. ${nextLesson.description}`
-        : nextLesson.description,
+        ? `You finished ${prevLesson.title}. ${objective}`
+        : objective,
       to: nextLesson.path,
       cta: hasLessonHistory ? 'Continue lesson' : 'Start first lesson',
       meta: [nextLesson.duration, `+${nextLesson.xpReward} XP`],
@@ -229,7 +233,7 @@ export default function Dashboard() {
   } else {
     hero = {
       state: 'complete',
-      eyebrow: `All ${ALL_LESSONS.length} lessons complete · ${activeGoal.shortLabel}`,
+      eyebrow: `All ${lessons.length} ${course.title} lessons complete`,
       title: nextMission.title,
       context: `${nextMission.description} Keep your recall sharp with a practice drill.`,
       to: `/dashboard/${nextMission.slug}`,
@@ -254,13 +258,13 @@ export default function Dashboard() {
     { id: 'all', label: 'All', count: missions.length },
     { id: 'goal', label: 'Goal match', count: activeGoal.focusSlugs.length },
     { id: 'core', label: 'Core drills', count: missions.filter((m) => m.group === 'core').length },
-    { id: 'preview', label: 'Preview labs', count: missions.filter((m) => m.group === 'preview').length },
+    { id: 'applied', label: 'Applied labs', count: missions.filter((m) => m.group === 'applied').length },
   ];
 
   const visibleMissions = useMemo(() => {
     if (missionFilter === 'goal') return missions.filter((m) => activeGoal.focusSlugs.includes(m.slug));
     if (missionFilter === 'core') return missions.filter((m) => m.group === 'core');
-    if (missionFilter === 'preview') return missions.filter((m) => m.group === 'preview');
+    if (missionFilter === 'applied') return missions.filter((m) => m.group === 'applied');
     return missions;
   }, [missionFilter, activeGoal.focusSlugs]);
 
@@ -271,7 +275,7 @@ export default function Dashboard() {
     el.focus({ preventScroll: true });
   };
 
-  const stops = routeWindow(nextIndex);
+  const stops = routeWindow(lessons, nextIndex);
 
   return (
     <div className="nq-dash" data-state={hero.state}>
@@ -308,6 +312,18 @@ export default function Dashboard() {
             </div>
           </div>
 
+          <div className="nq-dash__tabs nq-dash__tabs--course" role="group" aria-label="Course">
+            {COURSES.map((c) => (
+              <button key={c.id} type="button" aria-pressed={c.id === course.id} onClick={() => handleSelectCourse(c.id)}>
+                {c.shortTitle}{' '}
+                <span className="nq-dash__mono">
+                  {countDone(c.lessons)}/{c.lessons.length}
+                  {' '}<span className="nq-dash__sr">lessons done</span>
+                </span>
+              </button>
+            ))}
+          </div>
+
           <section className="nq-dash__hero" aria-labelledby="nq-dash-title">
             <div className="nq-dash__copy">
               <p className="nq-dash__eyebrow">{hero.eyebrow}</p>
@@ -323,7 +339,7 @@ export default function Dashboard() {
                   {' · '}
                   <span className={`nq-dash__mono${hero.meta[1].includes('XP') ? ' nq-dash__xp' : ''}`}>{hero.meta[1]}</span>
                 </span>
-                <Link to="/dashboard/learning-paths" className="nq-dash__quiet">View full path</Link>
+                <Link to={course.path} className="nq-dash__quiet">View full path</Link>
               </div>
             </div>
             <div className="nq-dash__pip">
@@ -337,6 +353,14 @@ export default function Dashboard() {
 
       <div className="nq-dash__in nq-dash__body">
         <LessonRoute stops={stops} completed={completedLessonKeys} nextKey={nextLesson?.key} />
+        <div className="nq-dash__course">
+          <span className="nq-dash__course-label">{course.title}</span>
+          <Bar label={`${course.title} progress`} value={completedCount} max={lessons.length} tone="green" />
+          <span><b className="nq-dash__mono">{completedCount}/{lessons.length}</b> lessons</span>
+          <Link to="/dashboard/learning-paths?track=labs" className="nq-dash__quiet" onClick={() => SoundManager.play('click')}>
+            Extra labs <span className="nq-dash__mono">{completedLabs}/{EXTRA_LESSONS.length} <span className="nq-dash__sr">lessons done</span></span>
+          </Link>
+        </div>
 
         <section className="nq-dash__practice" aria-labelledby="nq-dash-library">
           <div className="nq-dash__head">
@@ -356,7 +380,7 @@ export default function Dashboard() {
                 key={mission.slug}
                 mission={mission}
                 order={i}
-                bestScore={readBestScore(mission.slug, user, userStats)}
+                bestScore={mission.slug === 'port' ? Math.max(readBestScore('port', user, userStats), readBestScore('protocol', user, userStats)) : readBestScore(mission.slug, user, userStats)}
                 goalMatch={activeGoal.focusSlugs.includes(mission.slug)}
               />
             ))}

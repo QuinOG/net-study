@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Map each OSI layer to its job",
+    "opening": "Your laptop says \"Connected,\" but the office website will not open. What does the Wi-Fi icon actually tell you?",
+    "paragraphs": [
+      "The icon tells you that your laptop joined a wireless network. It tells you little about the trip to the website. The Open Systems Interconnection (OSI) model breaks that trip into seven jobs called layers.",
+      "Layer 1, Physical, carries bits as radio waves, electrical signals or pulses of light. A broken cable or a weak radio signal belongs here.",
+      "Layer 2, Data Link, moves a chunk of data called a frame across one local link. An Ethernet switch uses the destination media access control (MAC) address to choose an output port when it has a matching entry. If it does not know the destination, it floods the frame within the VLAN.",
+      "Layer 3, Network, gets a packet across networks. A router reads the destination Internet Protocol (IP) address to choose the next stop.",
+      "Layer 4, Transport, delivers data to the right application. Transmission Control Protocol (TCP) puts data in order and retransmits missing pieces. User Datagram Protocol (UDP) leaves those jobs to the application if it needs them.",
+      "Layer 5, Session, manages conversations between applications. Layer 6, Presentation, describes how they encode, compress or encrypt data. Layer 7, Application, covers the rules they use to request services. One example is Hypertext Transfer Protocol (HTTP), which browsers use to request web pages."
+    ],
+    "example": "You can open the office website on a phone using the same Wi-Fi. On the laptop, the browser displays an HTTP 404 response. The laptop received a reply, so start by checking the page address at Layer 7. Replacing the Wi-Fi adapter would be a poor first step.",
+    "question": "A laptop can reach its local router, but a TCP connection to the web server fails. Which layer describes the connection that failed?",
+    "choices": [
+      "Layer 2, Data Link",
+      "Layer 4, Transport",
+      "Layer 6, Presentation"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Layer 2 carries frames across the local link. Reaching the gateway shows that this local link is working for this test.",
+      "Correct. TCP is a Layer 4 transport protocol, so establishing its connection is a Transport-layer task.",
+      "Layer 6 describes how applications represent data. Here the connection fails before the browser can exchange page data. Which layer handles TCP connections?"
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Map each OSI layer to its job",
+      "items": [
+        {
+          "label": "Physical",
+          "detail": "Carries signals across a medium"
+        },
+        {
+          "label": "Network",
+          "detail": "Routes packets between IP networks"
+        },
+        {
+          "label": "Transport",
+          "detail": "Delivers data to application ports"
+        },
+        {
+          "label": "Application",
+          "detail": "Defines services browsers and clients use"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Trace data down and up the layers",
+    "opening": "Your laptop sends a request to a server in another building. Why does the first frame carry the router's hardware address instead of the server's?",
+    "paragraphs": [
+      "When an application sends data, networking software adds information as the data moves down the OSI model. This process is called encapsulation. Each layer uses information relevant to its job, such as ports at Layer 4 or IP addresses at Layer 3.",
+      "At the sender, the application creates data. Transport may divide it into segments for TCP or datagrams for UDP and identify the application endpoints with port numbers. The Network layer places the transport data in an IP packet with source and destination IP addresses.",
+      "The Data Link layer places the packet in a frame for the next local link. The frame uses link addresses appropriate to that link. The Physical layer sends the frame's bits as signals over cable, fiber, or radio. A router removes the incoming link frame and builds a new one for its next link, while forwarding the IP packet toward its destination.",
+      "At the receiving host, the process reverses. The Physical layer receives signals, Data Link checks and processes the frame, Network processes the IP packet, and Transport delivers data to the appropriate application endpoint. The application then interprets the data.",
+      "This is a useful model, but the exact boundaries vary. Encryption may happen in an application, in a transport security protocol, or in a network tunnel. A technician should use the model to organize evidence, then check the actual protocol and device behavior."
+    ],
+    "example": "A laptop sends an IP packet to a server on another subnet. Its frame is addressed to the local router's link address, because the router is the next hop. The router reads the destination IP address, chooses an outgoing route, and creates a new frame addressed to the next hop on that link. The server eventually receives the packet and passes its transport data to the service listening on the destination port.",
+    "question": "A packet capture on a laptop shows that the request has an IP destination of 10.20.4.8, but the Ethernet frame is addressed to the laptop's default gateway. The server is on another subnet. Is this expected, and why?",
+    "choices": [
+      "Yes. The laptop sends the frame to its next hop, and the router forwards the IP packet toward the remote network.",
+      "No. The Ethernet destination must always be the final server, even when the server is on another subnet.",
+      "Yes. The gateway rewrites the IP destination to its own address before forwarding every packet."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The frame reaches the local next hop, the gateway. The IP destination remains the remote server so routers can forward the packet.",
+      "A frame carries data across one local link. For a remote destination, its destination is normally the next hop's link address, not the final server's address.",
+      "The gateway forwards using the packet's destination IP. Ordinary routing does not replace that destination with the router's own address."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Trace data down and up the layers",
+      "items": [
+        {
+          "label": "Encapsulation",
+          "detail": "Each layer adds its own header"
+        },
+        {
+          "label": "Next hop",
+          "detail": "Frame targets the local router"
+        },
+        {
+          "label": "Reframing",
+          "detail": "Routers rebuild frames for each link"
+        },
+        {
+          "label": "Decapsulation",
+          "detail": "Receiver removes headers in reverse order"
+        }
+      ]
+    }
+  }
+]

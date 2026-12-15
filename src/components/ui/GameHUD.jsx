@@ -145,20 +145,20 @@ const GameHUD = ({
   return (
     <>
       {/* Overlay container for all HUD elements */}
-      <div className="game-hud-overlay" aria-live="polite" aria-atomic="true">
+      <div className="game-hud-overlay" aria-live="polite" aria-relevant="additions">
         {/* Active Bonus Notification */}
         {activeBonus && bonusVisible && (
           <div className={`hud-bonus-status ${activeBonus}`}>
             {getBonusIcon(activeBonus)}
             <div className="hud-bonus-content">
               <div className="hud-bonus-label">
-                {activeBonus === 'doublePoints' && 'DOUBLE POINTS'}
-                {activeBonus === 'extraTime' && 'TIME BONUS'}
-                {activeBonus === 'powerUp' && 'POWER-UP BONUS'}
-                {activeBonus === 'instantPoints' && 'POINT BONUS'}
+                {activeBonus === 'doublePoints' && 'Double points'}
+                {activeBonus === 'extraTime' && 'Time bonus'}
+                {activeBonus === 'powerUp' && 'Power-up bonus'}
+                {activeBonus === 'instantPoints' && 'Point bonus'}
               </div>
               {bonusTimeRemaining > 0 && (
-                <div className="hud-bonus-timer">{bonusTimeRemaining}s</div>
+                <div className="hud-bonus-timer" role="timer" aria-live="off">{bonusTimeRemaining}s</div>
               )}
             </div>
           </div>
@@ -175,20 +175,22 @@ const GameHUD = ({
         {speedBonusVisible && speedBonus >= 20 && (
           <div className="hud-speed-bonus">
             <FiZap className="hud-icon" />
-            <span>+{speedBonus} SPEED BONUS</span>
+            <span>+{speedBonus} speed bonus</span>
           </div>
         )}
         
         {/* Combo Message - shown less frequently */}
         {comboVisible && (
           <div className="hud-combo">
-            <span>🔥 {comboMessage}</span>
+            <FiZap className="hud-icon" />
+            <span>{comboMessage}</span>
           </div>
         )}
         
         {/* Bonus Message (Random rewards) */}
         {bonusMessageVisible && (
           <div className="hud-bonus-message">
+            <FiGift className="hud-icon" />
             <span>{bonusMessage}</span>
           </div>
         )}
@@ -198,7 +200,7 @@ const GameHUD = ({
           <div className="hud-streak-milestone">
             <FiAward className="hud-icon award" />
             <div className="hud-streak-content">
-              <div className="milestone-count">{currentStreak} STREAK!</div>
+              <div className="milestone-count">{currentStreak} streak</div>
               <div className="milestone-reward">{streakReward}</div>
             </div>
           </div>

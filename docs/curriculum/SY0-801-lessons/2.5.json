@@ -1,0 +1,151 @@
+[
+  {
+    "title": "Malware and physical warning signs",
+    "opening": "Malware signs include ransom notes, unexpected encryption, suspicious processes, persistence, and unusual resource use.",
+    "paragraphs": [
+      "Physical signs include tailgating, shoulder surfing, skimming, and forced entry.",
+      "Preserve evidence and follow response procedures. Example: a file hash can identify a known sample, a domain can reveal command infrastructure, and unexpected resource use may indicate cryptomining, but each indicator needs context. Compare DNS, endpoint, and authentication records; unexpected log gaps or cleared logs may indicate tampering, while plaintext strings can expose secrets. Correlation raises confidence but does not by itself prove who acted.",
+      "Ransomware can block access to files. Spyware collects information quietly. A worm can spread between systems without a user opening each copy. A sudden jump in processor use alone identifies none of these. Compare process records, file changes and connection times before classifying the incident."
+    ],
+    "example": "A missing asset tag and unusual device activity deserve investigation. Neither observation alone proves a compromise.",
+    "visual": {
+      "kind": "compare",
+      "title": "Malware and physical warning signs",
+      "items": [
+        {
+          "label": "Malware",
+          "detail": "Unexpected encryption or process changes"
+        },
+        {
+          "label": "Physical",
+          "detail": "Tampering or unexplained device presence"
+        }
+      ]
+    },
+    "question": "An endpoint alert identifies a running process whose file hash matches a confirmed malware indicator. The workstation is still connected to the network. What should the analyst do?",
+    "choices": [
+      "Isolate the workstation through the approved process and preserve relevant evidence",
+      "Delete the process and files before collecting any alert details",
+      "Close the alert because endpoint protection detected the file",
+      "Reboot the workstation and allow the employee to resume work"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Isolation limits further activity while evidence is preserved for investigation and response.",
+      "Deleting evidence before collection can impair analysis and does not establish whether persistence remains.",
+      "Detection is not the same as confirmed containment or remediation.",
+      "A reboot may destroy volatile evidence and may not remove malware persistence."
+    ]
+  },
+  {
+    "title": "Network and social engineering indicators",
+    "opening": "Network signs include denial of service, downgrade, rogue devices, sniffing, spoofing, on-path activity, DNS attacks, and cache poisoning.",
+    "paragraphs": [
+      "Social engineering includes phishing, smishing, vishing, whaling, quishing, impersonation, and deepfakes.",
+      "A sudden change in message volume may reflect a scheduled announcement. Compare sender identity, destination and timing with the normal pattern."
+    ],
+    "example": "A payment request arrives just after an unexpected mailbox sign-in. Linking the events gives the finance team a reason to verify the request independently.",
+    "visual": {
+      "kind": "compare",
+      "title": "Network and social engineering indicators",
+      "items": [
+        {
+          "label": "Network",
+          "detail": "Watch unusual connections and traffic"
+        },
+        {
+          "label": "Social",
+          "detail": "Notice pressure secrecy or impersonation"
+        }
+      ]
+    },
+    "question": "A user reports a convincing password-reset email from an unfamiliar sender. The email gateway did not raise an alert. What should the analyst do to assess the report?",
+    "choices": [
+      "Review sender and link details, preserve the message, and check for related reports or activity",
+      "Dismiss it because automated filtering did not alert",
+      "Ask the user to click the link again while recording the screen",
+      "Block all messages from external senders without checking the campaign"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Examine message indicators and correlate reports or account activity; a missed automated alert does not settle the question.",
+      "Filters can miss malicious messages, so the user's report still needs assessment.",
+      "Clicking a suspected link creates additional risk and is unnecessary for basic triage.",
+      "A broad block can disrupt normal communication and does not assess this message or any related activity."
+    ]
+  },
+  {
+    "title": "Application and credential attack signs",
+    "opening": "Credential and application signs include spraying, brute force, enumeration, replay, MFA bypass, injection, buffer overflow, privilege escalation, forgery, and traversal.",
+    "paragraphs": [
+      "Correlate signals before concluding.",
+      "Login failures can come from an old password saved on a phone. Device history and successful sign-ins help distinguish a stale credential from suspicious activity."
+    ],
+    "example": "One account shows repeated failures followed by a new successful session. Review device and location records before deciding whether the owner signed in.",
+    "visual": {
+      "kind": "compare",
+      "title": "Application and credential attack signs",
+      "items": [
+        {
+          "label": "Injection",
+          "detail": "Unexpected input changes application behavior"
+        },
+        {
+          "label": "Credential abuse",
+          "detail": "Repeated failures or unfamiliar sign ins"
+        }
+      ]
+    },
+    "question": "Identity logs show a successful login from one region followed minutes later by another successful login from a distant region, with both sessions active. What should the analyst investigate first?",
+    "choices": [
+      "Correlate identity, device, and network records, then contain sessions if activity is unauthorized",
+      "Assume the second login is legitimate because authentication succeeded",
+      "Delete the account immediately without preserving session details",
+      "Treat the location pair as proof of a specific attacker"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Correlation can distinguish travel, routing artifacts, or account compromise; contain suspicious sessions while preserving evidence.",
+      "Successful authentication can still result from stolen credentials or session abuse.",
+      "Immediate deletion may disrupt response and destroy useful context; use the incident process to contain access.",
+      "Impossible travel is an indicator, not proof of identity or attribution."
+    ]
+  },
+  {
+    "title": "Correlate indicators of compromise",
+    "opening": "IOCs include hashes, IPs, domains, processes, filesystem artifacts, timestamps, log manipulation, resource spikes, plaintext strings, lockouts, impossible travel, and concurrent sessions.",
+    "paragraphs": [
+      "Preserve context and timestamps.",
+      "Normalize timestamps before comparing sources. A clock offset can make the consequence of an event appear to happen before its cause."
+    ],
+    "example": "An unusual process, a new destination and an unexpected file change share a timestamp. A common timeline makes the relationship easier to assess.",
+    "visual": {
+      "kind": "compare",
+      "title": "Correlate indicators of compromise",
+      "items": [
+        {
+          "label": "Single indicator",
+          "detail": "Treat one clue as limited evidence"
+        },
+        {
+          "label": "Correlation",
+          "detail": "Combine time host and behavior clues"
+        }
+      ]
+    },
+    "question": "An endpoint alert reports a suspicious executable on a laptop. Identity logs also show an unusual sign-in for the same user shortly before the alert. What is the best analysis step?",
+    "choices": [
+      "Correlate timestamps, host and account activity, then contain confirmed suspicious access",
+      "Close the endpoint alert because identity logs are a separate system",
+      "Treat either alert alone as proof that all company systems are compromised",
+      "Delete endpoint and identity logs after exporting one screenshot"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Correlation can connect related activity across systems and guide proportionate containment while keeping evidence.",
+      "Separate telemetry sources can strengthen or clarify the same investigation.",
+      "Indicators require scoping; one affected host or account does not prove organization-wide compromise.",
+      "Screenshots are incomplete evidence, and deleting source logs damages the investigation."
+    ]
+  }
+]

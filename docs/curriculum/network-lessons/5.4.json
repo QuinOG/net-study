@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Separate bandwidth limits from throughput",
+    "opening": "A team purchases a 1 Gbps internet plan, but a file transfer reaches only 180 Mbps. The technician compares the link's capacity with the amount of useful data the transfer actually moves.",
+    "paragraphs": [
+      "Bandwidth is the rated capacity of a link, often expressed in bits per second. Throughput is the measured rate of successful data transfer. Real throughput is usually lower than the link's rated capacity because of protocol overhead, congestion, endpoint limits, and the remote server.",
+      "Check units before comparing results. Network rates use bits per second, while file sizes commonly use bytes. One byte contains eight bits, so a measurement in megabytes per second is not directly equal to the same number in megabits per second.",
+      "A speed test measures a path to a test server under current conditions. It does not prove that every application or destination can use the same rate. The test server, Wi-Fi connection, computer processor, or local traffic can be the limiting factor.",
+      "Compare wired and wireless tests, more than one approved destination, and results at different times. Check negotiated link rate and interface counters. These comparisons help locate whether the limit is local, on the network path, or at the remote service.",
+      "Use a known baseline and repeat comparable tests. A single transfer provides a clue, not a complete capacity assessment. Avoid changing service plans or shared configurations before identifying the bottleneck."
+    ],
+    "example": "A laptop copies a file at 20 megabytes per second, which is about 160 megabits per second before accounting for test differences. The technician connects a managed test laptop by Ethernet and measures 850 megabits per second to an approved test server. This points toward the user's Wi-Fi or endpoint rather than the internet plan alone.",
+    "question": "A 500 Mbps link carries a file transfer at 300 Mbps. Which statement is accurate?",
+    "choices": [
+      "The bandwidth must be 300 Mbps because that is the measured transfer",
+      "The throughput is 300 Mbps, below the link's rated bandwidth",
+      "The transfer proves that every application can reach 500 Mbps"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A measured transfer does not redefine the link's rated capacity. Other factors can limit throughput.",
+      "Correct. The link's bandwidth is its rated capacity, while the observed transfer rate is throughput.",
+      "One transfer does not establish the performance of every application or destination."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Separate bandwidth limits from throughput",
+      "items": [
+        {
+          "label": "Bandwidth",
+          "detail": "Rated maximum capacity of a link"
+        },
+        {
+          "label": "Throughput",
+          "detail": "Successful data transferred per second"
+        },
+        {
+          "label": "Overhead",
+          "detail": "Protocol costs reduce usable throughput"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Interpret latency, loss, and jitter",
+    "opening": "Employees hear pauses and clipped words during calls, although a large file download appears fast. The network team checks delay, packet loss, and variation in delay rather than relying on download speed alone.",
+    "paragraphs": [
+      "Latency is the time data takes to travel between endpoints, usually measured in milliseconds. A real-time call needs packets to arrive promptly. High latency can make conversation feel delayed even when the link has ample capacity.",
+      "Packet loss occurs when some packets do not reach their destination. Voice and video can sound broken when packets disappear, especially if the application cannot retransmit them in time. Loss can occur on a busy or faulty link.",
+      "Jitter is variation in packet delay. A call can have acceptable average latency but still sound uneven if packets arrive at irregular intervals. Real-time applications use buffers to smooth some variation, but large jitter can exceed the buffer's ability.",
+      "Measure these values across relevant points and compare with a known baseline. A single ping test can show delay and loss for ICMP traffic, but other traffic may receive different treatment or follow another path.",
+      "Correlate measurements with call times, interface drops, and congestion. Do not infer the cause from one metric alone. Use approved monitoring to find where the values change."
+    ],
+    "example": "During a video call, monitoring shows average latency of 35 ms but jitter peaks at 90 ms and packet loss rises on the office uplink. A large file transfer still completes quickly. The team checks uplink utilization and queue drops during calls because those symptoms fit variable delay and loss under load.",
+    "question": "A voice call has low average latency but frequent uneven pauses. Which metric most directly describes variation in packet delay?",
+    "choices": [
+      "Bandwidth",
+      "Subnet mask",
+      "Jitter"
+    ],
+    "answer": 2,
+    "feedback": [
+      "Bandwidth describes rated link capacity, not how much packet delay varies over time.",
+      "A subnet mask identifies the size of an IP network and does not measure call timing.",
+      "Correct. Jitter is variation in packet delay and can disrupt real-time audio even when average latency is low."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Interpret latency, loss, and jitter",
+      "items": [
+        {
+          "label": "Latency",
+          "detail": "Measures end-to-end delivery delay"
+        },
+        {
+          "label": "Loss",
+          "detail": "Counts packets that fail to arrive"
+        },
+        {
+          "label": "Jitter",
+          "detail": "Measures variation in packet delay"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Find congestion and bottlenecks",
+    "opening": "A file server responds quickly in the morning but slows down during a scheduled backup. The network technician compares link use, interface drops, and server load during both periods.",
+    "paragraphs": [
+      "Congestion occurs when traffic demand exceeds the capacity available at a point in the path. Contention occurs when multiple flows compete for the same resource, such as an uplink or wireless airtime.",
+      "A bottleneck is the part of an end-to-end path that limits overall performance. The slow point may be a switch uplink, firewall, internet circuit, server interface, storage system, or application. The fastest link on the path does not remove a slower bottleneck elsewhere.",
+      "Compare interface utilization, errors, drops, queue statistics, and device load during slow and normal periods. Use monitoring records to identify whether the same link or device becomes busy when users report poor performance.",
+      "Trace the actual application path and ask whether other services slow at the same time. If only one application is affected, its server or storage may be the bottleneck. If many unrelated services slow across one uplink, congestion on that shared link is more plausible.",
+      "Make capacity or traffic changes through the approved process. A temporary test or traffic adjustment should have a defined scope and rollback. Verify performance with the same measurements after the change."
+    ],
+    "example": "Users report slow file access only during nightly backups. Monitoring shows the server uplink reaches its capacity and drops packets during the backup window, while server processor use remains low. The network team confirms the path and schedules an approved backup traffic limit, then checks whether file access improves and drops decrease.",
+    "question": "Many applications slow at the same time, and monitoring shows one shared uplink is saturated with increasing drops. What is the strongest next investigation?",
+    "choices": [
+      "Inspect traffic and queue behavior on that uplink and identify which flows consume capacity",
+      "Change DNS records for every application",
+      "Replace each user's network adapter"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The shared saturated link and drops point to a likely path bottleneck. Traffic and queue evidence can identify the cause.",
+      "A shared link's saturation is not evidence that every application's DNS record is wrong.",
+      "Many simultaneous application symptoms on one shared uplink do not point first to separate user adapters."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Find congestion and bottlenecks",
+      "items": [
+        {
+          "label": "Congestion",
+          "detail": "Demand exceeds capacity at a path segment"
+        },
+        {
+          "label": "Contention",
+          "detail": "Flows compete for shared airtime or links"
+        },
+        {
+          "label": "Bottleneck",
+          "detail": "Slowest segment constrains end-to-end throughput"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Diagnose wireless interference, coverage, and roaming",
+    "opening": "Calls drop for employees in two meeting rooms but work near the wireless access point. Clients show a strong signal before entering the rooms and reconnect after they return to the hallway.",
+    "paragraphs": [
+      "Wireless interference occurs when other radio transmissions reduce the ability of an access point and client to communicate. Nearby networks using overlapping channels can compete for airtime, especially in a crowded band.",
+      "Signal strength describes how strongly a client receives an access point's signal. Walls, distance, metal cabinets, and building materials can weaken it. A client can show a connection while still experiencing retries, low data rates, or dropped packets.",
+      "Insufficient coverage means the intended service area lacks a reliable signal. A Wi-Fi analyzer can show nearby networks and channel use. A site survey or heat map can help compare coverage across locations.",
+      "Roaming occurs when a client moves between access points. The client usually participates in deciding when to move, based on signal and supported roaming features. Poorly planned overlap or inconsistent settings can cause sticky clients, disassociation, or repeated reconnects.",
+      "Record the affected location, client model, access point, band, channel, signal, and time. Compare with a known working location and check controller events. Change channels or power only under the network plan, then retest at the same locations."
+    ],
+    "example": "A Wi-Fi analyzer shows strong channel overlap in the 2.4 GHz band near two meeting rooms. Controller data also shows clients disconnect as signal drops behind a metal storage wall. The wireless team adjusts the approved channel plan and adds a planned access point after a coverage review, then repeats a call test in those rooms.",
+    "question": "A wireless client works near an access point but repeatedly disconnects in a room behind several walls. What should you check first?",
+    "choices": [
+      "The default route on the remote application server",
+      "The room's signal level and channel conditions with an approved Wi-Fi analyzer",
+      "The cable category used by an unrelated printer"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A remote server route is less likely when the client works near the access point and fails by location. Check local wireless conditions first.",
+      "Correct. Location-specific signal and channel measurements test coverage and interference, which fit the symptoms.",
+      "An unrelated printer cable does not explain a wireless client disconnecting in one room."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Diagnose wireless interference, coverage, and roaming",
+      "items": [
+        {
+          "label": "Interference",
+          "detail": "Competing radios consume shared airtime"
+        },
+        {
+          "label": "Coverage",
+          "detail": "Signal strength changes across a space"
+        },
+        {
+          "label": "Roaming",
+          "detail": "Client moves between access points"
+        }
+      ]
+    }
+  }
+]

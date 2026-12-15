@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Collect SNMP, flow, and packet data",
+    "opening": "Users report slow file access while a switch uplink is busy.",
+    "paragraphs": [
+      "Simple Network Management Protocol (SNMP) lets a monitoring system query device status and counters. Traps are device event notifications. A management information base (MIB) defines named data items.",
+      "SNMPv2c uses community strings that are not encrypted. SNMPv3 supports authentication and encryption when configured. Flow data summarizes conversations, endpoints, protocols, and byte counts.",
+      "Packet capture records packets at a point in the network and can reveal protocol exchanges or payloads. Port mirroring copies traffic from selected switch ports or VLANs to a monitoring port so an analyzer can capture it. Mirroring can affect switch resources and may not capture every frame under heavy load. Protect captures because they can contain sensitive information."
+    ],
+    "example": "SNMP shows the uplink at 90 percent utilization. Flow records identify a backup server as the main source. A mirrored switch port sends uplink traffic to an analyzer, which captures retransmissions for further review.",
+    "question": "Which source best identifies the endpoints and byte counts of conversations using a busy link?",
+    "choices": [
+      "A rack diagram",
+      "Flow data",
+      "An SNMP MIB by itself"
+    ],
+    "answer": 1,
+    "feedback": [
+      "A rack diagram shows equipment layout, not active traffic volume.",
+      "Correct. Flow records summarize conversations and their traffic counts.",
+      "A MIB describes queryable management data. It does not itself report conversations."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Collect SNMP, flow, and packet data",
+      "items": [
+        {
+          "label": "SNMP",
+          "detail": "Reads device status and counters"
+        },
+        {
+          "label": "Flow data",
+          "detail": "Summarizes conversations and traffic volume"
+        },
+        {
+          "label": "Packet capture",
+          "detail": "Records individual packets for inspection"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare baselines and identify anomalies",
+    "opening": "A monitoring dashboard shows a sudden rise in interface use during the afternoon.",
+    "paragraphs": [
+      "A baseline records typical behavior, such as utilization, latency, loss, and traffic volume. Compare measurements from similar periods because normal use can vary by time and workload.",
+      "An anomaly is a measurement that differs from an expected pattern or threshold. It is a clue, not proof of a fault. Correlate it with user symptoms, device events, and recent changes.",
+      "Alerts should identify the measured condition and threshold. Investigate whether the change affects service before treating every unusual value as an incident."
+    ],
+    "example": "The uplink normally reaches 70 percent during backups. Today's 95 percent at the same time coincides with packet loss and user reports, so the team investigates the traffic source.",
+    "question": "A value exceeds its baseline but users report no impact. What is the sound next step?",
+    "choices": [
+      "Compare related metrics and context before deciding whether service is impaired.",
+      "Assume a network failure and replace the switch immediately.",
+      "Delete the baseline so the alert stops."
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An unusual value needs context and correlation with service impact.",
+      "One metric alone does not identify a failed switch or justify replacement.",
+      "Deleting a baseline removes useful context instead of investigating the cause."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare baselines and identify anomalies",
+      "items": [
+        {
+          "label": "Baseline",
+          "detail": "Defines typical behavior by time and workload"
+        },
+        {
+          "label": "Compare",
+          "detail": "Measure current values against expectations"
+        },
+        {
+          "label": "Anomaly",
+          "detail": "Investigate meaningful deviation from normal"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Aggregate logs with syslog and SIEM",
+    "opening": "Several routers and firewalls report events, but each stores logs locally with limited retention.",
+    "paragraphs": [
+      "Syslog sends device messages to a central collector for search and retention. Central logs help compare events across devices and preserve records if a device fails.",
+      "A security information and event management system (SIEM) can collect and correlate security events from network and other sources. It can alert on patterns that single logs do not show.",
+      "An application programming interface (API) can connect monitoring platforms with ticketing or inventory systems. Protect log access and retention because records can contain operational or personal information."
+    ],
+    "example": "A firewall deny event and a router link-down event arrive at the collector seconds apart. A SIEM rule groups them into one incident for the network team to investigate.",
+    "question": "What is the main benefit of a central syslog collector?",
+    "choices": [
+      "It encrypts every network flow automatically.",
+      "It replaces device configuration backups.",
+      "It gathers messages in one place for retention and review."
+    ],
+    "answer": 2,
+    "feedback": [
+      "Syslog collection does not itself encrypt all traffic flows.",
+      "Logs and configuration backups serve different purposes.",
+      "Correct. A collector centralizes device messages so staff can search and retain them."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Aggregate logs with syslog and SIEM",
+      "items": [
+        {
+          "label": "Syslog",
+          "detail": "Centralizes device messages for retention"
+        },
+        {
+          "label": "SIEM",
+          "detail": "Correlates events across security sources"
+        },
+        {
+          "label": "Correlation",
+          "detail": "Connects related signals into incidents"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Choose discovery, traffic, availability, and configuration monitoring",
+    "opening": "A team needs to find unknown devices, detect outages, and spot unauthorized configuration changes.",
+    "paragraphs": [
+      "Network discovery identifies devices and can run on demand or on a schedule. Traffic analysis examines conversations or packets to show how network capacity is used.",
+      "Performance monitoring tracks measures such as latency, utilization, and loss. Availability monitoring checks whether a device or service responds; a failed check does not alone reveal why it failed.",
+      "Configuration monitoring compares current settings with an approved version or policy. Choose the solution that answers the operational question, then correlate its findings with other evidence."
+    ],
+    "example": "A scheduled discovery scan finds an unlisted switch. Availability checks show it responds, while configuration monitoring flags a changed management access rule.",
+    "question": "Which monitoring function detects that a router's saved configuration changed from its approved baseline?",
+    "choices": [
+      "Traffic analysis",
+      "Configuration monitoring",
+      "Availability monitoring"
+    ],
+    "answer": 1,
+    "feedback": [
+      "Traffic analysis measures or inspects network traffic, not configuration differences.",
+      "Correct. Configuration monitoring compares device settings with an approved state.",
+      "Availability monitoring checks responsiveness, not whether settings changed."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Choose discovery, traffic, availability, and configuration monitoring",
+      "items": [
+        {
+          "label": "Discovery",
+          "detail": "Finds devices on managed networks"
+        },
+        {
+          "label": "Traffic",
+          "detail": "Shows conversations and capacity use"
+        },
+        {
+          "label": "Availability",
+          "detail": "Checks whether services respond"
+        },
+        {
+          "label": "Configuration",
+          "detail": "Detects settings drift over time"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "code": "N10-009",
+    "title": "Network+",
+    "source": "https://assets.ctfassets.net/82ripq7fjls2/113XqW3JHT7AlIU33M63I0/af42da2af7383a38f318bad10aa9afbd/Network_Plus_N10-009_Exam_Objectives.pdf",
+    "domains": [
+      {
+        "name": "Networking Concepts",
+        "weight": 23,
+        "items": [
+          {
+            "id": "1.1",
+            "title": "OSI model",
+            "lessons": [
+              "Map each OSI layer to its job",
+              "Trace data down and up the layers"
+            ],
+            "check": "Given a failed web request and symptoms at several layers, identify the first layer to test and explain why.",
+            "assets": [
+              "L1"
+            ]
+          },
+          {
+            "id": "1.2",
+            "title": "Network devices and services",
+            "lessons": [
+              "Compare routers, switches, firewalls, and IDS or IPS",
+              "Choose proxies, load balancers, and storage appliances",
+              "Explain VPN, QoS, TTL, and content delivery networks"
+            ],
+            "check": "Choose devices and services for a branch office that needs segmentation, internet access, and resilient web delivery.",
+            "assets": [
+              "L1",
+              "topology"
+            ]
+          },
+          {
+            "id": "1.3",
+            "title": "Cloud networking",
+            "lessons": [
+              "Compare public, private, and hybrid clouds",
+              "Distinguish SaaS, PaaS, and IaaS",
+              "Select gateways, security groups, and private connectivity",
+              "Explain elasticity, scalability, and multitenancy"
+            ],
+            "check": "Select a cloud service model and connectivity option for a company moving an internal application while keeping a private database.",
+            "assets": []
+          },
+          {
+            "id": "1.4",
+            "title": "Ports, protocols, and traffic",
+            "lessons": [
+              "Match common services to port numbers",
+              "Compare TCP, UDP, ICMP, GRE, and IPsec",
+              "Distinguish unicast, multicast, anycast, and broadcast"
+            ],
+            "check": "Use a packet capture summary to identify the likely service, transport protocol, and traffic type for three flows.",
+            "assets": [
+              "port",
+              "protocol",
+              "acronym"
+            ]
+          },
+          {
+            "id": "1.5",
+            "title": "Media and transceivers",
+            "lessons": [
+              "Compare copper, coax, and fiber links",
+              "Select fiber mode, transceiver, and connector",
+              "Choose wireless or cellular media for a link"
+            ],
+            "check": "Select cable, connector, and transceiver for a 10 Gbps link between two buildings 600 meters apart.",
+            "assets": []
+          },
+          {
+            "id": "1.6",
+            "title": "Network layouts and traffic flow",
+            "lessons": [
+              "Compare mesh, star, spine-leaf, and point-to-point layouts",
+              "Map core, distribution, and access roles",
+              "Trace north-south and east-west traffic"
+            ],
+            "check": "Choose a topology for a growing data center and draw the path between two servers and an internet gateway.",
+            "assets": [
+              "L1",
+              "topology"
+            ]
+          },
+          {
+            "id": "1.7",
+            "title": "IPv4 addressing and subnetting",
+            "lessons": [
+              "Separate public, private, loopback, and APIPA addresses",
+              "Read CIDR prefixes and subnet masks",
+              "Calculate subnet ranges and usable hosts",
+              "Apply VLSM to unequal network sizes"
+            ],
+            "check": "Address three departments with different host counts from a /24 block and show each subnet's range and gateway.",
+            "assets": [
+              "subnet"
+            ]
+          },
+          {
+            "id": "1.8",
+            "title": "Modern network designs",
+            "lessons": [
+              "Compare SDN and SD-WAN control",
+              "Explain VXLAN and data center interconnect",
+              "Apply zero trust and SASE concepts",
+              "Use infrastructure as code and version control",
+              "Explain IPv6 and transition methods"
+            ],
+            "check": "Plan an IPv6-capable branch network with centralized policy, automated deployment, and connectivity to IPv4 services.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Network Implementation",
+        "weight": 20,
+        "items": [
+          {
+            "id": "2.1",
+            "title": "Routing technologies",
+            "lessons": [
+              "Compare static and dynamic routes",
+              "Compare BGP, EIGRP, and OSPF roles",
+              "Select routes by prefix, distance, and metric",
+              "Apply NAT, PAT, and first-hop redundancy"
+            ],
+            "check": "Given a routing table and two candidate paths, select the forwarding route and explain the selection criteria.",
+            "assets": [
+              "L4",
+              "L6",
+              "L7"
+            ]
+          },
+          {
+            "id": "2.2",
+            "title": "Switching configuration",
+            "lessons": [
+              "Create VLANs and switch virtual interfaces",
+              "Configure access, voice, and trunk ports",
+              "Apply 802.1Q tags and link aggregation",
+              "Use spanning tree to prevent loops",
+              "Match MTU to frame size"
+            ],
+            "check": "Configure VLANs for staff and voice, trunk them to a router, and identify the spanning-tree path that should block.",
+            "assets": [
+              "L3",
+              "L4",
+              "L5"
+            ]
+          },
+          {
+            "id": "2.3",
+            "title": "Wireless networks",
+            "lessons": [
+              "Choose bands, channels, and channel widths",
+              "Configure SSIDs and distinguish BSSID from ESSID",
+              "Select WPA2 or WPA3 and PSK or enterprise login",
+              "Plan guest access, antennas, and AP management"
+            ],
+            "check": "Plan wireless settings for a crowded office with guest access, roaming users, and an enterprise identity service.",
+            "assets": []
+          },
+          {
+            "id": "2.4",
+            "title": "Physical network installations",
+            "lessons": [
+              "Plan MDF and IDF locations and rack airflow",
+              "Organize copper and fiber with patch panels",
+              "Size UPS and power distribution",
+              "Check temperature, humidity, and fire suppression"
+            ],
+            "check": "Review a wiring closet plan and specify corrections for rack access, power load, cabling, and cooling.",
+            "assets": []
+          }
+        ]
+      },
+      {
+        "name": "Network Operations",
+        "weight": 19,
+        "items": [
+          {
+            "id": "3.1",
+            "title": "Network processes and records",
+            "lessons": [
+              "Read physical, logical, and rack diagrams",
+              "Maintain inventory, IPAM, and wireless heat maps",
+              "Track lifecycle, patches, and decommissioning",
+              "Use change and configuration management"
+            ],
+            "check": "Prepare the change record and updated network documentation for replacing a failed access switch.",
+            "assets": []
+          },
+          {
+            "id": "3.2",
+            "title": "Monitoring networks",
+            "lessons": [
+              "Collect SNMP, flow, and packet data",
+              "Compare baselines and identify anomalies",
+              "Aggregate logs with syslog and SIEM",
+              "Choose discovery, traffic, availability, and configuration monitoring"
+            ],
+            "check": "Given a traffic spike, packet capture, and interface metrics, choose the next monitoring source and state what evidence it should provide.",
+            "assets": [
+              "protocol"
+            ]
+          },
+          {
+            "id": "3.3",
+            "title": "Disaster recovery",
+            "lessons": [
+              "Set RPO, RTO, MTTR, and MTBF targets",
+              "Compare cold, warm, and hot recovery sites",
+              "Choose active-active or active-passive service",
+              "Plan tabletop and validation tests"
+            ],
+            "check": "Choose a recovery site and availability design for a service with a 30-minute recovery target and a 5-minute data loss limit.",
+            "assets": []
+          },
+          {
+            "id": "3.4",
+            "title": "Network services",
+            "lessons": [
+              "Configure DHCP scopes, reservations, and relays",
+              "Use SLAAC for IPv6 addressing",
+              "Read DNS records, zones, and secure DNS options",
+              "Select time services and VPN tunnel behavior"
+            ],
+            "check": "Diagnose a client that receives an address but cannot resolve names, then specify the DHCP and DNS checks to run.",
+            "assets": [
+              "protocol"
+            ]
+          },
+          {
+            "id": "3.5",
+            "title": "Network access and management",
+            "lessons": [
+              "Compare site-to-site and client VPNs",
+              "Choose split or full tunneling",
+              "Compare SSH, GUI, API, and console access",
+              "Select jump hosts and in-band or out-of-band management"
+            ],
+            "check": "Select a secure remote administration method for an unreachable router and explain how the technician can reach it.",
+            "assets": [
+              "port",
+              "protocol"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Security",
+        "weight": 14,
+        "items": [
+          {
+            "id": "4.1",
+            "title": "Network security concepts",
+            "lessons": [
+              "Protect data in transit and at rest",
+              "Use certificates, PKI, and identity controls",
+              "Separate authentication from authorization",
+              "Apply least privilege and role-based access",
+              "Segment regulated, guest, and operational devices"
+            ],
+            "check": "Design access for a contractor who needs temporary access to one application and a guest who needs internet only.",
+            "assets": [
+              "encryption"
+            ]
+          },
+          {
+            "id": "4.2",
+            "title": "Network attacks",
+            "lessons": [
+              "Recognize denial of service and switching attacks",
+              "Identify ARP and DNS spoofing or poisoning",
+              "Detect rogue DHCP, access points, and evil twins",
+              "Recognize on-path, social engineering, and malware risks"
+            ],
+            "check": "Classify three incident reports as network or social engineering attacks and name the affected network service or device.",
+            "assets": []
+          },
+          {
+            "id": "4.3",
+            "title": "Network defenses",
+            "lessons": [
+              "Harden devices and disable unused services",
+              "Control access with NAC, 802.1X, and port security",
+              "Write ACL and content filtering rules",
+              "Place services in trusted, untrusted, and screened zones"
+            ],
+            "check": "Write the minimum firewall and switch controls that allow public HTTPS to a web server while blocking direct access to its database.",
+            "assets": [
+              "L3",
+              "firewall"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Troubleshooting",
+        "weight": 24,
+        "items": [
+          {
+            "id": "5.1",
+            "title": "Troubleshooting method",
+            "lessons": [
+              "Gather symptoms and identify recent changes",
+              "Form and test a probable cause",
+              "Plan and apply a low-impact fix",
+              "Verify service and document the result"
+            ],
+            "check": "Use the troubleshooting sequence to resolve a user's report that only one application cannot reach its server.",
+            "assets": []
+          },
+          {
+            "id": "5.2",
+            "title": "Cabling and interface faults",
+            "lessons": [
+              "Match cable type and category to the link",
+              "Find signal loss, interference, and termination faults",
+              "Read interface errors and port states",
+              "Check PoE budgets and transceiver compatibility"
+            ],
+            "check": "Use interface counters and cable test results to identify the cause of intermittent link drops and choose a corrective action.",
+            "assets": []
+          },
+          {
+            "id": "5.3",
+            "title": "Switching and addressing faults",
+            "lessons": [
+              "Trace spanning-tree loops and port roles",
+              "Check VLAN assignment and access rules",
+              "Read route tables and default routes",
+              "Find DHCP exhaustion and incorrect host addressing"
+            ],
+            "check": "Diagnose why one VLAN cannot reach a remote subnet using the supplied switch status, host address, and routing table.",
+            "assets": [
+              "L3",
+              "L4",
+              "L5",
+              "subnet"
+            ]
+          },
+          {
+            "id": "5.4",
+            "title": "Performance faults",
+            "lessons": [
+              "Separate bandwidth limits from throughput",
+              "Interpret latency, loss, and jitter",
+              "Find congestion and bottlenecks",
+              "Diagnose wireless interference, coverage, and roaming"
+            ],
+            "check": "Use latency, loss, and channel data to identify the cause of poor video calls in one office area.",
+            "assets": []
+          },
+          {
+            "id": "5.5",
+            "title": "Troubleshooting tools",
+            "lessons": [
+              "Choose ping, traceroute, and DNS lookup commands",
+              "Inspect interfaces, routes, ARP, and VLANs",
+              "Use packet, Wi-Fi, and cable analyzers",
+              "Select taps, toners, and visual fault locators"
+            ],
+            "check": "Choose and order three tools to determine whether a failed connection is caused by DNS, routing, or a physical link.",
+            "assets": [
+              "command"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "title": "Set addressing, DNS, and firewall options",
+    "opening": "A Windows client needs correct IP address, subnet mask, gateway, and DNS.",
+    "paragraphs": [
+      "DHCP provides dynamic settings; static addressing is appropriate only when assigned and documented.",
+      "Domain-joined devices use centrally managed identity and policy; workgroups rely on local accounts. Shares can be reached by UNC path or mapped drive, and printers may be shared similarly. VPN provides a protected route to private resources; wireless profiles select the correct SSID and authentication. Configure the firewall for the correct network profile and allow only required apps. For example, a small peer-to-peer office may share a printer through a workgroup, while a centrally managed office joins devices to a domain and assigns printer access by group. If a device must keep a fixed address, reserve it in DHCP or document a conflict-free static address, subnet, gateway, and DNS; allow only the required private-network firewall rule."
+    ],
+    "example": "A browser reaches a server by address but cannot resolve its name. Check the configured DNS resolver before changing the gateway.",
+    "visual": {
+      "kind": "compare",
+      "title": "Set addressing, DNS, and firewall options",
+      "items": [
+        {
+          "label": "Gateway",
+          "detail": "Reach other networks"
+        },
+        {
+          "label": "DNS",
+          "detail": "Resolve host names"
+        },
+        {
+          "label": "Firewall",
+          "detail": "Control permitted traffic"
+        }
+      ]
+    },
+    "question": "A remote employee has an active VPN but cannot open \\fileserver\team. DNS resolves the host to the expected private IP. What should be checked next?",
+    "choices": [
+      "Whether the VPN route and firewall policy permit SMB access to the share",
+      "Whether the laptop is joined to a different Wi-Fi SSID only",
+      "Whether the display resolution matches the server",
+      "Whether to disable all firewall profiles"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. VPN reachability and DNS are established; check the route and narrowly scoped firewall or server access for the file-sharing protocol.",
+      "Not the best choice. Wi-Fi identity may matter to VPN setup, but the active tunnel and correct private DNS result point to the VPN path or access policy.",
+      "Not the best choice. Display resolution has no effect on SMB file access.",
+      "Not the best choice. Disabling every firewall profile is an unsafe broad change and does not identify the block."
+    ]
+  },
+  {
+    "title": "Connect to shares, VPN, and wireless networks",
+    "opening": "Troubleshoot connectivity in layers.",
+    "paragraphs": [
+      "Confirm adapter state and address with ipconfig; compare mask, gateway, and DNS to the assigned network.",
+      "Test gateway reachability, then resolve the file server, then test the service path. A mapped drive is a convenience and may fail if credentials or permissions changed; verify the UNC path and access rights. A VPN may use split tunneling, so private traffic must have a route. Apply firewall exceptions to the needed application/profile and avoid changing domain policy locally."
+    ],
+    "example": "A mapped drive works at the office but fails at home. Connecting the approved VPN restores the route to the internal file server.",
+    "visual": {
+      "kind": "compare",
+      "title": "Connect to shares, VPN, and wireless networks",
+      "items": [
+        {
+          "label": "Share",
+          "detail": "Open a network folder"
+        },
+        {
+          "label": "VPN",
+          "detail": "Reach private resources remotely"
+        },
+        {
+          "label": "SSID",
+          "detail": "Identify a wireless network"
+        }
+      ]
+    },
+    "question": "A laptop can reach the internet on Wi-Fi, but its mapped office drive disconnects offsite. The organization requires VPN access. Which action addresses the missing private path?",
+    "choices": [
+      "Reconnect the approved VPN",
+      "Change the laptop to a random static IP",
+      "Disable DNS and use the drive letter only",
+      "Open all inbound firewall ports"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. The VPN supplies the intended route to private resources; test the UNC path to separate connectivity from a stale mapping.",
+      "Not the best choice. An arbitrary static address can break connectivity and does not create a route to the office.",
+      "Not the best choice. A drive letter is only a mapping; it does not replace name resolution or network access.",
+      "Not the best choice. Opening all inbound ports is excessive and will not necessarily provide the required outbound VPN route."
+    ]
+  }
+]

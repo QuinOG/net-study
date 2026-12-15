@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Set scope and gather evidence",
+    "opening": "Scope names boundaries, time period, evidence, owners, and permitted activities.",
+    "paragraphs": [
+      "Define the systems, locations, control criteria and time period before collecting evidence. A single current screenshot cannot demonstrate an entire year of operation.",
+      "Select samples that reflect the scope. Record where each item came from and how it relates to the control being examined."
+    ],
+    "example": "The charter lists both apps, a six-month period, owners, and read-only log review.",
+    "question": "An assessor will review access records for two applications over six months. How should the written scope define the review?",
+    "choices": [
+      "Systems, evidence, responsible parties, timing, allowed methods",
+      "Any system the assessor chooses",
+      "Only audit date and assessor",
+      "Unbounded penetration test"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An assessment charter defines objective, systems and locations, exclusions, dates, criteria, evidence sources, contacts, responsibilities, permitted methods, and reporting.",
+      "The owner must authorize the systems in scope.",
+      "A date alone leaves data access undefined.",
+      "An access review does not authorize intrusive testing."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Set scope and gather evidence",
+      "items": [
+        {
+          "label": "Scope",
+          "detail": "Define systems dates and assessment limits"
+        },
+        {
+          "label": "Evidence",
+          "detail": "Collect records that support each conclusion"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Compare internal, external, and gap reviews",
+    "opening": "Internal reviews support self-assessment.",
+    "paragraphs": [
+      "External reviews add independence.",
+      "Gap analysis maps missing requirements."
+    ],
+    "example": "The team compares current practices with each framework requirement.",
+    "question": "A team compares current safeguards with a target framework to identify missing controls before seeking certification. Which activity fits?",
+    "choices": [
+      "Gap analysis",
+      "Independent external audit",
+      "Penetration test",
+      "Behavioral test"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. An internal assessment is performed by or for the organization and can support ongoing improvement.",
+      "The team wants an internal comparison before external review.",
+      "Technical testing alone cannot evaluate every framework requirement.",
+      "Staff behavior is only one part of the control set."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Compare internal, external, and gap reviews",
+      "items": [
+        {
+          "label": "Internal",
+          "detail": "Evaluate controls from inside organization"
+        },
+        {
+          "label": "External",
+          "detail": "Use independent perspective on controls"
+        },
+        {
+          "label": "Gap review",
+          "detail": "Compare current state with target requirements"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Use frameworks and benchmarks",
+    "opening": "Frameworks organize controls.",
+    "paragraphs": [
+      "Benchmarks provide reference settings.",
+      "Record versions and applicability."
+    ],
+    "example": "The team maps access reviews to selected requirements and records evidence.",
+    "question": "Two departments rate access controls differently. What common reference would let them compare results against documented requirements?",
+    "choices": [
+      "A suitable framework or benchmark",
+      "A vendor invoice",
+      "One incident report",
+      "An unsourced checklist"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. A framework organizes outcomes and control areas; a benchmark provides more specific recommended configuration settings.",
+      "An invoice records spending.",
+      "One incident cannot provide general evaluation criteria.",
+      "Without a source the team cannot justify the criteria."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Use frameworks and benchmarks",
+      "items": [
+        {
+          "label": "Framework",
+          "detail": "Organize controls around security outcomes"
+        },
+        {
+          "label": "Benchmark",
+          "detail": "Compare settings with tested baseline"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Define authorized test boundaries",
+    "opening": "Rules of engagement define targets, methods, timing, contacts, and stop conditions.",
+    "paragraphs": [
+      "Written authorization identifies permitted assets, time windows and responsible contacts. A system outside that list remains outside the engagement.",
+      "Rules of engagement specify when to stop, whom to notify and how to handle sensitive results. Resolve uncertainty with the owner before proceeding."
+    ],
+    "example": "The tester pauses, preserves the observation, and asks the engagement lead for guidance.",
+    "question": "During an authorized assessment a relevant system appears outside the written scope. How should the assessor respond?",
+    "choices": [
+      "Stop at boundary and notify designated contact",
+      "Continue to prove impact",
+      "Run excluded test after hours",
+      "Use another account"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Correct. Rules of engagement document written authorization, target assets, source addresses, dates and times, allowed techniques, prohibited actions, data handling, emergency contacts, and stop conditions.",
+      "Potential relevance cannot extend authorization.",
+      "Changing the time leaves the scope unchanged.",
+      "Changing credentials leaves the same boundary in place."
+    ],
+    "visual": {
+      "kind": "compare",
+      "title": "Define authorized test boundaries",
+      "items": [
+        {
+          "label": "In scope",
+          "detail": "List approved systems and techniques"
+        },
+        {
+          "label": "Stop condition",
+          "detail": "Set limits for unexpected impact"
+        }
+      ]
+    }
+  }
+]
