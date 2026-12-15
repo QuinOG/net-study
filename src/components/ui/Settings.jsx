@@ -145,7 +145,7 @@ export default function Settings() {
             {isGuest && (
               <p className="nq-page__note">
                 <FiInfo aria-hidden="true" />
-                <span><strong>Guest mode.</strong> Your settings stay on this device.{import.meta.env.VITE_GUEST_DEMO !== 'true' && ' Sign in to save them to your account.'}</span>
+                <span><strong>Guest mode.</strong> Your settings stay on this device. Sign in to save them to your account.</span>
               </p>
             )}
           </div>

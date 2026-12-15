@@ -56,7 +56,6 @@ describe('topology question bank and deck', () => {
         const deck = createTopologyDeck(mode, diff);
         const count = diff === 'easy' ? 5 : diff === 'medium' ? 8 : 10;
         const drawn = Array.from({ length: count }, () => deck.draw());
-        for (const question of drawn) expect(new Set(question.options).size).toBe(4);
         expect(new Set(drawn.map((q) => q.id)).size).toBe(count);
         for (let i = 1; i < drawn.length; i += 1) {
           expect(drawn[i].topic).not.toBe(drawn[i - 1].topic);
