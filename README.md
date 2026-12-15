@@ -4,7 +4,7 @@
 
 [Certification roadmap and Supabase migration plan](docs/certification-sdlc.md)
 
-**Full-stack interactive computer networking platform with 7 games, certification courses, XP progression, achievements, and leaderboards.**
+**Full-stack interactive computer networking platform with 8 games, certification courses, XP progression, achievements, and leaderboards.**
 
 ![React 19](https://img.shields.io/badge/React-19.2-149ECA?style=flat-square&logo=react&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8.1-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -22,7 +22,7 @@
   <img src="docs/redesign/phase-0/reference-screenshots/dark/1280/dashboard.png" alt="Net Study dashboard in dark theme" width="760" />
 </div>
 
-Net Study (branded in the interface as NetQuest) teaches networking concepts through 331 lessons across A+, Network+ and Security+, 7 practice games and 7 extra labs. Players can practice offline as guests or sign in to sync XP, streaks, achievements, daily challenges, and leaderboard rankings to MongoDB.
+Net Study (branded in the interface as NetQuest) teaches networking concepts through 331 lessons across A+, Network+ and Security+, 8 practice games and 7 extra labs. Players can practice offline as guests or sign in to sync XP, streaks, achievements, daily challenges, and leaderboard rankings to MongoDB.
 
 ## Games and lessons
 
